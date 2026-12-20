@@ -1,0 +1,74 @@
+# Local reference archives
+/PDF/
+/Samples/
+
+# Build directories
+build/
+_build/
+latex.out/
+
+# Core TeX & LuaLaTeX auxiliary files
+*.aux
+*.cb
+*.cb2
+*.dvi
+*.fls
+*.fmt
+*.fot
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.xdv
+*-converted-to.*
+
+# Bibliography (biblatex / biber)
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Index & glossary (imakeidx / upmendex / makeindex)
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.lpz
+
+# Build tools & SyncTeX
+*.fdb_latexmk
+*.pdfsync
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+
+# TikZ & PGF externalization
+*.auxlock
+*.dpth
+*.md5
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.bak*
+*.sav
+*.swp
+*~

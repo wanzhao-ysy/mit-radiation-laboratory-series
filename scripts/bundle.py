@@ -11,6 +11,86 @@ BUILD_DIR = ROOT / "build"
 OUT_PDF = BUILD_DIR / "mit-radiation-laboratory-series.pdf"
 
 
+LINK_STYLE_KEYS = ("BS", "C", "H", "Border")
+XREF_REF_RE = re.compile(r"(\d+)\s+0\s+R")
+
+
+def last_annot_xref(doc: pymupdf.Document, page_xref: int) -> int | None:
+    kind, val = doc.xref_get_key(page_xref, "Annots")
+    if kind == "xref":
+        m = XREF_REF_RE.search(val)
+        if not m:
+            return None
+        val = doc.xref_object(int(m.group(1)))
+    elif kind != "array":
+        return None
+    refs = XREF_REF_RE.findall(val)
+    return int(refs[-1]) if refs else None
+
+
+def resolve_topdown_point(
+    doc: pymupdf.Document,
+    target_page: int,
+    kind: int,
+    pt: pymupdf.Point | None,
+) -> pymupdf.Point:
+    if pt is None:
+        return pymupdf.Point(0, 0)
+    if kind == pymupdf.LINK_NAMED:
+        page_h = doc[target_page].rect.height
+        return pymupdf.Point(pt.x, page_h - pt.y)
+    return pt
+
+
+def copy_volume_links(
+    src_doc: pymupdf.Document,
+    merged: pymupdf.Document,
+    start_page: int,
+) -> int:
+    copied = 0
+    for page_idx in range(src_doc.page_count):
+        src_links = src_doc[page_idx].get_links()
+        if not src_links:
+            continue
+        dst_page = merged[start_page + page_idx]
+        for link in src_links:
+            kind = link.get("kind")
+            new_link: dict[str, object] | None = None
+            if kind in (pymupdf.LINK_NAMED, pymupdf.LINK_GOTO):
+                tgt = link.get("page", -1)
+                if not isinstance(tgt, int) or not (0 <= tgt < src_doc.page_count):
+                    continue
+                to_pt = resolve_topdown_point(src_doc, tgt, kind, link.get("to"))
+                new_link = {
+                    "kind": pymupdf.LINK_GOTO,
+                    "from": link["from"],
+                    "page": start_page + tgt,
+                    "to": to_pt,
+                    "zoom": link.get("zoom", 0.0),
+                }
+            elif kind == pymupdf.LINK_URI and link.get("uri"):
+                new_link = {
+                    "kind": pymupdf.LINK_URI,
+                    "from": link["from"],
+                    "uri": link["uri"],
+                }
+
+            if new_link is None:
+                continue
+
+            dst_page.insert_link(new_link)
+            copied += 1
+
+            src_xref = link.get("xref")
+            dst_xref = last_annot_xref(merged, dst_page.xref)
+            if isinstance(src_xref, int) and src_xref > 0 and dst_xref is not None:
+                for key in LINK_STYLE_KEYS:
+                    s_kind, s_val = src_doc.xref_get_key(src_xref, key)
+                    if s_kind != "null":
+                        merged.xref_set_key(dst_xref, key, s_val)
+    return copied
+
+
 def volume_label(stem: str, doc: pymupdf.Document) -> str:
     m = re.fullmatch(r"vol(\d{2})", stem)
     num = int(m.group(1)) if m else -1
@@ -34,17 +114,46 @@ def main() -> int:
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     merged = pymupdf.open()
     combined_toc: list[list[object]] = []
+    total_links = 0
 
     for pdf_path in pdfs:
         start_page = merged.page_count
         with pymupdf.open(pdf_path) as doc:
             label = volume_label(pdf_path.stem, doc)
-            sub_toc = doc.get_toc(simple=True)
-            merged.insert_pdf(doc, links=True)
+            sub_toc = doc.get_toc(simple=False)
+            merged.insert_pdf(doc, links=False)
+            total_links += copy_volume_links(doc, merged, start_page)
 
-        combined_toc.append([1, label, start_page + 1])
-        for lvl, item_title, page_no in sub_toc:
-            combined_toc.append([lvl + 1, item_title, start_page + max(1, page_no)])
+            combined_toc.append([1, label, start_page + 1])
+            for lvl, item_title, page_no, dest in sub_toc:
+                target_p = start_page + max(1, page_no)
+                if (
+                    isinstance(dest, dict)
+                    and dest.get("kind") in (pymupdf.LINK_NAMED, pymupdf.LINK_GOTO)
+                    and isinstance(dest.get("page"), int)
+                    and 0 <= dest["page"] < doc.page_count
+                ):
+                    to_pt = resolve_topdown_point(
+                        doc,
+                        dest["page"],
+                        dest["kind"],
+                        dest.get("to"),
+                    )
+                    combined_toc.append(
+                        [
+                            lvl + 1,
+                            item_title,
+                            target_p,
+                            {
+                                "kind": pymupdf.LINK_GOTO,
+                                "page": target_p - 1,
+                                "to": to_pt,
+                                "zoom": 0.0,
+                            },
+                        ]
+                    )
+                else:
+                    combined_toc.append([lvl + 1, item_title, target_p])
 
     merged.set_toc(combined_toc)
     merged.set_metadata(
@@ -56,7 +165,10 @@ def main() -> int:
     merged.save(OUT_PDF, garbage=3, deflate=True)
     total_pages = merged.page_count
     merged.close()
-    print(f"Bundled {len(pdfs)} volume PDF(s) -> {OUT_PDF} ({total_pages} pages)")
+    print(
+        f"Bundled {len(pdfs)} volume PDF(s) -> {OUT_PDF} "
+        f"({total_pages} pages, {total_links} links preserved)"
+    )
     return 0
 
 

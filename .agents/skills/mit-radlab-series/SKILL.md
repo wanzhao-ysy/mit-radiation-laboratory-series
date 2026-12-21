@@ -100,6 +100,7 @@ description: >-
   - **曲线与散点数字化精度**：数据曲线和实验散点必须通过原物理方程解析生成，或在 250–300 DPI 原书扫描图上做精确像素采样（核准坐标轴上下边界刻度）后换算至 SI 坐标系，**严禁目测手估几个控制点草率描边**．
 - **历史光栅照片裁切规范**（经用户确认保留原图后）：
   - 一律调用 `page.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY, clip=...)` 输出**单通道灰度** `volumes/volXX/figures/figYY-ZZ.png`（多子图命名 `figYY-ZZa.png` 配 `subcaption`），完整裁净原版英文图号、图题与页眉页脚；**严禁调用 `doc.extract_image(xref)`**（部分扫描页带负向垂直缩放矩阵，裸提图像流会导致上下颠倒）．
+  - **密集方图/竖图宽度约定**：`radlab.sty` 已将浮动阈值设为 `\topfraction=0.85`、`\floatpagefraction=0.75`；连续出现的方形或偏高雷达荧光屏实拍图统一采用 `width=0.56\textwidth`–`0.58\textwidth`（单图加图注占版芯 `~44%–48%`），既与 1947 原书实印尺寸相当，又能保证图文轻松混排、积压时自动双图拼满一页，彻底避免半空白孤页．
 
 ## 5. 自动门禁（`just check`）与单次完工核查清单
 

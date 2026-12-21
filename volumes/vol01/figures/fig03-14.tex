@@ -1,0 +1,45 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 复合图：左侧嵌入 300 DPI 单通道灰度历史 A 型显示器照片，右侧用矢量中文与 SI 标注
+    % 上组：雨回波（fig03-14a.png: 706x620 -> 宽 6.80 cm 时高 5.972 cm）
+    \node[anchor=south west, inner sep=0pt] (rain) at (0, 6.45) {%
+        \includegraphics[width=6.80cm]{figures/fig03-14a.png}%
+    };
+
+    % 下组：陆地目标（fig03-14b.png: 708x618 -> 宽 6.80 cm 时高 5.936 cm）
+    \node[anchor=south west, inner sep=0pt] (land) at (0, 0) {%
+        \includegraphics[width=6.80cm]{figures/fig03-14b.png}%
+    };
+
+    % 上组右侧中文标注（雨回波）
+    \node[anchor=west, font=\footnotesize\bfseries] at (8.25, 11.95) {雨回波};
+
+    \draw[line width=0.7pt, -{Stealth[length=4.5pt, width=2.6pt]}] (7.75, 11.20) -- (6.92, 11.20);
+    \node[anchor=west, font=\footnotesize, align=left] at (7.85, 11.00) {%
+        无 $\lambda/4$ 波片\\
+        扫描：\qty{20.5}{小格/km}%
+    };
+
+    \draw[line width=0.7pt, -{Stealth[length=4.5pt, width=2.6pt]}] (7.75, 8.25) -- (6.92, 8.25);
+    \node[anchor=west, font=\footnotesize, align=left] at (7.85, 8.05) {%
+        加 $\lambda/4$ 波片\\
+        扫描与增益同上%
+    };
+
+    % 下组右侧中文标注（陆地目标）
+    \node[anchor=west, font=\footnotesize\bfseries] at (8.25, 5.55) {陆地目标};
+
+    \draw[line width=0.7pt, -{Stealth[length=4.5pt, width=2.6pt]}] (7.75, 4.70) -- (6.92, 4.70);
+    \node[anchor=west, font=\footnotesize, align=left] at (7.85, 4.35) {%
+        无 $\lambda/4$ 波片\\
+        扫描：\qty{5.9}{小格/km}\\
+        仅近距离可见雨回波%
+    };
+
+    \draw[line width=0.7pt, -{Stealth[length=4.5pt, width=2.6pt]}] (7.75, 1.85) -- (6.92, 1.85);
+    \node[anchor=west, font=\footnotesize, align=left] at (7.85, 1.50) {%
+        加 $\lambda/4$ 波片\\
+        增益提高 \qty{6}{dB}\\
+        中央宽尖脉冲为人工信号%
+    };
+\end{tikzpicture}

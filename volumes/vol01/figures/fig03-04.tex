@@ -1,0 +1,84 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 双对数坐标图：横轴棱长 a in [10, 1000] cm -> x = 4.2 * (log10(a) - 1) in [0, 8.40]
+    % 纵轴最大散射截面 sigma_max in [10^-1, 10^6] m^2 -> y = 1.05 * (log10(sigma) + 1) in [0, 7.35]
+    % 解析公式：sigma_max = (4*pi/3) * a^4 / lambda^2 (精确 SI 换算，c = 3e10 cm/s)
+    \def\W{8.40}
+    \def\H{7.35}
+
+    % 垂直对数次网格与主网格（2 个数量级）
+    \foreach \dec in {0, 1} {
+        \foreach \m in {2, 3, 4, 5, 6, 7, 8, 9} {
+            \pgfmathsetmacro{\xp}{4.2*(\dec + log10(\m))}
+            \draw[line width=0.28pt, black!35] (\xp, 0) -- (\xp, \H);
+        }
+    }
+    \draw[line width=0.48pt, black!60] (4.20, 0) -- (4.20, \H);
+
+    % 水平对数次网格与主网格（7 个数量级：10^-1 .. 10^6）
+    \foreach \dec in {0, 1, 2, 3, 4, 5, 6} {
+        \foreach \m in {2, 3, 4, 5, 6, 7, 8, 9} {
+            \pgfmathsetmacro{\yp}{1.05*(\dec + log10(\m))}
+            \draw[line width=0.28pt, black!35] (0, \yp) -- (\W, \yp);
+        }
+    }
+    \foreach \dec in {1, 2, 3, 4, 5, 6} {
+        \pgfmathsetmacro{\yp}{1.05*\dec}
+        \draw[line width=0.48pt, black!60] (0, \yp) -- (\W, \yp);
+    }
+
+    % 外框
+    \draw[line width=0.75pt] (0, 0) rectangle (\W, \H);
+
+    % 横轴刻度与标题
+    \foreach \lbl/\xp in {
+        10/0.000, 20/1.264, 30/2.004, 50/2.936,
+        100/4.200, 200/5.464, 300/6.204, 500/7.136, 1000/8.400
+    } {
+        \node[anchor=north, font=\scriptsize] at (\xp, -0.08) {\lbl};
+    }
+    \node[anchor=north, font=\footnotesize] at (4.20, -0.56) {角反射器棱长 $a$ / \unit{cm}};
+
+    % 纵轴刻度与标题
+    \foreach \lbl/\yp in {
+        $10^{-1}$/0.00, $1$/1.05, $10$/2.10, $10^2$/3.15,
+        $10^3$/4.20, $10^4$/5.25, $10^5$/6.30, $10^6$/7.35
+    } {
+        \node[anchor=east, font=\scriptsize] at (-0.08, \yp) {\lbl};
+    }
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.82, 3.675) {最大散射截面 / \unit{m^2}};
+
+    % 四条精确频率斜线（斜率 = 4 * 1.05 / 4.20 = 1.00，即精确 45°！）
+    % 24000 MHz: a=10 -> sigma=2.681 (x=0, y=1.4997); sigma=10^6 -> a=247.13 (x=5.8503, y=7.350)
+    \draw[line width=0.95pt] (0.000, 1.500) -- (5.850, 7.350);
+    % 9400 MHz: a=10 -> sigma=0.4112 (x=0, y=0.6448); sigma=10^6 -> a=394.89 (x=6.7052, y=7.350)
+    \draw[line width=0.95pt] (0.000, 0.645) -- (6.705, 7.350);
+    % 3000 MHz: sigma=0.1 -> a=12.43 (x=0.3970, y=0); sigma=10^6 -> a=699.00 (x=7.7470, y=7.350)
+    \draw[line width=0.95pt] (0.397, 0.000) -- (7.747, 7.350);
+    % 200 MHz: sigma=0.1 -> a=48.14 (x=2.8665, y=0); a=1000 -> sigma=18620 (x=8.400, y=5.5335)
+    \draw[line width=0.95pt] (2.867, 0.000) -- (8.400, 5.534);
+
+    % 沿 45° 曲线的频率标注（白底遮盖网格）
+    \node[rotate=45, font=\scriptsize, fill=white, inner sep=1pt] at (2.82, 4.55) {\qty{24000}{MHz}};
+    \node[rotate=45, font=\scriptsize, fill=white, inner sep=1pt] at (3.62, 4.48) {\qty{9400}{MHz}};
+    \node[rotate=45, font=\scriptsize, fill=white, inner sep=1pt] at (4.55, 4.40) {\qty{3000}{MHz}};
+    \node[rotate=45, font=\scriptsize, fill=white, inner sep=1pt] at (5.92, 3.30) {\qty{200}{MHz}};
+
+    % 右下角角反射器棱长 a 定义插图
+    \fill[white] (5.95, 0.25) rectangle (8.18, 2.38);
+    \draw[line width=0.45pt, black!50] (5.95, 0.25) rectangle (8.18, 2.38);
+    \begin{scope}[shift={(7.06, 1.12)}]
+        \coordinate (iO) at (0, 0);
+        \coordinate (iA) at (-0.82, -0.46);
+        \coordinate (iB) at (0.82, -0.46);
+        \coordinate (iC) at (0, 0.96);
+        \fill[black!7] (iO) -- (iA) -- (iC) -- cycle;
+        \fill[black!15] (iO) -- (iB) -- (iC) -- cycle;
+        \fill[black!22] (iO) -- (iA) -- (iB) -- cycle;
+        \draw[line width=0.7pt] (iA) -- (iB) -- (iC) -- cycle;
+        \draw[line width=0.55pt] (iO) -- (iA) (iO) -- (iB) (iO) -- (iC);
+        \node[font=\scriptsize] at (-0.14, 0.44) {$a$};
+        \node[font=\scriptsize] at (-0.36, -0.35) {$a$};
+        \node[font=\scriptsize] at (0.36, -0.35) {$a$};
+    \end{scope}
+\end{tikzpicture}

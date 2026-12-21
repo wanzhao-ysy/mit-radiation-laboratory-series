@@ -1,0 +1,121 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 三视图几何示意：顶视（方位角 alpha）、斜轴测透视、侧视（高度 h，距离 R', R'-Delta R，俯角 theta）
+    % ====== 1. 顶视图（y 基准 = 9.20）======
+    \begin{scope}[shift={(0, 9.20)}]
+        % 简易飞机俯视轮廓（原点处）
+        \fill (0, 0) ellipse [x radius=0.28, y radius=0.055];
+        \fill (-0.02, -0.22) -- (0.06, -0.22) -- (0.09, 0.22) -- (-0.02, 0.22) -- cycle;
+        \fill (-0.25, -0.10) -- (-0.19, -0.10) -- (-0.17, 0.10) -- (-0.25, 0.10) -- cycle;
+
+        % 参考横线
+        \draw[line width=0.55pt] (0.28, -0.58) -- (0.28, 0.58);
+
+        % 波束边界（张角 alpha）与距离单元阴影区
+        \draw[line width=0.7pt] (0.05, 0.04) -- (6.75, 0.28);
+        \draw[line width=0.7pt] (0.05, -0.04) -- (6.75, -0.28);
+        % 阴影填充目标面元
+        \fill[black!12] (5.92, -0.25) -- (6.75, -0.28) -- (6.75, 0.28) -- (5.92, 0.25) -- cycle;
+        \draw[line width=0.7pt] (5.92, -0.25) -- (5.92, 0.25) (6.75, -0.28) -- (6.75, 0.28);
+        \foreach \kx in {6.04, 6.16, 6.28, 6.40, 6.52, 6.64} {
+            \pgfmathsetmacro{\yh}{0.25 + 0.03*(\kx-5.92)/0.83}
+            \draw[line width=0.35pt] (\kx, -\yh) -- (\kx, \yh);
+        }
+
+        % 角度 alpha 标注
+        \draw[line width=0.55pt, -{Stealth[length=4pt, width=2.4pt]}] (2.38, 0.44) -- (2.38, 0.14);
+        \draw[line width=0.55pt, -{Stealth[length=4pt, width=2.4pt]}] (2.38, -0.44) -- (2.38, -0.14);
+        \node[font=\footnotesize] at (2.40, 0.00) {$\alpha$};
+
+        % 右端宽度 R'\alpha 标注
+        \draw[line width=0.5pt] (6.85, 0.28) -- (7.45, 0.28) (6.85, -0.28) -- (7.45, -0.28);
+        \draw[line width=0.55pt, -{Stealth[length=4pt, width=2.4pt]}] (7.22, 0.65) -- (7.22, 0.30);
+        \draw[line width=0.55pt, -{Stealth[length=4pt, width=2.4pt]}] (7.22, -0.65) -- (7.22, -0.30);
+        \node[rotate=90, font=\footnotesize] at (7.22, 0.00) {$R'\alpha$};
+    \end{scope}
+
+    % ====== 2. 斜轴测三维示意图（y 基准 = 5.10）======
+    \begin{scope}[shift={(0, 5.10)}]
+        % 简易飞机侧视轮廓（高处）
+        \fill (0, 2.65) ellipse [x radius=0.26, y radius=0.055];
+        \fill (-0.04, 2.66) -- (0.04, 2.75) -- (0.12, 2.65) -- cycle;
+        \fill (-0.22, 2.66) -- (-0.26, 2.78) -- (-0.16, 2.67) -- cycle;
+
+        % 垂直投影线与地面参考轴
+        \draw[line width=0.75pt] (0.05, 2.60) -- (0.05, 0.00);
+        \draw[line width=0.6pt] (-0.30, -0.95) -- (0.42, 1.05);
+
+        % 地面波束投影条带
+        \draw[line width=0.65pt] (0.09, 0.14) -- (7.45, 0.06);
+        \draw[line width=0.65pt] (0.01, -0.12) -- (7.55, -0.34);
+
+        % 空中斜距虚线
+        \draw[line width=0.55pt, dash pattern=on 5pt off 3pt] (0.12, 2.58) -- (6.20, 0.08);
+        \draw[line width=0.55pt, dash pattern=on 5pt off 3pt] (0.12, 2.58) -- (6.95, 0.07);
+        \draw[line width=0.55pt, dash pattern=on 5pt off 3pt] (0.12, 2.58) -- (6.30, -0.30);
+        \draw[line width=0.55pt, dash pattern=on 5pt off 3pt] (0.12, 2.58) -- (7.08, -0.32);
+
+        % 阴影斜四边形目标区域
+        \fill[black!12] (6.20, 0.08) -- (6.95, 0.07) -- (7.08, -0.32) -- (6.30, -0.30) -- cycle;
+        \draw[line width=0.7pt] (6.20, 0.08) -- (6.95, 0.07) -- (7.08, -0.32) -- (6.30, -0.30) -- cycle;
+        \foreach \t in {0.14, 0.28, 0.42, 0.56, 0.70, 0.84} {
+            \draw[line width=0.35pt]
+            ($(6.20, 0.08)!\t!(6.95, 0.07)$) -- ($(6.30, -0.30)!\t!(7.08, -0.32)$);
+        }
+    \end{scope}
+
+    % ====== 3. 侧视几何图（y 基准 = 0.70）======
+    \begin{scope}[shift={(0, 0.70)}]
+        \coordinate (AC) at (0.10, 2.25);
+        \coordinate (G0) at (0.10, 0.00);
+        % 设 R' = 7.65, R'-Delta R = 6.75, h = 2.25
+        % 地面交点 x1 = sqrt(6.75^2 - 2.25^2) = 6.364, x2 = sqrt(7.65^2 - 2.25^2) = 7.312
+        \coordinate (P1) at (6.464, 0.00);
+        \coordinate (P2) at (7.412, 0.00);
+
+        % 简易飞机侧视轮廓
+        \fill (0.08, 2.29) ellipse [x radius=0.25, y radius=0.05];
+        \fill (-0.14, 2.30) -- (-0.18, 2.41) -- (-0.08, 2.31) -- cycle;
+
+        % 垂线 h、地面线、两条斜距线
+        \draw[line width=0.75pt] (AC) -- (G0) -- (7.70, 0.00);
+        \draw[line width=0.75pt] (AC) -- (P1) (AC) -- (P2);
+
+        % 以飞机为圆心的两段等距虚线圆弧（半径 6.75 与 7.65）
+        % 交点角度 atan2(-2.25, 6.364) = -19.47 deg; atan2(-2.25, 7.312) = -17.11 deg
+        \draw[line width=0.55pt, dash pattern=on 6pt off 3.5pt]
+        ($(AC)+(6.75, 0)$) arc [start angle=0, end angle=-19.6, radius=6.75];
+        \draw[line width=0.55pt, dash pattern=on 6pt off 3.5pt]
+        ($(AC)+(7.65, 0)$) arc [start angle=0, end angle=-17.3, radius=7.65];
+
+        % 高度 h 尺寸标注
+        \draw[line width=0.5pt] (-0.85, 2.25) -- (0.00, 2.25) (-0.85, 0.00) -- (0.00, 0.00);
+        \draw[line width=0.55pt, {Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}]
+        (-0.62, 0.00) -- (-0.62, 2.25);
+        \node[fill=white, inner sep=1.5pt, font=\footnotesize] at (-0.62, 1.125) {$h$};
+
+        % 上方距离 R' 与 R'-Delta R 尺寸线
+        \draw[line width=0.5pt] (0.10, 2.35) -- (0.10, 3.30);
+        \draw[line width=0.5pt] (6.85, 2.25) -- (6.85, 2.88);
+        \draw[line width=0.5pt] (7.75, 2.25) -- (7.75, 3.30);
+
+        \draw[line width=0.55pt, {Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}]
+        (0.10, 3.12) -- (7.75, 3.12);
+        \node[fill=white, inner sep=2pt, font=\footnotesize] at (3.92, 3.12) {$R'$};
+
+        \draw[line width=0.55pt, {Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}]
+        (0.10, 2.66) -- (6.85, 2.66);
+        \node[fill=white, inner sep=2pt, font=\footnotesize] at (3.48, 2.66) {$R' - \mupDelta R$};
+
+        % 俯角 theta 标注
+        \draw[line width=0.5pt, -{Stealth[length=3.5pt, width=2.2pt]}] (6.95, 0.56) -- (6.79, 0.22);
+        \draw[line width=0.5pt, -{Stealth[length=3.5pt, width=2.2pt]}] (6.90, -0.30) -- (6.87, -0.04);
+        \node[font=\footnotesize] at (7.06, 0.68) {$\theta$};
+
+        % 底部地面投影宽度 Delta R / cos theta 标注
+        \draw[line width=0.5pt] (6.464, -0.05) -- (6.464, -0.78) (7.412, -0.05) -- (7.412, -0.78);
+        \draw[line width=0.55pt, -{Stealth[length=4pt, width=2.4pt]}] (5.92, -0.58) -- (6.464, -0.58);
+        \draw[line width=0.55pt, -{Stealth[length=4pt, width=2.4pt]}] (7.95, -0.58) -- (7.412, -0.58);
+        \node[font=\footnotesize] at (6.94, -0.58) {$\dfrac{\mupDelta R}{\cos\theta}$};
+    \end{scope}
+\end{tikzpicture}

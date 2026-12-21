@@ -222,6 +222,7 @@
     }%
 }
 
+\interfootnotelinepenalty=10000
 \NewDocumentCommand{\transnote}{m}{%
     \footnote{#1——译者注}%
 }
@@ -324,7 +325,15 @@
 }
 \RequirePackage{bookmark}
 
-\NewExpandableDocumentCommand{\@radlab@pdfnewline}{o}{ }
+\ExplSyntaxOn
+\cs_new:Npn \@radlab@pdfnewline #1
+    {
+        \str_if_eq:nnTF {#1} { [ }
+            { \@radlab@pdfnewline@gobble }
+            { \c_space_tl {#1} }
+    }
+\cs_new:Npn \@radlab@pdfnewline@gobble #1 ] { \c_space_tl }
+\ExplSyntaxOff
 \pdfstringdefDisableCommands{%
     \def\quad{ }%
     \def\qquad{  }%

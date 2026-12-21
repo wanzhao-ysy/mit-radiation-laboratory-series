@@ -1,0 +1,839 @@
+% !TeX root = ../main.tex
+\chapter{雷达目标的特性}\label{ch:radar-targets}
+\origpage{63}
+
+\chapterpart{简单目标}
+\partauthor{A.~J.~F.~西格特（A. J. F. Siegert）\quad 路易斯·里德努尔（L. N. Ridenour）\quad M.~H.~约翰逊（M. H. Johnson）\footnotemark}
+\footnotetext{\zcref{sec:cross-section-fields} 至 \zcref{sec:large-metal-targets} 及 \zcref{sec:target-shaping} 由 A.~J.~F.~西格特撰写，\zcref{sec:corner-reflector} 由路易斯·里德努尔撰写，\zcref{sec:absorbent-materials} 由 M.~H.~约翰逊撰写．}
+
+\section{用场量表示的散射截面}\label{sec:cross-section-fields}
+
+在上一章中，我们从唯象的角度引入了“目标的散射截面”这一物理量．本章将介绍在若干情形下依据目标的已知特性（形状、材料）来推算这些物理量数值的理论分析．下面的讨论仅限于这样一种情形：单个目标与其到发射机的距离相比足够小，从而可以把目标处的入射电磁场近似为沿发射机指向目标方向传播的平面波；我们将这一方向选作 $z$ 方向．于是，求\gls{scattering-cross-section}的问题便归结为如下数学问题：求麦克斯韦方程组的一个解，使它在距目标很远处趋近于入射平面波，而在目标处满足适当的边界条件．
+
+假定上述问题的解已经求得．在距目标很远处，平行于接收偶极子的电场分量可写为如下形式：
+\[
+    E_0 \symup{e}^{\frac{2\muppi\symup{i}}{\lambda}(z-ct)} + S \frac{\symup{e}^{\frac{2\muppi\symup{i}}{\lambda}(r-ct)}}{r} + \text{按快于 } r^{-1} \text{ 衰减的项},
+\]
+式中 $E_0$ 为入射平面波的振幅，$S/r$ 为散射波中唯一重要部分的振幅，$\lambda$ 为雷达波长，$c$ 为光速，$t$ 为时间．通常 $E_0$ 和 $S$ 均包含复相位因子；一般而言，$S$ 是散射角的函数．在下文讨论中，用符号 $S_R$ 表示 $S$ 在接收机方向上的值．以 $E_0$ 和 $S_R$ 表示，\zcref{sec:scattering-cross-section} 所定义的散射截面 $\sigma$ 由下式给出：
+\begin{equation}
+    \label{eq:rcs-field}
+    \sigma = 4\muppi \frac{\lvert S_R \rvert^2}{\lvert E_0 \rvert^2}.
+\end{equation}
+
+\section{小球体的瑞利散射}\label{sec:rayleigh-scattering}
+
+作为上述公式的应用实例，我们将推导半径 $a$ 远小于雷达波长的球体产生后向散射时的\gls{rayleigh-scattering}定律\origpage{64}．在这一极限情形下，入射场在目标所占空间范围内可视为均匀场．在均匀场中，球体成为一个具有偶极矩 $p \symup{e}^{-2\muppi\symup{i} ct / \lambda}$ 的\gls{electric-dipole}，其中\transnote{原书 \zcref{eq:sphere-dipole} 至 \zcref{eq:rayleigh-general} 采用高斯单位制，此处按国际单位制（SI）引入真空介电常数 $\varepsilon_0$ 与相对介电常数 $\varepsilon_{\symup{r}}$ 改写．}
+\begin{equation}
+    \label{eq:sphere-dipole}
+    p = 4\muppi \varepsilon_0 \frac{\varepsilon_{\symup{r}} - 1}{\varepsilon_{\symup{r}} + 2} a^3 E_0,
+\end{equation}
+式中 $\varepsilon_{\symup{r}}$ 为相对\gls{dielectric-constant}．在波区距该偶极子距离为 $r$、且位于垂直于极化方向的方向上，观测到的偶极子辐射场为
+\begin{equation}
+    \label{eq:dipole-radiation}
+    S_R \frac{\symup{e}^{\frac{2\muppi\symup{i}}{\lambda}(r-ct)}}{r} = \frac{1}{4\muppi\varepsilon_0} \left( \frac{2\muppi}{\lambda} \right)^2 p \frac{\symup{e}^{\frac{2\muppi\symup{i}}{\lambda}(r-ct)}}{r}.
+\end{equation}
+因此，其散射截面为
+\begin{equation}
+    \label{eq:rayleigh-general}
+    \sigma = 4\muppi \left( \frac{2\muppi}{\lambda} \right)^4 \left\lvert \frac{p}{4\muppi\varepsilon_0 E_0} \right\rvert^2 = 4\muppi \left( \frac{2\muppi}{\lambda} \right)^4 \left\lvert \frac{\varepsilon_{\symup{r}} - 1}{\varepsilon_{\symup{r}} + 2} \right\rvert^2 a^6.
+\end{equation}
+
+如果 $\lvert \varepsilon_{\symup{r}} \rvert \gg 1$（例如雨滴即满足此条件），我们便得到更为简明的表达式
+\begin{equation}
+    \label{eq:rayleigh-dielectric}
+    \sigma = 4 \left( \frac{2\muppi a}{\lambda} \right)^4 \muppi a^2,
+\end{equation}
+这一形式便于将\gls{radar-cross-section}与“\gls{geometrical-cross-section}” $\muppi a^2$ 进行比较．
+
+对于金属球体的情形，人们可能会贸然令 $\lvert \varepsilon_{\symup{r}} \rvert = \infty$ 而直接套用同一公式．然而这是不正确的，因为对于导电球体，入射场会在球面上感应出具有磁偶极矩的表面电流．因此，必须同时计及电偶极子与\gls{magnetic-dipole}两者的辐射．由此我们得到
+\begin{equation}
+    \label{eq:rayleigh-metal}
+    \sigma = 9 \left( \frac{2\muppi a}{\lambda} \right)^4 \muppi a^2.
+\end{equation}
+
+\section{平面波在球体上的散射}\label{sec:sphere-scattering}
+
+平面波在球体上散射的一般问题已在 J.~A.~斯特拉顿（J. A. Stratton）所著《电磁理论》（\textit{Electromagnetic Theory}）第 563 页及随后诸页中作了详尽求解，原始文献的出处亦可于该书中查得．金属球体后向散射截面\footnote{P.~J.~Rubenstein, RL Report No.\ 42, Apr.\ 3, 1943．关于电介质球散射问题在若干特定介电常数值下的数值结果，可在 Stratton, \textit{Electromagnetic Theory}, McGraw-Hill, New York, 1941, p.\ 563 ff.\ 所列参考文献中找到．另见 Robert Weinstock, RRL Report No.\ 411-125, Nov.\ 14, 1944（柱体与球体）；Morse 与 Rubenstein, \textit{Phys.\ Rev.}, \textbf{54}, 895 (1938)（椭圆柱体）；L.~J.~Chu, RRL Report No.\ 4, Oct.\ 22, 1942；Marion C.~Gray, ``Reflection of Plane Waves from Spheres and Cylinders,'' BTL Report MM 42-130-95．}除以 $\muppi a^2$ 随 $a/\lambda$ 的变化曲线绘于 \zcref{fig:metallic-sphere-backscatter}\origpage{65}，其中 $a$ 为球体半径，$\lambda$ 为雷达波长．当波长远大于半径时，散射截面由瑞利定律给出．在相反的极限情形（$\lambda \ll a$）下，散射截面趋近于几何截面 $\muppi a^2$．介于这两个极限之间的是若干谐振极大值．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig03-01}}
+    \caption{金属球体的后向散射．图中以点线示出的区间未作计算．}
+    \label{fig:metallic-sphere-backscatter}
+\end{figure}
+
+\section[大型金属目标的近似计算]{大型金属目标的近似计算\footnotemark}\label{sec:large-metal-targets}
+\footnotetext{J.~F.~Carlson 与 S.~A.~Goudsmit, ``Microwave Radar Reflections,'' RL Report No.\ 43-23, Feb.\ 2, 1943．}
+
+对于外形尺寸与曲率半径均远大于雷达波长的金属目标，如下近似方法能够给出良好结果：对目标表面的每一个面元，取该面元作为无限大平面薄板的一部分时由入射场感应出的电流；随后将所有表面面元的辐射按正确的相位关系相加，并将合成场作为目标的散射场．对于一块垂直于\origpage{66}入射雷达波束、面积为 $A$ 的金属平板，我们由此得到其散射截面为
+\begin{equation}
+    \label{eq:flat-plate-normal}
+    \sigma = \frac{4\muppi A^2}{\lambda^2}.
+\end{equation}
+
+对于一般入射角，散射截面是入射角的函数；而且在本文所假定的波长远小于平板线度条件下，散射截面随角度的变化极其迅速．在回波功率随观测角变化的图样中，这些起伏表现为若干“波瓣”．最强的为主瓣，位于平板法线方向，而副瓣则随偏离角度的增大迅速衰减．对于较小的角度 $\theta$（但不包括主瓣），平均散射截面 $\bar{\sigma}$（在若干个波瓣上取平均）近似由下式给出：
+\begin{equation}
+    \label{eq:flat-plate-avg}
+    \bar{\sigma} \approx \frac{4\muppi \lambda^2}{(2\muppi \theta)^4}.
+\end{equation}
+这一结果与目标的尺寸无关——当然仍须满足目标线度远大于波长的限制条件．
+
+对于半径为 $R$、长度为 $l$（二者均远大于 $\lambda$）的圆柱体，当波束垂直于柱轴入射时，我们得到
+\begin{equation}
+    \label{eq:cylinder-normal}
+    \sigma = 2\muppi \frac{R l^2}{\lambda}.
+\end{equation}
+对于同一圆柱体，若波束与柱轴法线成一夹角 $\theta$，则平均散射截面（在若干个波瓣上取平均）近似为
+\begin{equation}
+    \label{eq:cylinder-avg}
+    \bar{\sigma} = \frac{R \lambda}{2\muppi \theta^2},
+\end{equation}
+该式适用于不包括主瓣在内的小角度 $\theta$．
+
+对于曲面，通常可以直接采用几何光学公式．\footnote{更详尽的讨论请参阅本丛书第 13 卷第 6 章．}对于半径为 $R$ 的一段球面，我们求得
+\begin{equation}
+    \label{eq:curved-sphere}
+    \sigma = \muppi R^2,
+\end{equation}
+该结果与该段球面的大小及波长 $\lambda$ 均无关．只要该球面段（垂直于入射波束方向）的直径 $d$ 大于 $\sqrt{2\lambda R}$，且球面段边缘相对于垂直于入射波束之平面的偏离量足够大（$> \lambda/4$），上述公式便成立；否则边缘效应就可能变得不可忽略．如果曲面不是球面，只要将 $R$ 取作两个主曲率半径的几何平均值，该公式仍然成立．无论朝向雷达发射机的是凹面还是凸面，所得结果都是相同的．
+
+\origpage{67}
+\section{角反射器}\label{sec:corner-reflector}
+
+人们常常希望制造一种结构紧凑却具有很大散射截面的雷达目标．一块尺寸远大于波长的平板，沿其法线方向观测时因\gls{specular-reflection}而呈现很大的散射截面，但在其他方向上其散射截面急剧下降（见 \zcref{sec:large-metal-targets} 的 \zcref{eq:flat-plate-normal,eq:flat-plate-avg}）．如何设计一种几乎在任意照射方向上都能产生强镜面反射的目标，这一问题通过将光学中熟知的\gls{corner-reflector}引入微波雷达实践而得以解决．公路标志中所使用的小型玻璃反光镜正是基于这一原理工作的．
+
+角反射器由三块两两互相垂直相交的平面构成（\zcref{fig:corner-reflector}a）．如果将一束波射入这三个平面所构成的角内，就会发生三次反射，从而将电波沿其来向原路反射回去（\zcref{fig:corner-reflector}b）．三次反射的有效面积取决于观测该角反射器的方向，但在单个角反射器有效的整个卦限的绝大部分范围内，这一有效面积都很大．当三次反射的有效面积变小时，二次反射（来自交线近乎垂直于视线的两个平面）和一次反射（来自近乎垂直于视线的一个平面）便开始对雷达截面作出重要贡献．如前所述，单个角反射器仅在覆盖以反射器为中心的球面的一个卦限的照射方向上有效；但可以通过将八个这样的角反射器组合成一个簇来覆盖所有方向（\zcref{fig:corner-reflector-cluster}）．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig03-02}}
+    \caption{三角形\glstext{corner-reflector}．}
+    \label{fig:corner-reflector}
+\end{figure}
+
+把角反射器等效为一块面积等于其三次反射有效面积的平面反射板，即可求出角反射器的散射截面．对于面积 $A$ 与波长 $\lambda$，\zcref{eq:flat-plate-normal} 给出其散射截面为
+\[
+    \sigma = \frac{4\muppi A^2}{\lambda^2}.
+\]
+沿角反射器的对称轴方向观测时，三次反射的有效面积达到最大．这一最大面积就是将角反射器在对称轴方向上的投影切去各顶角后所形成的正六边形的面积；其表达式为
+\origpage{68}
+\[
+    A_{\text{max}} = \frac{a^2}{\sqrt{3}},
+\]
+式中 $a$ 为角反射器的棱长．由此求得最大散射截面为
+\[
+    \sigma_{\text{max}} = \frac{4}{3} \frac{\muppi a^4}{\lambda^2},
+\]
+这表明，给定雷达在自由空间中能够探测到角反射器的作用距离正比于角反射器的线性尺寸．\zcref{fig:corner-reflector-rcs} 给出了若干雷达频率下最大散射截面随棱长变化的函数关系．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.50\textwidth}{!}{\input{figures/fig03-03}}
+    \caption{\glstext{corner-reflector}簇．}
+    \label{fig:corner-reflector-cluster}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.86\textwidth}{!}{\input{figures/fig03-04}}
+    \caption{三角形\glstext{corner-reflector}的最大散射截面．}
+    \label{fig:corner-reflector-rcs}
+\end{figure}
+
+随着 $a/\lambda$（进而角反射器的增益）的增大，必须对反射器的机械制造给予更高的关注．当一对平面之间的夹角偏离 \qty{90}{\degree} 时，角反射器经三次反射返回的波束会分裂为两束发散波束，进而导致回波信号减弱．如果两个夹角存在误差，就会分裂为四束波束；如果三个夹角全部有误差，则会产生六束波束．关于误差影响的理论\footnote{R.~C.~Spencer, ``Optical Theory of the Corner Reflector,'' RL Report No.\ 433, Mar.\ 2, 1944．}表明，角反射器外边缘约 $\lambda/2$ 的位移便会引起 \qty{3}{dB} 的回波信号损失．这一限制要求在制造高增益角反射器时对机械加工精度予以极其严密的关注；同时，它也提供了一种通过微幅移动某一反射面来对角反射器回波施加调制的可能性．
+
+\section{通过外形修形减小散射截面}\label{sec:target-shaping}
+
+角反射器几乎在所有\origpage{69}来波方向上都会通过镜面反射产生雷达回波．由两个成直角相交的平面构成的目标，在垂直于交线的所有观测方向上都会产生镜面反射．垂直立于一平面上的圆柱体在大多数来波方向上也具有很强的雷达可见度．相反，如果我们的任务是构造一个在大多数来波方向上都具有很低雷达截面的目标，就必须避免上述构型．此外，为了消除普通的镜面反射，还必须消除垂直于可能观测方向的表面．通过恰当的外形修形，已经实现了对目标的部分伪装．
+
+\section{吸波材料的应用}\label{sec:absorbent-materials}
+
+利用在雷达频率下具有吸收作用的材料来减小雷达截面的可能性，一直是大量研究的课题．对散射截面的贡献可以粗略分为两部分．第一部分来自面积（以平方波长计）相当大且垂直于目标与发射机连线的平坦表面或缓变曲面．由这类表面返回的辐射可恰当地归类为镜面反射；由此产生的散射截面称为“镜面散射截面”．如果目标的任一尺寸小于一个波长，或者后向辐射源于衍射图样中的次极大值，则相应的散射截面称为“衍射散射截面”．当这两种后向散射同时存在时，镜面散射截面通常要大得多．在考虑使用\gls{absorbent-material}时，必须始终牢记这一区分．下文所述的理论仅适用于镜面反射辐射，因而也仅适用于镜面散射截面．
+
+吸波体一般可分为两类．在第一类吸波体中，吸波层前表面发生的反射，与进入吸波层后再次透出的电磁波通过相消干涉相互抵消．这一类吸波体类似于施加在光学透镜上的减反射膜，称之为“干涉型吸波体”．在第二类吸波体中，吸波材料经过专门设计，使得前表面不发生反射，而进入层内的电磁波则在层中被衰减耗尽．从第一类吸波体到第二类吸波体之间存在着连续的过渡．
+
+考虑一无限大平面薄板材料的反射，该材料由复相对介电常数 $\varepsilon_{\symup{r}}$ 和复相对磁\gls{permeability} $\mu_{\symup{r}}$ 来表征．$\varepsilon_{\symup{r}}$ 的虚部源于介质中的介质损耗与电导．至于超高频与微波频段中 $\mu_{\symup{r}}$ 虚部的物理成因，目前尚不清楚．设介质与空气之间的分界面位于 $z = 0$．代表垂直入射到分界面上的平面波、由界面反射的波以及透射入介质中的波的麦克斯韦方程组的解为\transnote{原书采用高斯单位制并直接以 $\varepsilon$、$\mu$ 记相对介电常数与相对磁导率，此处按国际单位制（SI）在 \zcref{eq:absorber-air,eq:absorber-med} 中引入真空波导纳 $\sqrt{\varepsilon_0/\mu_0}$，并将相对介电常数与相对磁导率记作 $\varepsilon_{\symup{r}}$、$\mu_{\symup{r}}$．}
+\origpage{70}
+\begin{equation}
+    \label{eq:absorber-air}
+    \left. \begin{aligned}
+               E_y & = \symup{e}^{\symup{i}k_0 z} - \alpha \symup{e}^{-\symup{i}k_0 z},                                                   \\
+               H_x & = \sqrt{\frac{\varepsilon_0}{\mu_0}} \left( \symup{e}^{\symup{i}k_0 z} + \alpha \symup{e}^{-\symup{i}k_0 z} \right),
+           \end{aligned} \right\} \qquad z \geqslant 0,
+\end{equation}
+\begin{equation}
+    \label{eq:absorber-med}
+    \left. \begin{aligned}
+               E_y & = A \symup{e}^{\symup{i}k z},                                                                            \\
+               H_x & = \sqrt{\frac{\varepsilon_{\symup{r}} \varepsilon_0}{\mu_{\symup{r}} \mu_0}} A \symup{e}^{\symup{i}k z},
+           \end{aligned} \right\} \qquad z \leqslant 0.
+\end{equation}
+在这些方程中，$\alpha$ 为振幅反射系数．
+
+在 $z = 0$ 处 $E$ 和 $H$ 的切向分量连续这一边界条件，立即导出
+\begin{equation}
+    \label{eq:absorber-alpha}
+    \alpha = \frac{\sqrt{\dfrac{\varepsilon_{\symup{r}}}{\mu_{\symup{r}}}} - 1}{\sqrt{\dfrac{\varepsilon_{\symup{r}}}{\mu_{\symup{r}}}} + 1}.
+\end{equation}
+显然，如果 $\varepsilon_{\symup{r}} = \mu_{\symup{r}}$，则 $\alpha$ 将为 $0$．具有这一性质的材料，只要 $\varepsilon_{\symup{r}}$ 具有相当大的虚部，即可充当第二类吸波体．若通过熟知的关系式引入折射率 $n$ 与吸收指数 $\kappa$，
+\begin{equation}
+    \label{eq:complex-index}
+    n + \symup{i}\kappa = \sqrt{\varepsilon_{\symup{r}} \mu_{\symup{r}}},
+\end{equation}
+则 \zcref{eq:absorber-alpha} 可改写为
+\begin{equation}
+    \label{eq:absorber-alpha-nk}
+    \alpha = \frac{n + \symup{i}\kappa - \mu_{\symup{r}}}{n + \symup{i}\kappa + \mu_{\symup{r}}}.
+\end{equation}
+
+现在我们来考察第一类吸波体的特性，其中内部反射发生在位于平面 $z = -d$ 处的金属表面上．假定 $\kappa^2$ 与 $n^2$ 相比很小．合成反射波的计算可以通过将各次透出射线相加，再把此和与 $z = 0$ 平面反射的波相加来完成．设 $g = 4\muppi d \kappa / \lambda$ 为电磁波从前表面到后表面再返回一次所经历的衰减，$\phi = 4\muppi n d / \lambda$ 为同一次往返所经历的相位变化．最后，设 $\beta$ 为前表面的透射系数．当折射率很高时，\zcref{eq:absorber-alpha-nk} 给出
+\begin{equation}
+    \label{eq:absorber-alpha-approx}
+    \alpha = 1 - \frac{2\mu_{\symup{r}}}{n}.
+\end{equation}
+记住前表面内反射的反射系数为 $-\alpha$，即可构造出 \zcref{tab:emergent-rays}．
+
+\begin{table}[htbp]
+    \centering
+    \caption{多次反射后的透出射线}
+    \label{tab:emergent-rays}
+    \begin{tabular}{@{} cl @{}}
+        \toprule
+        往返穿透吸波层的次数 & 透出波振幅                                                               \\
+        \midrule
+            0      & $\alpha$                                                            \\
+            1      & $\beta \symup{e}^{-g+\symup{i}\phi} \cdot \beta$                    \\
+            2      & $-\alpha \beta \symup{e}^{2(-g+\symup{i}\phi)} \cdot \beta$         \\
+            3      & $\alpha^2 \beta \symup{e}^{3(-g+\symup{i}\phi)} \cdot \beta$        \\
+         $\cdots$  & $\cdots\cdots\cdots\cdots$                                          \\
+           $m$     & $(-\alpha)^{m-1} \beta \symup{e}^{m(-g+\symup{i}\phi)} \cdot \beta$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\origpage{71}于是，合成波的振幅为\transnote{原书公式 (18) 第二行中间分式分母误印为 $1 - \alpha \symup{e}^{-g+\symup{i}\phi}$，第三行分母误印为 $1 + \alpha \symup{e}^{-g}(\cos\phi - \symup{i}\sin\phi)$，此处均已按级数求和与欧拉公式订正．}
+\begin{equation}
+    \label{eq:absorber-total-R}
+    \begin{aligned}
+        R & = \alpha + \beta^2 \symup{e}^{-g+\symup{i}\phi} \left[ 1 - \alpha \symup{e}^{-g+\symup{i}\phi} + \alpha^2 \symup{e}^{2(-g+\symup{i}\phi)} - \alpha^3 \symup{e}^{3(-g+\symup{i}\phi)} + \cdots \right] \\
+          & = \alpha + \frac{\beta^2 \symup{e}^{-g+\symup{i}\phi}}{1 + \alpha \symup{e}^{-g+\symup{i}\phi}} = \frac{\alpha + \symup{e}^{-g+\symup{i}\phi}}{1 + \alpha \symup{e}^{-g+\symup{i}\phi}}               \\
+          & = \frac{\alpha + \symup{e}^{-g}(\cos\phi + \symup{i}\sin\phi)}{1 + \alpha \symup{e}^{-g}(\cos\phi + \symup{i}\sin\phi)}.
+    \end{aligned}
+\end{equation}
+
+显然，当 $\sin\phi = 0$ 且 $\cos\phi = -1$ 时出现极小反射．因此\transnote{原书公式 (19) 将指标范围误印为 $p = 0, 1, 2, \cdots$（取 $p = 0$ 会得出负厚度），此处订正为 $p = 1, 2, 3, \cdots$．}
+\begin{equation}
+    \label{eq:absorber-phase-cond}
+    \begin{aligned}
+        \phi & = (2p - 1)\muppi, \qquad p = 1, 2, 3, \cdots \\
+        d    & = (2p - 1) \frac{\lambda}{4n}.
+    \end{aligned}
+\end{equation}
+因此，为了实现抵消，相位变化必须为 $\muppi$，且吸波层厚度必须为四分之一波长的奇数倍．当满足下式时，极小反射实际上将等于 $0$：
+\[
+    g = \ln\frac{1}{\alpha} \approx \frac{2\mu_{\symup{r}}}{n},
+\]
+并且由于
+\begin{equation}
+    \label{eq:absorber-kappa}
+    \begin{aligned}
+        \kappa & = \frac{g n}{\phi} = \frac{g n}{\muppi}, \\
+        \kappa & = \frac{2\mu_{\symup{r}}}{\muppi}.
+    \end{aligned}
+\end{equation}
+这一条件决定了为了使透出波产生完全抵消，吸波层内部所必需的衰减．定性上显而易见，前表面的反射越强，每次穿透吸波层的衰减就必须越小．
+
+当满足 \zcref{eq:absorber-kappa} 时，功率反射系数由如下关系式给出：
+\begin{equation}
+    \label{eq:absorber-power-R}
+    R^2 = \frac{4\alpha^2 \cos^2 \dfrac{\phi}{2}}{(\alpha^2 - 1)^2 + 4\alpha^2 \cos^2 \dfrac{\phi}{2}}.
+\end{equation}
+如果将吸波体的带宽 $\mupDelta\lambda$ 定义为超过一半入射功率被吸收的波长范围，则可以由 \zcref{eq:absorber-power-R} 证明
+\begin{equation}
+    \label{eq:absorber-bandwidth}
+    \frac{\mupDelta\lambda}{\lambda} = \frac{8\mu_{\symup{r}}}{\muppi n}.
+\end{equation}
+因此，吸波体的带宽与 $\mu_{\symup{r}}$ 成正比，而与 $n$ 成反比．这种特性的定性本质可以从 $\alpha$ 对 $n$ 和 $\mu_{\symup{r}}$ 的依赖方式立即看出．对于给定的折射率，只需让 $\mu_{\symup{r}}$ 的值在 $1$ 到 $\varepsilon_{\symup{r}}$ 之间变化，即可实现从第一类吸波体向第二类吸波体的连续过渡．
+
+德国曾研制出吸波材料，用于\origpage{72}U 型潜艇的雷达伪装．实际投入服役的吸波体属于干涉型．其介电常数和磁导率是通过高浓度的球状金属微粒（羰基铁）实现的．金属微粒的重量浓度为 \qty{80}{\percent}，所得相对介电常数和相对磁导率的数值分别为 $\varepsilon_{\symup{r}} = 7$，$\mu_{\symup{r}} = 3.5$．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.78\textwidth}{!}{\input{figures/fig03-05}}
+    \caption{吸波材料在不同入射角下对平板反射能量的影响．曲线 $a$：金属平板的衍射方向图，辐射电场矢量垂直于入射面；曲线 $b$：覆有高介电常数吸波材料的平板；曲线 $c$：覆有低介电常数磁性吸波材料的平板．}
+    \label{fig:absorber-plate}
+\end{figure}
+
+德国还研制过一种第二类吸波体．它由一系列电导率随深度有规律递增的薄层组成，各层之间以相对介电常数接近 $1$ 的泡沫状塑料隔开．该吸波体在 \qty{4}{cm} 至 \qty{13}{cm} 波长范围内具有极佳的吸收性能．然而，整套吸波体是一个厚达 \qty{6.4}{cm} 的刚性结构，实际上从未投入使用．
+
+\origpage{73}当将吸波材料应用于散射截面主要为镜面散射的目标时，其散射截面按因子 $\lvert R \rvert^2$ 减小——这一结果已为外场试验所证实．
+
+吸波材料对衍射散射截面的影响方式示于 \zcref{fig:absorber-plate}．小型平板的衍射方向图在对应于镜面反射的角度处呈现出很强的极大值，而在其他角度上则按图中所示的振荡规律衰减．如果在平板表面覆盖高折射率吸波材料，主衍射极大值将大幅降低，而次极大值一般只有轻微变化．若在平板表面覆盖低折射率磁性材料，不仅主衍射极大值会降低，次极大值也会显著下降．一般而言，可以预期高折射率材料会减小镜面散射截面，而使衍射散射截面基本保持不变；然而，低折射率磁性材料还能够同时减小衍射散射截面．
+
+\chapterpart{复杂目标}
+\partauthor{A.~J.~F.~西格特（A. J. F. Siegert）\quad 爱德华·米尔斯·珀塞尔（E. M. Purcell）}
+
+大多数目标都比前几节所讨论的目标复杂得多．下文将对“\gls{complex-target}”与“\gls{compound-target}”（\zcref{sec:compound-targets}）加以区分．后一术语指由大量独立散射元组成的目标（如雨滴、植被），它们通常完全充满一个“\gls{pulse-packet}”（第 4.2 节）所照射的体积．前一术语则指本身尺寸很大但仍小于被照射区域的复杂目标（如舰船、飞机与建筑物）．因此，从复合目标接收到的功率取决于波束宽度与脉冲长度，因为这两个参量决定了脉冲包的尺寸；而来自复杂目标的信号则不然．
+
+\section{两个各向同性目标的回波}\label{sec:two-isotropic-targets}
+
+复杂目标返回信号的突出特征——即其强度起伏以及对波长的依赖性——可以通过考察一个简单模型加以研究：设该模型由相距为 $l$ 的两个相同各向同性目标构成．假定这一间距小于 $c\tau/2$（其中 $\tau$ 为脉冲持续时间），从而使两个目标返回的信号至少部分重叠．在距目标远大于 $l$ 处，从这两个目标接收到的功率与单独一个目标所返回功率之比由下式给出：
+\begin{equation}
+    \label{eq:two-targets-power}
+    \begin{aligned}
+        \frac{P}{P_0} & = \left\lvert \symup{e}^{\frac{4\muppi\symup{i}}{\lambda}\left( r+\frac{l}{2}\cos\theta \right)} + \symup{e}^{\frac{4\muppi\symup{i}}{\lambda}\left( r-\frac{l}{2}\cos\theta \right)} \right\rvert^2 \\
+                      & = 4\cos^2\left( \frac{2\muppi l}{\lambda}\cos\theta \right) = 2\left[ 1 + \cos\left( \frac{4\muppi l}{\lambda}\cos\theta \right) \right].
+    \end{aligned}
+\end{equation}
+
+\origpage{74}由于干涉效应，接收功率在单个目标所返回功率的 $0$ 倍至 $4$ 倍之间变化．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.22\textwidth]{figures/fig03-06.png}
+    \caption{每隔 $\tfrac{1}{16}\,\unit{s}$ 拍摄的 \glstext{a-scope}迹线连续摄影帧．}
+    \label{fig:ascope-wbz-strip}
+\end{figure}
+
+\zcref{fig:ascope-wbz-strip} 给出了信号功率按上述公式随 $l$ 变化的一个极佳例证，图中展示了每隔 $\tfrac{1}{16}\,\unit{s}$ 拍摄的一组 \gls{a-scope}迹线连续摄影帧．这些记录是在波士顿港的迪尔岛（Deer Island）上获取的．右侧的信号来自 WBZ 广播电台的两座天线塔．从这两座塔接收到的信号在中央区域相互重叠，并在该处显现出相消干涉与相长干涉的效应．在最后一帧（第 0311 帧）以及放大帧（第 0479 帧，\zcref{fig:ascope-wbz-enlarged}）中，信号未重叠的两部分之间被一条因重叠区相消干涉而形成的零功率间隙隔开．而在第 0303 帧及 \zcref{fig:ascope-wbz-enlarged} 的第 0538 帧中，则呈现出完全的相长干涉．实验所用 A 型显示器的偏转与功率并不呈线性关系，因此在相长干涉时最高偏转仅为单个信号偏转的 $3$ 倍，而实际功率本身则是两座塔各自返回功率的 $4$ 倍．功率的这种变化是由两座塔的摇摆运动引起间距 $l$ 改变所致．另一可能原因——频率或折射率变化引起的波长改变——已被排除．\footnote{参阅《辐射实验室丛书》第 13 卷《短无线电波的传播》（\textit{Propagation of Short Radio Waves}）第 6.17 节．}实际上，观测结果证实了风速与信号起伏速率之间存在相关性．两座塔彼此相对移动仅 \qty{2.5}{cm}，就足以使干涉从相长转变为相消．
+
+由 \zcref{eq:two-targets-power} 我们还可以注意到，由两个相距固定距离的相同各向同性散射体组成的复杂目标，其回波功率依赖于波长 $\lambda$，而且给定波长变化所引起的信号变化随 $l$ 的增大而增大．这一事实已被应用于一种\origpage{75}装置中：通过观测改变波长所引起的信号强度变化，将大雷达截面的小型目标同舰船之类的大型复杂目标区分开来．
+
+\section{实际复杂目标}\label{sec:actual-complex-targets}
+
+雷达实际应用中遇到的真实目标，其复杂程度远远高于刚才考察的简单模型．对于飞机或舰船这类目标，通过计算只能得到其散射截面的粗略估算．即便能够对真实目标完成计算（通常人们不得不满足于考察一个过度简化的模型），将计算值与观测到的散射截面进行比较也极其困难，因为散射截面强烈地依赖于目标的\gls{aspect-angle}．\zcref{fig:b26-polar,fig:at11-polar} 分别给出了实测\footnote{Ashby \textit{et al.}, RL Reports No.\ 931, Apr.\ 8, 1946, and No.\ 914, Mar.\ 28, 1946．}的 B-26 与\origpage{76} AT-11 飞机的回波功率随方位角的变化关系．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\textwidth]{figures/fig03-07.png}
+    \caption{\glstext{a-scope}迹线摄影记录的放大帧．}
+    \label{fig:ascope-wbz-enlarged}
+\end{figure}
+
+在每项实验中，飞机均安放在周围无其他反射物体的转台上，并由附近的一部雷达整机进行观测．当飞机以均匀速率缓慢旋转时，信号强度被自动记录下来．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig03-08}}
+    \caption{\qty{10}{cm} 波长下 B-26 飞机的回波功率随方位角的变化．}
+    \label{fig:b26-polar}
+\end{figure}
+
+在许多方位位置上，视角仅变化 $\tfrac{1}{3}\,\unit{\degree}$，接收功率的变动就高达 \qty{15}{dB}．在较小但仍十分显著的程度上，散射截面也是螺旋桨位置的函数，因此当螺旋桨旋转时，会对接收功率产生调制\footnote{Ashby，同前引文．}\glsidx{propeller-modulation}（\zcref{fig:b26-mod-one,fig:b26-mod-both}）．这种调制远非正弦形式，\origpage{77}不如将其描述为一系列闪光更为贴切．高次谐波中的功率随谐波次数的增大仅缓慢衰减．正是由于散射截面的这些剧烈变化，有必要对散射截面的定义加以修正，以便至少使实验定义具有唯一性．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig03-09}}
+    \caption{\qty{10}{cm} 波长下 AT-11 飞机的回波功率随方位角的变化．}
+    \label{fig:at11-polar}
+\end{figure}
+
+在汇集了若干实测散射截面的 RL 第 64-10 号报告中\footnote{L.~B.~Linford, D.~Williams, V.~Josephson, W.~Woodcock，以及 L.~B.~Linford 的增补报告，RL Report No.\ 64-10, Nov.\ 12, 1942．}，采用了如下约定：所列表出的散射截面数值，是目标在一系列时间间隔中有一半时间间隔能够达到的值．如果在某一时间间隔 $\mupDelta t$ 内，信号至少有一次能够在噪声中被分辨出来，就认为在该时间间隔内探测到了信号．该时间间隔的长度\origpage{78}选定为 \qty{5}{s}．按此方式定义的散射截面大于平均散射截面，但其超出量目前尚不清楚．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig03-10}}
+    \caption{B-26 飞机在叶片频率下的回波信号调制度；左螺旋桨旋转，右螺旋桨静止．}
+    \label{fig:b26-mod-one}
+\end{figure}
+
+\zcref{tab:aircraft-rcs} 中的散射截面数值便是采用上述定义测得的．
+
+\begin{table}[htbp]
+    \centering
+    \caption{飞机的雷达截面}
+    \label{tab:aircraft-rcs}
+    \begin{tabular}{@{} l S[table-format=2.0] @{}}
+        \toprule
+        飞机型号               & {散射截面 / \unit{m^2}} \\
+        \midrule
+        OS2U               & 16                  \\
+        Curtiss-Wright 15D & 38                  \\
+        J2F Grumman 两栖机    & 41                  \\
+        B-18               & 59                  \\
+        B-17               & 74                  \\
+        SNB                & 21                  \\
+        AT-11              & 19                  \\
+        PBY                & 52                  \\
+        Taylorcraft        & 16                  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\origpage{79}当在水面上以小于半个波束宽度的仰角观测目标时，雷达波的反射使得对散射截面定义作出一项更为根本的修正成为必要．在此类情形下，无论是入射波还是返回波，直射波与反射波的干涉都会改变接收功率（见 \zcref{sec:reflecting-surface}）．原意义上的散射截面概念在此时便不再适用，因为已不可能定义一个仅表征目标本身的单一物理量——即散射截面——使接收功率仅仅取决于雷达整机的特性（$P$、$G$ 和 $A$）、距离以及该散射截面．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig03-11}}
+    \caption{B-26 飞机双螺旋桨同时旋转时回波信号的调制度．}
+    \label{fig:b26-mod-both}
+\end{figure}
+
+只要目标在仰角方向上的展宽不超过一个波瓣（这一假定对飞机通常成立），且目标距离\gls{radar-horizon}不太近，便可以按一种自然而简便的方式对散射截面的定义加以修正\origpage{80}．假定地球是反射系数为 $-1$ 的平面，则目标处单位面积上的功率需乘以修正因子
+\[
+    4\sin^2\left( 2\muppi \frac{h_1 h_2}{\lambda R} \right),
+\]
+式中 $h_1$ 和 $h_2$ 分别为天线与目标的高度，$\lambda$ 为雷达波长，$R$ 为距离（见 \zcref{sec:reflecting-surface}）．在计算回波信号时必须再次乘以同一因子，以计及返回路径上的干涉效应．在直至略大于 $R_0 = 4 h_1 h_2 / \lambda$ 的距离范围内，平坦地球假定都是一个良好的近似\footnote{O.~J.~Baltzer, V.~A.~Counter, W.~M.~Fairbank, W.~O.~Gordy, E.~L.~Hudspeth, ``Overwater Observations at $X$ and $S$ Frequencies,'' RL Report No.\ 401, June 26, 1943．}．于是，散射截面由下式重新定义：
+\[
+    S = \frac{P G}{4\muppi R^2} \cdot \frac{A}{4\muppi R^2} \cdot \sigma \left[ 4\sin^2\left( 2\muppi \frac{h_1 h_2}{\lambda R} \right) \right]^2.
+\]
+
+RL 第 401 号报告曾试图通过实验测定 $R_0$ 的“有效值”，把上述定义的适用范围推广到舰船目标．具体做法是观测回波信号的衰减开始大于距离四次方反比律所预言衰减的那个距离．\zcref{tab:ship-rcs} 中的散射截面数值便是用这种方法求得的\transnote{原书该表仅在首行（油轮）印出公因子 $\times 10^3$，第 2 至 6 行均省略该因子；经与同引 RL 第 401 号报告的本丛书第 13 卷表 6.2 互校，各行原值均以 $10^3\,\text{ft}^2$ 为单位，表中已按实际量值换算为 \unit{m^2}．}．这一处理实质上是用一个处于由实验确定的“有效高度”处的目标，来替代在仰角方向上从零延伸至实际高度且所受照射随仰角变化的真实目标．
+
+\begin{table}[htbp]
+    \centering
+    \caption{舰船的雷达截面}
+    \label{tab:ship-rcs}
+    \begin{tabular}{@{} l S[table-format=5.0] S[table-format=5.0] @{}}
+        \toprule
+               &        \multicolumn{2}{c@{}}{散射截面 / \unit{m^2}}        \\
+        \cmidrule(l){2-3}
+        舰船类型   & {$\lambda = \qty{10}{cm}$} & {$\lambda = \qty{3}{cm}$} \\
+        \midrule
+        油轮     & 2200                       & 2200                      \\
+        巡洋舰    & 14000                      & 14000                     \\
+        小型货轮   & 140                        & 140                       \\
+        中型货轮   & 7400                       & 7400                      \\
+        大型货轮   & 15000                      & 15000                     \\
+        浮航小型潜艇 & 37                         & 140                       \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+M.~卡津（M. Katzin）采取了另一种不同的途径\footnote{Navy Report RA3A213A．}：他计算了照射强度随高度变化对一块竖直矩形平板\origpage{81}所返回接收功率的影响，并将由此导出的公式用作散射截面的定义．
+
+\section{空间扩展复合目标}\label{sec:compound-targets}
+
+雨滴、植被、“窗式干扰条”（window）\footnote{“Window”（窗式干扰条）是英国提出且最常用的代号，指裁剪成特定尺寸、使每一条在敌方雷达频率下均作为偶极子发生谐振的导电金属箔条或金属片．从飞机上投放这种材料时，可以使其充斥大片空域．它的下落速度每小时仅数千米．它所返回的强烈信号能极其有效地掩盖置身于干扰条云团中的飞机雷达信号，以至于在欧洲战场的每次重型轰炸机空袭中，都要以这种形式投放数吨铝箔．美国陆军将这种材料称为“\gls{chaff}”（chaff），德国人则称之为“杜佩尔”（Dueppel）．}或海面之类的目标，比前几节所考察的目标复杂得多．然而，由于这里所考虑的复合目标由大量彼此独立的单个散射体构成，因而可以借助统计方法对其进行处理，由此反而更容易预测并验证这类目标回波的某些特征．这种统计处理的目的在于预测回波功率的概率分布，以及连续各次测量所得回波功率之间的相关性．
+
+将分布于整个空间体积内的复合目标（如雨滴、窗式干扰条）与分布于某一表面上的复合目标（如植被、海浪）加以区分是有益的．本节考察第一类目标，第二类则留待 \zcref{sec:extended-surface-targets} 讨论．
+
+\emph{雨回波问题}——微波雷达上经常观测到来自雨区的回波（\zcref{fig:typhoon-echo}）．在某些场合下，利用雷达测绘风暴区域的能力可以发挥有益的作用．然而，在许多应用中，雷达荧光屏上出现风暴回波（即风暴区域内雨滴产生的回波）却是令人厌恶的，原因有二：（1）远距离处的一小块孤立风暴云可能被误认为真实目标；机载对海搜索雷达尤其容易发生此类混淆．（2）风暴区域产生的回波可能会掩盖或混淆处于相同距离和方位角上的目标回波．
+
+后一种效应有时被称为“\gls{rain-clutter}”，当所需探测目标的雷达截面较小时，雨杂波的妨害最为严重．决定雨回波强度相对于目标回波强度的其他因素包括雷达的波束宽度、脉冲长度和波长，至目标的距离，以及目标附近水滴的数量与尺寸．对于采用针状波束或简单扇形波束的雷达整机，这些因素按如下关系式进入问题之中：
+\begin{equation}
+    \label{eq:rain-to-target}
+    \frac{\text{平均雨回波强度}}{\text{目标回波强度}} = \left( \frac{R^2 \lambda^2}{A} \cdot \frac{c\tau}{2} \right) \frac{N \sigma_0}{\sigma_{\symup{t}}},
+\end{equation}
+\origpage{82}式中
+\begin{align*}
+    R                  & = \text{距离},          \\
+    \lambda            & = \text{波长},          \\
+    c                  & = \text{光速},          \\
+    \tau               & = \text{脉冲持续时间},      \\
+    A                  & = \text{天线口径面积},      \\
+    N                  & = \text{单位体积内的雨滴数},   \\
+    \sigma_0           & = \text{单个雨滴的平均雷达截面}, \\
+    \sigma_{\symup{t}} & = \text{目标的雷达截面}.
+\end{align*}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/fig03-12.png}
+    \caption{\qty{10}{cm} 舰载雷达系统荧光屏上的台风回波．荧光屏中心上方清晰可见风暴的“台风眼”．}
+    \label{fig:typhoon-echo}
+\end{figure}
+
+\origpage{83}不难认出，\zcref{eq:rain-to-target} 括号中的量正是在给定瞬间能够接收到反射信号的那片空间区域的体积．为了导出 \zcref{eq:rain-to-target}，必须假定降雨分布在一个比该脉冲包更大的区域内，而目标则小于该脉冲包．
+
+在给定距离上对回波有贡献的所有雨滴所返回的平均总功率，等于各个雨滴返回功率之和．必须将返回功率而非返回场强相加\footnote{这一点将在本丛书第 13 卷第 7 章中作更详尽的讨论．}，因为雨滴在空间中的随机分布导致各个贡献具有随机相位．
+
+雨滴的散射截面 $\sigma_0$ 即为大介电常数小球体的散射截面（\zcref{sec:rayleigh-scattering}），由下式给出：
+\begin{equation}
+    \label{eq:raindrop-rcs}
+    \sigma_0 = 4\muppi \left( \frac{2\muppi}{\lambda} \right)^4 \overline{a^6} \approx 300 \frac{\overline{d^6}}{\lambda^4},
+\end{equation}
+式中 $a$ 为雨滴半径，$d$ 为雨滴直径，上横线表示对所有参与产生回波的雨滴取平均．由于 $N$ 以及雨滴尺寸分布目前均未能精确测知，因而无法以很高精度对这一公式进行实验检验；但只要为 $N$ 和 $\overline{a^6}$ 假定合理的数值，即可解释现有的平均强度测量结果．
+
+利用 \zcref{eq:raindrop-rcs}，现在可以把 \zcref{eq:rain-to-target} 改写为
+\begin{equation}
+    \label{eq:rain-to-target-diam}
+    \frac{\text{平均雨回波强度}}{\text{目标回波强度}} = 150 \frac{R^2 c \tau \overline{d^6} N}{A \lambda^2 \sigma_{\symup{t}}},
+\end{equation}
+该式显示了雨回波对波长与雨滴直径的强烈依赖性．
+
+以上所述均针对雨回波的\emph{平均}强度．实际上，从给定区域接收到的信号是各个雨滴反射波的矢量和，随着这些雨滴彼此相对位置的移动，信号振幅会持续发生起伏．\footnote{脉冲包内雨滴数目的统计起伏所引起的强度变化与这些变化相比很小．}这种起伏服从一条简单的统计规律，就此处目的而言可表述如下：在任意时刻接收到强度（功率）等于或大于 $P$ 的回波的概率恰好为 $\symup{e}^{-P/P_0}$，其中 $P_0$ 是在远长于起伏时间的一段时间内所取的\emph{平均}强度．经雷达整机中频放大器放大后的热噪声功率强度分布服从完全相同的规律，这正是在雷达示波器上雨杂波与接收机噪声极其相似的原因之一．然而，二者之间存在一项
+\origpage{84}本质差异\footnote{此外还存在若干次要差异：“噪声光斑”在距离方向上的长度由接收机带宽和阴极射线管光点尺寸决定，而“雨光斑”的距离长度还取决于脉冲长度．噪声光斑在方位方向上的宽度仅取决于阴极射线管光点尺寸或扫描间隔（取较大者），而雨光斑的方位宽度则取决于天线波束宽度．}：接收机输出的起伏速率由接收机的带宽决定，而来自雨中给定体元的回波随时间的起伏速率，则由该体积内雨滴重新排列成新构型所需的时间决定．这一时间通常非常长，以至于连续若干个雷达脉冲照射时，雨滴的分布几乎保持不变，也就是说，雨滴相对位置的变化仅占波长的一小部分．关于这一论断的定量表述见第 24 卷第 6.2 节．
+
+后一效应使得在雨杂波中检测所需目标的回波更加困难，因为原本恰恰是目标回波在连续脉冲中的持续存在大大有助于将其从噪声中分辨出来（\zcref{sec:statistical-problem}）．但在对抗雨回波时，除非接收目标回波的时间远长于上述雨回波起伏周期，否则这种帮助无济于事．
+
+为了在雨杂波中分辨出目标，必须利用雨滴作为雷达目标的某项独特性质．其中一项性质——或许是雨滴所独有的唯一性质——在于雨滴呈球形；因此，单个雨滴反射波的强度和相位不依赖于入射波束的极化方向．而大多数雷达目标并非如此：它们是复杂的物体，通常并不绕视线呈旋转对称，因而其总（复）反射系数随极化方向发生剧烈变化．人们已经对利用雨滴这一独特对称性在雨杂波中区分目标信号的理论进行了实验验证．
+
+简而言之，其原理如下：将一线极化平面波通过\gls{quarter-wave-plate}\footnote{用于雷达的四分之一波片和半波片完全类似于光学中所熟知的波片，是可以制造出来的．所需条件仅仅是使电磁波穿过波片时的相速度依赖于其极化方向相对于波片平面内某一方向的取向．实现方法是用一叠彼此相隔适当距离的平行金属薄片制成波片．当线极化雷达波遇到组成这叠金属片的边缘时，电场矢量垂直于金属片边缘的分量不受影响地通过；而电场矢量平行于边缘的分量则进入了一个高度很大但宽度有限的波导之中．该分量在此波导中的波长大于自由空间波长（第 11.3 节），因此只需适当选取金属片沿传播方向的宽度，就能使这一分量的相位相对于另一分量超前任意所需的量．参阅 W.~E.~Kock, ``Metal Plate Lenses for Microwaves,'' BTL Report MM-45-160-23．}形成\gls{circular-polarization}平面波并照射到球体上时，在后向\origpage{85}观测到的散射波仍将是圆极化波．然而，表示散射波电场的矢量的\emph{旋转方向}使得该散射波反向再次穿过原来的四分之一波片后，出射波的极化方向将垂直于初始线极化波的极化方向（\zcref{fig:rain-reduction}）．因此，它将不会进入发出原线极化波的天线．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.80\textwidth}{!}{\input{figures/fig03-13}}
+    \caption{抑制雨回波的方案．}
+    \label{fig:rain-reduction}
+\end{figure}
+
+实验结果示于 \zcref{fig:ascope-rain-land}．给定距离上的雨回波平均强度降低了约 \qty{26}{dB}，而同时观测到的地面目标（建筑物）仅衰减了 \num{4} 至 \qty{8}{dB}．四分之一波片的不完善以及下落雨滴的轻微椭球变形，使得雨回波无法被完全抵消．
+
+\section[扩展面目标]{扩展面目标\footnotemark}\label{sec:extended-surface-targets}
+\footnotetext{由 R.~E.~克拉普（R. E. Clapp）撰写．}
+
+在许多情形下，复合目标中的各个散射体局限于一个相对较薄的层内，可以将其视作\gls{extended-surface-target}．机载雷达接收到的信号几乎全部来自属于这一类别的目标．植被便是一个例子，它覆盖了飞机可能飞越的绝大部分陆地；另一个例子则是海面不规则起伏产生的漫散射回波．
+
+让我们简要考察从一层散射体（例如地面上的植被层）接收雷达信号的过程．雷达整机发射一个持续时间为 $\tau$ 的脉冲，该脉冲以速度 $c$ 从飞机向目标传播．当前进中的脉冲掠过某一个特定散射体时，该散射体受照射的时间等于脉冲长度，并将一个具有相同持续时间的反射脉冲发回接收机．从发射机开始辐射脉冲的瞬间算起，在时刻 $t$ 接收到的信号由所有位于天线波束宽度 $\alpha$ 之内且落在距离区间 $\mupDelta R$ 内的散射体的贡献共同构成，其中
+\begin{equation}
+    \label{eq:range-interval}
+    \begin{aligned}
+        R' - \mupDelta R & = \tfrac{1}{2} c (t - \tau), \\
+        R'               & = \tfrac{1}{2} c t.
+    \end{aligned}
+\end{equation}
+
+\origpage{86}由 \zcref{fig:extended-surface-geom} 可以看出，这组散射体位于一块近似呈矩形的表面区域内，其面积近似由下式给出：
+\begin{equation}
+    \label{eq:surface-area}
+    A = (R \alpha) (\tfrac{1}{2} c \tau \sec\theta).
+\end{equation}
+这里我们用到了
+\begin{equation}
+    \label{eq:center-range}
+    R = R' - \tfrac{1}{2} \mupDelta R,
+\end{equation}
+即至“目标区域”（\zcref{fig:extended-surface-geom} 中的阴影区域）中心一点的距离．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig03-14}}
+    \caption{雨回波与陆地目标的 \glstext{a-scope}观测结果．}
+    \label{fig:ascope-rain-land}
+\end{figure}
+
+在 \zcref{ch:radar-equation} 中，针对散射截面为 $\sigma$ 的分立目标推导了雷达方程，即 \zcref{eq:radar-eq-b}．此处重述该方程如下：
+\begin{equation}
+    \label{eq:radar-eq-repeat}
+    S = \frac{P \lambda^2 G^2}{(4\muppi)^3 R^4} \sigma.
+\end{equation}
+
+\origpage{87}只要用经由与 \zcref{sec:compound-targets} 相类似的统计论证推导出的表达式来替代 $\sigma$，我们便可以将这一公式推广到扩展面目标的情形．只要目标层中各物体的相对位置是随机的\footnote{具体而言，我们要求从目标区域内各个散射体接收到的波列以随机相位相叠加；只要至各散射物体的距离 $R_i$ 在本身远大于一个波长的距离区间 $\mupDelta R$ 内的分布具有远大于一个波长的随机性或涨落，这一条件便得以满足．}，我们只需将该区域内每个物体返回的功率相加，即可求得概率分布的平均\origpage{88}电平．于是，平均信号 $S$ 将正比于面积 $A$，但同时也可预期它依赖于视角 $\theta$；此处我们无需详述其具体依赖形式，只需将其记为函数 $F(\theta)$．这样，视角函数 $F(\theta)$ 将包含三种效应：（1）面积 $A$ 所截获的功率大小取决于该表面相对于入射波的取向；（2）入射辐射只有一部分以漫反射形式再辐射出去，其余部分则被吸收（或者如\gls{sea-return}的情形那样发生镜面反射）；（3）散射功率可能会因散射体的特性而优先沿某些特定方向再辐射．若令 $F(\theta)$ 涵盖这三种因素，则扩展面目标的有效散射截面表达式变为
+\begin{equation}
+    \label{eq:surface-rcs}
+    \sigma = (R \alpha) \cdot (\tfrac{1}{2} c \tau \sec\theta) \cdot F(\theta).
+\end{equation}
+将 \zcref{eq:surface-rcs} 代入 \zcref{eq:radar-eq-repeat}，即可给出接收信号 $S$．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig03-15}}
+    \caption{扩展面目标中对瞬时接收功率作出贡献的面积，在距离与方位上均受雷达系统分辨力的限制．}
+    \label{fig:extended-surface-geom}
+\end{figure}
+
+在中远距离上（相对于飞机高度而言），因子 $\sec\theta$ 近似等于 $1$，可以忽略不计．另一方面，在计算\gls{altitude-signal}\footnote{最先到达的信号是飞机正下方地面产生的反射；由于其距离等于飞机的高度，故称之为“高度信号”．}时，\zcref{eq:surface-rcs} 不够精确，因为当 $R$ 近似等于高度 $h$ 时，位于飞机正下方且处于距离区间 $\mupDelta R$ 内的那片广阔区域上，视角 $\theta$ 的变化相当显著．在此情形下，必须通过对雷达接收机瞬时功率电平作出贡献的整片大面积区域进行积分，方能求得接收信号．\footnote{参阅 R.~E.~Clapp, ``A Theoretical and Experimental Study of Radar Ground Return,'' RL Report No.\ 1024, 1946 中关于“高度信号”（The Altitude Signal）的章节．}
+
+\chapterpart{机载雷达的对地描图}
+\partauthor{C.~F.~J.~奥弗哈格（C. F. J. Overhage）\quad R.~E.~克拉普（R. E. Clapp）}
+
+机载雷达装备已被广泛用于军用飞机在能见度受限条件下的地标领航．这类雷达整机显示飞机下方地形特征的性能，取决于地球表面雷达反射特性随地点的逐点变化．包含在接收回波信号中的信息，通常在辉度调制的余辉荧光屏阴极射线管上作为亮度图案呈现给观察员，其中距中心的径向距离对应于\gls{slant-range}或\gls{ground-range}，而方位角则对应于相对方位或真方位．虽然这种平面位置显示器（PPI）的坐标天然便于同地图相对照，但将亮度图案与地面地形特征相关联却难易不一，这取决于地形的性质、操作员的经验与熟练程度，以及所采用的特定\origpage{89}雷达系统．识别与对照所依据的是归属于若干类别的强度反差，例如陆地与水面之间的反差、山丘与河谷之间的反差，以及建筑密集区与开阔乡村之间的反差．下文将在逐一讨论每一类反差的同时，以雷达荧光屏照片予以例证．
+
+\section{镜面反射与漫反射}\label{sec:specular-diffuse}
+
+在机载雷达提供信息的若干途径中，最重要的一种是通过粗糙表面与光滑表面之间的反差．地面上的光滑表面在雷达图像中呈现为黑色区域，而粗糙表面相比之下则显得明亮．对于光滑表面，入射辐射被偏折离去，如 \zcref{fig:specular-diffuse}a 所示．当表面粗糙时，入射辐射向各个方向散射，如 \zcref{fig:specular-diffuse}b 所示，其中一部分返回接收机，经放大后显示在雷达荧光屏上．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.76\textwidth}{!}{\input{figures/fig03-16}}
+    \caption{($a$) \glstext{specular-reflection}；($b$) \glstext{diffuse-reflection}．}
+    \label{fig:specular-diffuse}
+\end{figure}
+
+陆地区域返回的信号强度比水面返回的信号强度大得多，以至于陆地与水面边界的判读是所有识别问题中最简单的一种．在海岸线高度曲折的地区，雷达图像与普通地图惊人地相似，即便是缺乏经验的操作员也能据此进行地标领航．这类情形示于 \zcref{fig:sf-bay,fig:uwajima,fig:provincetown,fig:connecticut-river}．例如，在 \zcref{fig:sf-bay} 中，对照奥克兰（Oakland）滨水区、金银岛（Treasure Island）以及海湾大桥（Bay Bridge），即可立即确定飞机的位置（由图像中央的光点标出）．\zcref{fig:connecticut-river} 则展示了宽阔河谷对目标识别所提供的帮助．
+
+图像能够显示的细节精细程度，取决于雷达系统的距离分辨力与\gls{azimuth-resolution}，以及示波器聚焦\origpage{90}的锐利程度（即“光点尺寸”）．\zcref{fig:sf-bay,fig:uwajima} 展示了方位波束宽度约为 \qty{3}{\degree} 的 \qty{3}{cm} 雷达系统的分辨力，可与 \zcref{fig:provincetown,fig:connecticut-river} 中方位波束宽度略小于 \qty{1}{\degree} 的 \qty{1.25}{cm} 雷达系统相对照．在许多雷达系统中，方位分辨力不如距离分辨力精细，致使单个信号呈现出 \zcref{fig:uwajima} 中那样的细窄圆弧．一般而言，一幅雷达图像可以看作是用若干“笔触”绘制而成的，这些笔触的尺寸与形状取决于波束宽度、脉冲长度以及示波器光点尺寸．当沿着与这些笔触相平行的方向观测狭窄的河流与海湾时，最容易将它们分辨出来．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-17.png}
+    \caption{旧金山湾（San Francisco Bay），左侧为金门大桥（Golden Gate Bridge）与旧金山市，右侧为奥克兰岸线，图像中心附近为海湾大桥与金银岛．波长 $\lambda = \qty{3.2}{cm}$，飞行高度 \qty{2440}{m}，扫描半径 \qty{27.8}{km}．北纬 \ang{37;51;}，西经 \ang{122;21;}．}
+    \label{fig:sf-bay}
+\end{figure}
+
+某一特定表面呈现为粗糙还是光滑，取决于雷达系统的波长．例如，在 \zcref{fig:bedford-airport} 中，铺砌路面\origpage{91}的机场跑道在其间覆盖着草皮的地面衬托下清晰可辨．在 \qty{1.25}{cm} 波长下，草皮完全显得粗糙，而跑道相当光滑，从而产生了强烈的反差．在短得多的波长（普通可见光）下，跑道和草皮一样都显得粗糙，反差反而减小．而在长得多的波长下，草皮和跑道与机场周围的林区相比都显得光滑．草皮仍会返回微弱信号，铺砌跑道返回的信号更弱（因为任何不规则性都会散射一定量的功率），但在雷达图像上，与波长相比平坦的表面同粗糙表面相比总是呈暗色，除非正入射地观察该平坦表面．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-18.png}
+    \caption{日本宇和岛（Uwajima）附近的九州与四国沿海地区．波长 $\lambda = \qty{3.2}{cm}$，波束宽度 \qty{3}{\degree}，飞行高度 \qty{3050}{m}，扫描半径 \qty{44.4}{km}．北纬 \ang{33;03;}，东经 \ang{132;20;}．}
+    \label{fig:uwajima}
+\end{figure}
+
+\origpage{92}在正入射时，镜面反射表面反射波的全部强度都会射入接收机，其强度远大于漫反射表面返回的信号．正因如此，水面上方的高度信号比陆地上方强得多．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-19.png}
+    \caption{马萨诸塞州\glstext{cape-cod}尖端与普罗温斯敦港（Provincetown Harbor）．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{5.6}{km}．北纬 \ang{42;03;}，西经 \ang{70;06;}．}
+    \label{fig:provincetown}
+\end{figure}
+
+\section{海面回波与地面回波}\label{sec:sea-and-ground-return}
+
+许多表面既非完全光滑，也非彻底粗糙．虽然平静的水面是自然界中对于微波而言最接近理想镜面反射体的表面，但人们观测到，被风浪和潮汐搅动的水面会反射出很强的信号，称为“海面回波”．\zcref{fig:sf-bay,fig:panama-canal} 中显示了相当显著的海面回波，但这并未妨碍对陆地区域的识别．由于海面回波通常比\gls{ground-return}弱得多，且缺乏陆地区域那样锐利的轮廓，因此海面与陆地之间几乎不可能\origpage{93}发生混淆．海面回波在迎风方向上最强．这一效应在 \zcref{fig:panama-canal} 中展示得十分清楚：该图不仅显示在迎风和顺风方向（正北与正南）上存在显著海面回波，而在横风方向上看不见回波，还表明在受到遮蔽的内港中，海面回波比外港弱得多．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-20.png}
+    \caption{康涅狄格州纽黑文（New Haven）与新伦敦（New London）之间的海岸．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{2130}{m}，扫描半径 \qty{37.0}{km}．在飞机东南方 \qty{31.5}{km} 处隐约可见长岛（Long Island）北岸．北纬 \ang{41;23;}，西经 \ang{72;30;}．}
+    \label{fig:connecticut-river}
+\end{figure}
+
+对于微波雷达而言，大多数陆地区域完全归属于粗糙与光滑分界线中粗糙的一侧——这主要是由于植被的存在．因为地面是彻底粗糙的，所以 \zcref{sec:extended-surface-targets} 中的视角函数 $F(\theta)$ 对于地面回波取如下简单形式：
+\begin{equation}
+    \label{eq:ground-aspect-fn}
+    F(\theta) = K \sin\theta,
+\end{equation}
+\origpage{94}式中 $K$ 为一数值常数，可以解释为地面的反射系数．\zcref{eq:ground-aspect-fn} 基于如下假定：射向地面某一区域的全部入射能量都会击中该区域内的某个物体，其中比例为 $(1 - K)$ 的部分被吸收，比例为 $K$ 的部分被再辐射，且假定向所有方向再辐射的概率相等．人们已对机载雷达系统从平坦植被覆盖地面接收到的雷达信号以及信号强度随视角的变化作过若干实验测量，这些测量结果与 \zcref{eq:ground-aspect-fn} 基本吻合．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-21.png}
+    \caption{马萨诸塞州贝德福德（Bedford）的机场跑道．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{457}{m}，扫描半径 \qty{5.6}{km}．南侧的空白扇区是飞机机轮投下的阴影．北纬 \ang{42;29;}，西经 \ang{71;19;}．}
+    \label{fig:bedford-airport}
+\end{figure}
+
+将 \zcref{eq:ground-aspect-fn} 代入 \zcref{eq:surface-rcs}，便得到地面的雷达截面：
+\begin{equation}
+    \label{eq:ground-rcs}
+    \sigma = (R \alpha) (\tfrac{1}{2} c \tau \sec\theta) K \sin\theta.
+\end{equation}
+
+\origpage{95}由于此处出现的角 $\theta$ 是地面平面与视线之间的夹角，因此 $\sigma$ 取决于地面的坡度：对于（从飞机看去）向上倾斜的地面，$\sigma$ 较大；对于向下倾斜的地面，$\sigma$ 较小．两片相对于 $\sigma$\transnote{原书此处作 $\sigma$，按文意疑指照射目标区域 $A$．} 的尺度而言均属平坦、相对于波长而言均属粗糙且具有相同反射系数 $K$ 的地面，会反射出相等强度的信号，因而必须借助丘陵、建筑物和水体等大尺度不规则特征来彼此区分．为了使这些大尺度不规则特征最易于辨认，希望天线方向图平滑且经过恰当赋形，以便在雷达图像上产生均匀的背景，使不规则特征在反差衬托下凸显出来．天线方向图的赋形\origpage{96}已在 \zcref{sec:special-beams} 中讨论过，那里由 $\sigma$ 的近似表达式导出了理想天线方向图的表达式：
+\begin{equation}
+    \label{eq:ground-rcs-approx}
+    \sigma = (R \alpha) (L) \sin\theta.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-22.png}
+    \caption{巴拿马运河大西洋入口及克里斯托瓦尔（Cristobal）的码头设施．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{457}{m}，扫描半径 \qty{5.6}{km}．北纬 \ang{9;21;}，西经 \ang{79;59;}．}
+    \label{fig:panama-canal}
+\end{figure}
+
+在 \zcref{sec:special-beams} 中假定 $L$ 为常数，将 \zcref{eq:ground-rcs-approx} 与 \zcref{eq:ground-rcs} 相比较可知，这一假定近似成立，因为 $\sec\theta$ 仅在极近距离处才显著偏离 $1$．基于 \zcref{eq:ground-rcs-approx}，理想天线方向图为
+\begin{equation}
+    \label{eq:csc2-repeat}
+    G(\theta) = G_0 \csc^2\theta.
+\end{equation}
+基于 \zcref{eq:ground-rcs} 的更精确表达式为
+\begin{equation}
+    \label{eq:csc2-exact}
+    G(\theta) = G_0 \csc^2\theta \sqrt{\cos\theta}.
+\end{equation}
+采用方向图符合 \zcref{eq:csc2-repeat} 而非 \zcref{eq:csc2-exact} 的天线，其效果是使近距离信号强度相对于中远距离信号有所增强．这种增强并不大，在 \qty{60}{\degree} 处仅为 \qty{3}{dB}；其主要作用是使高度信号比紧随其后的地面信号更强．雷达实践表明，方向图具体遵循哪一条曲线，不如要求方向图平滑来得重要．
+
+在 \zcref{fig:connecticut-river} 中，图像中心处弥散的亮环是由赋形不够理想的天线方向图造成的．这些增强环\footnote{这种较为弥散的增强环不应与距离标尺环相混淆；距离标尺环更细窄，且以相等的径向间隔一直分布到图像边缘．}使得分辨地面不规则特征变得困难，但它们的妨害程度尚不如当天线方向图在这些区域过弱（而非过强）时本会出现的黑环或“空洞”．
+
+\zcref{eq:radar-eq-repeat,eq:ground-rcs} 联立仅给出地面回波的\emph{平均}电平 $S$．个别信号的强度变化很大．在中等增益设置下，PPI 上的地面回波可以看出由许多明亮信号组成；在这些明亮信号之间夹杂着较弱的信号，其中有些弱到无法在屏幕上显现．由此形成的斑点状或“串珠状”地面回波纹理，在采用快速扫描时清晰可见，如 \zcref{fig:susquehanna-mouth} 所示．如果接收机增益控制调得很高，大多数地面信号就会达到饱和，地面回波便呈现出 \zcref{fig:sf-bay} 中所见的较为平坦的纹理．
+
+\section{山地起伏}\label{sec:mountain-relief}
+
+雷达显示所覆盖区域内丘陵与山脉的存在，是由面向飞机一侧山坡的明亮回波以及山脊远侧的阴影区域所表征的．这些现象直接源于照射的几何关系，并产生极其逼真的\origpage{97}立体地貌观感，尽管自中心向四周辐射的照射方式与地形起伏图中通常采用的西北单向光照有所不同．\zcref{fig:tokyo-bay,fig:susquehanna-allegheny} 给出了这一效应的两个实例：前者是用 \qty{3}{cm} 波长、\qty{3}{\degree} 波束获取的，后者则是用 \qty{1.25}{cm} 波长、\qty{0.8}{\degree} 波束获取的．\zcref{fig:tokyo-bay} 是在大致位于东京与富士山（Mt.\ Fuji）中点处观测到的，图中显示出富士山锥体所特有的阴影．在其稍偏东南方，海拔不及富士山一半的越前岳（Mt.\ Echizen）投下了一片半圆形阴影．对照地图，可以辨认出富士山以北的许多山脊与河谷．在 \zcref{fig:susquehanna-allegheny} 中，萨斯奎哈纳河（Susquehanna River）各支流所切割出的河谷在地形起伏图像中清晰可循．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-23.png}
+    \caption{东京湾（Tokyo Bay），东京位于飞机以东 \qty{38.9}{km} 处的湾顶，富士山位于飞机西南方．波长 $\lambda = \qty{3.2}{cm}$，波束宽度 \qty{3}{\degree}，飞行高度 \qty{9140}{m}，扫描半径 \qty{92.6}{km}．北纬 \ang{35;33;}，东经 \ang{139;14;}．}
+    \label{fig:tokyo-bay}
+\end{figure}
+
+把地球表面的雷达显示想象成这样一个情景往往很有帮助：\origpage{98}一个缩尺立体地形模型被一束旋转的扇形光束所照射，光源悬挂在模型上方与飞机飞行高度相当的高度处．地形阴影的方向和形状，以及山脉近侧山坡的亮度，都是借助这种缩尺模型便极易理解的雷达图像特性．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-24.png}
+    \caption{宾夕法尼亚州泽西肖尔（Jersey Shore）附近穿流于阿勒格尼山脉（Allegheny Mountains）中的萨斯奎哈纳河及其支流．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{2900}{m}，扫描半径 \qty{18.5}{km}．北纬 \ang{41;19;}，西经 \ang{77;16;}．}
+    \label{fig:susquehanna-allegheny}
+\end{figure}
+
+当飞机飞近一座丘陵或山脉时（如果飞机高度高于山脉高度），最终会到达这样一个位置：山脊远侧的山坡不再被山脊遮挡．尽管阴影已经消失，人们仍可通过近坡较亮的信号与远坡较弱的信号之间的反差，在雷达图像上分辨出这座山脉．例如，在 \zcref{fig:susquehanna-allegheny} 中，\origpage{99}地貌轮廓一部分由明暗层次标示，一部分由真正的阴影标示．通过强度明暗层次识别山丘在很大程度上取决于雷达操作员．操作员往往有一种把增益调得过高的自然倾向，这会使所有地面信号均趋于饱和，从而使细微的强度变化变得无法分辨．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-25.png}
+    \caption{马里兰州哈弗德格雷斯（Havre de Grace）处的萨斯奎哈纳河河口．埃奇伍德兵工厂（Edgewood Arsenal）与阿伯丁试验场（Aberdeen Proving Ground）的建筑物在电气化铁路线以南呈现为明亮斑块．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{18.5}{km}．北纬 \ang{39;32;}，西经 \ang{76;13;}．}
+    \label{fig:susquehanna-mouth}
+\end{figure}
+
+\section{构筑物}\label{sec:structures}
+
+构筑物与建筑群的总体雷达表现示于 \zcref{fig:susquehanna-mouth}，该图是在马里兰州巴尔的摩（Baltimore）与哈弗德格雷斯之间地区用高分辨力雷达系统摄得的．图中最显著的单一特征是宾夕法尼亚铁路（Pennsylvania Railroad）的曲线轨迹．横跨两条支流的桥梁在水面衬托下呈现出鲜明反差．在飞机位置的西南方，靠近\origpage{100}图像边缘处，组成埃奇伍德兵工厂的建筑群清晰可见；而在飞机东南方，一片类似的建筑群则对应于阿伯丁试验场．跨过萨斯奎哈纳河的第三座桥恰好位于图中可见的两座桥以北，仅在河中小岛上端隐约表现为两个亮点．通常这三座桥会呈现同等强度的信号；但在拍摄这张照片的那一次特定扫描中，第三座桥返回的信号较弱．
+
+许多构筑物之所以在地面回波的背景上凸显出来，是因为它们垂直耸立于周围平坦地面之上，截获了原本射向其后方目标区域的能量．\zcref{fig:susquehanna-mouth} 中铁路的中央路段便是一个投下阴影的构筑物实例．在较低俯角下从侧面观测时，架空电气化系统的导线与支柱以及铺设铁轨的路堤都会截获能量并投下阴影，其方式与小山丘或山脊相同．当从较高俯角观测目标时，这种反差效应会减弱，其原因与高入射角下山地反差减弱的原因相同．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.78\textwidth}{!}{\input{figures/fig03-26}}
+    \caption{倾斜目标区域所张角度的增大．脉冲包的距离长度 $\mupDelta R$ 等于 $\tfrac{1}{2} c\tau$．}
+    \label{fig:inclined-target}
+\end{figure}
+
+自然地物构筑同样表现出雷达反差．例如在原本无树的地区沿运河与溪流成排分布的树木、诺曼底（Normandy）的树篱与多佛（Dover）的悬崖，以及森林边缘\footnote{森林或树丛的近缘会给出明亮信号；远缘则给出减弱的信号或投下阴影．}和河岸．作为示例，\zcref{fig:inclined-target} 展示了横跨河岸的目标区域所张角度的增大．在 \zcref{fig:susquehanna-mouth} 中，标示萨斯奎哈纳河东岸的明亮线条正是陡峭河堤返回强烈反射的典型表现．
+
+从人工构筑物接收到的雷达信号常常强到仅凭目标所张立体角无法完全解释的程度．\zcref{fig:susquehanna-mouth} 显示了若干建筑群产生明亮信号却并未伴随阴影的例子．为了解释 \zcref{fig:susquehanna-mouth} 中那样强烈的反差，目标物体本身必然具有一定程度的\gls{retrodirectivity}．
+
+这种逆向反射性可能由多种途径产生．每当一块平面恰好\origpage{101}垂直于视线取向时，便会产生强烈的镜面反射；然而，仅仅存在平面并不足以保证产生强反射．如果这些平面朝随机方向取向，那么恰好找到一个处于正确取向之平面的概率将会极低，以至于这样一组平面的平均信号并不会强于占据大致相同体积的一群各向同性散射体的平均信号．因此，这些平面必须以能够将反射能量集中到雷达接收机方向上的方式取向．在一群建筑物中，很大一部分平面是竖直墙面，而另一些则是平坦的铺砌路面或平屋顶．这就提供了大量由三个互相垂直的平面组合成角反射器（\zcref{sec:corner-reflector}）的机会，而角反射器是具有高度逆向反射性的目标．由于微波雷达波长极短所施加的严格公差限制，这些庞大角反射器的全部潜能在实践中从未完全发挥出来．墙面平整度不足会使一个巨大而不完美的角反射器表现得像一个较小但完美的角反射器；垂直度欠佳则会使反射波分裂为指向飞机附近的多束返回波束，而不是直接指向飞机的单一返回波束．尽管如此，许多三面角的平均效应仍然赋予了雷达目标以逆向反射性．
+
+竖直表面与水平表面还可以组合成二面角（而非三面角），在一定条件下产生俯仰方向上的方向性．\zcref{sec:reflecting-surface} 已经表明，当入射角足够低时，像地面这样的粗糙表面对较远目标而言也能充当令人满意的反射镜．由于二面角的方向性依赖于竖直构筑物前方水平表面的镜面反射特性，我们应当预期从低仰角观测这类构筑物时所返回的信号最强．许多建筑物或建筑群在远距离上返回强信号，但在较近距离上随着入射角增大、逆向反射性降低，信号往往会减弱．如果视线近乎水平，有时无需借助中间水平表面的镜面反射，仅凭竖直表面的直接镜面反射就能观测到强信号．
+
+当例如大片建筑群具有相互平行的墙面时，还会出现目标在方位角上具有方向性的特殊情形．沿垂直于这些墙面的方向接收到的信号常常显著增强，这一点在 \zcref{fig:lower-manhattan} 中清晰可见．
+
+\section{城市}\label{sec:cities}
+
+建筑密集区（马萨诸塞州波士顿）内部最明亮的信号示于 \zcref{fig:boston-three-tone}．这张特定照片是用所谓的“\gls{three-tone-presentation}”（第 13.21 节）摄得的，其做法是用电子方式将增益与限幅电平在最适合陆水反差的电平与能够为最亮目标强点提供\origpage{102}最佳陆上反差的电平之间来回切换．通过这种方式，产生最亮回波的各点便叠加在一幅“底图”之上，该底图既显示了飞机的位置，又同步包含雷达显示的任何几何畸变．对此类显示方式的研究表明：（1）最亮信号的位置瞬息万变；（2）这些亮点中的绝大多数无法与城市中的任何特定显著建筑物相对应．因此，这些明亮信号必然是由特定表面恰好处于有利照射条件，以及单个脉冲包\transnote{原书此处误印为“signal pulse packet”，据文意订正为“单个脉冲包”（single pulse packet）．}或目标区域内不同表面所产生的反射发生相长干涉而随机引起的偶然强反射．“城市回波”与地面回波和海面回波的相似之处在于，每一种
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-27.png}
+    \caption{采用“\glstext{three-tone-presentation}”（第 13.21 节）的马萨诸塞州波士顿（Boston）．波长 $\lambda = \qty{3.2}{cm}$，波束宽度 \qty{3}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{9.3}{km}．北纬 \ang{42;20;}，西经 \ang{71;05;}．}
+    \label{fig:boston-three-tone}
+\end{figure}
+\origpage{103}信号都代表着位于波束宽度与脉冲长度所界定区域内各表面面元反射波的叠加．然而，由于各个独立目标具有低吸收率与高逆向反射性，它们比造成地面回波与海面回波的散射体和不规则起伏更为有效．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-28.png}
+    \caption{东京以北的关东平原（Kanto plain）．波长 $\lambda = \qty{3.2}{cm}$，波束宽度 \qty{3}{\degree}，飞行高度 \qty{3050}{m}，扫描半径 \qty{51.9}{km}．北纬 \ang{35;59;}，东经 \ang{139;59;}．}
+    \label{fig:kanto-plain}
+\end{figure}
+
+尽管单个信号存在起伏，城市回波的平均强度仍足够高，足以在荧光屏上形成一片相对稳定的明亮区域．该区域的形状以及特定地段的亮度仍然对飞行高度和进近方向敏感，但整组信号足够强，在大多数情况下都能给出可靠的指示．
+
+各种规模城市信号的外观示于 \zcref{fig:kanto-plain}，这是一幅在东京以北的关东平原上空摄得的照片．\origpage{104}东京市区表现为靠近图像南缘的一大片信号群，而位于该市西北方的工业郊区浦和（Urawa）和大宫（Omiya）则呈现为一条强烈的长条状信号．东京以东为船桥（Funabashi），在东京湾顶部形成一个强信号．关东平原上的众多小镇显示为孤立的小圆弧，在飞机以西尤为明显．利根川（Tone River）在图像中心稍下方清晰可见，而取手铁路桥（Toride railroad bridge）则就在飞机南侧呈现为一个强信号．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-29.png}
+    \caption{马萨诸塞州伍斯特（Worcester）附近的小镇．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{2130}{m}，扫描半径 \qty{44.4}{km}．北纬 \ang{42;16;}，西经 \ang{71;48;}．}
+    \label{fig:worcester}
+\end{figure}
+
+\zcref{fig:worcester} 是在略近的距离上用更高分辨力的雷达系统摄得的，展示了马萨诸塞州伍斯特附近的若干小镇．照片顶部附近出现了一组特征鲜明的五个明亮信号．离飞机最近的那个信号是山体信号，借助其三角形阴影极易加以辨认．其余\origpage{105}四个信号则分别代表加德纳（Gardner）、菲奇堡（Fitchburg）、莱明斯特（Leominster）和艾尔（Ayer）四座城镇．
+
+\zcref{fig:kanto-plain,fig:worcester} 展示的是必须依靠识别特定城镇群或“星座”来进行定位的情形；在远距离上，单个城镇的回波缺乏自身独特的特征，但在较近距离上使用更高分辨力的系统时，这类特征确实会显现出来．\zcref{fig:springfield-hartford} 展示了用 \qty{1.25}{cm} 系统在约 \qty{18.5}{km} 距离上观测到的马萨诸塞州斯普林菲尔德（Springfield）与康涅狄格州哈特福德（Hartford）两座城市．在这里，明亮回波构成了与城市建筑密集核心区大致对应的特征轮廓．居中情形示于 \zcref{fig:kanazawa,fig:obihiro}，展示了用中等分辨力\origpage{106}系统在近距离上观测到的两座日本城镇．尽管这些城镇仍须参照较远距离扫描上的其他目标加以识别，但其信号已开始显露出特征形状．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-30.png}
+    \caption{康涅狄格河谷（Connecticut River valley）的一部分，北面为马萨诸塞州斯普林菲尔德，南面为康涅狄格州哈特福德．它们的轮廓大致对应于主要建筑密集区．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{2130}{m}，扫描半径 \qty{37.0}{km}．北纬 \ang{41;57;}，西经 \ang{72;39;}．}
+    \label{fig:springfield-hartford}
+\end{figure}
+
+在几乎所有建筑密集区中，近距离显现出来的精细亮度变化还蕴含着更多信息．许多城市拥有重要且极具特征的水域．在 \zcref{fig:boston-outer} 中，中心西北方的明亮区域代表马萨诸塞州波士顿的建筑密集区．查尔斯河盆地（Charles River Basin）及其上两座公路桥的轮廓提供了清晰无误的识别标志．稍靠近中心的一小块暗斑对应于波士顿公园（Boston Common），各条水道连同海岸线一道，使得辨识城市的各个区域成为可能．\zcref{fig:boston-inner} 展示了在更近距离上得以显现的进一步细节．\zcref{fig:lower-manhattan} 展示了\origpage{107}纽约市的一部分，对照哈肯萨克河（Hackensack River）、哈得孙河（Hudson River）、哈莱姆河（Harlem River）和东河（East River），以及中央公园（Central Park）和各座桥梁，即可立即加以识别．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-31.png}
+    \caption{本州金泽（Kanazawa）．波长 $\lambda = \qty{3.2}{cm}$，波束宽度 \qty{3}{\degree}，飞行高度 \qty{3050}{m}，扫描半径 \qty{18.5}{km}．北纬 \ang{36;40;}，东经 \ang{136;40;}．}
+    \label{fig:kanazawa}
+\end{figure}
+
+有时还可以辨认出城市街道格局中的若干显著特征．完整呈现街道格局固然最为理想，但现有的雷达设备尚缺乏实现这一目标所需的分辨力．在极低高度和极近距离上，主干道偶尔可以在明亮的城市回波团块中表现为暗线．在 \zcref{fig:lower-manhattan} 的中心附近可见到一些曼哈顿（Manhattan）街道格局的迹象．通常比街道宽得多的机场跑道，在低空飞行时往往清晰可见，如 \zcref{fig:bedford-airport} 所示．另一方面，沿主要街道密集分布的大型建筑物以及高架铁路或\origpage{108}架空有轨电车线的存在，往往导致特别明亮的信号沿这些街道集中分布．\zcref{fig:chicago,fig:detroit} 中部分可见的芝加哥（Chicago）与底特律（Detroit）\transnote{原书 \zcref{fig:detroit} 图题将福特鲁日河工厂方位误印为“southeast”（东南方），据该图经纬度坐标与底特律河地理方位核实，图题已订正为“西南方”．}街道格局即属此类．判读此类显示图像时需要格外谨慎；明亮的径向条纹偶尔是由大片具有平行墙面的建筑群产生方向选择性反射所致．这类条纹似乎会随飞机一起移动，因而可以同相对于其他信号保持静止的街道区分开来．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-32.png}
+    \caption{北海道带广（Obihiro）．波长 $\lambda = \qty{3.2}{cm}$，波束宽度 \qty{3}{\degree}，飞行高度 \qty{3660}{m}，扫描半径 \qty{27.8}{km}．北纬 \ang{42;41;}，东经 \ang{143;12;}．}
+    \label{fig:obihiro}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-33.png}
+    \caption{马萨诸塞州波士顿外港．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{2440}{m}，扫描半径 \qty{18.5}{km}．北纬 \ang{42;18;}，西经 \ang{70;58;}．}
+    \label{fig:boston-outer}
+\end{figure}
+
+\section{导航}\label{sec:navigation}
+
+\zcref{sec:specular-diffuse} 至 \zcref{sec:cities} 讨论了机载雷达所遇到的各类目标及其目标反差．接下来需要说明如何将这些元素综合成为一幅完整的雷达图像，以及如何利用该图像作为导航辅助手段．关于这一课题的更全面论述载于本丛书第 2 卷．
+
+\origpage{109}机载雷达最适宜用作标准导航方法的补充，而非取代它们．传统的陆上\gls{dead-reckoning}法，可以建立在雷达操作员通过测量地面目标运动所确定的地速与\gls{drift-angle}之上，同时在航程中通过识别沿途雷达地标并对照地图，定时校核飞机的位置．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-34.png}
+    \caption{马萨诸塞州波士顿．对陆水边界的精细分辨使得图像可直接同常规地图相对照．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{9.3}{km}．北纬 \ang{42;21;}，西经 \ang{71;03;}．}
+    \label{fig:boston-inner}
+\end{figure}
+
+在规划飞行时，必须牢记雷达系统的各项特性．每一部雷达整机在作用距离与分辨力方面都有其局限性．最大作用距离受多种因素限制\footnote{见 \zcref{ch:radar-equation}．}，包括发射功率、接收机灵敏度以及天线增益．\origpage{110}最大作用距离还取决于目标类型，并且常常取决于飞机的飞行高度．例如，地面回波在较高飞行高度上会反射出更强的信号，其原因与山丘近坡显得明亮相同：给定面积的地面截获了更大的立体角，从而接收到更多入射辐射．因此，只要天线增益不变，能够分辨地面回波与陆水边界的作用距离就会随高度的增加而增大．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-35.png}
+    \caption{纽约下曼哈顿（Lower Manhattan）及新泽西州泽西市（Jersey City）附近地区．河流、桥梁与铁路线，连同中央公园的深色矩形轮廓，共同构成了丰富而优良的参照标志．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{9.3}{km}．北纬 \ang{40;46;}，西经 \ang{74;01;}．}
+    \label{fig:lower-manhattan}
+\end{figure}
+
+大型或具有高度逆向反射性的构筑物，通常在比地面回波远得多的距离上依然清晰可见．\zcref{fig:penn-railroad} 很好地展示了这种作用距离上的差异；该图是在新泽西州宾夕法尼亚铁路主干线上空 \qty{1220}{m} 高度处，以低增益设定摄得的．在此情形下，陆地描图距离大约延伸\origpage{111}至 \qty{9.3}{km} 距离圈，而电气化铁路线架空结构产生的强反射在 \qty{18.5}{km} 外依然可见．若调高增益设定，构筑物与地面回波两者的作用距离都将增大，而最大作用距离则受限于图像上噪声的出现．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-36.png}
+    \caption{伊利诺伊州芝加哥．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{18.5}{km}．北纬 \ang{41;52;}，西经 \ang{87;39;}．}
+    \label{fig:chicago}
+\end{figure}
+
+明确规定雷达系统的最大可用作用距离并非易事．严格试验的条件极难建立，而且所得结果一般附带如此繁琐的限定条件，致使最大作用距离的数值历来颇具争议．尽管如此，鉴于作用距离性能对雷达导航的重要性，此处仍将列出若干粗略数字．在中等飞行高度（\qty{3050}{m}）下，使用专为陆上导航与轰炸设计的机载雷达系统时，AN/APQ-13 和 AN/APS-15 等 \qty{3}{cm} 系统对地面回波的作用距离约为 \qty{74}{km}，对大型目标的作用距离约为 \qty{185}{km}\origpage{112}；而在美国东部平均大气条件下，AN/APS-22 等 \qty{1.25}{cm} 系统目前可达到的作用距离对地面回波约为 \qty{28}{km}，对大型目标约为 \qty{56}{km}．在大气湿度很高的条件下，水蒸气对能量的吸收成为限制 \qty{1.25}{cm} 雷达整机最大作用距离的重要因素（见 \zcref{sec:atmospheric-attenuation}）．即便来自大城市的强信号，只要城市远远超出地面回波的最大作用距离，也会被衰减到噪声电平以下．\zcref{fig:balboa-panama} 展示了这种均匀的距离截断效应；该图是在巴拿马运河太平洋入口附近 \qty{6100}{m} 高度处用 \qty{1.25}{cm} 系统摄得的，当时的平均水蒸气浓度为\origpage{113} \qty{6.9}{g/m^3}．陆地描图范围仅略微超出 \qty{27.8}{km} 距离圈．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-37.png}
+    \caption{密歇根州底特律．福特鲁日河工厂（Ford Rouge River plant）在飞机西南方 \qty{13}{km} 处呈现为一片明亮斑块．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{18.5}{km}．北纬 \ang{42;21;}，西经 \ang{83;01;}．}
+    \label{fig:detroit}
+\end{figure}
+
+有些雷达地标比其他地标更为理想．与海岸线、大河或山脉平行的航线，用雷达沿线飞行甚至比在良好能见度下目视地标飞行更为容易，因为雷达消除了透视效应的影响．只要在航线沿途选定少数特征鲜明的地形标志，其他航线也同样易于循迹飞行．然而，像湖泊这样本身优良的雷达目标，如果同一地区还存在其他可能与之混淆的湖泊，仍可能不是令人满意的雷达地标．最佳地标的选择既取决于地形，也取决于雷达系统．当雷达系统具有高分辨力但作用距离较短或视场较小时，识别主要依靠目标的精细特征\origpage{114}；而对于分辨力较低但作用距离较远的系统，则往往依靠一组目标的空间相对关系来进行识别．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-38.png}
+    \caption{新泽西州新不伦瑞克（New Brunswick）附近的宾夕法尼亚铁路主干线．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{1220}{m}，扫描半径 \qty{27.8}{km}．北纬 \ang{40;22;}，西经 \ang{74;33;}．}
+    \label{fig:penn-railroad}
+\end{figure}
+
+在多山地区，给定区域的雷达显示图像会随观测飞机的高度与位置发生显著变化，因此在这类地形上空运用雷达地标领航需要高超的技巧．尽管如此，美国陆军第十五航空队仍在飞越阿尔卑斯山脉的导航中广泛采用了这一方法．\zcref{fig:zao-mountains} 展示了在山区地形上空使用雷达地标领航所固有的一项困难．在飞机以西，一道高达 \qty{1830}{m} 的山链向其后方的最上川谷地（Mogami Valley）投下了漫长的阴影．山形市（Yamagata）在主山脉向西北伸出的泷山（Mt.\ Taki）支脉后方呈现为一个明亮信号\origpage{115}．如果飞机当时位于图示位置稍偏南处，这座城镇就会被图像中紧邻其南侧清晰可见的长条阴影完全遮蔽．通过周密的地图分析，可以预见此类情形并选择航线以尽量减小这种困难．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-39.png}
+    \caption{运河区巴尔博亚（Balboa, C.Z.）附近的太平洋海岸．飞行路径上的平均水蒸气浓度为 \qty{6.9}{g/m^3}．波长 $\lambda = \qty{1.25}{cm}$，波束宽度 \qty{0.8}{\degree}，飞行高度 \qty{6100}{m}，扫描半径 \qty{42.6}{km}．北纬 \ang{9;01;}，西经 \ang{79;35;}．}
+    \label{fig:balboa-panama}
+\end{figure}
+
+在发生导航紧急情况时，机载雷达显得尤为宝贵．偏航飞机的重新定向，或为紧急迫降寻找机场，往往取决于雷达系统以及雷达操作员准确判读示波器上亮度图案的能力．雷达荧光屏还能及时通报雷暴的位置．而所有警示中最直观醒目的，莫过于一直延伸到雷达图像边缘的黑色阴影——那是由一座山峰高到足以构成撞山威胁的山脉所投下的．
+
+\begin{figure}[htbp]
+    \centering
+    {\footnotesize\bfseries 北}\\[2pt]
+    \includegraphics[width=0.72\textwidth]{figures/fig03-40.png}
+    \caption{本州北部藏王山脉（Sao Mountains）．波长 $\lambda = \qty{3.2}{cm}$，波束宽度 \qty{3}{\degree}，飞行高度 \qty{3050}{m}，扫描半径 \qty{55.6}{km}．北纬 \ang{38;09;}，东经 \ang{140;38;}．}
+    \label{fig:zao-mountains}
+\end{figure}

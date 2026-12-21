@@ -1,0 +1,88 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % ====== (a) 镜面反射 ======
+    \begin{scope}[shift={(0, 3.65)}]
+        % 平滑水平面
+        \draw[line width=0.85pt] (-3.2, 0) -- (3.2, 0);
+
+        % 入射射线方向 (-30 deg): 方向矢量 (cos -30, sin -30) = (0.866, -0.5)
+        % 波阵面垂直于入射射线，倾角 60 deg: 方向矢量 (0.5, 0.866)
+        \draw[line width=0.6pt, -{Stealth[length=4.5pt, width=2.6pt]}] (-3.6, 1.85) -- (-2.12, 1.00);
+        \begin{scope}
+            \clip (-3.2, 0) rectangle (3.2, 2.1);
+            % 入射平行波阵面（实线）
+            \foreach \k in {2, 3, ..., 13} {
+                \pgfmathsetmacro{\xc}{-2.45 + \k*0.26}
+                \draw[line width=0.45pt] (\xc - 0.55, 0) -- (\xc + 0.65, 2.08);
+            }
+            % 反射平行波阵面（虚线，倾角 120 deg，方向 (-0.5, 0.866)）
+            \foreach \k in {3, 4, ..., 14} {
+                \pgfmathsetmacro{\xc}{-1.15 + \k*0.26}
+                \draw[line width=0.45pt, dash pattern=on 3pt off 2.5pt] (\xc + 0.55, 0) -- (\xc - 0.65, 2.08);
+            }
+        \end{scope}
+        % 反射射线方向 (+30 deg)
+        \draw[line width=0.6pt, dash pattern=on 5pt off 3pt, -{Stealth[length=4.5pt, width=2.6pt]}]
+        (2.12, 1.00) -- (3.6, 1.85);
+
+        \node[font=\footnotesize] at (0, -0.45) {($a$)};
+    \end{scope}
+
+    % ====== (b) 漫反射 ======
+    \begin{scope}[shift={(0, 0)}]
+        % 入射射线与少量入射平行波阵面（实线）及半圆散射波阵面（虚线）
+        \draw[line width=0.6pt, -{Stealth[length=4.5pt, width=2.6pt]}] (-3.55, 1.85) -- (-2.15, 1.04);
+        \begin{scope}
+            \clip (-3.2, -0.08) rectangle (3.2, 2.25);
+            \foreach \k in {0, 1, 2, 3, 4} {
+                \pgfmathsetmacro{\xc}{-2.45 + \k*0.26}
+                \draw[line width=0.45pt] (\xc - 0.58, -0.06) -- (\xc + 0.65, 2.08);
+            }
+            % 多个表面散射中心发出的半圆散射波阵面（虚线叠加）
+            \foreach \cx/\rmax in {-0.85/1.25, -0.35/1.55, 0.15/1.68, 0.65/1.50, 1.10/1.20} {
+                \foreach \rad in {0.38, 0.68, 0.98, 1.28, 1.56} {
+                    \ifdim \rad pt < \rmax pt
+                    \draw[line width=0.4pt, dash pattern=on 3pt off 2.5pt]
+                    (\cx + \rad, 0.08) arc [start angle=-10, end angle=190, radius=\rad];
+                    \fi
+                }
+            }
+        \end{scope}
+
+        % 用白色遮罩裁去粗糙表面轮廓下方的多余线段，再重绘粗糙表面曲线
+        \fill[white] plot[smooth, tension=0.65] coordinates {
+            (-3.40, 0.05) (-3.25, 0.16) (-3.10, -0.04) (-2.92, 0.18) (-2.75, 0.02)
+            (-2.58, 0.14) (-2.42, -0.06) (-2.25, 0.20) (-2.08, 0.03) (-1.90, 0.15)
+            (-1.72, -0.03) (-1.54, 0.19) (-1.36, 0.02) (-1.18, 0.16) (-1.00, -0.05)
+            (-0.82, 0.21) (-0.64, 0.04) (-0.46, 0.17) (-0.28, -0.04) (-0.10, 0.20)
+            (0.08, 0.01) (0.26, 0.18) (0.44, -0.03) (0.62, 0.15) (0.80, 0.03)
+            (0.98, 0.21) (1.16, -0.02) (1.34, 0.16) (1.52, 0.02) (1.70, 0.18)
+            (1.88, -0.05) (2.06, 0.14) (2.24, 0.01) (2.42, 0.17) (2.60, -0.02)
+            (2.78, 0.15) (2.96, 0.04) (3.14, 0.18) (3.32, 0.02) (3.50, 0.12)
+        } -- (3.50, -0.25) -- (-3.40, -0.25) -- cycle;
+
+        % 粗糙不平表面
+        \draw[line width=0.8pt] plot[smooth, tension=0.65] coordinates {
+            (-3.40, 0.05) (-3.25, 0.16) (-3.10, -0.04) (-2.92, 0.18) (-2.75, 0.02)
+            (-2.58, 0.14) (-2.42, -0.06) (-2.25, 0.20) (-2.08, 0.03) (-1.90, 0.15)
+            (-1.72, -0.03) (-1.54, 0.19) (-1.36, 0.02) (-1.18, 0.16) (-1.00, -0.05)
+            (-0.82, 0.21) (-0.64, 0.04) (-0.46, 0.17) (-0.28, -0.04) (-0.10, 0.20)
+            (0.08, 0.01) (0.26, 0.18) (0.44, -0.03) (0.62, 0.15) (0.80, 0.03)
+            (0.98, 0.21) (1.16, -0.02) (1.34, 0.16) (1.52, 0.02) (1.70, 0.18)
+            (1.88, -0.05) (2.06, 0.14) (2.24, 0.01) (2.42, 0.17) (2.60, -0.02)
+            (2.78, 0.15) (2.96, 0.04) (3.14, 0.18) (3.32, 0.02) (3.50, 0.12)
+        };
+
+        % 向各个方向散射的虚线射线箭头（含逆向散射）
+        \draw[line width=0.6pt, dash pattern=on 4pt off 3pt, -{Stealth[length=4.2pt, width=2.4pt]}]
+        (-1.25, 1.55) -- (-1.68, 2.15);
+        \draw[line width=0.6pt, dash pattern=on 4pt off 3pt, -{Stealth[length=4.2pt, width=2.4pt]}]
+        (-0.05, 1.78) -- (-0.05, 2.48);
+        \draw[line width=0.6pt, dash pattern=on 4pt off 3pt, -{Stealth[length=4.2pt, width=2.4pt]}]
+        (1.12, 1.52) -- (1.58, 2.08);
+        \draw[line width=0.6pt, dash pattern=on 4pt off 3pt, -{Stealth[length=4.2pt, width=2.4pt]}]
+        (1.75, 0.72) -- (2.48, 0.96);
+
+        \node[font=\footnotesize] at (0, -0.45) {($b$)};
+    \end{scope}
+\end{tikzpicture}

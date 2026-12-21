@@ -1,0 +1,49 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 波导喇叭天线（左下）
+    \draw[line width=0.75pt] (0.00, 0.95) -- (0.35, 0.95) -- (0.58, 1.18) -- (0.58, 1.62) -- (0.35, 1.40) -- (0.00, 1.40);
+    \draw[line width=0.75pt] (0.00, 0.35) -- (0.35, 0.35) -- (0.58, 0.12) -- (0.58, 0.56) -- (0.35, 0.80) -- (0.00, 0.80);
+    \draw[line width=0.55pt] (0.35, 0.80) -- (0.35, 0.95) (0.35, 1.40) -- (0.35, 0.95);
+    \node[anchor=north, font=\footnotesize] at (1.55, 0.35) {天线};
+    \draw[line width=0.5pt, -{Stealth[length=3.5pt, width=2.2pt]}] (1.12, 0.22) -- (0.62, 0.44);
+
+    % 中心传播光轴（从天线经四分之一波片指向雨滴）
+    \draw[line width=0.65pt] (0.48, 0.88) -- (8.85, 2.38);
+
+    % 天线与四分之一波片之间的正交线极化矢量
+    % 发射波：垂直线极化（粗双箭头）
+    \draw[line width=1.4pt, {Stealth[length=4pt, width=2.8pt]}-{Stealth[length=4pt, width=2.8pt]}] (1.28, 0.55) -- (1.28, 1.62);
+    % 反射回波：水平（垂直于原极化）线极化（透视斜向粗双箭头）
+    \draw[line width=1.4pt, {Stealth[length=4pt, width=2.8pt]}-{Stealth[length=4pt, width=2.8pt]}] (1.02, 1.24) -- (2.18, 0.66);
+
+    % 四分之一波片（平行金属板堆叠，45° 倾斜）
+    \begin{scope}[shift={(3.75, 1.48)}]
+        \foreach \k in {-4, -3, -2, -1, 0, 1, 2, 3, 4} {
+            \pgfmathsetmacro{\yoff}{\k*0.26}
+            \pgfmathsetmacro{\xoff}{\k*0.04}
+            \draw[line width=0.6pt, fill=white]
+            (\xoff - 0.85, \yoff - 0.26) -- (\xoff + 0.85, \yoff + 0.16)
+            -- (\xoff + 0.98, \yoff + 0.24) -- (\xoff - 0.72, \yoff - 0.18) -- cycle;
+        }
+    \end{scope}
+    \node[anchor=south, font=\footnotesize] at (3.70, 2.95) {四分之一波片};
+
+    % 波片与雨滴之间的圆极化螺旋方向箭头（去程与回程旋向相反）
+    % 去程向右上方小箭头
+    \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}] (6.15, 2.42) -- (6.72, 2.52);
+    % 回程向左下方小箭头
+    \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}] (7.68, 2.66) -- (7.10, 2.56);
+
+    % 两个旋向相反的圆极化旋转箭头环
+    \draw[line width=1.1pt, -{Stealth[length=4.5pt, width=2.8pt]}]
+    (6.48, 2.28) .. controls (6.88, 2.40) and (7.05, 1.80) .. (6.68, 1.62)
+    .. controls (6.40, 1.50) and (6.22, 1.72) .. (6.28, 1.98);
+    \draw[line width=1.1pt, -{Stealth[length=4.5pt, width=2.8pt]}]
+    (7.24, 1.74) .. controls (7.64, 1.62) and (7.82, 2.18) .. (7.45, 2.38)
+    .. controls (7.18, 2.50) and (7.00, 2.26) .. (7.08, 2.02);
+
+    % 雨滴（右上）
+    \draw[line width=0.8pt, fill=black!10] (8.98, 2.40) circle [radius=0.14];
+    \node[anchor=south, font=\footnotesize] at (8.75, 2.75) {雨滴};
+    \draw[line width=0.5pt, -{Stealth[length=3.5pt, width=2.2pt]}] (8.78, 2.72) -- (8.94, 2.56);
+\end{tikzpicture}

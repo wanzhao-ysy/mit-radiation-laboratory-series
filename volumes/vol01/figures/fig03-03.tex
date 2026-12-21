@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 八卦限角反射器簇：三块正交正方形平板（顶点位于三轴 ±a 处）
+    % 投影基矢量：ex = (-1.95, -0.82), ey = (1.75, -1.18), ez = (0.00, 2.25)
+    \coordinate (O) at (0, 0);
+    \coordinate (Xp) at (-1.95, -0.82);
+    \coordinate (Xm) at (1.95, 0.82);
+    \coordinate (Yp) at (1.75, -1.18);
+    \coordinate (Ym) at (-1.75, 1.18);
+    \coordinate (Zp) at (0, 2.25);
+    \coordinate (Zm) at (0, -2.25);
+
+    % 按严格三维深度偏序（画家算法：后卦限 -> 侧翼 -> 第一卦限）同时填充与描边，天然完成精确遮挡消隐
+    % 第一层（远景：两个非零坐标均为负）
+    \filldraw[fill=black!18, draw=black, line width=0.75pt] (O) -- (Xm) -- (Ym) -- cycle;
+    \filldraw[fill=black!10, draw=black, line width=0.75pt] (O) -- (Xm) -- (Zm) -- cycle;
+    \filldraw[fill=black!7, draw=black, line width=0.75pt] (O) -- (Ym) -- (Zm) -- cycle;
+
+    % 第二层（中景：一个坐标为正、一个坐标为负，投影互不重叠）
+    \filldraw[fill=black!14, draw=black, line width=0.8pt] (O) -- (Xm) -- (Zp) -- cycle;
+    \filldraw[fill=black!6, draw=black, line width=0.8pt] (O) -- (Ym) -- (Zp) -- cycle;
+    \filldraw[fill=black!22, draw=black, line width=0.8pt] (O) -- (Xm) -- (Yp) -- cycle;
+    \filldraw[fill=black!20, draw=black, line width=0.8pt] (O) -- (Xp) -- (Ym) -- cycle;
+    \filldraw[fill=black!10, draw=black, line width=0.8pt] (O) -- (Xp) -- (Zm) -- cycle;
+    \filldraw[fill=black!15, draw=black, line width=0.8pt] (O) -- (Yp) -- (Zm) -- cycle;
+
+    % 第三层（近景：第一卦限 +x, +y, +z 三个正交扇面）
+    \filldraw[fill=black!24, draw=black, line width=0.85pt] (O) -- (Xp) -- (Yp) -- cycle;
+    \filldraw[fill=black!8, draw=black, line width=0.85pt] (O) -- (Xp) -- (Zp) -- cycle;
+    \filldraw[fill=black!14, draw=black, line width=0.85pt] (O) -- (Yp) -- (Zp) -- cycle;
+
+    % 被前板遮挡的三条半轴内段用细虚线示意立体交棱
+    \draw[line width=0.45pt, densely dashed, black!65]
+    (O) -- ($(O)!0.46!(Zm)$)
+    (O) -- ($(O)!0.49!(Xm)$)
+    (O) -- ($(O)!0.58!(Ym)$);
+\end{tikzpicture}

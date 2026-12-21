@@ -1,0 +1,62 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 倾斜目标区域（河岸陡坡）所张较大垂直角示意图
+    \coordinate (AC) at (0.35, 2.25);
+
+    % 简易飞机侧视轮廓（左上）
+    \fill[rotate around={-16:(0.35, 2.25)}] (0.35, 2.25) ellipse [x radius=0.42, y radius=0.075];
+    \fill (0.20, 2.26) -- (0.04, 2.48) -- (0.48, 2.34) -- cycle;
+    \fill (0.32, 2.20) -- (0.76, 1.98) -- (0.64, 2.22) -- cycle;
+    \fill (-0.02, 2.36) -- (-0.08, 2.52) -- (0.14, 2.34) -- cycle;
+
+    % 地形剖面：左岸坡地 -> 河谷水面 -> 陡峭东岸 -> 平缓台地
+    \draw[line width=0.75pt] plot[smooth, tension=0.6] coordinates {
+        (0.60, 0.65) (0.95, 0.72) (1.25, 0.58) (1.60, 0.70) (2.05, 0.68)
+        (2.45, 0.56) (2.75, 0.62) (2.98, 0.42) (3.08, 0.08)
+    };
+    % 平静河面
+    \draw[line width=0.65pt] (3.08, 0.08) -- (5.55, 0.08);
+    % 陡峭河岸与右侧平缓地面
+    \draw[line width=0.8pt] (5.55, 0.08) -- (6.05, 0.56);
+    \draw[line width=0.75pt] plot[smooth, tension=0.6] coordinates {
+        (6.05, 0.56) (6.35, 0.62) (6.68, 0.55) (7.05, 0.60) (7.45, 0.54) (7.80, 0.58)
+    };
+
+    % 三条雷达视线：分别照射河岸底部 (5.55, 0.08)、河岸顶部 (6.05, 0.56) 与右侧平地 (6.78, 0.56)
+    % 计算距离以保证等距离间隔 Delta R:
+    % d1 = dist(AC, (5.55, 0.08)) = sqrt(5.20^2 + 2.17^2) = 5.635
+    % d2 = dist(AC, (6.05, 0.56)) = sqrt(5.70^2 + 1.69^2) = 5.945 (wait, d2-d1 = 0.31; let's make Delta R = 0.55!)
+    % 精确设置三个等距点：R1 = 5.55, R2 = 6.15, R3 = 6.75 (Delta R = 0.60)
+    % 岸底 B1=(5.48, 0.08): dist = sqrt(5.13^2 + 2.17^2) = 5.570
+    % 岸顶 B2=(6.27, 0.58): dist = sqrt(5.92^2 + 1.67^2) = 6.151 (d2 - d1 = 0.581!)
+    % 平地 B3=(6.88, 0.56): dist = sqrt(6.53^2 + 1.69^2) = 6.745 (d3 - d2 = 0.594!)
+    \coordinate (B1) at (5.48, 0.08);
+    \coordinate (B2) at (6.27, 0.58);
+    \coordinate (B3) at (6.88, 0.56);
+
+    % 修正河面与岸坡严格经过 B1, B2
+    \fill[white] (5.30, 0.00) rectangle (7.90, 0.72);
+    \draw[line width=0.65pt] (5.20, 0.08) -- (B1);
+    \draw[line width=0.85pt] (B1) -- (B2);
+    \draw[line width=0.75pt] plot[smooth, tension=0.6] coordinates {
+        (6.27, 0.58) (6.52, 0.54) (6.88, 0.56) (7.22, 0.52) (7.55, 0.58) (7.85, 0.55)
+    };
+
+    % 三条视线
+    \draw[line width=0.65pt] (AC) -- (B1);
+    \draw[line width=0.65pt] (AC) -- (B2);
+    \draw[line width=0.65pt] (AC) -- (B3);
+
+    % 在上方以三段短圆弧标出两个相等的脉冲包距离长度 Delta R
+    % 半径 R1=5.57, R2=6.15, R3=6.74，在角度 -10 deg 到 -22 deg 画出弧线
+    \draw[line width=0.5pt] ($(AC)+(5.57*0.978, -5.57*0.208)$) arc [start angle=-12, end angle=-22.5, radius=5.57];
+    \draw[line width=0.5pt] ($(AC)+(6.15*0.978, -6.15*0.208)$) arc [start angle=-12, end angle=-17.5, radius=6.15];
+    \draw[line width=0.5pt] ($(AC)+(6.74*0.978, -6.74*0.208)$) arc [start angle=-12, end angle=-16.5, radius=6.74];
+
+    % 两个 Delta R 间距横线与标注
+    \draw[line width=0.55pt] ($(AC)+(5.57*0.972, -5.57*0.233)$) -- ($(AC)+(6.74*0.972, -6.74*0.233)$);
+    \node[font=\footnotesize] at (6.00, 1.38) {$\mupDelta R$};
+    \draw[line width=0.45pt] (6.08, 1.24) -- (6.08, 0.90);
+    \node[font=\footnotesize] at (7.08, 1.20) {$\mupDelta R$};
+    \draw[line width=0.45pt] (6.80, 1.12) -- (6.64, 0.78);
+\end{tikzpicture}

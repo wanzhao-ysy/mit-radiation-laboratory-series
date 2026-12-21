@@ -21,18 +21,21 @@ description: >-
   3. **派发 Subagent 的模型选型**：不在本规范写死模型名称；每次派发 subagent 前先向用户确认编写与审核模型（**禁止静默使用 `inherit`**）．
   4. **新增宏包 / TikZ 库 / Python 依赖**：修改 `common/radlab.sty` 引入新宏包或新 TikZ 库，或执行 `uv add` 修改 `pyproject.toml` 前，必须先向用户评估确认．
   5. **Git 提交、推送与仓库可见性**：仅在用户明确指示时执行 `git commit` / `git push`（提交信息遵循 `feat:` / `fix:` / `chore:` Conventional Commits；仓库严格保持 `private`）．
-- **多 Agent 译审与扫描页渲染 SOP**：
-  1. **预渲染正向扫描页（避免上下文图像雪崩）**：原版 PDF 无内置 TOC 书签，先定位起止页（如第 1 卷扫描页码 = 原书阿拉伯页码 + 18），用 `uv run python` 将本章扫描页按 250 DPI 预渲染为 PNG，并以 **5–6 页一小批** 分批读取（`>150k` 上下文会话严禁在主会话直接批量读图）：
+- **多 Agent 译审与动态语义分块 SOP**：
+  1. **预渲染正向扫描页与大章轻量摸底（避免上下文图像雪崩）**：原版 PDF 无内置 TOC 书签，先定位起止页（如第 1 卷扫描页码 = 原书阿拉伯页码 + 18），用 `uv run python` 将本章扫描页按 250 DPI 预渲染为 PNG（`>150k` 上下文会话严禁在主会话直接批量读图）：
 
      ```powershell
      uv run python -c "import pathlib, pymupdf; out = pathlib.Path('build/tmp/scratch/scans'); out.mkdir(parents=True, exist_ok=True); doc = pymupdf.open('PDF/Vol.01 - Radar System Engineering.pdf'); [doc[i].get_pixmap(dpi=250).save(out / f'orig_{i - 17:03d}.png') for i in range(START0, END0)]"
      ```
 
-  2. **1 个 Author Subagent 独立编写**：逐页对照扫描图完成 `chapters/chYY.tex` 译文、SI 改写、`figures/figYY-ZZ.tex` 矢量重绘、`common/terms.tex` 术语注册、前序章引用回填，并跑通 `just build <vol> && just check`．
-  3. **2 个只读 Reviewer Subagents 双盲独立审核**（不修改仓库文件，返回纯文本问题清单）：
-     - **Reviewer A（底本完整性审计）**：逐页核对原书扫描图与 `.tex` 译文，验证节题/分部标题、段落数、编号与无编号公式、表格、图题、`\origpage` 连续性、1:1 作者 `\footnote` 数量是否分毫不差，确认无未申报的静默原书修改，并检查译文流畅度．
-     - **Reviewer B（数理、SI、宏规范与视觉审计）**：用 `uv run python` 独立重算本章全部公式系数与 SI 换算数值；检查 `main.ind` 拼音索引排序与宏规范；将编译出的 `build/volXX.pdf` 中所有含图/含表页渲染为 PNG，与原书扫描图逐幅核对曲线走向、坐标轴上下限、刻度数值与几何特征．
-  4. **主 Agent 精要终审与进度同步**：主 Agent 仅抽查两份审核报告指出的存疑/分歧项与核心推导，修复译排侧瑕疵，完结后同步更新根目录 `AGENTS.md` 中的章节进度，并将待确认的原书勘误与历史照片清单汇总向用户汇报．
+     - **动态语义切块准则（不死卡固定页数）**：篇幅在 `<= 25` 页左右的常规章节由单个 Author Subagent 一气呵成；篇幅 `> 25` 页的大章，先对全章节标题、分部边界与跨节线索（如后文才揭晓的海里/陆里约定、跨节符号）做一次零图片轻量摸底生成简短“全章约定卡”，再按原书天然分部（`\chapterpart`）或内聚节群（`\section` 簇）动态切为 2–3 个语义块（软参考每块约 **15–25 页**扫描图：公式与数表密集处切小，全页照片密集处可适当放宽），确保每个 Subagent 全程上下文稳定在 `< 70k–80k` 的高专注度区间．
+  2. **Author Subagent 编写（大章采用“读前块纯文本 `.tex`”顺序接力，严禁盲目并行拆写同一章）**：
+     - 常规单块章：1 个 Author Subagent 以 **5–6 页一小批** 逐页对照扫描图完成 `chapters/chYY.tex` 译文、SI 改写、`figures/figYY-ZZ.tex` 矢量重绘、`common/terms.tex` 术语注册、前序章引用回填，并跑通 `just build <vol> && just check`．
+     - 多块大章：**按语义块顺序接力**——第 1 块落盘 `chapters/chYY.tex` 前半部分、对应插图与新增 `common/terms.tex`；第 $k$ 块（$k \geqslant 2$）Subagent 启动时**绝不加载前序块的扫描 PNG**，而是**直接读取已落盘的纯文本 `chapters/chYY.tex`、`common/terms.tex` 与全章约定卡**以继承完整译名、语气、人名首次括注、`\gls` 状态与公式 `\label`，再按 5–6 页一批读取本块扫描 PNG 往下续写，最末块收尾时统一回填前序章引用并跑通全量门禁．
+  3. **只读 Reviewer Subagents 双盲独立审核**（不修改仓库文件，返回纯文本问题清单；`> 25` 页大章同步按上述语义块分片并行派发，避免单审核员吞入过多双倍图片）：
+     - **Reviewer A（底本完整性审计）**：逐页核对所辖分块的原书扫描图与 `.tex` 译文，验证节题/分部标题、段落数、编号与无编号公式、表格、图题、`\origpage` 连续性、1:1 作者 `\footnote` 数量是否分毫不差，确认无未申报的静默原书修改，并检查译文流畅度与跨块术语衔接．
+     - **Reviewer B（数理、SI、宏规范与视觉审计）**：用 `uv run python` 独立重算所辖分块全部公式系数与 SI 换算数值；检查 `main.ind` 拼音索引排序与宏规范；将编译出的 `build/volXX.pdf` 中所辖分块含图/含表页渲染为 PNG，与原书扫描图逐幅核对曲线走向、坐标轴上下限、刻度数值、几何特征及照片正向裁切质量．
+  4. **主 Agent 精要终审与进度同步**：主 Agent 仅抽查审核报告指出的存疑/分歧项与核心推导，修复译排侧瑕疵，完结后同步更新根目录 `AGENTS.md` 中的章节进度，并将待确认的原书勘误与历史照片清单汇总向用户汇报．
 
 ## 2. 仓库架构、构建工具链与格式化约定
 

@@ -1,0 +1,139 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 将扫描区域剖分为脉冲包的示意图（参考原书 Fig. 4.2，纯黑白矢量重绘）
+    % 雷达天线原点 O = (1.00, 1.25)
+    \coordinate (O) at (1.00, 1.25);
+
+    % ===== 1. 扫描总立体角 Ω 的远端球冠面（斜线阴影 + 长虚线边界） =====
+    % 四个顶点：左上 P_TL(4.65, 5.70), 右上 P_TR(9.55, 4.05), 右下 P_BR(9.55, 1.15), 左下 P_BL(4.65, 2.80)
+    \begin{scope}
+        \clip
+        (4.65, 5.70) .. controls (6.50, 5.55) and (8.40, 4.90) .. (9.55, 4.05)
+        .. controls (9.65, 3.08) and (9.65, 2.12) .. (9.55, 1.15)
+        .. controls (8.30, 1.82) and (6.45, 2.50) .. (4.65, 2.80)
+        .. controls (4.55, 3.78) and (4.55, 4.75) .. (4.65, 5.70) -- cycle;
+        % 平行斜线阴影（与原图一致的右下倾斜纹理）
+        \foreach \k in {1.6, 1.79, ..., 10.6} {
+            \draw[line width=0.35pt, black!70] (\k, 5.85) -- ++(2.35, -4.85);
+        }
+    \end{scope}
+
+    % 扫描球冠面外缘长虚线
+    \draw[line width=0.72pt, dash pattern=on 6pt off 3.5pt]
+    (4.65, 5.70) .. controls (6.50, 5.55) and (8.40, 4.90) .. (9.55, 4.05)
+    .. controls (9.65, 3.08) and (9.65, 2.12) .. (9.55, 1.15)
+    .. controls (8.30, 1.82) and (6.45, 2.50) .. (4.65, 2.80)
+    .. controls (4.55, 3.78) and (4.55, 4.75) .. (4.65, 5.70);
+
+    % 扫描立体角锥体的三条可见径向棱（长虚线）
+    \draw[line width=0.68pt, dash pattern=on 6.5pt off 4pt]
+    (O) -- (4.65, 5.70)
+    (O) -- (4.65, 2.80)
+    (O) -- (9.55, 1.15);
+
+    % ===== 2. 雷达波束锥体（含遮挡白底）与脉冲包 =====
+    % 局部旋转坐标系：原点 O = (1.00, 1.25)，x 轴沿波束中心轴（仰角 18.5°）
+    \begin{scope}[shift={(O)}, rotate=18.5]
+        % 波束参数：锥长 L = 7.15，半张角正切 tan(2.65°) ≈ 0.0463
+        % 远端截面半径 r_end = 7.15 * 0.0463 = 0.331
+        % 脉冲包位置：x1 = 4.28 (r1 = 0.198), x2 = 4.76 (r2 = 0.220)
+
+        % 用纯白多边形覆盖后方扫描球冠面阴影，实现严格三维前景遮挡
+        \fill[white]
+        (0.0, 0.0) -- (7.15, 0.331)
+        arc[start angle=90, end angle=-90, x radius=0.175, y radius=0.331]
+        -- (0.0, 0.0) -- cycle;
+
+        % 脉冲包微弱灰底填充（x1 = 4.28 到 x2 = 4.76）
+        \fill[black!10]
+        (4.28, 0.198) -- (4.76, 0.220)
+        arc[start angle=90, end angle=-90, x radius=0.105, y radius=0.220]
+        -- (4.28, -0.198)
+        arc[start angle=-90, end angle=90, x radius=0.095, y radius=0.198] -- cycle;
+
+        % 波束上下母线轮廓
+        \draw[line width=0.78pt] (0.0, 0.0) -- (7.15, 0.331);
+        \draw[line width=0.78pt] (0.0, 0.0) -- (7.15, -0.331);
+
+        % 远端波束截面椭圆（前半实线、后半虚线，贴合外球冠）
+        \draw[line width=0.65pt]
+        (7.15, 0.331) arc[start angle=90, end angle=-90, x radius=0.175, y radius=0.331];
+        \draw[line width=0.55pt, densely dashed]
+        (7.15, 0.331) arc[start angle=90, end angle=270, x radius=0.175, y radius=0.331];
+        % 球冠交点中心微标
+        \draw[line width=0.45pt, densely dashed] (7.15, 0.0) ellipse [x radius=0.055, y radius=0.095];
+
+        % 脉冲包前后端面椭圆（x1 = 4.28 与 x2 = 4.76）
+        % 前端面（左侧）：可见前半弧实线，不可见后半弧虚线
+        \draw[line width=0.68pt]
+        (4.28, 0.198) arc[start angle=90, end angle=270, x radius=0.095, y radius=0.198];
+        \draw[line width=0.52pt, densely dashed]
+        (4.28, 0.198) arc[start angle=90, end angle=-90, x radius=0.095, y radius=0.198];
+        % 后端面（右侧）：可见右半弧实线，内部左半弧虚线
+        \draw[line width=0.68pt]
+        (4.76, 0.220) arc[start angle=90, end angle=-90, x radius=0.105, y radius=0.220];
+        \draw[line width=0.52pt, densely dashed]
+        (4.76, 0.220) arc[start angle=90, end angle=270, x radius=0.105, y radius=0.220];
+
+        % 脉冲包径向长度 c\tau/2 尺寸标注（垂直于波束轴引出，避开下方扫描边界虚线）
+        \draw[line width=0.48pt] (4.28, -0.22) -- (4.28, -0.62);
+        \draw[line width=0.48pt] (4.76, -0.24) -- (4.76, -0.62);
+        \draw[line width=0.50pt, -{Stealth[length=3.6pt, width=2.2pt]}] (3.88, -0.44) -- (4.28, -0.44);
+        \draw[line width=0.50pt, -{Stealth[length=3.6pt, width=2.2pt]}] (5.16, -0.44) -- (4.76, -0.44);
+        % 辅助命名坐标供外部水平文字标注使用
+        \coordinate (BeamMidTop) at (2.45, 0.12);
+        \coordinate (PacketBot) at (4.52, -0.215);
+        \coordinate (CTauLbl) at (5.52, -0.42);
+    \end{scope}
+
+    % 脉冲包厚度标签（保持水平正立）
+    \node[font=\footnotesize, fill=white, inner sep=1.5pt] at (CTauLbl) {$\dfrac{c\tau}{2}$};
+
+    % ===== 3. 文本标签与指示箭头 =====
+    % 扫描边界（两支箭头分别指向顶棱与远端球冠上缘）
+    \node[font=\footnotesize, anchor=east] (lblScan) at (3.95, 5.98) {扫描边界};
+    \draw[line width=0.50pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+    (lblScan.east) -- (4.45, 5.45);
+    \draw[line width=0.50pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+    (lblScan.east) -- (5.55, 5.60);
+
+    % 雷达波束
+    \node[font=\footnotesize, anchor=east] (lblBeam) at (3.85, 3.05) {雷达波束};
+    \draw[line width=0.50pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+    (lblBeam.south) -- (BeamMidTop);
+
+    % 脉冲包
+    \node[font=\footnotesize, anchor=east] (lblPacket) at (4.52, 1.56) {脉冲包};
+    \draw[line width=0.50pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+    (lblPacket.east) .. controls (4.92, 1.58) and (5.15, 1.95) .. (PacketBot);
+
+    % 底部总作用距离 R 标注线
+    \draw[line width=0.58pt, {Stealth[length=4.2pt, width=2.6pt]}-{Stealth[length=4.2pt, width=2.6pt]}]
+    (1.55, 0.90) -- (9.52, 0.90);
+    \node[font=\footnotesize, fill=white, inner sep=2pt] at (5.54, 0.90) {$R$};
+
+    % ===== 4. 左下角地面抛物面雷达天线与基座 =====
+    % 地面基线与微地形
+    \draw[line width=0.60pt]
+    (0.20, 0.64) .. controls (0.80, 0.72) and (1.45, 0.70) .. (2.15, 0.62)
+    .. controls (2.65, 0.56) and (3.15, 0.58) .. (3.55, 0.52);
+    \draw[line width=0.40pt]
+    (1.55, 0.66) .. controls (2.05, 0.58) and (2.60, 0.54) .. (3.25, 0.48);
+    % 天线底座与支架
+    \draw[line width=0.68pt, fill=white]
+    (0.56, 0.66) -- (0.64, 0.88) -- (1.14, 0.88) -- (1.22, 0.66) -- cycle;
+    \draw[line width=0.68pt] (0.89, 0.88) -- (0.89, 1.08);
+    \draw[line width=0.65pt, fill=black!15] (0.78, 1.02) rectangle (1.00, 1.15);
+    % 倾斜指向波束方向的抛物面反射器
+    \begin{scope}[shift={(0.92, 1.24)}, rotate=18.5]
+        \draw[line width=0.75pt, fill=white]
+        (-0.20, 0.36) .. controls (-0.34, 0.15) and (-0.34, -0.15) .. (-0.20, -0.36)
+        .. controls (-0.06, -0.24) and (-0.06, 0.24) .. (-0.20, 0.36);
+        \draw[line width=0.68pt, fill=black!8]
+        (-0.20, 0.36) .. controls (-0.06, 0.24) and (-0.06, -0.24) .. (-0.20, -0.36)
+        .. controls (-0.12, -0.16) and (-0.12, 0.16) .. (-0.20, 0.36);
+        % 馈源杆与馈源头
+        \draw[line width=0.58pt] (-0.24, 0.0) -- (0.10, 0.0);
+        \fill[black] (0.10, 0.0) circle [radius=0.042];
+    \end{scope}
+\end{tikzpicture}

@@ -25,7 +25,7 @@ description: >-
 - **构建产物（由根目录 `justfile` + `.latexmkrc` 驱动 `latexmk` + `LuaLaTeX`，源码目录零生成文件）**：
   1. **中间文件隔离**：所有 `.aux`、`.log`、`.idx`、`.ilg`、`.ind`、`.toc`、`.synctex.gz` 及编译生成的徽章 `radlab-emblem.pdf` 统一输出至 `build/tmp/<target>/`；`volumes/volXX/` 与 `common/` 下严禁留存任何编译产物或子目录 `.latexmkrc`．
   2. **29 个独立分册 PDF**：`build/vol00.pdf`（丛书编委会、28 卷总目、杜布里奇《丛书总序》）+ `build/vol01.pdf` … `build/vol28.pdf`（28 卷专著）．
-  3. **第 30 个全集总 PDF**：`build/mit-radiation-laboratory-series.pdf`，合并前 29 个分册 PDF 并挂载卷级顶层 PDF 书签树．
+  3. **第 30 个全集总 PDF**：`build/mit-radiation-laboratory-series.pdf`，合并前 29 个分册 PDF 并挂载卷级顶层 PDF 书签树（各分册扉页与版权页保持 1:1 原貌复刻；全套完工后于总集卷首增补译者前言、卷末附仓库开源协议）．
 - **Python 与代码格式化工具链**：
   - Python 环境统一使用 `uv`（根目录 `pyproject.toml` + `uv.lock`，`package = false`），执行脚本一律通过 `uv run python ...`，按需新增依赖使用 `uv add`．
   - 全仓统一格式化由 `just fmt` 驱动（LaTeX `.tex`/`.sty` 使用 `badness format .`，Python 使用 `uv run ruff format scripts`，`justfile` 使用 `just --fmt --unstable`），并作为所有编译 recipe（`emblem`、`build`、`build-all`）的强制前置依赖自动执行．

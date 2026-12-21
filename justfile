@@ -23,12 +23,12 @@ build-all: emblem
 bundle:
     uv run python scripts/bundle.py
 
-check vol="all":
+check vol="all" *flags:
     badness format --check .
     uv run ruff check scripts
     uv run ruff format --check scripts
     just --fmt --check --unstable
-    uv run python scripts/check.py "{{ vol }}"
+    uv run python scripts/check.py "{{ vol }}" {{ flags }}
 
 clean:
     if (Test-Path build) { Remove-Item -Recurse -Force build }

@@ -30,8 +30,8 @@ description: >-
 
      - **动态语义切块准则（不死卡固定页数）**：篇幅在 `<= 25` 页左右的常规章节由单个 Author Subagent 一气呵成；篇幅 `> 25` 页的大章，先对全章节标题、分部边界与跨节线索（如后文才揭晓的海里/陆里约定、跨节符号）做一次零图片轻量摸底生成简短“全章约定卡”，再按原书天然分部（`\chapterpart`）或内聚节群（`\section` 簇）动态切为 2–3 个语义块（软参考每块约 **15–25 页**扫描图：公式与数表密集处切小，全页照片密集处可适当放宽），确保每个 Subagent 全程上下文稳定在 `< 70k–80k` 的高专注度区间．
   2. **Author Subagent 编写（大章采用“读前块纯文本 `.tex`”顺序接力，严禁盲目并行拆写同一章）**：
-     - 常规单块章：1 个 Author Subagent 以 **5–6 页一小批** 逐页对照扫描图完成 `chapters/chYY.tex` 译文、SI 改写、`figures/figYY-ZZ.tex` 矢量重绘、`common/terms.tex` 术语注册、前序章引用回填，并跑通 `just build <vol> && just check`．
-     - 多块大章：**按语义块顺序接力**——第 1 块落盘 `chapters/chYY.tex` 前半部分、对应插图与新增 `common/terms.tex`；第 $k$ 块（$k \geqslant 2$）Subagent 启动时**绝不加载前序块的扫描 PNG**，而是**直接读取已落盘的纯文本 `chapters/chYY.tex`、`common/terms.tex` 与全章约定卡**以继承完整译名、语气、人名首次括注、`\gls` 状态与公式 `\label`，再按 5–6 页一批读取本块扫描 PNG 往下续写，最末块收尾时统一回填前序章引用并跑通全量门禁．
+     - 常规单块章：1 个 Author Subagent 以 **5–6 页一小批** 逐页对照扫描图完成 `chapters/chYY.tex` 译文、SI 改写、`figures/figYY-ZZ.tex` 矢量重绘、`common/terms.tex` 术语注册，并跑通 `just build <vol> && just check`．
+     - 多块大章：**按语义块顺序接力**——第 1 块落盘 `chapters/chYY.tex` 前半部分、对应插图与新增 `common/terms.tex`；第 $k$ 块（$k \geqslant 2$）Subagent 启动时**绝不加载前序块的扫描 PNG**，而是**直接读取已落盘的纯文本 `chapters/chYY.tex`、`common/terms.tex` 与全章约定卡**以继承完整译名、语气、人名首次括注、`\gls` 状态与公式 `\label`，再按 5–6 页一批读取本块扫描 PNG 往下续写，最末块收尾时跑通全量门禁．
   3. **只读 Reviewer Subagents 双盲独立审核**（不修改仓库文件，返回纯文本问题清单；`> 25` 页大章同步按上述语义块分片并行派发，避免单审核员吞入过多双倍图片）：
      - **Reviewer A（底本完整性审计）**：逐页核对所辖分块的原书扫描图与 `.tex` 译文，验证节题/分部标题、段落数、编号与无编号公式、表格、图题、`\origpage` 连续性、1:1 作者 `\footnote` 数量是否分毫不差，确认无未申报的静默原书修改，并检查译文流畅度与跨块术语衔接．
      - **Reviewer B（数理、SI、宏规范与视觉审计）**：用 `uv run python` 独立重算所辖分块全部公式系数与 SI 换算数值；检查 `main.ind` 拼音索引排序与宏规范；将编译出的 `build/volXX.pdf` 中所辖分块含图/含表页渲染为 PNG，与原书扫描图逐幅核对曲线走向、坐标轴上下限、刻度数值、几何特征及照片正向裁切质量．
@@ -80,9 +80,10 @@ description: >-
 - **原书页码 `\origpage{<页码>}` 与脚注分流**：
   - `\origpage{...}` 底层为 `\marginpar`，**严禁置于 `figure`/`table` 浮动体、`\footnote`/`\transnote`、`tabular`、`minipage` 及任何数学环境内部**；段落中途翻页紧贴汉字或标点无缝嵌入（如 `大雾天气，\origpage{3}雷达图像`），前后不加空格；列表项内紧放在 `\item ` 之后．
   - `\footnote{...}` **严格 1:1 对应原书作者脚注**（整条完整译出，不删句、不夹带译注、不无中生有）；`\transnote{...}` 仅用于经确认的原书勘误或必须说明的单位制/历史约定．
-- **交叉引用与前向回填**：
-  - 章节、公式、图表统一用 `\zcref{...}`（正文引子图写 `\zcref{fig:xx}a`，`subcaption` 图注内用 `(\subref{...})`；连续区间写 `\zcref{sec:a} 至 \zcref{sec:b}`）．
-  - 指向尚未译出章节或外卷的文字统一采用阿拉伯数字 `第 N 卷`、`第 N 章`、`第 N.M 节`（与 `\zcref` 输出体例一致）；**每完结新一章后，必须检索本卷前序已译章节，将指向本章的硬编码文字回填升级为 `\zcref`**．
+- **交叉引用与前向动态预埋（`\fwdref`）**：
+  - 已译出的章节、公式、图表统一用语义标签加 `\zcref{...}`（正文引子图写 `\zcref{fig:xx}a`，`subcaption` 图注内用 `(\subref{...})`；连续区间写 `\zcref{sec:a} 至 \zcref{sec:b}`）．
+  - `radlab.sty` 会自动为每个编号章、节、小节、图、表与公式注册确定性结构锚点（`ch:N`、`app:A`、`sec:N.M`、`subsec:N.M.K`、`fig:N.M`、`tab:N.M`、`eq:N.M`；手写 `\label{...}` 保持语义英文名以防冲突）．**指向本卷尚未译出章节/节/图/表/公式时，首次编写即须使用 `\fwdref{<结构锚点>}{<占位文本>}` 预埋**（章用汉字如 `\fwdref{ch:12}{第十二章}`，节/图/表/公式用阿拉伯数字如 `\fwdref{sec:6.9}{第 6.9 节}`、`图 12.3`、`表 6.2`、`公式 (12.5)`）：目标章尚未编译时静默降级输出占位文本，目标章编入后下一次编译自动升级为可点击的 `\zcref` 超链接，**无需回头手工改前序章源码**．
+  - 跨卷引用（如 `第 12 卷第 5 章`、`第 24 卷第 8.2 节`）在单卷独立 PDF 中保持纯文本；`just check` 自动拦截一切正文裸写的卷内编号、拦截指向已建成章节却未解析的 `\fwdref`（抓出拼写错误），整卷封板时运行 `just check <vol> --strict` 强制要求待解析 `\fwdref` 严格清零．
 - **表格排版样板**：
   - 统一使用 `booktabs` 三线表（`\toprule`、`\midrule`、`\bottomrule`，无竖线，首尾列加 `@{}`）；纯数值对齐列优先采用 `siunitx` 的 `S[table-format=...]` 列型（非数值表头须加 `{...}` 保护）．
   - 原书无标题表（仅有表号如 `TABLE 2.3`）使用空 `\caption{}` 保留表号；表注严禁放进 `\caption`，统一置于 `tabular` 下方 `{\footnotesize \begin{minipage}{...} \hangindent=0.8em\noindent$^{*}$ ...\end{minipage}}` 内．
@@ -109,9 +110,9 @@ description: >-
    - `common/` 与 `volumes/` 零残留中间文件或越位 `.pdf`；
    - `main.log` 零 `LaTeX Error`、零未定义/重复引用、零 `Overfull \hbox` / `Overfull \vbox`（注：`main.log` 末尾 `Package imakeidx Warning: Remember to run lualatex again` 为 `[noautomatic]` 配合 `latexmk` 外部调用 `upmendex` 的已知良性提示，无需理会）；
    - `main.ilg` 索引 `0 rejected, 0 warnings` 且条目数与 `main.idx` 完全一致，`main.ind` 仅含单一不重复 `A–Z` 拼音字母组；
-   - 全仓 `.tex`/`.sty`（用 `(?<!\\)%` 剥离注释后）零空心句号 `。`、零传统 `\math**`、零手写裸 `\index{`、浮动体内零 `\origpage{`、`\caption` 内零 `\gls{`/`\footnote`/`\transnote`、`terms.tex` 排序键零拉丁字母．
+   - 全仓 `.tex`/`.sty`（用 `(?<!\\)%` 剥离注释后）零空心句号 `。`、零传统 `\math**`、零手写裸 `\index{`、浮动体内零 `\origpage{`、`\caption` 内零 `\gls{`/`\footnote`/`\transnote`、`terms.tex` 排序键零拉丁字母、正文零裸写卷内编号、零指向已建成章节的未解析 `\fwdref`（整卷完结时执行 `just check <vol> --strict` 强制待解析 `\fwdref` 归零）．
 2. **人工与双盲审核必查项**：
    - 原书扫描页段落、公式编号、数表、图题、作者 `\footnote` 数量 1:1 对齐；
    - 审读 `build/tmp/volXX/main.ind` 确认新增汉字词条无多音字错位；
    - 渲染编译后 PDF 插图页与原书扫描页逐幅做视觉几何比对；
-   - 回填前序已译章节指向本章的 `\zcref` 引用，并更新根目录 `AGENTS.md` 当前章节进度．
+   - 更新根目录 `AGENTS.md` 当前章节进度．

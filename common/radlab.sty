@@ -339,7 +339,89 @@
     \def\qquad{  }%
     \let\\\@radlab@pdfnewline
     \let\normalsize\empty
+    \def\fwdref#1#2{#2}%
 }
+
+% 自动结构化锚点（ch:N / app:A / sec:N.M / subsec:N.M.K / fig:N.M / tab:N.M / eq:N.M）与前向动态引用
+\ExplSyntaxOn
+\bool_new:N \g__radlab_in_appendix_bool
+\prop_new:N \g__radlab_auto_labels_prop
+
+\AddToHook {cmd / appendix / before} {\bool_gset_true:N \g__radlab_in_appendix_bool}
+
+\cs_new:Npn \__radlab_chap_id:
+    {
+        \bool_if:NTF \g__radlab_in_appendix_bool
+            { \Alph {chapter} }
+            { \arabic {chapter} }
+    }
+
+\cs_new_protected:Npn \__radlab_emit_auto_zlabel:n #1
+    {
+        \prop_if_in:NnF \g__radlab_auto_labels_prop {#1}
+            {
+                \prop_gput:Nnn \g__radlab_auto_labels_prop {#1} { 1 }
+                \zref@label {#1}
+            }
+    }
+\cs_generate_variant:Nn \__radlab_emit_auto_zlabel:n { e }
+
+\AddToHook {cmd / @chapter / after}
+    {
+        \if@mainmatter
+        \__radlab_emit_auto_zlabel:e
+            {
+                \bool_if:NTF \g__radlab_in_appendix_bool
+                    { app }
+                    { ch }
+                : \__radlab_chap_id:
+            }
+        \fi
+    }
+
+\AddToHook {cmd / @sect / after}
+    {
+        \if@mainmatter
+        \str_case_e:nn { \@currentcounter }
+            {
+                { section } { \__radlab_emit_auto_zlabel:e { sec:\thesection } }
+                    { subsection } { \__radlab_emit_auto_zlabel:e { subsec:\thesubsection } }
+            }
+        \fi
+    }
+
+\AddToHookWithArguments {label}
+    {
+        \str_case_e:nn { \@currentcounter }
+            {
+                { figure }
+                    {
+                        \str_if_eq:eeF {#1} { fig:\thefigure }
+                            { \__radlab_emit_auto_zlabel:e { fig:\thefigure } }
+                    }
+                    { table }
+                    {
+                        \str_if_eq:eeF {#1} { tab:\thetable }
+                            { \__radlab_emit_auto_zlabel:e { tab:\thetable } }
+                    }
+                    { equation }
+                    {
+                        \str_if_eq:eeF {#1} { eq:\theequation }
+                            { \__radlab_emit_auto_zlabel:e { eq:\theequation } }
+                    }
+            }
+    }
+
+\NewDocumentCommand {\fwdref} {m m}
+    {
+        \zref@ifrefundefined {#1}
+            {
+                \iow_log:n { radlab-fwdref:~pending~'#1' }
+                #2
+            }
+            {\zcref {#1}}
+    }
+\ExplSyntaxOff
 
 \AddToHook{cmd/tableofcontents/before}{%
     \cleardoublepage

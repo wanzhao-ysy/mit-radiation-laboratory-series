@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -16,6 +17,21 @@ FLOAT_END_RE = re.compile(r"\\end\{(figure|table)\*?\}")
 TERM_SORTKEY_RE = re.compile(
     r"\\newrad(?:term|base)(?:\[[^\]]*\])?\{[^}]+\}\{[^}]+\}\{[^}]+\}\[([^\]]+)\]"
 )
+FWDREF_CALL_RE = re.compile(r"\\fwdref\{([^}]*)\}\{")
+VALID_FWDREF_KEY_RE = re.compile(
+    r"^(?:ch:\d+|app:[A-Z]|sec:(?:\d+|[A-Z])\.\d+"
+    r"|subsec:(?:\d+|[A-Z])\.\d+\.\d+"
+    r"|(?:fig|tab|eq):(?:\d+|[A-Z])\.\d+[a-z]?)$"
+)
+BARE_INTERNAL_REF_RE = re.compile(
+    r"第\s*(?:\d+(?:\.\d+)*|[一二三四五六七八九十百]+)\s*[章节]"
+    r"|(?:图|表)\s*\d+\.\d+"
+    r"|(?:公)?式\s*[\(（]\d+\.\d+[\)）]"
+)
+CROSS_VOL_PREFIX_RE = re.compile(r"第\s*\d+\s*卷")
+CHAPTER_INPUT_RE = re.compile(r"\\input\{chapters/ch(\d+)(?:\.tex)?\}")
+PENDING_FWDREF_LOG_RE = re.compile(r"radlab-fwdref: pending '([^']+)'")
+FWDREF_CHAPTER_NUM_RE = re.compile(r"^(?:ch|sec|subsec|fig|tab|eq):(\d+)(?:$|\.)")
 FORBIDDEN_SOURCE_EXTS = {
     ".aux",
     ".bbl",
@@ -40,6 +56,65 @@ def strip_comment(line: str) -> str:
     return COMMENT_RE.sub("", line)
 
 
+def strip_macro_calls(text: str, macro_arities: dict[str, int]) -> str:
+    """Replace \\macro{...} calls with spaces while preserving line breaks."""
+    out = list(text)
+    n = len(text)
+    i = 0
+    while i < n:
+        if text[i] != "\\":
+            i += 1
+            continue
+        matched_name = None
+        for name in macro_arities:
+            token = f"\\{name}"
+            end = i + len(token)
+            if text.startswith(token, i) and (end == n or not text[end].isalpha()):
+                matched_name = name
+                break
+        if matched_name is None:
+            i += 1
+            continue
+        j = i + 1 + len(matched_name)
+        arity = macro_arities[matched_name]
+        ok = True
+        for _ in range(arity):
+            while j < n and text[j] in " \t\r\n":
+                j += 1
+            if j >= n or text[j] != "{":
+                ok = False
+                break
+            depth = 0
+            while j < n:
+                ch = text[j]
+                if ch == "\\" and j + 1 < n:
+                    j += 2
+                    continue
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        j += 1
+                        break
+                j += 1
+            else:
+                ok = False
+                break
+        if ok:
+            for k in range(i, j):
+                if out[k] != "\n":
+                    out[k] = " "
+            i = j
+        else:
+            i += 1
+    return "".join(out)
+
+
+def strip_comments_doc(text: str) -> str:
+    return "\n".join(strip_comment(line) for line in text.splitlines())
+
+
 def resolve_targets(arg: str) -> list[Path]:
     if arg == "all":
         return sorted(p.parent for p in VOLUMES_DIR.glob("vol*/main.tex"))
@@ -47,7 +122,12 @@ def resolve_targets(arg: str) -> list[Path]:
     return [VOLUMES_DIR / f"vol{num}"]
 
 
-def check_tex_file(tex_path: Path, *, check_raw_index: bool) -> list[str]:
+def check_tex_file(
+    tex_path: Path,
+    *,
+    check_raw_index: bool,
+    check_bare_refs: bool = False,
+) -> list[str]:
     errors: list[str] = []
     rel = tex_path.relative_to(ROOT)
     text = tex_path.read_text(encoding="utf-8")
@@ -65,6 +145,13 @@ def check_tex_file(tex_path: Path, *, check_raw_index: bool) -> list[str]:
             errors.append(
                 f"{rel}:{lineno}: raw \\index{{...}} found (use \\gls / registered term)"
             )
+        for m in FWDREF_CALL_RE.finditer(line):
+            key = m.group(1)
+            if not VALID_FWDREF_KEY_RE.fullmatch(key):
+                errors.append(
+                    f"{rel}:{lineno}: invalid \\fwdref key '{key}' "
+                    "(expected ch:N, app:A, sec:N.M, subsec:N.M.K, fig:N.M, tab:N.M, or eq:N.M)"
+                )
 
         if FLOAT_BEGIN_RE.search(line):
             in_float = True
@@ -83,6 +170,26 @@ def check_tex_file(tex_path: Path, *, check_raw_index: bool) -> list[str]:
                 )
         if FLOAT_END_RE.search(line):
             in_float = False
+
+    if check_bare_refs:
+        cleaned = strip_macro_calls(
+            strip_comments_doc(text),
+            {"transnote": 1, "fwdref": 2},
+        )
+        for lineno, line in enumerate(cleaned.splitlines(), 1):
+            for m in BARE_INTERNAL_REF_RE.finditer(line):
+                clause_start = max(
+                    line.rfind("．", 0, m.start()),
+                    line.rfind("；", 0, m.start()),
+                    line.rfind(";", 0, m.start()),
+                )
+                clause_prefix = line[clause_start + 1 : m.start()]
+                if CROSS_VOL_PREFIX_RE.search(clause_prefix):
+                    continue
+                errors.append(
+                    f"{rel}:{lineno}: bare internal reference '{m.group(0)}' "
+                    r"(use \zcref{...} or \fwdref{...}{...})"
+                )
 
     return errors
 
@@ -125,11 +232,16 @@ def check_source_cleanliness() -> list[str]:
     return errors
 
 
-def check_volume(vol_dir: Path) -> list[str]:
+def check_volume(vol_dir: Path, *, strict: bool = False) -> tuple[list[str], list[str]]:
     errors: list[str] = []
+    infos: list[str] = []
     name = vol_dir.name
-    if not (vol_dir / "main.tex").exists():
-        return [f"{name}: main.tex not found"]
+    main_tex = vol_dir / "main.tex"
+    if not main_tex.exists():
+        return [f"{name}: main.tex not found"], infos
+
+    main_clean = strip_comments_doc(main_tex.read_text(encoding="utf-8"))
+    built_chapters = {int(m.group(1)) for m in CHAPTER_INPUT_RE.finditer(main_clean)}
 
     pdf_path = BUILD_DIR / f"{name}.pdf"
     aux_dir = BUILD_DIR / "tmp" / name
@@ -154,6 +266,26 @@ def check_volume(vol_dir: Path) -> list[str]:
         if overfull:
             errors.append(
                 f"{name}: {len(overfull)} Overfull box(es) in main.log (first: {overfull[0]})"
+            )
+
+        pending_fwdrefs = sorted(set(PENDING_FWDREF_LOG_RE.findall(log_text)))
+        future_pending: list[str] = []
+        for label in pending_fwdrefs:
+            m_ch = FWDREF_CHAPTER_NUM_RE.match(label)
+            if m_ch and int(m_ch.group(1)) in built_chapters:
+                errors.append(
+                    f"{name}: unresolved \\fwdref '{label}' targets already-built chapter {int(m_ch.group(1))}"
+                )
+            elif strict:
+                errors.append(
+                    f"{name}: unresolved \\fwdref '{label}' remains under --strict mode"
+                )
+            else:
+                future_pending.append(label)
+        if future_pending:
+            infos.append(
+                f"{name}: {len(future_pending)} pending forward ref(s) -> "
+                + ", ".join(future_pending)
             )
 
     ilg_path = aux_dir / "main.ilg"
@@ -187,25 +319,43 @@ def check_volume(vol_dir: Path) -> list[str]:
             seen.add(g)
 
     for tex_path in sorted(vol_dir.rglob("*.tex")):
-        errors.extend(check_tex_file(tex_path, check_raw_index=True))
+        rel_parts = tex_path.relative_to(vol_dir).parts
+        check_bare = name != "vol00" and rel_parts[0] in {"chapters", "frontmatter"}
+        errors.extend(
+            check_tex_file(
+                tex_path,
+                check_raw_index=True,
+                check_bare_refs=check_bare,
+            )
+        )
 
-    return errors
+    return errors, infos
 
 
 def main() -> int:
-    arg = sys.argv[1] if len(sys.argv) > 1 else "all"
-    targets = resolve_targets(arg)
+    parser = argparse.ArgumentParser(description="Validate MIT RadLab LaTeX volumes.")
+    parser.add_argument("vol", nargs="?", default="all", help="Target volume or 'all'")
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail if any pending \\fwdref forward references remain unresolved.",
+    )
+    args = parser.parse_args()
+
+    targets = resolve_targets(args.vol)
     if not targets:
         print("No volume targets found.", file=sys.stderr)
         return 1
 
     all_errors = check_source_cleanliness()
     for vol_dir in targets:
-        errs = check_volume(vol_dir)
+        errs, infos = check_volume(vol_dir, strict=args.strict)
         if errs:
             all_errors.extend(errs)
         else:
             print(f"[OK] {vol_dir.name}")
+            for info in infos:
+                print(f"[INFO] {info}")
 
     if all_errors:
         for e in all_errors:

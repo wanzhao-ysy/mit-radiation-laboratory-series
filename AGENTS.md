@@ -36,7 +36,7 @@
 just fmt          # 全仓格式化：实心句号归一化 (fmt_tex.py) + badness + ruff + just --fmt
 just build 01     # 自动前置执行 fmt 与 emblem，隔离编译 vol01 并输出 build/vol01.pdf
 just build-all    # 编译徽章与全部已建分册至 build/volXX.pdf
-just check        # 格式检查 + 编译日志/Overfull/索引分组/源码规范全量门禁（默认 all，可传 01）
+just check        # 格式检查 + 编译日志/Overfull/索引分组/裸编号与前向引用门禁（可传 01 或 01 --strict）
 just bundle       # 合并全部已编译分册生成第 30 个总集 build/mit-radiation-laboratory-series.pdf
 just clean        # 清理整个 build/ 目录
 ```

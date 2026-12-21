@@ -107,6 +107,20 @@
     \@afterindentfalse\@afterheading
 }
 
+\NewDocumentCommand{\chapterpart}{m}{%
+    \par\addvspace{18pt}%
+    {\centering\large\bfseries #1\par}%
+    \nopagebreak\addvspace{6pt}%
+    \@afterindentfalse\@afterheading
+}
+
+\NewDocumentCommand{\partauthor}{m}{%
+    \nopagebreak\vspace{-2pt}%
+    {\centering\normalsize\kaishu #1\par}%
+    \nopagebreak\addvspace{6pt}%
+    \@afterindentfalse\@afterheading
+}
+
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -235,14 +249,13 @@
     name-sg            = 第,
     Name-pl            = 第,
     name-pl            = 第,
-    namesep            = {},
-    refbounds-first-sg = {,,章,},
+    refbounds-first-sg = {,,\,章,},
     refbounds-first-pb = {,,,},
     refbounds-first-rb = {,,,},
     refbounds-mid      = {,,,},
-    refbounds-last     = {,,章,},
-    refbounds-last-pe  = {,,章,},
-    refbounds-last-re  = {,,章,},
+    refbounds-last     = {,,\,章,},
+    refbounds-last-pe  = {,,\,章,},
+    refbounds-last-re  = {,,\,章,},
 }
 
 \zcRefTypeSetup{section}{
@@ -311,10 +324,11 @@
 }
 \RequirePackage{bookmark}
 
+\NewExpandableDocumentCommand{\@radlab@pdfnewline}{o}{ }
 \pdfstringdefDisableCommands{%
     \def\quad{ }%
     \def\qquad{  }%
-    \def\\{ }%
+    \let\\\@radlab@pdfnewline
     \let\normalsize\empty
 }
 

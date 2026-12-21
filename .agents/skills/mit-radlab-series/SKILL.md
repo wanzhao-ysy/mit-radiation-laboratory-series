@@ -9,68 +9,106 @@ description: >-
 
 # MIT Radiation Laboratory Series 译校与重排规范
 
-## 1. 核心原则与多 Agent 流程
+## 1. 核心原则、权限红线与多 Agent 译审 SOP
 
-- **宁少勿多，忠于原文**：必须对照原书扫描页图像逐段核对（切勿轻信 1999 版内嵌 OCR 文本），不漏译、不删句，不擅自增添原书没有的过渡句、括号解释、示意框图或数表．
-- **疑似错误必先声明确认**：哪怕是看似明显的原书印刷错误、漏印子图号、公式笔误或数值矛盾，**也严禁静默修改**．必须先在回答中明确列出卷次、原书页码、原貌与拟改依据，经用户确认后再修改（必要时辅以 `\transnote`）．
-- **多 Agent 译审流水线**：
-  1. **派发前确认模型**：不在规范中写死模型名称；每次派发 subagent 前先向用户确认编写与审核所使用的模型（禁止静默使用 `inherit`）．
-  2. **独立编写（1 个 Author Subagent）**：对照原书扫描页图像完成整章译文、SI 改写、矢量插图重绘、术语注册，并跑通 `just build <vol>`（自动前置执行全仓 `just fmt`）与 `just check`．
-  3. **双盲独立审核（2 个 Reviewer Subagents）**：分别从「原书扫描页 1:1 完整性（段落/图表/作者脚注/疑似原书笔误）」与「物理公式、SI 换算数值、LaTeX 宏规范及插图精度」独立复核，返回纯文本审核报告（避免将大批量扫描图载入主会话上下文）．
-  4. **主 Agent 精要终审与汇报**：主 Agent 仅聚焦核查两份审核报告指出的关键/存疑处、精巧公式推导以及构建产物（`main.ind` 索引排序、`just check`），汇总结果及待确认的原书勘误/历史照片向用户汇报．
+- **宁少勿多，忠于原文**：必须对照原书扫描页图像逐段核对（1999 版 PDF 内嵌 OCR 存在大量粘连与错字，严禁盲信），不漏译、不删句，不擅自增添原书没有的过渡句、括号解释、示意框图或数表．
+- **只读与目录洁净红线**：
+  - `PDF/` 与 `Samples/` 为只读资产目录，**严禁写入或修改**．
+  - `common/` 与 `volumes/volXX/` 为纯源码目录，严禁写入任何编译产物、子目录 `.latexmkrc` 或临时扫描切片/草稿脚本；预渲染的扫描页 PNG、PDF 对照渲染图与临时 Python 验算脚本一律放入系统临时目录、Agent 会话 `scratch/` 或已被忽略的 `build/tmp/scratch/`．
+- **5 类必先请示用户的动作（严禁静默自行决定）**：
+  1. **原书疑似勘误**：哪怕是看似明显的印刷错误、漏印子图号、公式笔误或数值矛盾，**也必须先保持或停下汇报**，在回答中列出卷次、原书页码、原貌与依据，获用户确认后再修改（按需附 `\transnote`）．
+  2. **历史照片与复杂立体机械/电子管图**：遇到荧光屏实拍照片、实验现场照片或极复杂的三维剖面图，必须先单独列出清单请用户确认保留裁图还是重绘，严禁擅自用简笔画替代或略过．
+  3. **派发 Subagent 的模型选型**：不在本规范写死模型名称；每次派发 subagent 前先向用户确认编写与审核模型（**禁止静默使用 `inherit`**）．
+  4. **新增宏包 / TikZ 库 / Python 依赖**：修改 `common/radlab.sty` 引入新宏包或新 TikZ 库，或执行 `uv add` 修改 `pyproject.toml` 前，必须先向用户评估确认．
+  5. **Git 提交、推送与仓库可见性**：仅在用户明确指示时执行 `git commit` / `git push`（提交信息遵循 `feat:` / `fix:` / `chore:` Conventional Commits；仓库严格保持 `private`）．
+- **多 Agent 译审与扫描页渲染 SOP**：
+  1. **预渲染正向扫描页（避免上下文图像雪崩）**：原版 PDF 无内置 TOC 书签，先定位起止页（如第 1 卷扫描页码 = 原书阿拉伯页码 + 18），用 `uv run python` 将本章扫描页按 250 DPI 预渲染为 PNG，并以 **5–6 页一小批** 分批读取（`>150k` 上下文会话严禁在主会话直接批量读图）：
 
-## 2. 仓库与 30-PDF 构建架构
+     ```powershell
+     uv run python -c "import pathlib, pymupdf; out = pathlib.Path('build/tmp/scratch/scans'); out.mkdir(parents=True, exist_ok=True); doc = pymupdf.open('PDF/Vol.01 - Radar System Engineering.pdf'); [doc[i].get_pixmap(dpi=250).save(out / f'orig_{i - 17:03d}.png') for i in range(START0, END0)]"
+     ```
 
-- **路径约定**：以 Monorepo 仓库根目录为基准；原版 28 卷扫描件位于根目录下 `PDF/Vol.01 ...` 至 `Vol.28 ...`（由 `.gitignore` 忽略）．
-- **构建产物（由根目录 `justfile` + `.latexmkrc` 驱动 `latexmk` + `LuaLaTeX`，源码目录零生成文件）**：
-  1. **中间文件隔离**：所有 `.aux`、`.log`、`.idx`、`.ilg`、`.ind`、`.toc`、`.synctex.gz` 及编译生成的徽章 `radlab-emblem.pdf` 统一输出至 `build/tmp/<target>/`；`volumes/volXX/` 与 `common/` 下严禁留存任何编译产物或子目录 `.latexmkrc`．
-  2. **29 个独立分册 PDF**：`build/vol00.pdf`（丛书编委会、28 卷总目、杜布里奇《丛书总序》）+ `build/vol01.pdf` … `build/vol28.pdf`（28 卷专著）．
-  3. **第 30 个全集总 PDF**：`build/mit-radiation-laboratory-series.pdf`，合并前 29 个分册 PDF 并挂载卷级顶层 PDF 书签树（各分册扉页与版权页保持 1:1 原貌复刻；全套完工后于总集卷首增补译者前言、卷末附仓库开源协议）．
-- **Python 与代码格式化工具链**：
-  - Python 环境统一使用 `uv`（根目录 `pyproject.toml` + `uv.lock`，`package = false`），执行脚本一律通过 `uv run python ...`，按需新增依赖使用 `uv add`．
-  - 全仓统一格式化由 `just fmt` 驱动（LaTeX `.tex`/`.sty` 使用 `badness format .`，Python 使用 `uv run ruff format scripts`，`justfile` 使用 `just --fmt --unstable`），并作为所有编译 recipe（`emblem`、`build`、`build-all`）的强制前置依赖自动执行．
-- **职责分离（保持 `radlab.sty` 纯粹）**：
-  - `common/radlab.sty` **只放纯样式与宏定义**，禁止拆碎成多个 `.sty`，也禁止把徽章图形源码或长段文档内容塞进 `.sty`．
-  - 独立共享资源均单独存放在 `common/` 下按需引入：辐射实验室矢量徽章 `common/radlab-emblem.tex`（及编译出的 `.pdf`）、《丛书总序》 `common/foreword.tex`（在 `vol00` 与每卷卷首均引入一次）、全局术语库 `common/terms.tex`、拼音索引样式 `common/radlab.ist`．
-- **文件粒度与编辑器兼容**：
-  - 每章单一文件 `volumes/volXX/chapters/chYY.tex`（顶部写 `% !TeX root = ../main.tex`），不按小节切碎；独立 TikZ 插图置于 `volumes/volXX/figures/figYY-ZZ.tex`．
-  - 引入子文件统一用 `\input{...}`，**禁用 `\include{subdir/...}`**，确保与 VS Code `Realtime TeX`（`rtex`）沙盒编译完全兼容．
-  - `TEXINPUTS` 与 `INDEXSTYLE` 由 `.latexmkrc` 及 `.vscode/settings.json`（必须以 `.;` 开头）统一注入，不在 `main.tex` 中手写 `\input@path`．
+  2. **1 个 Author Subagent 独立编写**：逐页对照扫描图完成 `chapters/chYY.tex` 译文、SI 改写、`figures/figYY-ZZ.tex` 矢量重绘、`common/terms.tex` 术语注册、前序章引用回填，并跑通 `just build <vol> && just check`．
+  3. **2 个只读 Reviewer Subagents 双盲独立审核**（不修改仓库文件，返回纯文本问题清单）：
+     - **Reviewer A（底本完整性审计）**：逐页核对原书扫描图与 `.tex` 译文，验证节题/分部标题、段落数、编号与无编号公式、表格、图题、`\origpage` 连续性、1:1 作者 `\footnote` 数量是否分毫不差，确认无未申报的静默原书修改，并检查译文流畅度．
+     - **Reviewer B（数理、SI、宏规范与视觉审计）**：用 `uv run python` 独立重算本章全部公式系数与 SI 换算数值；检查 `main.ind` 拼音索引排序与宏规范；将编译出的 `build/volXX.pdf` 中所有含图/含表页渲染为 PNG，与原书扫描图逐幅核对曲线走向、坐标轴上下限、刻度数值与几何特征．
+  4. **主 Agent 精要终审与进度同步**：主 Agent 仅抽查两份审核报告指出的存疑/分歧项与核心推导，修复译排侧瑕疵，完结后同步更新根目录 `AGENTS.md` 中的章节进度，并将待确认的原书勘误与历史照片清单汇总向用户汇报．
 
-## 3. 排版、数学与国际单位制规范
+## 2. 仓库架构、构建工具链与格式化约定
 
-- **文档类与字体**：`ctexbook`（`a4paper,UTF8,twoside,openright,fontset=yinshui`），保持克制、原生的学术专著版式．中文字体为“饮水”（`yinshui`），西文字体为 `NewCM10-Book`，数学字体为 `unicode-math`（`partial=upright`）配 `NewCMMath-Book`．
-- **标点符号**：使用中文全角标点；**句号统一使用全角实心点 `．`（`U+FF0E`）**，不使用空心句号 `。`．
-- **数学排印**：
-  - **禁用全部传统 `\math**` 指令**（`\mathrm`, `\mathbf`, `\mathit`, `\mathbb`, `\mathcal` 等），全量采用 `unicode-math` 原生 `\sym**` 指令（向量/矢量场与零向量统一用粗斜体 `\symbfit{...}`；单字符正体数学下标用 `\symup{...}`，多字母词或中文描述性下标用 `\text{...}`）．
-  - **正体常数（零自定义简写宏）**：统一使用 `unicode-math` 原生指令 `\symup{e}`、`\symup{i}`、`\symup{j}` 与 `\muppi`（及 `\mupDelta`、`\mupOmega` 等原生直立希腊字母）．
-  - **微分与导数**：统一使用 `derivative` 宏包（`\odif`, `\odv`, `\pdif`, `\pdv`, `\adif`, `\adv`, `\mdif*`, `\mdv`；行内斜杠导数写为 `\odv{y}/{x}`），不额外自定义 `\dif`．
-  - **全局展示尺寸与防撞**：正文开启 `\everymath{\displaystyle}`（行内纯数字分数用 `\tfrac` 避免撑高行距），并在矩阵/数组（`\env@matrix`, `smallmatrix`, `array`, `subarray`）、表格（`tabular`）、`tikzpicture` 及脚注中自动重置 `\everymath{}`．
-  - **不等号、对齐与缩进**：统一用斜底 `\leqslant` / `\geqslant`；环境内 4 空格缩进，单编号多行推导用 `equation` + `aligned`（`& =` 对齐）；正文全角标点配实心句号 `．`，公式内部末尾用半角 `,` / `.`．
-  - 聊天与 Markdown 汇报中写公式时用 `\mathrm` / `\boldsymbol`（兼容 KaTeX），`.tex` 源码中严格用 `\sym**` / `\mup**`．
-- **国际单位制（SI）改写**：
-  - 全书物理量、电磁方程、普通算例与数表统一改写为国际单位制（SI），由 `siunitx`（`\num`, `\unit`, `\qty`）排印．
-  - 普通算例直接给出干净的 SI 数值，**不反复附加 `（原书取 6 ft）` 等冗余说明**；仅当数值代表某型真实历史装备的固有英制工程标称规格（如特定雷达英尺抛物面口径、标准波导管型号）时保留必要说明．
+- **30-PDF 构建产物架构（根目录 `justfile` + `.latexmkrc` 驱动 `latexmk` + `LuaLaTeX`）**：
+  1. **中间文件全隔离**：所有 `.aux`、`.log`、`.idx`、`.ilg`、`.ind`、`.toc`、`.synctex.gz` 及编译生成的徽章 `build/tmp/emblem/radlab-emblem.pdf` 统一输出至 `build/tmp/<target>/`．
+  2. **29 个独立分册 PDF**：`build/vol00.pdf`（丛书编委会、28 卷总目、杜布里奇《丛书总序》）+ `build/vol01.pdf` … `build/vol28.pdf`．
+  3. **第 30 个全集总 PDF**：`build/mit-radiation-laboratory-series.pdf`（由 `just bundle` 调用 `scripts/bundle.py` 合并全部已编译分册 PDF，保留内部跳转并挂载卷级顶层书签；各分册扉页与版权页保持 1:1 原貌复刻，全套完工后于总集卷首增补译者前言、卷末附仓库 MIT 协议）．
+- **Python 与 `just` 命令规范**：
+  - Python 环境由根目录 `uv`（`pyproject.toml` + `uv.lock`，`package = false`，仅预装 `pymupdf`，开发组含 `ruff`）管理，执行脚本一律通过 `uv run python ...`．
+  - `just fmt`（所有编译命令自动前置执行）：依次运行 `uv run python scripts/fmt_tex.py`（将 `common/` 与 `volumes/` 中误输的 `。` 自动转为 `．`）→ `badness format .` → `uv run ruff check --fix scripts` & `uv run ruff format scripts` → `just --fmt --unstable`．
+  - `just build <vol>`（支持 `0`/`01`/`vol01`）、`just build-all`、`just check [vol]`、`just bundle`、`just clean`．
+- **格式化器与中英空格细则（`badness.toml` & `.autocorrectrc`）**：
+  - **`badness` 约定**：4 空格缩进、`item-indent = "hang"`、`wrap = "preserve"`（保留手动段落换行）、`LF` 行尾．**必避坑点**：数学上标星号必须加花括号写为 `$^{*}$`（若裸写 `$^*$` 会被 `badness` 拆成 `$^ *$`）．
+  - **中英空格约定（对应 `.autocorrectrc` `space-word: 1`）**：汉字与西文词、阿拉伯数字之间留一个半角空格；注意展开后以拉丁字母起首的术语宏（如 `在 \gls{a-scope}中`、`而 \gls{tr-switch}`）前侧必须留空格，展开为汉字起首的宏（如 `在\gls{pulse-radar}中`）前后不留空格．全角标点 `．`、全角括号 `（...）` 两侧以及连字符音译名（`沃森-瓦特`、`麦格劳-希尔`）两侧不留空格．
+- **职责分离与分册文件骨架**：
+  - `common/radlab.sty` 只放纯样式与宏定义，禁止拆成多个 `.sty`，禁止塞入图形源码或正文；共享资产独立存放于 `common/`（`radlab-emblem.tex`、`foreword.tex`、`terms.tex`、`radlab.ist`）．
+  - 每卷标准结构：`volumes/volXX/main.tex` 按序 `\input` 引入 `frontmatter/contributors`（含 1:1 复刻版权页与 `\pdfbookmark[0]{编辑人员与执笔作者}{contributors}`）、`foreword`、`frontmatter/preface`、`\tableofcontents`、`chapters/chYY`、`\printindex`（`vol00` 使用 `\usepackage[noindex]{radlab}`）．
+  - 每章单一文件 `volumes/volXX/chapters/chYY.tex`，矢量图置于 `volumes/volXX/figures/figYY-ZZ.tex`，子文件首行统一写 `% !TeX root = ../main.tex`；全仓统一用 `\input{...}`，**禁用 `\include{...}`**，配合 `.vscode/settings.json`（`TEXINPUTS` / `INDEXSTYLE` 以 `.;` 开头）确保 VS Code `Realtime TeX`（`rtex`）实时预览正常．
 
-## 4. 页码、脚注、术语索引与插图细则
+## 3. 排版宏、数学细节与国际单位制（SI）改写准则
 
-- **原书页码与脚注隔离**：
-  - `\origpage{<页码>}`：在原书翻页对应处标注页边原书页码．**必须置于外层段落模式（outer par mode）**，严禁放进 `figure` / `table` 浮动体内部．
-  - `\footnote{...}`：**严格 1:1 对应原书作者脚注**，整条完整译出，不删句、不夹带译者说明；原书无脚注处严禁生造 `\footnote`．
-  - `\transnote{...}`：仅在经确认的原书勘误或必须交代的 1940 年代特殊约定处使用，自动以 `——译者注` 结尾．严禁在浮动体 `\caption{...}` 内放置 `\footnote` 或 `\transnote`．
-- **交叉引用、术语与拼音索引**：
-  - 章节、公式、图表引用统一用 `zref-clever`（`\zcref`）．
-  - 术语统一在 `common/terms.tex` 中通过 `\newradterm` / `\newradbase` 注册，正文用 `\gls{<id>}` 调用，**浮动体 `\caption{...}` 内一律改用 `\glstext{<id>}`**（避免浮动体提前消耗首次英文括注）．禁止在章节正文中手写裸 `\index{...}`．
-  - **多音字与拉丁字母起首词条排序**：编译后必查 `main.ind`；遇 ICU 多音字误排（如 `调制器` 误入 `D`）或拉丁字母起首词（如 `A 型显示器`、`TR 开关` 产生独立西文索引组），在 `\newradterm` / `\newradbase` 末尾补 `[同音汉字排序键]`（如 `[条制器]`、`[阿型显示器]`、`[特R开关]`），确保全书索引归入单一汉语拼音字母序列．
-- **插图分级与裁图规范**：
-  - 框图、电路图、数据曲线：用 `TikZ` 或 Python 矢量 `.pdf` 原生重绘．
-  - 复杂三维机械/真空管结构图，或**历史实拍照片（如雷达荧光屏照片、实验装置照片）**：**必须先单独向用户提出并确认处理方案**，严禁擅自用简笔画替代或静默略过．
-  - 从原版扫描 PDF 裁切光栅图时，**一律使用 `page.get_pixmap(dpi=..., clip=...)`** 以正确应用 PDF 页面变换矩阵，**严禁直接调用 `doc.extract_image(xref)`**（部分扫描页含负向垂直缩放矩阵，裸提图像流会导致上下颠倒）．
+- **文档类、字体与标点**：
+  - `ctexbook`（`a4paper,UTF8,twoside,openright,fontset=yinshui`），中文字体为“饮水”（`yinshui`），西文字体为 `NewCM10-Book`，数学字体为 `unicode-math`（`partial=upright`）配 `NewCMMath-Book`．
+  - 正文使用中文全角标点（弯引号 `“”`、破折号 `——`），**句号统一使用全角实心点 `．`（`U+FF0E`）**，严禁使用空心句号 `。`；数学公式内部末尾标点用半角 `,` / `.`．
+- **章内结构宏与文献排印体例**：
+  - **章署名与作者脚注**：`\chapterauthor{作者中文名（英文名）}`；若原书在章或分部作者名上挂有执笔分工脚注，因内部居中环境限制，须写 `\chapterauthor{...作者名\footnotemark}` 并在紧接下一行写 `\footnotetext{...}`．
+  - **章内无编号分部标题与分部作者**：统一使用 `radlab.sty` 提供的 `\chapterpart{分部标题}`（如 `\chapterpart{简单目标}`），分部下若带独立作者行则紧跟 `\partauthor{...}`，禁止手写零散 `\addvspace`．
+  - **人名、缩写与引文格式**：人名首次出现写 `中文译名（英文原名）`；西文缩写句点后用 `.\ ` 防句末宽间距（如 `\textit{Phys.\ Rev.}\ \textbf{32}, 110 (1928)`、`RL Report No.\ 787`）；正文语义强调用 `\emph{...}`（楷体），外文词与书刊/舰船名用 `\textit{...}`，英文论文篇名用 `` ``...'' ``．
+- **数学排印细则**：
+  - **禁用全部传统 `\math**` 指令**（`\mathrm`, `\mathbf`, `\mathit`, `\mathbb`, `\mathcal` 等），全用 `unicode-math` 原生 `\sym**` 与 `\mup**`（向量/矢量场与零向量用粗斜体 `\symbfit{...}`；单字符正体数学下标用 `\symup{...}`，多字母缩写或中文描述下标用 `\text{...}`）．
+  - **正体常数（零自定义简写宏）**：自然底数 `\symup{e}`、虚数单位 `\symup{i}` / `\symup{j}`、圆周率 `\muppi`（及 `\mupDelta`、`\mupOmega` 等原生直立希腊字母）．聊天与 Markdown 汇报中写公式用 `\mathrm` / `\boldsymbol` 以兼容 KaTeX，`.tex` 源码严格用 `\sym**` / `\mup**`．
+  - **微分、不等号与对齐**：微分与导数全用 `derivative` 宏包（`\odif`, `\odv`, `\pdif`, `\pdv`, `\adif`, `\adv`, `\mdif*`, `\mdv`；行内斜杠导数 `\odv{y}/{x}`）；不等号统一用斜底 `\leqslant` / `\geqslant`；单编号多行推导用 `equation` + `aligned`（`& =` 对齐），子编号组 `(2.4a)`/`(2.4b)` 用 `subequations`．
+  - **全局 `\everymath{\displaystyle}` 与局部重置**：正文行内纯数字分式用 `\tfrac{1}{30}` 避免撑开行距，行内指数中的分式用斜杠 `1/4`；而在已自动清空 `\everymath{}` 的 `tikzpicture`、矩阵/数组、表格与脚注内部，需要展示尺寸分式时须显式写 `\dfrac`．
+- **国际单位制（SI）改写四项准则**：
+  1. **CGS / 高斯电磁方程 → 有理化 SI**：麦克斯韦方程组、极化率与电磁散射公式统一改写为有理化 SI，引入真空介电常数 $\varepsilon_0$、真空磁导率 $\mu_0$，无量纲相对介电常数与相对磁导率明确记作 $\varepsilon_{\symup{r}}$、$\mu_{\symup{r}}$（例如高斯制球体电极化率 $a^3 \frac{\varepsilon - 1}{\varepsilon + 2}$ 改写为 $4\muppi\varepsilon_0 a^3 \frac{\varepsilon_{\symup{r}} - 1}{\varepsilon_{\symup{r}} + 2}$），同时**保留原书时间谐波相因子的正负号约定**（$\symup{e}^{\pm\symup{i}\omega t}$）．仅当方程代数结构因高斯制转 SI 出现 $4\muppi\varepsilon_0$ 等额外系数时附一句简明 `\transnote` 交代；单纯物理量数值换算不加注记．
+  2. **1940s 常见工程单位映射**：`Mc/sec, kc/sec` → `\unit{MHz}`, `\unit{kHz}`；脉冲重复频率 `pps` → `\unit{Hz}`；转速 `rpm` → `\unit{r/min}`；`°K` → `\unit{K}`；`°F` → `\unit{\degreeCelsius}`；`cm/mm Hg` → `\unit{kPa}`；严格区分陆里 `statute mile`（$\qty{1.609344}{km}$）与海里 `nautical mile`（$\qty{1.852}{km}$）；对数相对量 `dB` 及历史装备固有波段/型号名（如 `\qty{10}{cm}` / `\qty{3}{cm}` 波段、`SCR-268`、`AN/CPS-1`、`P7` 荧光屏）直接保留．普通算例直接给出干净 SI 值，**不附加 `（原书取 6 ft）` 等冗余括注**；仅在数值代表特定真实装备固有英制工程标称规格时保留简短说明．
+  3. **有效数字四原则**：① 物理常数定义类理想算例取整洁等价 SI 值（如时延测距算例直接取 `\qty{150}{m}` 与 `\qty{5}{m}` 对应 $\tfrac{1}{30}\,\unit{\micro s}$）；② 含单位经验公式按物理关系精确重算系数并保留同阶有效数字（如 $R_{\symup{h}}\,(\unit{km}) = 4.12\sqrt{h\,(\unit{m})}$）；③ 实验测量值与数表按原有效数字换算（如 `120 ft` → `\qty{36.6}{m}`，`10 ft^2` → `\qty{0.93}{m^2}`）；④ 粗略数量级估值取自然整值（如“约 2000 ft”译为“约 `\qty{600}{m}`”）．
+  4. **`siunitx` 排印写法**：复合单位**统一采用字面斜杠写法**（如 `\qty{150}{m/s}`、`\qty{1.38e-23}{J/K}`、`\unit{dB/km}`、`\unit{g/m^3}`、`\unit{r/min}`，特殊符号用 `\micro`、`\degree`、`\degreeCelsius`、`\percent`、`\ohm`），禁止混用 `\meter\per\second` 以免渲染为负指数造成全书单位风格分裂；符号或分数后接单位用窄空 `\,`（如 `$\symcal{B}\,\unit{Hz}$`）；显式正号（`\qty{+10}{dB}`）由 `retain-explicit-plus` 自动保留；中文正文内数值范围写 `至`（如 `\num{12} 至 \num{400}`）．
 
-## 5. 单次校验清单
+## 4. 页码、引用、表格、术语索引与插图视觉规范
 
-每次完成一节或一章后，执行 `just build <vol> && just check`（编译前自动触发 `just fmt` 全量格式化，`just check` 同步校验格式与构建产物），确认：
+- **原书页码 `\origpage{<页码>}` 与脚注分流**：
+  - `\origpage{...}` 底层为 `\marginpar`，**严禁置于 `figure`/`table` 浮动体、`\footnote`/`\transnote`、`tabular`、`minipage` 及任何数学环境内部**；段落中途翻页紧贴汉字或标点无缝嵌入（如 `大雾天气，\origpage{3}雷达图像`），前后不加空格；列表项内紧放在 `\item ` 之后．
+  - `\footnote{...}` **严格 1:1 对应原书作者脚注**（整条完整译出，不删句、不夹带译注、不无中生有）；`\transnote{...}` 仅用于经确认的原书勘误或必须说明的单位制/历史约定．
+- **交叉引用与前向回填**：
+  - 章节、公式、图表统一用 `\zcref{...}`（正文引子图写 `\zcref{fig:xx}a`，`subcaption` 图注内用 `(\subref{...})`；连续区间写 `\zcref{sec:a} 至 \zcref{sec:b}`）．
+  - 指向尚未译出章节或外卷的文字统一采用阿拉伯数字 `第 N 卷`、`第 N 章`、`第 N.M 节`（与 `\zcref` 输出体例一致）；**每完结新一章后，必须检索本卷前序已译章节，将指向本章的硬编码文字回填升级为 `\zcref`**．
+- **表格排版样板**：
+  - 统一使用 `booktabs` 三线表（`\toprule`、`\midrule`、`\bottomrule`，无竖线，首尾列加 `@{}`）；纯数值对齐列优先采用 `siunitx` 的 `S[table-format=...]` 列型（非数值表头须加 `{...}` 保护）．
+  - 原书无标题表（仅有表号如 `TABLE 2.3`）使用空 `\caption{}` 保留表号；表注严禁放进 `\caption`，统一置于 `tabular` 下方 `{\footnotesize \begin{minipage}{...} \hangindent=0.8em\noindent$^{*}$ ...\end{minipage}}` 内．
+- **术语注册与拼音索引（`common/terms.tex`）**：
+  - 完整语法：
+    - `\newradterm[父级索引项]{id}{中文名}{英文原名}[纯汉字同音排序键]`：正文首次 `\gls{id}` 自动排印 `中文名（英文原名）`，后续自动排印 `中文名`，并写入索引；
+    - `\newradbase[父级索引项]{id}{中文名}{英文原名}[纯汉字同音排序键]`：正文始终仅排印 `中文名`（不自动括注英文，适用于 `目标`/`距离`/`回波` 等高频基础词，或正文紧接手写全称解释的 `TR 开关`/`ATR 开关`），仍统一写入索引；
+    - 仅插索引不印字用 `\glsidx{id}`；**浮动体 `\caption{...}` 内一律用 `\glstext{id}`**（禁用 `\gls{id}`）；全仓 `.tex` 严禁手写裸 `\index{...}`．
+  - **纯汉字同音排序键**：遇 ICU 多音字误排（如 `调制器` → `[条制器]`）或拉丁字母起首词（如 `A 型显示器` → `[阿型显示器]`、`C 型显示器` → `[擦型显示器]`、`TR 开关` → `[梯阿开关]`、`ATR 开关` → `[阿特阿开关]`），末尾排序键**必须使用纯同音汉字**（严禁混入拉丁字母，否则破坏拼音槽位并触发 `check.py` 与 AutoCorrect 报错）．
+- **TikZ 纯黑白学术视觉规范与曲线精度标准**：
+  - **预加载边界**：`radlab.sty` 仅加载 `tikz` 及 `arrows.meta, calc, positioning` 三个库；所有坐标曲线图、对数网格与框图默认用纯原生 TikZ 绘制（首行写 `% !TeX root = ../main.tex`，`\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]`）．若确需外部矢量 `.pdf`，须先经用户确认并置于 `volumes/volXX/figures/` 下（`.gitignore` 仅白名单放行 `!volumes/vol*/figures/*.pdf`）．
+  - **纯黑白学术配色与线宽字号**：全图严格**纯黑白/灰度**（**严禁彩色曲线或色块**）——外框与主坐标轴 `0.7–0.75pt`，主数据曲线 `0.85–1.0pt`，虚线/次曲线 `0.8–0.9pt`，主网格 `0.45–0.5pt, black!60..65`，次网格 `0.28–0.35pt, black!35..45`，浅灰填充 `black!8`，压网格标签加 `fill=white, inner sep=1pt`；箭头用 `Stealth[length=4..4.5pt, width=2.4..3.0pt]`；刻度字号 `\scriptsize`，坐标轴标题与图内说明 `\footnotesize`．
+  - **坐标轴标题与引入宽度**：坐标轴单位采用国标量纲除法形式 `物理量 / \unit{...}`，复合单位加圆括号如 `单程衰减 / (\unit{dB/km})`、`旋转速度 / (\unit{r/min})`；图内分式显式写 `\dfrac`；正文中按图幅长宽比用 `\resizebox{0.76..0.97\textwidth}{!}{\input{figures/figYY-ZZ}}` 或直接 `\input` 引入．
+  - **曲线与散点数字化精度**：数据曲线和实验散点必须通过原物理方程解析生成，或在 250–300 DPI 原书扫描图上做精确像素采样（核准坐标轴上下边界刻度）后换算至 SI 坐标系，**严禁目测手估几个控制点草率描边**．
+- **历史光栅照片裁切规范**（经用户确认保留原图后）：
+  - 一律调用 `page.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY, clip=...)` 输出**单通道灰度** `volumes/volXX/figures/figYY-ZZ.png`（多子图命名 `figYY-ZZa.png` 配 `subcaption`），完整裁净原版英文图号、图题与页眉页脚；**严禁调用 `doc.extract_image(xref)`**（部分扫描页带负向垂直缩放矩阵，裸提图像流会导致上下颠倒）．
 
-1. LuaLaTeX 编译零错误，无未定义引用（`??`），无 `Overfull \hbox`，`main.ilg` 索引日志 `0 rejected` 且 `main.ind` 无重复字母分组或多音字错位；
-2. 原书段落、公式编号、图表编号、`\footnote` 数量与原书扫描页 1:1 对齐；
-3. 中文句号全部为 `．`（无残留 `。`），无传统 `\math**` 指令，章节内无手写裸 `\index{...}`．
+## 5. 自动门禁（`just check`）与单次完工核查清单
+
+每次完结一章后执行 `just build <vol> && just check && just bundle`：
+
+1. **自动门禁（由 `just check` 强制校验）**：
+   - `badness`、`ruff`、`just --fmt` 格式零差异；
+   - `common/` 与 `volumes/` 零残留中间文件或越位 `.pdf`；
+   - `main.log` 零 `LaTeX Error`、零未定义/重复引用、零 `Overfull \hbox` / `Overfull \vbox`（注：`main.log` 末尾 `Package imakeidx Warning: Remember to run lualatex again` 为 `[noautomatic]` 配合 `latexmk` 外部调用 `upmendex` 的已知良性提示，无需理会）；
+   - `main.ilg` 索引 `0 rejected, 0 warnings` 且条目数与 `main.idx` 完全一致，`main.ind` 仅含单一不重复 `A–Z` 拼音字母组；
+   - 全仓 `.tex`/`.sty`（用 `(?<!\\)%` 剥离注释后）零空心句号 `。`、零传统 `\math**`、零手写裸 `\index{`、浮动体内零 `\origpage{`、`\caption` 内零 `\gls{`/`\footnote`/`\transnote`、`terms.tex` 排序键零拉丁字母．
+2. **人工与双盲审核必查项**：
+   - 原书扫描页段落、公式编号、数表、图题、作者 `\footnote` 数量 1:1 对齐；
+   - 审读 `build/tmp/volXX/main.ind` 确认新增汉字词条无多音字错位；
+   - 渲染编译后 PDF 插图页与原书扫描页逐幅做视觉几何比对；
+   - 回填前序已译章节指向本章的 `\zcref` 引用，并更新根目录 `AGENTS.md` 当前章节进度．

@@ -1,0 +1,9 @@
+#:schema https://badness.dev/badness.schema.json
+
+extend-exclude = [".venv/", "build/", "PDF/", "Samples/"]
+
+[format]
+indent-width = 4
+item-indent = "hang"
+wrap = "preserve"
+line-ending = "lf"

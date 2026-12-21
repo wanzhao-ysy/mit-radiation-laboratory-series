@@ -1,0 +1,411 @@
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesPackage{radlab}[2026/12/20 v0.2.0 MIT Radiation Laboratory Series style]
+
+\RequirePackage{iftex}
+\RequireLuaTeX
+
+\newif\if@radlab@index
+\@radlab@indextrue
+\DeclareKeys[radlab]{
+    noindex .code:n = \@radlab@indexfalse,
+}
+\ProcessKeyOptions[radlab]
+
+\PassOptionsToPackage{no-math}{fontspec}
+\PassOptionsToPackage{partial=upright}{unicode-math}
+\PassOptionsToPackage{warnings-off={mathtools-colon,mathtools-overbracket}}{unicode-math}
+
+% 版面与标题
+\RequirePackage[
+    a4paper,
+    inner          = 2.6cm,
+    outer          = 3.0cm,
+    top            = 2.6cm,
+    bottom         = 2.6cm,
+    marginparwidth = 1.8cm,
+    marginparsep   = 0.35cm,
+    headheight     = 15pt,
+    heightrounded
+]{geometry}
+\RequirePackage{emptypage}
+\RequirePackage{xcolor}
+
+\ctexset{
+    chapter = {
+        format     = \huge\bfseries\centering,
+        name       = {第,章},
+        aftername  = \quad,
+        beforeskip = 10pt,
+        afterskip  = 24pt,
+    },
+    section = {
+        format    = \Large\bfseries,
+        aftername = \quad,
+    },
+    subsection = {
+        format    = \large\bfseries,
+        aftername = \quad,
+    },
+}
+
+\newcommand*{\@radlab@volume}{}
+\newcommand*{\@radlab@subtitle}{}
+\newcommand*{\@radlab@imprint}{}
+\NewDocumentCommand{\volume}{m}{\renewcommand*{\@radlab@volume}{#1}}
+\NewDocumentCommand{\subtitle}{m}{\renewcommand*{\@radlab@subtitle}{#1}}
+\NewDocumentCommand{\origimprint}{m}{\renewcommand*{\@radlab@imprint}{#1}}
+\date{}
+
+\renewcommand{\maketitle}{%
+    \hypersetup{
+        pdftitle  = {\@title},
+        pdfauthor = {\@author},
+    }%
+    \begin{titlepage}%
+    \centering
+    \vspace*{1.6cm}%
+    {\normalsize 麻省理工学院辐射实验室丛书%
+        \ifx\@radlab@volume\@empty\else\quad 第~\@radlab@volume~卷\fi\par}%
+    \vspace{1.2cm}%
+    {\Huge\bfseries \@title\par}%
+    \ifx\@radlab@subtitle\@empty\else
+    \vspace{0.55cm}%
+    {\large\addfontfeatures{LetterSpace=8.0}\@radlab@subtitle\par}%
+    \fi
+    \vspace{1.6cm}%
+    {\large \@author\par}%
+    \vfill
+    \IfFileExists{radlab-emblem.pdf}{%
+        \includegraphics[width=3.9cm]{radlab-emblem.pdf}\par
+    }{}%
+    \vfill
+    \ifx\@radlab@imprint\@empty\else
+    {\small \@radlab@imprint\par}%
+    \fi
+    \ifx\@date\@empty\else
+    \vspace{0.3cm}%
+    {\small \@date\par}%
+    \fi
+    \vspace*{0.6cm}%
+    \end{titlepage}%
+}
+
+\NewDocumentCommand{\frontchapter}{m}{%
+    \cleardoublepage
+    \phantomsection
+    \addcontentsline{toc}{chapter}{#1}%
+    \chapter*{#1}%
+    \markboth{#1}{#1}%
+}
+
+\NewDocumentCommand{\chapterauthor}{m}{%
+    \vspace{-12pt}%
+    \begin{center}
+    {\normalsize\kaishu #1}
+    \end{center}
+    \vspace{12pt}%
+    \@afterindentfalse\@afterheading
+}
+
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\small\kaishu\nouppercase{\leftmark}}
+\fancyhead[LO]{\small\kaishu\nouppercase{\rightmark}}
+\fancyhead[RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\small\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+}
+
+% 西文与数学字体
+\RequirePackage{mathtools}
+\RequirePackage{unicode-math}
+
+\setmainfont{NewCM10-Book.otf}[
+    BoldFont       = NewCM10-Bold.otf,
+    ItalicFont     = NewCM10-BookItalic.otf,
+    BoldItalicFont = NewCM10-BoldItalic.otf
+]
+\setsansfont{NewCMSans10-Book.otf}[
+    BoldFont       = NewCMSans10-Bold.otf,
+    ItalicFont     = NewCMSans10-BookOblique.otf,
+    BoldItalicFont = NewCMSans10-BoldOblique.otf
+]
+\setmonofont{NewCMMono10-Book.otf}[
+    BoldFont       = NewCMMono10-Bold.otf,
+    ItalicFont     = NewCMMono10-BookItalic.otf,
+    BoldItalicFont = NewCMMono10-BoldOblique.otf
+]
+\setmathfont{NewCMMath-Book.otf}
+
+\everymath{\displaystyle}
+\AddToHook{cmd/env@matrix/before}{\everymath{}}
+\AddToHook{env/smallmatrix/begin}{\everymath{}}
+\AddToHook{env/array/begin}{\everymath{}}
+\AddToHook{env/subarray/begin}{\everymath{}}
+\AddToHook{env/tabular/begin}{\everymath{}}
+\AddToHook{env/tabular*/begin}{\everymath{}}
+\AddToHook{env/tikzpicture/begin}{\everymath{}}
+\AddToHook{cmd/@footnotetext/before}{\everymath{}}
+
+% 微分算子与国际单位制
+\RequirePackage{derivative}
+\derivset{\odv}[style-inf = \symup{d}]
+\derivset{\odif}[style-inf = \symup{d}]
+\derivset{\mdv}[style-inf = \symup{D}]
+\derivset{\mdif}[style-inf = \symup{D}]
+
+\allowdisplaybreaks[2]
+\numberwithin{equation}{chapter}
+
+\RequirePackage{siunitx}
+\sisetup{
+    retain-explicit-plus = true,
+    inter-unit-product   = \ensuremath{{} \cdot{}},
+    range-phrase         = {\text{--}},
+    list-pair-separator  = { 和 },
+    list-final-separator = { 和 },
+}
+
+% 图表、列表与基础绘图
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{booktabs}
+\RequirePackage{enumitem}
+
+\captionsetup{
+    font      = small,
+    labelfont = bf,
+    labelsep  = quad
+}
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+
+% 索引、原书页码与译注
+\RequirePackage[noautomatic]{imakeidx}
+\if@radlab@index
+\makeindex[intoc, title={索引}, columns=2, columnsep=2em]
+\fi
+
+\RequirePackage{zref-user}
+\zref@newprop{origpage}{}
+\zref@addprop{main}{origpage}
+
+\NewDocumentCommand{\origpage}{m}{%
+    \zref@setcurrent{origpage}{#1}%
+    \zlabel{orig:p#1}%
+    \marginpar{%
+        \footnotesize\sffamily\color{black!45}%
+        \mbox{[p.\,#1]}%
+    }%
+}
+
+\NewDocumentCommand{\transnote}{m}{%
+    \footnote{#1——译者注}%
+}
+
+% 智能引用与超链接
+\RequirePackage{zref-clever}
+\zcsetup{
+    nameinlink = true,
+    namesep    = {\,},
+    pairsep    = { 和 },
+    listsep    = {、},
+    lastsep    = { 和 },
+    tpairsep   = { 和 },
+    tlistsep   = {、},
+    tlastsep   = { 和 },
+    rangesep   = {\textendash},
+    countertype = {
+        subsection    = section,
+        subsubsection = section,
+    },
+}
+
+\zcRefTypeSetup{chapter}{
+    Name-sg            = 第,
+    name-sg            = 第,
+    Name-pl            = 第,
+    name-pl            = 第,
+    namesep            = {},
+    refbounds-first-sg = {,,章,},
+    refbounds-first-pb = {,,,},
+    refbounds-first-rb = {,,,},
+    refbounds-mid      = {,,,},
+    refbounds-last     = {,,章,},
+    refbounds-last-pe  = {,,章,},
+    refbounds-last-re  = {,,章,},
+}
+
+\zcRefTypeSetup{section}{
+    Name-sg            = 第,
+    name-sg            = 第,
+    Name-pl            = 第,
+    name-pl            = 第,
+    refbounds-first-sg = {,,\,节,},
+    refbounds-first-pb = {,,,},
+    refbounds-first-rb = {,,,},
+    refbounds-mid      = {,,,},
+    refbounds-last     = {,,\,节,},
+    refbounds-last-pe  = {,,\,节,},
+    refbounds-last-re  = {,,\,节,},
+}
+
+\zcRefTypeSetup{equation}{
+    Name-sg            = 公式,
+    name-sg            = 公式,
+    Name-pl            = 公式,
+    name-pl            = 公式,
+    refbounds-first-sg = {,(,),},
+    refbounds          = {(,,,)},
+}
+
+\zcRefTypeSetup{figure}{
+    Name-sg = 图,
+    name-sg = 图,
+    Name-pl = 图,
+    name-pl = 图,
+}
+
+\zcRefTypeSetup{table}{
+    Name-sg = 表,
+    name-sg = 表,
+    Name-pl = 表,
+    name-pl = 表,
+}
+
+\zcRefTypeSetup{appendix}{
+    Name-sg = 附录,
+    name-sg = 附录,
+    Name-pl = 附录,
+    name-pl = 附录,
+}
+
+\zcRefTypeSetup{footnote}{
+    Name-sg = 脚注,
+    name-sg = 脚注,
+    Name-pl = 脚注,
+    name-pl = 脚注,
+}
+
+\RequirePackage{hyperref}
+\hypersetup{
+    unicode           = true,
+    plainpages        = false,
+    colorlinks        = false,
+    pdfborderstyle    = {/S/U/W 0.5},
+    pdfhighlight      = /O,
+    linkbordercolor   = {0.45 0.45 0.45},
+    citebordercolor   = {0.45 0.45 0.45},
+    urlbordercolor    = {0.45 0.45 0.45},
+    bookmarksnumbered = true,
+    pdfstartview      = FitH,
+}
+\RequirePackage{bookmark}
+
+\pdfstringdefDisableCommands{%
+    \def\quad{ }%
+    \def\qquad{  }%
+    \def\\{ }%
+    \let\normalsize\empty
+}
+
+\AddToHook{cmd/tableofcontents/before}{%
+    \cleardoublepage
+    \pdfbookmark[0]{\contentsname}{toc}%
+}
+
+% 术语首次括注与自动索引（glossaries-extra -> imakeidx / upmendex）
+\RequirePackage[nomain, nogroupskip, nopostdot]{glossaries-extra}
+\newglossary*{terms}{Terms}
+\glsdisablehyper
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \__radlab_index_term:n #1
+    {
+        \tl_set:Nx \l_tmpa_tl { \glsentryuseri {#1} }
+        \tl_if_empty:NF \l_tmpa_tl
+            { \exp_args:NV \index \l_tmpa_tl }
+    }
+\glsdefpostlink {term} {\__radlab_index_term:n { \glslabel }}
+
+\NewDocumentCommand {\glsidx} {O{} m}
+    {
+        \tl_set:Nx \l_tmpa_tl { \glsentryuseri {#2} #1 }
+        \exp_args:NV \index \l_tmpa_tl
+    }
+
+\NewDocumentCommand {\newradterm} {O{} m m m o}
+    {
+        \tl_set:Nn \l_tmpb_tl { #3\c_space_tl (#4) }
+        \IfValueT {#5} {\tl_set:Nn \l_tmpb_tl { #5@#3\c_space_tl (#4) }}
+        \tl_if_blank:nTF {#1}
+            {
+                \newglossaryentry {#2}
+                    {
+                        type = { terms },
+                        category = { term },
+                        name = {#3},
+                        description = {#4},
+                        text = {#3},
+                        first = { #3（#4） },
+                        user1 = { \l_tmpb_tl },
+                    }
+            }
+            {
+                \newglossaryentry {#2}
+                    {
+                        type = { terms },
+                        category = { term },
+                        name = {#3},
+                        description = {#4},
+                        text = {#3},
+                        first = { #3（#4） },
+                        user1 = { #1!\l_tmpb_tl },
+                    }
+            }
+    }
+
+\NewDocumentCommand {\newradbase} {O{} m m m o}
+    {
+        \tl_set:Nn \l_tmpb_tl { #3\c_space_tl (#4) }
+        \IfValueT {#5} {\tl_set:Nn \l_tmpb_tl { #5@#3\c_space_tl (#4) }}
+        \tl_if_blank:nTF {#1}
+            {
+                \newglossaryentry {#2}
+                    {
+                        type = { terms },
+                        category = { term },
+                        name = {#3},
+                        description = {#4},
+                        text = {#3},
+                        first = {#3},
+                        user1 = { \l_tmpb_tl },
+                    }
+            }
+            {
+                \newglossaryentry {#2}
+                    {
+                        type = { terms },
+                        category = { term },
+                        name = {#3},
+                        description = {#4},
+                        text = {#3},
+                        first = {#3},
+                        user1 = { #1!\l_tmpb_tl },
+                    }
+            }
+    }
+\ExplSyntaxOff
+
+\IfFileExists{terms.tex}{\input{terms.tex}}{}
+
+\endinput

@@ -1,0 +1,87 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 四联分格绘制宏：#1 = 纵向偏移，#2 = 子图标签，#3 = 脉冲波前绘制指令
+    \newcommand{\radarpulsepanel}[3]{%
+        \begin{scope}[yshift=#1]
+        % 地面基线与远山轮廓
+        \draw[line width=0.65pt] (0, 0) -- (11.8, 0);
+        \draw[line width=0.45pt]
+        (0.25, 0) -- (0.9, 0.05) -- (1.6, 0.03) -- (2.7, 0.08)
+        -- (3.9, 0.02) -- (5.0, 0.10) -- (5.9, 0.16) -- (6.7, 0.11)
+        -- (7.55, 0.28) -- (8.15, 0.14) -- (8.85, 0.21) -- (9.65, 0.34)
+        -- (10.35, 0.13) -- (11.0, 0.24) -- (11.55, 0);
+        \draw[line width=0.35pt]
+        (6.3, 0.05) -- (7.2, 0.14) -- (7.85, 0.06)
+        (8.6, 0.07) -- (9.4, 0.19) -- (10.1, 0.06);
+
+        % 左侧钢架雷达塔与倾斜平面阵列天线（指向仰角 15°）
+        \fill[black!85] (0.76, 0) rectangle (1.18, 0.08);
+        \draw[line width=0.55pt]
+        (0.80, 0.08) -- (0.92, 0.72)
+        (1.14, 0.08) -- (1.02, 0.72)
+        (0.83, 0.28) -- (1.11, 0.28)
+        (0.87, 0.50) -- (1.07, 0.50)
+        (0.80, 0.08) -- (1.11, 0.28)
+        (1.14, 0.08) -- (0.87, 0.50);
+        \begin{scope}[shift={(1.02, 0.80)}, rotate=15]
+        \draw[line width=0.75pt, fill=white] (-0.16, -0.24) rectangle (0.12, 0.24);
+        \foreach \yy in {-0.16, -0.08, 0.0, 0.08, 0.16} {
+            \draw[line width=0.35pt] (-0.15, \yy) -- (0.11, \yy);
+        }
+        \draw[line width=0.95pt] (0.12, -0.24) -- (0.12, 0.24);
+        \end{scope}
+        \node[anchor=north, font=\footnotesize] at (0.98, -0.04) {雷达};
+
+        % 右上方新月形目标（月球，中心约在 (8.75, 2.85)）
+        \begin{scope}[shift={(8.75, 2.85)}]
+        \draw[line width=0.55pt, fill=white]
+        (115:0.42) arc[start angle=115, end angle=265, radius=0.42]
+        .. controls (-0.10, -0.22) and (-0.10, 0.20) .. cycle;
+        \end{scope}
+        \node[anchor=north, font=\footnotesize] at (8.72, 2.34) {目标};
+
+        % 斜向距离尺寸标注线（平行于 15° 视线）
+        \begin{scope}[shift={(1.02, 0.78)}, rotate=15]
+        \draw[line width=0.4pt] (0, 0.45) -- (0, 1.28);
+        \draw[line width=0.4pt] (8.00, 0.45) -- (8.00, 1.28);
+        \draw[line width=0.45pt, -{Stealth[length=4pt, width=2.8pt]}] (2.85, 1.05) -- (0, 1.05);
+        \draw[line width=0.45pt, -{Stealth[length=4pt, width=2.8pt]}] (5.15, 1.05) -- (8.00, 1.05);
+        \node[rotate=15, font=\footnotesize] at (4.00, 1.05) {\qty{386000}{km}};
+        \end{scope}
+
+        % 当前分格的发射/回波脉冲波前
+        #3
+
+        % 子图编号
+        \node[anchor=south, font=\footnotesize] at (5.9, 0.30) {(#2)};
+        \end{scope}%
+    }
+
+    % (a) 脉冲刚从雷达发出
+    \radarpulsepanel{13.5cm}{a}{%
+        \draw[line width=0.85pt] (1.02, 0.78) ++(-12:0.62) arc[start angle=-12, end angle=42, radius=0.62];
+        \draw[line width=0.45pt] (1.02, 0.78) ++(-10:0.54) arc[start angle=-10, end angle=40, radius=0.54];
+    }
+
+    % (b) 脉冲到达目标
+    \radarpulsepanel{9.0cm}{b}{%
+        \draw[line width=0.85pt] (1.02, 0.78) ++(6:7.58) arc[start angle=6, end angle=24, radius=7.58];
+        \draw[line width=0.45pt] (1.02, 0.78) ++(6.5:7.50) arc[start angle=6.5, end angle=23.5, radius=7.50];
+    }
+
+    % (c) 散射回波从目标返回，原发射脉冲继续向前传播
+    \radarpulsepanel{4.5cm}{c}{%
+        % 继续向前的发射波前
+        \draw[line width=0.85pt] (1.02, 0.78) ++(7:8.95) arc[start angle=7, end angle=23, radius=8.95];
+        \draw[line width=0.45pt] (1.02, 0.78) ++(7.5:8.87) arc[start angle=7.5, end angle=22.5, radius=8.87];
+        % 从目标散射返回的回波波前
+        \draw[line width=0.80pt] (8.75, 2.85) ++(170:0.95) arc[start angle=170, end angle=220, radius=0.95];
+        \draw[line width=0.40pt] (8.75, 2.85) ++(172:0.87) arc[start angle=172, end angle=218, radius=0.87];
+    }
+
+    % (d) 回波脉冲到达雷达
+    \radarpulsepanel{0cm}{d}{%
+        \draw[line width=0.85pt] (8.75, 2.85) ++(186:7.62) arc[start angle=186, end angle=204, radius=7.62];
+        \draw[line width=0.45pt] (8.75, 2.85) ++(186.5:7.54) arc[start angle=186.5, end angle=203.5, radius=7.54];
+    }
+\end{tikzpicture}

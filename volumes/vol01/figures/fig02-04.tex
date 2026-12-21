@@ -1,0 +1,21 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % L 形直角坐标轴（无箭头、无刻度）
+    \draw[line width=0.7pt] (0, 3.2) -- (0, 0) -- (3.8, 0);
+
+    % 坐标轴标签
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.18, 1.6) {输出功率};
+    \node[anchor=north, font=\footnotesize] at (1.9, -0.10) {$\symcal{B}$};
+
+    % 直线 b（输出噪声功率，正比于 B）
+    \draw[line width=0.85pt] (0, 0) -- (4.79, 2.91);
+    \node[font=\footnotesize, anchor=south] at (4.48, 2.86) {$b$};
+
+    % 曲线 a（峰值输出信号功率，先按 B^2 上升后饱和）
+    \draw[line width=0.85pt] plot[smooth, tension=0.65] coordinates {
+        (0.00, 0.00) (0.38, 0.03) (0.76, 0.13) (1.14, 0.38)
+        (1.52, 0.90) (1.71, 1.25) (1.90, 1.60) (2.09, 1.79)
+        (2.28, 1.89) (2.66, 1.95) (3.04, 1.98) (3.80, 1.98) (4.75, 1.98)
+    };
+    \node[font=\footnotesize, anchor=north] at (4.37, 1.88) {$a$};
+\end{tikzpicture}

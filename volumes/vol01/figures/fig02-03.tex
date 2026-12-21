@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 1. 左侧抛物面天线 A（D 形侧视图，开口朝左）
+    \draw[line width=0.75pt] (0, 1.0) -- (0, -1.0);
+    \draw[line width=0.75pt] plot[smooth, domain=-1.0:1.0, samples=41] ({0.90*(1 - \x*\x)}, \x);
+
+    % 馈线进入抛物面内部至左侧偶极子（仅内部上导线为虚线，外伸偶极子段均为实线）
+    \draw[line width=0.65pt, densely dashed] (0.887, 0.12) -- (0.0, 0.12);
+    \draw[line width=0.65pt] (0.0, 0.12) -- (-0.20, 0.12) -- (-0.20, 0.38);
+    \draw[line width=0.65pt] (0.887, -0.12) -- (-0.20, -0.12) -- (-0.20, -0.38);
+    \node[font=\footnotesize, anchor=south west, inner sep=1.5pt] at (0.05, 0.18) {$A$};
+
+    % 2. 特性阻抗为 Z 的双线传输线（清晰保持双线间距 0.24 cm，无短路连线）
+    \draw[line width=0.65pt] (0.887, 0.12) -- (3.45, 0.12);
+    \draw[line width=0.65pt] (0.887, -0.12) -- (3.45, -0.12);
+    \node[font=\footnotesize, anchor=south] at (1.30, 0.18) {$Z$};
+
+    % 3. 端接电阻 R 及节点 B、C（上下分离折弯，宽裕留白放置 R）
+    \draw[line width=0.65pt] (3.45, 0.12) -- (3.45, 0.50) -- (4.70, 0.50);
+    \draw[line width=0.65pt] (3.45, -0.12) -- (3.45, -0.50) -- (4.70, -0.50);
+    \fill (4.20, 0.50) circle [radius=0.045];
+    \fill (4.20, -0.50) circle [radius=0.045];
+    \node[font=\footnotesize, anchor=south] at (4.20, 0.56) {$B$};
+    \node[font=\footnotesize, anchor=north] at (4.20, -0.56) {$C$};
+
+    % 竖直锯齿电阻 R
+    \draw[line width=0.65pt]
+    (4.20, 0.50) -- (4.20, 0.30)
+    -- (4.30, 0.24) -- (4.10, 0.14) -- (4.30, 0.04)
+    -- (4.10, -0.06) -- (4.30, -0.16) -- (4.10, -0.26)
+    -- (4.20, -0.31) -- (4.20, -0.50);
+    \node[font=\footnotesize] at (3.84, 0.0) {$R$};
+
+    % 4. 理想放大器方框 D
+    \draw[line width=0.75pt] (4.70, -0.64) rectangle (5.60, 0.64);
+    \node[font=\footnotesize] at (5.15, 0.0) {$D$};
+
+    % 5. 输出仪表 E
+    \draw[line width=0.65pt] (5.60, 0.50) -- (6.50, 0.50) -- (6.50, 0.40);
+    \draw[line width=0.65pt] (5.60, -0.50) -- (6.50, -0.50) -- (6.50, -0.40);
+    \draw[line width=0.75pt] (6.50, 0.0) circle [radius=0.40];
+    \draw[line width=0.65pt, -{Stealth[length=4.5pt, width=2.8pt]}] (6.30, -0.24) -- (6.70, 0.24);
+    \node[font=\footnotesize, anchor=south west] at (6.78, 0.24) {$E$};
+\end{tikzpicture}

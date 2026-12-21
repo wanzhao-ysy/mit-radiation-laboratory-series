@@ -1,0 +1,52 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 波导下界 AB（长度 L = 10.0 cm，波导高度 a = 1.90 cm）
+    \draw[line width=0.8pt] (0.0, 0.0) -- (10.0, 0.0);
+    \foreach \x in {0.16, 0.34, ..., 9.95} {
+        \draw[line width=0.32pt] (\x, 0.0) -- (\x-0.14, -0.22);
+    }
+    \node[font=\footnotesize, anchor=east] at (-0.08, 0.0) {$A$};
+    \node[font=\footnotesize, anchor=west] at (10.08, 0.0) {$B$};
+
+    % 波导上界 CD（左侧实线至首个反射点附近，右侧长虚线）
+    \draw[line width=0.65pt, dash pattern=on 6pt off 3.5pt] (0.0, 1.90) -- (10.0, 1.90);
+    \node[font=\footnotesize, anchor=east] at (-0.08, 1.90) {$C$};
+    \node[font=\footnotesize, anchor=west] at (10.08, 1.90) {$D$};
+
+    % 波导内部密集点状填充（表示高折射率 n_1），避开 n_1 标注区
+    \foreach \xi in {0.25, 0.55, ..., 9.85} {
+        \foreach \yi in {0.18, 0.46, 0.74, 1.02, 1.30, 1.58, 1.80} {
+            \fill[black!70] ({\xi + 0.09*sin(130*\yi)}, {\yi + 0.05*cos(95*\xi)}) circle [radius=0.018];
+        }
+    }
+    % 波导外部稀疏渐变点状填充（表示低折射率 n_2，向上呈穹顶淡出）
+    \foreach \xi/\yi in {
+        0.5/2.08, 1.1/2.15, 1.8/2.05, 2.5/2.18, 3.2/2.06, 3.9/2.14, 4.7/2.08,
+        5.5/2.12, 6.3/2.06, 7.1/2.16, 7.9/2.08, 8.7/2.14, 9.4/2.07,
+        1.4/2.42, 2.3/2.50, 3.1/2.38, 4.0/2.48, 5.2/2.45, 6.1/2.40, 7.0/2.52,
+        7.9/2.42, 8.8/2.36, 2.8/2.82, 3.8/2.88, 4.8/2.92, 5.9/2.85, 6.9/2.78,
+        4.2/3.18, 5.3/3.22, 6.2/3.12
+    } {
+        \fill[black!60] (\xi, \yi) circle [radius=0.017];
+    }
+
+    % 折射率标注 n_1（白底清出）与 n_2
+    \node[font=\footnotesize, fill=white, inner sep=2.5pt] at (1.55, 0.55) {$n_1$};
+    \node[font=\footnotesize, fill=white, inner sep=2.5pt] at (5.00, 2.48) {$n_2$};
+
+    % 折线射线路径（掠射角 \alpha \approx 19°）
+    \draw[line width=0.8pt] (0.0, 1.07) -- (2.40, 1.90) -- (7.90, 0.00) -- (10.0, 0.72);
+    \draw[line width=0.8pt, -{Stealth[length=5.5pt, width=3.6pt]}] (0.0, 1.07) -- (1.58, 1.616);
+    \draw[line width=0.8pt, -{Stealth[length=5.5pt, width=3.6pt]}] (2.40, 1.90) -- (5.25, 0.916);
+    \draw[line width=0.8pt, -{Stealth[length=5.5pt, width=3.6pt]}] (7.90, 0.00) -- (9.08, 0.404);
+
+    % 掠射角 \alpha 标注（移至左侧较宽楔角处，远离射线箭头）
+    \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (0.62, 1.60) {$\alpha$};
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (0.62, 2.24) -- (0.62, 1.92);
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (0.62, 0.96) -- (0.62, 1.28);
+
+    % 右侧波导高度标注 a（竖直双向箭头虚线，白底护圈避让散点）
+    \draw[line width=0.55pt, dashed, {Stealth[length=4.2pt, width=2.6pt]}-{Stealth[length=4.2pt, width=2.6pt]}]
+    (9.35, 0.0) -- (9.35, 1.90);
+    \node[font=\footnotesize, fill=white, inner sep=2.5pt] at (9.35, 1.15) {$a$};
+\end{tikzpicture}

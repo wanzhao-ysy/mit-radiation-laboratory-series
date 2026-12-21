@@ -1,8 +1,6 @@
 # MIT Radiation Laboratory Series
 
-<p align="center">
-  <a href="./README.md">中文</a> | English
-</p>
+[中文](./README.md) | English
 
 Chinese translation and modern `LuaLaTeX` re-typesetting of the 28-volume *MIT Radiation Laboratory Series* (Louis N. Ridenour, Editor-in-Chief, McGraw-Hill, 1947–1953).
 
@@ -20,7 +18,7 @@ Chinese translation and modern `LuaLaTeX` re-typesetting of the 28-volume *MIT R
 
 | Vol. | Title | Chinese Title | Editor(s) / Author(s) | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | *Radar System Engineering* | 雷达系统工程 | Louis N. Ridenour | Planned |
+| 1 | *Radar System Engineering* | 雷达系统工程 | Louis N. Ridenour | In Progress |
 | 2 | *Radar Aids to Navigation* | 雷达助航设备 | John S. Hall | Planned |
 | 3 | *Radar Beacons* | 雷达信标 | Arthur Roberts | Planned |
 | 4 | *LORAN: Long Range Navigation* | 罗兰远距导航系统 | J. A. Pierce, A. A. McKenzie, R. H. Woodward | Planned |

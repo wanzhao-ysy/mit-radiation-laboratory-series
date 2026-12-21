@@ -1,8 +1,6 @@
 # 麻省理工学院辐射实验室丛书
 
-<p align="center">
-  中文 | <a href="./README.en.md">English</a>
-</p>
+中文 | [English](./README.en.md)
 
 《麻省理工学院辐射实验室丛书》（*MIT Radiation Laboratory Series*，共 28 卷，路易斯·里德努尔［Louis N. Ridenour］总主编，McGraw-Hill，1947–1953）中文重排本仓库．
 
@@ -20,7 +18,7 @@
 
 | 卷号 | 中文书名 | 原版书名 | 主编 / 著者 | 状态 |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | 雷达系统工程 | *Radar System Engineering* | 路易斯·里德努尔（Louis N. Ridenour） | 待开始 |
+| 1 | 雷达系统工程 | *Radar System Engineering* | 路易斯·里德努尔（Louis N. Ridenour） | 进行中 |
 | 2 | 雷达助航设备 | *Radar Aids to Navigation* | 约翰·霍尔（John S. Hall） | 待开始 |
 | 3 | 雷达信标 | *Radar Beacons* | 亚瑟·罗伯茨（Arthur Roberts） | 待开始 |
 | 4 | 罗兰远距导航系统 | *LORAN: Long Range Navigation* | 约翰·皮尔斯（J. A. Pierce）、亚历山大·麦肯齐（A. A. McKenzie）、理查德·伍德沃德（R. H. Woodward） | 待开始 |

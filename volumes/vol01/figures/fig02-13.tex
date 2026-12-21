@@ -1,0 +1,67 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 不规则反射表面（左侧水平，右侧平滑隆起高度 h = 0.72 的圆丘，随后回落至基线）
+    \draw[line width=0.75pt]
+    (0.0, 0.0) -- (5.35, 0.0)
+    .. controls (5.90, 0.0) and (6.10, 0.72) .. (6.70, 0.72)
+    .. controls (7.30, 0.72) and (7.50, 0.0) .. (8.05, 0.0)
+    -- (9.85, 0.0);
+
+    % 表面下方斜线阴影
+    \begin{scope}
+        \clip
+        (0.0, 0.0) -- (5.35, 0.0)
+        .. controls (5.90, 0.0) and (6.10, 0.72) .. (6.70, 0.72)
+        .. controls (7.30, 0.72) and (7.50, 0.0) .. (8.05, 0.0)
+        -- (9.85, 0.0) -- (9.85, -0.24) -- (7.95, -0.24)
+        .. controls (7.40, -0.24) and (7.20, 0.48) .. (6.70, 0.48)
+        .. controls (6.20, 0.48) and (6.00, -0.24) .. (5.25, -0.24)
+        -- (0.0, -0.24) -- cycle;
+        \foreach \x in {0.10, 0.28, ..., 10.2} {
+            \draw[line width=0.32pt] (\x, 0.85) -- (\x-0.65, -0.35);
+        }
+    \end{scope}
+
+    % 掠射角 theta = 20°：严格满足 AD \perp AB, DE 与 CF \perp BC, EF
+    % A = (0.621, 0.684), B = (2.500, 0.000), C = (8.984, 2.360)
+    % D = (1.344, 2.669), E = (6.700, 0.720), F = (9.244, 1.646)
+
+    % 入射等相面 AD（虚线，略向外延长）
+    \draw[line width=0.55pt, dashed] (0.50, 0.35) -- (1.47, 3.01);
+    \node[font=\footnotesize, anchor=east] at (0.56, 0.68) {$A$};
+    \node[font=\footnotesize, anchor=east] at (1.28, 2.68) {$D$};
+
+    % 出射等相面 CF（虚线，略向外延长）
+    \draw[line width=0.55pt, dashed] (8.86, 2.70) -- (9.37, 1.30);
+    \node[font=\footnotesize, anchor=south west] at (8.94, 2.38) {$C$};
+    \node[font=\footnotesize, anchor=west] at (9.32, 1.66) {$F$};
+
+    % 平行入射射线 AB 与 DE（带中部箭头）
+    \draw[line width=0.75pt] (0.621, 0.684) -- (2.500, 0.000);
+    \draw[line width=0.75pt, -{Stealth[length=4.5pt, width=2.8pt]}] (0.621, 0.684) -- (1.58, 0.335);
+    \node[font=\footnotesize, anchor=south] at (2.50, 0.14) {$B$};
+
+    \draw[line width=0.75pt] (1.344, 2.669) -- (6.700, 0.720);
+    \draw[line width=0.75pt, -{Stealth[length=4.5pt, width=2.8pt]}] (1.344, 2.669) -- (3.85, 1.757);
+    \node[font=\footnotesize, anchor=south] at (6.70, 0.78) {$E$};
+
+    % 平行反射射线 BC 与 EF（带中部箭头）
+    \draw[line width=0.75pt] (2.500, 0.000) -- (8.984, 2.360);
+    \draw[line width=0.75pt, -{Stealth[length=4.5pt, width=2.8pt]}] (2.500, 0.000) -- (5.55, 1.110);
+
+    \draw[line width=0.75pt] (6.700, 0.720) -- (9.244, 1.646);
+    \draw[line width=0.75pt, -{Stealth[length=4.5pt, width=2.8pt]}] (6.700, 0.720) -- (8.10, 1.229);
+
+    % 掠射角 \theta 标注（位于 B 左侧，带上下相向短箭头）
+    \node[font=\footnotesize] at (1.16, 0.22) {$\theta$};
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (1.16, 0.85) -- (1.16, 0.50);
+    \draw[white, line width=1.8pt] (1.16, -0.45) -- (1.16, -0.05);
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (1.16, -0.45) -- (1.16, -0.02);
+
+    % 凸起高度 h 标注（自圆丘顶 E 向右引水平细实线至右侧平坦区域上方）
+    \draw[line width=0.45pt] (6.70, 0.72) -- (9.55, 0.72);
+    \node[font=\footnotesize] at (9.12, 0.36) {$h$};
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (9.12, 1.12) -- (9.12, 0.74);
+    \draw[white, line width=1.8pt] (9.12, -0.45) -- (9.12, -0.05);
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (9.12, -0.45) -- (9.12, -0.02);
+\end{tikzpicture}

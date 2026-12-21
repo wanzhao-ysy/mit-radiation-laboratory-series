@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://huacnlee.github.io/autocorrect/schema.json
+rules:
+  space-word: 1
+  space-punctuation: 0
+  space-bracket: 0
+  fullwidth: 1
+  no-space-fullwidth: 1
+  no-space-fullwidth-quote: 1
+  halfwidth-word: 1
+  halfwidth-punctuation: 0
+  spellcheck: 0

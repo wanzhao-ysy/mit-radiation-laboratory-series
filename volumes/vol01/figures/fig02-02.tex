@@ -1,0 +1,95 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    \begin{scope}
+        \clip (0, 0) rectangle (10.0, 6.3);
+
+        % 背景远山与地平线轮廓
+        \draw[line width=0.4pt]
+        (0, 3.05) .. controls (1.2, 3.22) and (2.4, 3.12) .. (3.8, 3.28)
+        .. controls (5.2, 3.45) and (6.5, 3.18) .. (7.9, 3.30)
+        .. controls (8.8, 3.38) and (9.5, 3.22) .. (10.0, 3.15);
+        \draw[line width=0.35pt]
+        (0, 2.82) .. controls (1.4, 2.95) and (2.8, 2.88) .. (4.4, 3.02)
+        .. controls (6.1, 3.15) and (8.2, 2.88) .. (10.0, 2.95);
+        % 远景云层
+        \draw[line width=0.4pt]
+        (5.1, 5.35) .. controls (5.35, 5.72) and (6.05, 5.82) .. (6.45, 5.58)
+        .. controls (6.85, 5.92) and (7.65, 5.85) .. (7.95, 5.50)
+        .. controls (8.40, 5.62) and (8.95, 5.38) .. (8.80, 5.10)
+        .. controls (7.70, 5.02) and (5.80, 5.08) .. (5.1, 5.35);
+
+        % 扫描圆形覆盖区边界（长虚线圆弧，经过 D）
+        \draw[line width=0.6pt, dash pattern=on 5pt off 3.5pt]
+        (2.85, 0.18) .. controls (6.00, 0.35) and (8.20, 0.90) .. (8.60, 1.35)
+        .. controls (9.02, 1.82) and (9.15, 2.20) .. (9.05, 2.52);
+
+        % 被照射的细窄径向地面条带 B--C--D（密集斜线阴影）
+        \begin{scope}
+            \clip (2.15, 2.49) -- (4.68, 2.10) -- (8.64, 1.49)
+            -- (8.56, 1.21) -- (4.62, 1.90) -- (2.15, 2.41) -- cycle;
+            \fill[white] (2.0, 1.1) rectangle (8.8, 2.6);
+            \foreach \k in {1.8, 1.94, ..., 8.9} {
+                \draw[line width=0.35pt] (\k, 1.0) -- ++(0.45, 1.7);
+            }
+        \end{scope}
+        \draw[line width=0.55pt]
+        (2.15, 2.49) -- (8.64, 1.49) -- (8.56, 1.21) -- (2.15, 2.41) -- cycle;
+
+        % 斜截面 ACEF（垂直于扇形波束平面，长虚线边框）
+        \draw[line width=0.6pt, dash pattern=on 5pt off 3pt]
+        (0.55, 5.38) -- (3.50, 4.98) -- (5.90, 2.27) -- (3.05, 1.67) -- cycle;
+
+        % 水平参考线 F--A 向右延伸（长虚线）
+        \draw[line width=0.6pt, dash pattern=on 5pt off 3pt] (0.55, 5.38) -- (9.05, 4.24);
+
+        % 竖直高度线 AB
+        \draw[line width=0.75pt] (2.15, 5.16) -- (2.15, 2.45);
+        \node[font=\footnotesize, anchor=west] at (2.20, 3.85) {$h$};
+
+        % 视线 AC 与 AD（实线），以及斜截面内偏轴辅助射线（虚线）
+        \draw[line width=0.75pt] (2.15, 5.16) -- (4.65, 2.00);
+        \draw[line width=0.75pt] (2.15, 5.16) -- (8.60, 1.35);
+        \draw[line width=0.55pt, densely dashed] (2.15, 5.16) -- (3.85, 1.84);
+
+        % 俯角 \theta 与 \theta_0 标注弧
+        \draw[line width=0.5pt, {Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}]
+        (4.32, 4.86) arc[start angle=-8, end angle=-51, radius=2.19];
+        \node[font=\footnotesize, fill=white, inner sep=1.2pt] at (3.74, 3.74) {$\theta$};
+
+        \draw[line width=0.5pt, {Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}]
+        (6.05, 4.64) arc[start angle=-8, end angle=-31, radius=3.94];
+        \node[font=\footnotesize, fill=white, inner sep=1pt] at (5.72, 3.88) {$\theta_0$};
+
+        % 偏轴角 \phi 标注（在平面 ACEF 内，射线 AC 与虚射线之间）
+        \draw[line width=0.45pt, -{Stealth[length=3.5pt, width=2.2pt]}] (3.08, 2.95) -- (3.32, 2.86);
+        \draw[line width=0.45pt, -{Stealth[length=3.5pt, width=2.2pt]}] (4.30, 2.82) -- (4.06, 2.75);
+        \node[font=\footnotesize, fill=white, inner sep=1pt] at (3.72, 2.77) {$\phi$};
+
+        % 飞机简绘（位于 A 点正上方，向右前方飞行）
+        \begin{scope}[shift={(2.15, 5.32)}, rotate=-5]
+            % 机身
+            \draw[line width=0.65pt, fill=white]
+            (-0.78, 0.04) .. controls (-0.30, 0.14) and (0.35, 0.13) .. (0.72, 0.02)
+            .. controls (0.35, -0.09) and (-0.30, -0.09) .. (-0.78, 0.04);
+            % 垂尾与平尾
+            \draw[line width=0.6pt, fill=white]
+            (-0.76, 0.04) -- (-0.90, 0.30) -- (-0.68, 0.30) -- (-0.54, 0.08) -- cycle;
+            % 左右机翼（透视）
+            \draw[line width=0.6pt, fill=white]
+            (-0.08, 0.10) -- (-0.32, 0.42) -- (-0.12, 0.43) -- (0.20, 0.09) -- cycle;
+            \draw[line width=0.6pt, fill=white]
+            (-0.04, -0.06) -- (-0.36, -0.34) -- (-0.14, -0.35) -- (0.24, -0.06) -- cycle;
+            % 机腹天线罩小点
+            \fill (0.0, -0.14) circle [radius=0.045];
+        \end{scope}
+
+        % 关键几何点标注
+        \node[font=\footnotesize, fill=white, inner sep=1pt] at (1.92, 4.74) {$A$};
+        \node[font=\footnotesize, anchor=east] at (2.06, 2.42) {$B$};
+        \node[font=\footnotesize, anchor=north] at (4.72, 1.88) {$C$};
+        \node[font=\footnotesize, anchor=west] at (8.68, 1.32) {$D$};
+        \node[font=\footnotesize, anchor=north east] at (3.02, 1.68) {$E$};
+        \node[font=\footnotesize, anchor=east] at (0.50, 5.38) {$F$};
+    \end{scope}
+    \draw[line width=0.7pt] (0, 0) rectangle (10.0, 6.3);
+\end{tikzpicture}

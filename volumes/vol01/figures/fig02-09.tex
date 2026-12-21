@@ -1,0 +1,48 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 平坦反射面 S 及下方斜线阴影
+    \draw[line width=0.75pt] (0, 0) -- (10.2, 0);
+    \foreach \x in {0.18, 0.36, ..., 10.1} {
+        \draw[line width=0.32pt] (\x, 0) -- (\x-0.16, -0.22);
+    }
+    \node[font=\footnotesize, anchor=south] at (9.80, 0.08) {$S$};
+
+    % 左侧天线 A (x=1.0, y=1.30) 与下方镜像点 A' (1.0, -1.30)
+    \draw[line width=0.6pt] (1.0, -1.55) -- (1.0, 1.30);
+    \fill (1.0, 1.30) circle [radius=0.055];
+    \node[font=\footnotesize, anchor=south] at (1.0, 1.38) {$A$};
+    \node[font=\footnotesize, anchor=east] at (0.94, 0.65) {$h_1$};
+
+    % 右侧目标 B (x=9.0, y=2.20)
+    \draw[line width=0.6pt] (9.0, -1.55) -- (9.0, 2.20);
+    \fill (9.0, 2.20) circle [radius=0.055];
+    \node[font=\footnotesize, anchor=south] at (9.0, 2.28) {$B$};
+    \node[font=\footnotesize, anchor=west] at (9.06, 1.10) {$h_2$};
+
+    % 反射点 M：x_M = 1.0 + 8.0 * 1.30 / (1.30 + 2.20) = 3.971
+    \node[font=\footnotesize, anchor=south] at (3.971, 0.14) {$M$};
+
+    % 直射路径 AB（长虚线）
+    \draw[line width=0.65pt, dash pattern=on 5pt off 3.5pt] (1.0, 1.30) -- (9.0, 2.20);
+
+    % 反射路径 AMB（实线）
+    \draw[line width=0.8pt] (1.0, 1.30) -- (3.971, 0.0) -- (9.0, 2.20);
+
+    % 虚像反向延长线 MA'（中等虚线）
+    \draw[line width=0.55pt, densely dashed] (3.971, 0.0) -- (1.0, -1.30);
+
+    % 水平距离尺寸线 R（位于地表下方 y = -1.30）
+    \draw[line width=0.5pt, {Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}]
+    (1.0, -1.30) -- (9.0, -1.30);
+    \node[font=\footnotesize, fill=white, inner sep=2pt] at (5.0, -1.30) {$R$};
+
+    % 两侧掠角 \theta 标注及对称指向箭头
+    \node[font=\footnotesize] at (2.78, 0.24) {$\theta$};
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (2.78, 0.80) -- (2.78, 0.53);
+    \draw[white, line width=1.8pt] (2.78, -0.45) -- (2.78, -0.05);
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (2.78, -0.45) -- (2.78, -0.02);
+    \node[font=\footnotesize] at (5.20, 0.24) {$\theta$};
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (5.20, 0.80) -- (5.20, 0.54);
+    \draw[white, line width=1.8pt] (5.20, -0.45) -- (5.20, -0.05);
+    \draw[line width=0.45pt, -{Stealth[length=3.4pt, width=2.2pt]}] (5.20, -0.45) -- (5.20, -0.02);
+\end{tikzpicture}

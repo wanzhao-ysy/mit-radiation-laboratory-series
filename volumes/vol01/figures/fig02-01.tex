@@ -1,0 +1,126 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 外框（宽高比约 1.65 : 1，映射到 [0, 10] x [0, 6]）
+    \begin{scope}
+        \clip (0, 0) rectangle (10.0, 6.0);
+
+        % 海天线与左侧远岸半岛轮廓
+        \draw[line width=0.45pt] (0, 3.85) -- (10.0, 3.85);
+        \draw[line width=0.45pt, fill=white]
+        (0, 3.85) -- (0.35, 4.02) -- (0.95, 4.10) -- (1.65, 4.05)
+        -- (2.35, 4.18) -- (3.10, 4.08) -- (3.95, 4.02) -- (4.75, 3.92)
+        -- (5.15, 3.85) -- cycle;
+        % 远岸细微地形线
+        \draw[line width=0.3pt]
+        (0.65, 3.94) -- (1.40, 3.98) -- (2.10, 3.93)
+        (2.45, 3.98) -- (3.30, 3.95) -- (4.10, 3.90);
+
+        % 天空云层轮廓
+        \draw[line width=0.4pt]
+        (2.90, 4.65) .. controls (3.00, 4.95) and (3.45, 5.05) .. (3.70, 4.88)
+        .. controls (3.95, 5.20) and (4.60, 5.22) .. (4.90, 4.95)
+        .. controls (5.25, 5.15) and (5.80, 5.02) .. (5.95, 4.72)
+        .. controls (5.40, 4.62) and (3.50, 4.58) .. (2.90, 4.65);
+        \draw[line width=0.4pt]
+        (5.85, 5.25) .. controls (6.05, 5.62) and (6.65, 5.75) .. (7.05, 5.52)
+        .. controls (7.45, 5.82) and (8.25, 5.72) .. (8.50, 5.38)
+        .. controls (8.85, 5.45) and (9.15, 5.18) .. (8.95, 4.95)
+        .. controls (8.10, 4.88) and (6.40, 4.95) .. (5.85, 5.25);
+        \draw[line width=0.35pt]
+        (6.40, 4.30) .. controls (6.65, 4.52) and (7.25, 4.55) .. (7.55, 4.38)
+        .. controls (7.90, 4.48) and (8.35, 4.38) .. (8.55, 4.22)
+        .. controls (7.80, 4.18) and (6.90, 4.20) .. (6.40, 4.30);
+
+        % 海面波纹短线
+        \foreach \wx/\wy/\wl in {
+            0.35/3.55/0.55, 1.10/3.65/0.45, 3.60/3.62/0.60, 5.20/3.55/0.70,
+            6.80/3.68/0.65, 8.20/3.52/0.80, 4.20/3.30/0.50, 7.60/3.22/0.75,
+            8.90/3.05/0.65, 0.50/3.10/0.50, 3.20/2.05/0.55, 3.90/1.30/0.65,
+            4.80/0.65/0.75, 5.90/0.35/0.60, 3.35/0.55/0.50
+        } {
+            \draw[line width=0.3pt] (\wx, \wy) -- ++(\wl, 0);
+        }
+
+        % 舰船与尾流
+        \draw[line width=0.35pt] (1.85, 3.30) .. controls (1.45, 3.26) and (1.05, 3.16) .. (0.75, 3.04);
+        \draw[line width=0.35pt] (1.88, 3.34) .. controls (1.50, 3.33) and (1.15, 3.28) .. (0.85, 3.20);
+        \draw[line width=0.6pt, fill=black!75]
+        (1.82, 3.30) -- (2.42, 3.30) -- (2.52, 3.38) -- (1.86, 3.38) -- cycle;
+        \draw[line width=0.5pt, fill=white]
+        (2.02, 3.38) rectangle (2.32, 3.45);
+        \draw[line width=0.55pt] (2.24, 3.45) -- (2.24, 3.55);
+
+        % 扇形波束背面纵向辅助线（先绘于椭圆底层，不穿透斜线阴影）
+        \draw[line width=0.35pt] (2.34, 3.36) -- (10.0, 2.38);
+        \draw[line width=0.35pt] (2.34, 3.34) -- (10.0, 2.15);
+        \draw[line width=0.35pt] (2.34, 3.30) -- (9.80, 0.25);
+
+        % 沿径向 10 个斜线阴影竖直椭圆截面（严格相切于上下包络线）
+        % y_top(x) = 3.38 - 0.11227*(x - 2.34), y_bot(x) = 3.28 - 0.46790*(x - 2.34)
+        \foreach \cx/\rx in {
+            2.52/0.04, 2.74/0.05, 3.00/0.06, 3.32/0.08, 3.70/0.10,
+            4.16/0.12, 4.76/0.15, 5.56/0.19, 6.72/0.24, 8.32/0.30
+        } {
+            \pgfmathsetmacro{\ytop}{3.38 - 0.11227*(\cx - 2.34)}
+            \pgfmathsetmacro{\ybot}{3.28 - 0.46790*(\cx - 2.34)}
+            \pgfmathsetmacro{\cy}{0.5*(\ytop + \ybot)}
+            \pgfmathsetmacro{\ry}{0.5*(\ytop - \ybot)}
+            \begin{scope}
+                \clip (\cx, \cy) ellipse [x radius=\rx, y radius=\ry];
+                \fill[white] (\cx-\rx-0.05, \cy-\ry-0.05) rectangle (\cx+\rx+0.05, \cy+\ry+0.05);
+                \foreach \k in {-2.0, -1.88, ..., 2.0} {
+                    \draw[line width=0.3pt] (\cx - \rx - 0.1, \cy + \k - 0.4) -- (\cx + \rx + 0.1, \cy + \k + 0.4);
+                }
+            \end{scope}
+            \draw[line width=0.6pt] (\cx, \cy) ellipse [x radius=\rx, y radius=\ry];
+        }
+        % 扇形波束外切上下包络线
+        \draw[line width=0.75pt] (2.34, 3.38) -- (10.0, 2.52);
+        \draw[line width=0.75pt] (2.34, 3.28) -- (9.35, 0.00);
+
+        % 左下角圆形放大插图（水平宽、垂直窄的截断抛物面反射器）
+        \draw[line width=0.55pt] (2.18, 3.44) .. controls (1.25, 3.32) and (0.80, 2.85) .. (0.62, 2.40);
+        \fill[white] (1.60, 1.48) circle [radius=1.32];
+        \begin{scope}
+            \clip (1.60, 1.48) circle [radius=1.32];
+            % 反射器基座与支架（略向右移 0.14 cm 为左侧尺寸 b 留足余量）
+            \draw[line width=0.6pt] (1.49, 0.12) -- (1.56, 1.05);
+            \draw[line width=0.6pt] (1.99, 0.12) -- (1.92, 1.05);
+            \draw[line width=0.55pt, fill=white] (1.54, 0.85) rectangle (1.94, 1.08);
+            \draw[line width=0.5pt] (1.56, 1.08) -- (1.42, 1.38);
+            \draw[line width=0.5pt] (1.92, 1.08) -- (2.06, 1.48);
+            % 水平宽、垂直窄的截断抛物面反射面主体
+            \draw[line width=0.75pt, fill=black!8]
+            (0.98, 1.18) -- (2.44, 1.55)
+            .. controls (2.52, 1.65) and (2.50, 1.83) .. (2.40, 1.91)
+            -- (0.94, 1.54)
+            .. controls (0.86, 1.44) and (0.88, 1.26) .. (0.98, 1.18);
+            % 反射面内部肋条
+            \foreach \t in {0.15, 0.30, 0.45, 0.60, 0.75, 0.88} {
+                \draw[line width=0.35pt]
+                ({0.98 + \t*1.46}, {1.18 + \t*0.37})
+                .. controls ({0.91 + \t*1.46}, {1.30 + \t*0.37}) and ({0.89 + \t*1.46}, {1.44 + \t*0.37}) ..
+                ({0.94 + \t*1.46}, {1.54 + \t*0.37});
+            }
+            % 馈源喇叭及支臂
+            \draw[line width=0.5pt] (1.70, 1.55) -- (1.86, 1.22);
+            \draw[line width=0.55pt, fill=white] (1.81, 1.18) rectangle (1.92, 1.26);
+
+            % 尺寸标注 a（水平口径）
+            \draw[line width=0.4pt] (0.93, 1.58) -- (0.84, 1.92);
+            \draw[line width=0.4pt] (2.39, 1.95) -- (2.30, 2.29);
+            \draw[line width=0.45pt, {Stealth[length=3.5pt, width=2.2pt]}-{Stealth[length=3.5pt, width=2.2pt]}]
+            (0.87, 1.82) -- (2.33, 2.19);
+            \node[font=\footnotesize, fill=white, inner sep=1pt] at (1.60, 2.00) {$a$};
+
+            % 尺寸标注 b（垂直口径，居中破线留白，远离圆框）
+            \draw[line width=0.4pt] (0.91, 1.54) -- (0.62, 1.47);
+            \draw[line width=0.4pt] (0.95, 1.18) -- (0.66, 1.11);
+            \draw[line width=0.45pt, {Stealth[length=3.5pt, width=2.2pt]}-{Stealth[length=3.5pt, width=2.2pt]}]
+            (0.70, 1.12) -- (0.66, 1.48);
+            \node[font=\footnotesize, fill=white, inner sep=1pt] at (0.68, 1.30) {$b$};
+        \end{scope}
+        \draw[line width=0.7pt] (1.60, 1.48) circle [radius=1.32];
+    \end{scope}
+    \draw[line width=0.7pt] (0, 0) rectangle (10.0, 6.0);
+\end{tikzpicture}

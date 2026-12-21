@@ -1,0 +1,7 @@
+{
+    "realtimeTex.env": {
+        "TEXINPUTS": ".;${workspaceFolder}/common//;${workspaceFolder}/build/tmp/emblem//;",
+        "INDEXSTYLE": ".;${workspaceFolder}/common//;"
+    },
+    "realtimeTex.exportPath": "${workspaceFolder}/build/${mainName}.pdf"
+}

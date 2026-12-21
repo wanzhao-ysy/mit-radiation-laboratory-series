@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 半对数图框：横轴 0.1..100 r/min (x = 0..7.2)，纵轴 0..10 dB (y = 0..4.8)
+    \draw[line width=0.75pt] (0, 0) rectangle (7.2, 4.8);
+
+    % 网格线
+    \foreach \x in {2.4, 4.8} {
+        \draw[line width=0.35pt, black!50] (\x, 0) -- (\x, 4.8);
+    }
+    \draw[line width=0.35pt, black!50] (0, 2.4) -- (7.2, 2.4);
+
+    % 横轴刻度与标签
+    \foreach \lbl/\xp in {0.1/0.0, 1/2.4, 10/4.8, 100/7.2} {
+        \node[anchor=north, font=\scriptsize] at (\xp, -0.06) {\lbl};
+    }
+    \node[anchor=north, font=\footnotesize] at (3.6, -0.50) {旋转速度 / (\unit{r/min})};
+
+    % 纵轴刻度与两行标签
+    \foreach \lbl/\yp in {0/0.0, 5/2.4, 10/4.8} {
+        \node[anchor=east, font=\scriptsize] at (-0.08, \yp) {\lbl};
+    }
+    \node[rotate=90, anchor=south, align=center, font=\footnotesize] at (-0.64, 2.4)
+    {相对于任意基准电平的\\$S_{\text{min}}$ / \unit{dB}};
+
+    % S 形存储增益曲线（像素实测 25 点）
+    \draw[line width=1.0pt] plot[smooth, tension=0.6] coordinates {
+        (0.000, 0.600) (0.423, 0.600) (0.722, 0.605) (0.955, 0.614) (1.145, 0.634)
+        (1.419, 0.696) (1.678, 0.787) (1.902, 0.898) (2.128, 1.114) (2.400, 1.363)
+        (2.870, 1.819) (3.163, 2.102) (3.454, 2.400) (3.747, 2.678) (4.037, 2.952)
+        (4.330, 3.235) (4.622, 3.509) (4.800, 3.667) (4.973, 3.821) (5.243, 4.008)
+        (5.496, 4.123) (5.788, 4.195) (6.106, 4.205) (6.478, 4.205) (7.200, 4.205)
+    };
+
+    % 区域标注 I, II, III
+    \node[align=center, font=\footnotesize] at (1.07, 1.42) {I\\$n_{\symup{i}} = 2000$};
+    \node[font=\footnotesize] at (4.04, 2.04) {II};
+    \node[align=center, font=\footnotesize] at (6.08, 3.32) {III\\$n_{\symup{i}} = 33$};
+\end{tikzpicture}

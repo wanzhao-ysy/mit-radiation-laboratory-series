@@ -1,0 +1,115 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.65pt,
+            minimum height=0.86cm,
+            minimum width=1.95cm,
+            align=center,
+            font=\footnotesize,
+            fill=white
+        },
+        sig/.style={
+            line width=0.55pt,
+            -{Stealth[length=4.5pt, width=3.0pt]}
+        },
+        lbl/.style={
+            font=\scriptsize,
+            align=center
+        }
+    ]
+    % 主干功能模块坐标布局
+    \node[blk] (mod) at (0, 3.8) {调制器};
+    \node[blk] (mag) at (3.25, 3.8) {磁控管};
+    \node[blk, minimum width=1.55cm] (atr) at (5.75, 3.8) {ATR\\[-1pt]开关};
+    \node[blk, minimum width=1.55cm] (tr) at (8.35, 3.8) {TR\\[-1pt]开关};
+
+    \node[blk, minimum width=1.85cm] (lo) at (5.05, 2.35) {本机\\[-1pt]振荡器};
+    \node[blk, minimum width=1.45cm, minimum height=0.68cm] (mix) at (8.35, 2.35) {混频器};
+
+    \node[blk, minimum width=1.80cm] (ifa) at (8.35, 0.90) {中频\\[-1pt]放大器};
+    \node[blk, minimum width=1.70cm, minimum height=0.65cm] (det) at (5.05, 0.90) {检波器};
+    \node[blk, minimum width=1.85cm] (vid) at (2.05, 0.90) {视频\\[-1pt]放大器};
+
+    % 显示器（含圆形荧光屏）
+    \draw[line width=0.65pt, fill=white] (1.12, -1.35) rectangle (2.98, -0.05);
+    \draw[line width=0.60pt] (2.05, -0.50) circle[radius=0.28];
+    \node[font=\footnotesize] at (2.05, -1.08) {显示器};
+
+    % 调制器 -> 磁控管（高压脉冲）
+    \draw[sig] (mod.east) -- node[above, lbl] {高压\\[-1pt]脉冲} (mag.west);
+
+    % 双线射频传输线（磁控管 -> ATR -> TR -> 旋转天线）
+    \draw[line width=0.60pt]
+    ($(mag.east)+(0, 0.13)$) -- ($(atr.west)+(0, 0.13)$)
+    ($(mag.east)+(0,-0.13)$) -- ($(atr.west)+(0,-0.13)$)
+    ($(atr.east)+(0, 0.13)$) -- ($(tr.west)+(0, 0.13)$)
+    ($(atr.east)+(0,-0.13)$) -- ($(tr.west)+(0,-0.13)$);
+
+    % TR 开关向右延伸并向上弯入扫描器底座与旋转抛物面天线
+    \draw[line width=0.60pt]
+    ($(tr.east)+(0, 0.13)$) -- (12.12, 3.93) -- (12.12, 6.70) -- (12.60, 6.70)
+    ($(tr.east)+(0,-0.13)$) -- (12.42, 3.67) -- (12.42, 6.42) -- (12.60, 6.42);
+    % 馈源喇叭口与抛物面反射器
+    \draw[line width=0.65pt]
+    (12.60, 6.70) -- (12.82, 6.86)
+    (12.60, 6.42) -- (12.82, 6.26);
+    \draw[line width=0.95pt] (12.68, 7.36) arc[start angle=42, end angle=-42, radius=1.20];
+    % 天线支架与扫描器旋转底座
+    \draw[line width=0.55pt]
+    (12.98, 6.95) -- (13.14, 6.95) -- (13.14, 5.05) -- (11.35, 5.05) -- (11.35, 4.70)
+    (12.42, 5.55) -- (13.02, 5.55) -- (13.02, 6.32)
+    (11.35, 5.55) -- (12.12, 5.55);
+    % 旋转关节套筒
+    \draw[line width=0.55pt]
+    (12.02, 4.82) -- (12.02, 5.25) -- (12.12, 5.25)
+    (12.52, 4.82) -- (12.52, 5.25) -- (12.42, 5.25)
+    (11.45, 5.05) -- (11.45, 4.70) -- (12.12, 4.70)
+    (12.42, 4.70) -- (13.05, 4.70) -- (13.05, 5.05);
+
+    % 辐射与回波方向箭头及天线/底座标注
+    \draw[sig] (12.38, 7.12) -- (11.25, 7.12);
+    \draw[sig] (11.32, 6.92) -- (12.38, 6.92);
+    \node[lbl, anchor=east] at (12.75, 7.62) {旋转天线};
+    \draw[sig] (12.78, 7.62) -- (13.00, 7.62) -- (13.00, 7.05);
+    \node[lbl, anchor=east] at (11.08, 4.55) {扫描器底座};
+    \draw[sig] (11.12, 4.58) -- (11.42, 4.75);
+
+    % 发射射频脉冲指示与回波返回箭头
+    \node[lbl] (txlbl) at (7.05, 4.62) {发射射频脉冲};
+    \draw[sig] (4.22, 4.06) -- (4.82, 4.06);
+    \draw[sig] (6.72, 4.06) -- (7.38, 4.06);
+    \draw[sig] (9.45, 4.06) -- (10.22, 4.06);
+    \draw[sig] (10.22, 3.53) -- (9.45, 3.53);
+    \draw[sig] (txlbl.west) -- (5.15, 4.62) -- (4.60, 4.14);
+    \draw[sig] (txlbl.south) -- (7.05, 4.14);
+    \draw[sig] (txlbl.east) -- (8.95, 4.62) -- (9.70, 4.14);
+
+    % TR 开关 -> 混频器 & 本振 -> 混频器（双线射频传输线）
+    \draw[line width=0.60pt]
+    ($(tr.south)+(-0.12, 0)$) -- ($(mix.north)+(-0.12, 0)$)
+    ($(tr.south)+( 0.12, 0)$) -- ($(mix.north)+( 0.12, 0)$)
+    ($(lo.east)+(0, 0.12)$) -- ($(mix.west)+(0, 0.12)$)
+    ($(lo.east)+(0,-0.12)$) -- ($(mix.west)+(0,-0.12)$);
+    \draw[sig] (8.64, 3.28) -- node[right=2pt, lbl] {射频回波脉冲} (8.64, 2.78);
+    \draw[sig] (6.45, 2.58) -- node[above=1pt, lbl] {射频功率} (7.32, 2.58);
+
+    % 混频器 -> 中放 -> 检波器 -> 视放 -> 显示器
+    \draw[sig] (mix.south) -- node[right=3pt, lbl] {中频回波脉冲} (ifa.north);
+    \draw[sig] (ifa.west) -- node[above=1pt, lbl] {中频回波\\[-1pt]脉冲} (det.east);
+    \draw[sig] (det.west) -- node[above=1pt, lbl] {回波\\[-1pt]脉冲} (vid.east);
+    \draw[sig] (vid.south) -- node[right=3pt, lbl] {回波脉冲} (2.05, -0.05);
+
+    % 调制器 -> 显示器（零距离定时脉冲）
+    \draw[sig] (mod.south) -- (0, -0.78) -- (1.12, -0.78);
+    \node[lbl, anchor=north west] (timlbl) at (-0.85, -1.55) {指示发射时刻（即零距离）的定时脉冲};
+    \draw[sig] (0.15, -1.52) -- (0.62, -0.82);
+
+    % 扫描器底座 -> 显示器（角度数据）
+    \draw[sig] (12.92, 4.70) -- (12.92, -0.78) -- (2.98, -0.78);
+    \node[lbl, anchor=south] at (7.95, -0.75) {来自扫描器的角度数据};
+\end{tikzpicture}

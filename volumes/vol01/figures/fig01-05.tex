@@ -1,0 +1,96 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 左图：(a) 脉冲输出功率（kW，四量级对数网格 1..10,000）
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.7pt] (0, 0) rectangle (6.0, 4.8);
+        % 纵向年份网格线与横向对数主网格线
+        \foreach \x in {1, 2, 3, 4, 5} {
+            \draw[line width=0.35pt] (\x, 0) -- (\x, 4.8);
+        }
+        \foreach \y in {1.2, 2.4, 3.6} {
+            \draw[line width=0.35pt] (0, \y) -- (6.0, \y);
+        }
+        % 纵轴刻度与标签（原书底端误印为 0，经确认订正为对数刻度 1）
+        \node[anchor=east, font=\scriptsize] at (-0.08, 0.0) {1};
+        \node[anchor=east, font=\scriptsize] at (-0.08, 1.2) {10};
+        \node[anchor=east, font=\scriptsize] at (-0.08, 2.4) {100};
+        \node[anchor=east, font=\scriptsize] at (-0.08, 3.6) {1000};
+        \node[anchor=east, font=\scriptsize] at (-0.08, 4.8) {10,000};
+        \node[rotate=90, anchor=south, font=\footnotesize] at (-0.92, 2.4) {输出功率 / \unit{kW}};
+
+        % 横轴年份（居中于各年度栏内）
+        \foreach \yr/\xc in {1940/0.5, 1941/1.5, 1942/2.5, 1943/3.5, 1944/4.5, 1945/5.5} {
+            \node[anchor=north, font=\scriptsize] at (\xc, -0.06) {\yr};
+        }
+        \node[anchor=north, font=\footnotesize] at (3.0, -0.46) {年份};
+        \node[anchor=north, font=\footnotesize] at (3.0, -0.95) {(a)};
+
+        % 标准波导功率上限水平虚线箭头
+        \draw[line width=0.8pt, dashed, -{Stealth[length=4.5pt, width=2.8pt]}] (0, 4.75) -- (1.72, 4.75);
+        \node[anchor=north, font=\scriptsize] at (0.85, 4.72) {\qty{10}{cm}};
+
+        \draw[line width=0.8pt, dashed, -{Stealth[length=4.5pt, width=2.8pt]}] (0, 3.74) -- (1.72, 3.74);
+        \node[anchor=south, font=\scriptsize] at (0.85, 3.76) {\qty{3.2}{cm}};
+
+        \draw[line width=0.8pt, dashed, -{Stealth[length=4.5pt, width=2.8pt]}] (0, 2.81) -- (1.72, 2.81);
+        \node[anchor=south, font=\scriptsize] at (0.85, 2.83) {\qty{1.25}{cm}};
+
+        % 三条磁控管脉冲功率发展曲线（按原书对数坐标实测点平滑拟合）
+        \draw[line width=0.95pt] plot[smooth, tension=0.65] coordinates {
+            (0.45, 0.80) (1.00, 1.30) (1.50, 1.87) (2.00, 2.45)
+            (2.50, 2.88) (3.00, 3.19) (4.00, 3.53) (5.00, 3.82) (5.55, 4.16)
+        };
+        \node[font=\scriptsize, fill=white, inner sep=1pt] at (3.85, 3.88) {$\lambda = \qty{10}{cm}$};
+
+        \draw[line width=0.95pt] plot[smooth, tension=0.65] coordinates {
+            (1.50, 0.88) (2.00, 1.07) (2.50, 1.32) (3.00, 1.68)
+            (3.50, 2.18) (4.00, 2.46) (5.00, 2.82) (5.60, 3.08)
+        };
+        \node[font=\scriptsize, fill=white, inner sep=1pt] at (3.70, 2.76) {$\lambda = \qty{3.2}{cm}$};
+
+        \draw[line width=0.95pt] plot[smooth, tension=0.65] coordinates {
+            (3.20, 0.58) (3.50, 1.10) (4.00, 1.58) (4.50, 1.85)
+            (5.00, 2.06) (5.65, 2.26)
+        };
+        \node[font=\scriptsize, fill=white, inner sep=1pt] at (4.95, 1.54) {$\lambda = \qty{1.25}{cm}$};
+    \end{scope}
+
+    % 右图：效率（%，线性网格 0..100）
+    \begin{scope}[shift={(7.25, 0)}]
+        \draw[line width=0.7pt] (0, 0) rectangle (6.0, 4.8);
+        \foreach \x in {1, 2, 3, 4, 5} {
+            \draw[line width=0.35pt] (\x, 0) -- (\x, 4.8);
+        }
+        \foreach \y in {0.96, 1.92, 2.88, 3.84} {
+            \draw[line width=0.35pt] (0, \y) -- (6.0, \y);
+        }
+        \foreach \val/\yc in {0/0.0, 20/0.96, 40/1.92, 60/2.88, 80/3.84, 100/4.80} {
+            \node[anchor=east, font=\scriptsize] at (-0.08, \yc) {\val};
+        }
+        \node[rotate=90, anchor=south, font=\footnotesize] at (-0.64, 2.4) {效率 / \unit{\percent}};
+
+        \foreach \yr/\xc in {1940/0.5, 1941/1.5, 1942/2.5, 1943/3.5, 1944/4.5, 1945/5.5} {
+            \node[anchor=north, font=\scriptsize] at (\xc, -0.06) {\yr};
+        }
+        \node[anchor=north, font=\footnotesize] at (3.0, -0.46) {年份};
+        \node[anchor=north, font=\footnotesize] at (3.0, -0.95) {(b)};
+
+        % 三条效率曲线（0..100% 对应 y = 0..4.8）
+        \draw[line width=0.95pt] plot[smooth, tension=0.65] coordinates {
+            (0.58, 0.46) (1.50, 0.94) (2.50, 1.58) (3.00, 1.90)
+            (3.60, 2.21) (4.50, 2.57) (5.50, 2.88)
+        };
+        \node[font=\scriptsize, fill=white, inner sep=1pt] at (5.15, 2.42) {$\lambda = \qty{10}{cm}$};
+
+        \draw[line width=0.95pt] plot[smooth, tension=0.65] coordinates {
+            (1.50, 0.24) (2.50, 0.58) (3.00, 0.91) (3.60, 1.42)
+            (4.30, 1.85) (5.00, 2.03) (5.50, 2.09)
+        };
+        \node[font=\scriptsize, fill=white, inner sep=1pt] at (5.10, 1.66) {$\lambda = \qty{3.2}{cm}$};
+
+        \draw[line width=0.95pt] plot[smooth, tension=0.65] coordinates {
+            (3.02, 0.12) (3.60, 0.33) (4.30, 0.70) (5.00, 1.18) (5.50, 1.44)
+        };
+        \node[font=\scriptsize, fill=white, inner sep=1pt] at (5.15, 0.65) {$\lambda = \qty{1.25}{cm}$};
+    \end{scope}
+\end{tikzpicture}

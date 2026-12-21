@@ -1,0 +1,13 @@
+% -*- coding: utf-8 -*-
+icu_locale "zh"
+hanzi_head "A;B;C;D;E;F;G;H;J;K;L;M;N;O;P;Q;R;S;T;W;X;Y;Z"
+
+headings_flag 1
+heading_prefix "\n\\item\\textbf{"
+heading_suffix "}\\nopagebreak\n"
+
+delim_0 "\\leaders\\hbox{$\\cdot$}\\hfill "
+delim_1 "\\leaders\\hbox{$\\cdot$}\\hfill "
+delim_2 "\\leaders\\hbox{$\\cdot$}\\hfill "
+delim_n ", "
+delim_r "--"

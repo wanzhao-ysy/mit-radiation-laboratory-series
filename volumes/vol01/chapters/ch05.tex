@@ -470,11 +470,11 @@
     }\par
     \vspace{5pt}
     \footnotesize
-    \setlength{\tabcolsep}{5.0pt}
+    \setlength{\tabcolsep}{6.5pt}
     \renewcommand{\arraystretch}{1.22}
-    \begin{tabular}{@{}m{4.15cm}cccc@{}}
+    \begin{tabular}{@{}m{5.10cm}cccc@{}}
         \toprule
-        \centering\arraybackslash 系统类型
+        系统类型
         & \shortstack{重复或\\调制频率}
         & 发射频谱
         & \shortstack{边带\\数目}
@@ -523,7 +523,7 @@
         & $\dfrac{1}{\tau}$ \\
         \midrule[0.25pt]
         % 第 3 行：音频分为 n 个频带的简单多普勒系统
-        \raggedright\arraybackslash 音频分为 $n$ 个频带的简单多普勒系统（\zcref{sec:simple-doppler}）
+        \raggedright\arraybackslash 音频分为 $n$ 个频带的简单多普勒系统\newline（\zcref{sec:simple-doppler}）
         &
         & \begin{tikzpicture}[x=1cm, y=1cm, baseline=(current bounding box.center), line cap=round]
             \draw[line width=0.55pt] (0, 0) -- (3.25, 0);
@@ -593,7 +593,7 @@
         & $f_{\symup{r}}$ \\
         \midrule[0.25pt]
         % 第 7 行：将多普勒频带分为 n 段的调频系统
-        \raggedright\arraybackslash 将多普勒频带分为 $n$ 段的调频系统（\zcref{sec:alt-fm-ranging}）
+        \raggedright\arraybackslash 将多普勒频带分为 $n$ 段的调频系统\newline（\zcref{sec:alt-fm-ranging}）
         & $f_{\symup{r}} = \dfrac{c}{2 r}$
         & \begin{tikzpicture}[
                 x=1cm, y=1cm, baseline=(current bounding box.center), line cap=round,
@@ -646,27 +646,27 @@
     }\par
     \vspace{5pt}
     \scriptsize
-    \setlength{\tabcolsep}{4.0pt}
+    \setlength{\tabcolsep}{4.5pt}
     \renewcommand{\arraystretch}{1.42}
-    \begin{tabular}{@{}m{3.35cm}ccccccm{3.45cm}@{}}
+    \begin{tabular}{@{}m{3.85cm}ccccccm{3.85cm}@{}}
         \toprule
-        \centering\arraybackslash 系统类型                                                &               \shortstack{响应\\时间}                &            \shortstack{信息\\速率}             &     \shortstack{可处理\\目标数}      & \shortstack{抑制\\地杂波？} & \shortstack{零距离\\可用？} &                         频率限制                          & \centering\arraybackslash 备注                                     \\
+        系统类型                                                                                  &               \shortstack{响应\\时间}                &            \shortstack{信息\\速率}             &     \shortstack{可处理\\目标数}      & \shortstack{抑制\\地杂波？} & \shortstack{零距离\\可用？} &                         频率限制                          & 备注                                                               \\
         \midrule
-        脉冲系统                                                                          &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           否           &           否           &                                                       &                                                                  \\
+        脉冲系统                                                                                  &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           否           &           否           &                                                       &                                                                  \\
         \midrule[0.25pt]
-        MTI 系统                                                                        &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 1946 年最大杂波抑制比约为 \qty{30}{dB}．        \\
+        MTI 系统                                                                                &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 1946 年最大杂波抑制比约为 \qty{30}{dB}．        \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 音频分为 $n$ 个频带的简单多普勒系统（\zcref{sec:simple-doppler}）  &            $\dfrac{n}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $n$               &           是           &           是           &                                                       & \raggedright\arraybackslash 若不分带，则 $n = 1$．地杂波滤波器十分简单．           \\
+        \raggedright\arraybackslash 音频分为 $n$ 个频带的\newline 简单多普勒系统（\zcref{sec:simple-doppler}） &            $\dfrac{n}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $n$               &           是           &           是           &                                                       & \raggedright\arraybackslash 若不分带，则 $n = 1$．地杂波滤波器十分简单．           \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 双发射频率测距多普勒系统（\zcref{sec:range-measuring-doppler}） &            $\dfrac{1}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $1$               &           是           &           是           &                                                       &                                                                  \\
+        \raggedright\arraybackslash 双发射频率测距多普勒系统\newline（\zcref{sec:range-measuring-doppler}） &            $\dfrac{1}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $1$               &           是           &           是           &                                                       &                                                                  \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 调频测距系统（\zcref{sec:fm-range}）                      &            $\dfrac{1}{f_{\symup{r}}}$            &              $f_{\symup{r}}$               &              $1$               &           否           &           是           &  $f_{\symup{D}} < \dfrac{r}{\delta r} f_{\symup{r}}$  & \raggedright\arraybackslash 实际上，噪声极限通常由噪声带宽以外的其他因素决定．            \\
+        \raggedright\arraybackslash 调频测距系统（\zcref{sec:fm-range}）                              &            $\dfrac{1}{f_{\symup{r}}}$            &              $f_{\symup{r}}$               &              $1$               &           否           &           是           &  $f_{\symup{D}} < \dfrac{r}{\delta r} f_{\symup{r}}$  & \raggedright\arraybackslash 实际上，噪声极限通常由噪声带宽以外的其他因素决定．            \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 多目标调频系统（\zcref{sec:multi-target-fm}）              &            $\dfrac{1}{f_{\symup{r}}}$            &    $\dfrac{r}{\delta r} f_{\symup{r}}$     &     $\dfrac{r}{\delta r}$      &           是           &           是           & $f_{\symup{D}} \ll \dfrac{r}{\delta r} f_{\symup{r}}$ & \raggedright\arraybackslash 杂波抑制比尚不明确，可能不是极高．                    \\
+        \raggedright\arraybackslash 多目标调频系统（\zcref{sec:multi-target-fm}）                      &            $\dfrac{1}{f_{\symup{r}}}$            &    $\dfrac{r}{\delta r} f_{\symup{r}}$     &     $\dfrac{r}{\delta r}$      &           是           &           是           & $f_{\symup{D}} \ll \dfrac{r}{\delta r} f_{\symup{r}}$ & \raggedright\arraybackslash 杂波抑制比尚不明确，可能不是极高．                    \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 将多普勒频带分为 $n$ 段的调频系统（\zcref{sec:alt-fm-ranging}）   & $> \dfrac{r}{\delta r} \dfrac{n}{f_{\symup{D}}}$ &         $\dfrac{f_{\symup{D}}}{n}$         &     $\dfrac{r}{\delta r}$      &           是           &           否           &            $f_{\symup{D}} < f_{\symup{r}}$            & \raggedright\arraybackslash 杂波抑制比尚不明确，但可能不是极高．                   \\
+        \raggedright\arraybackslash 将多普勒频带分为 $n$ 段的\newline 调频系统（\zcref{sec:alt-fm-ranging}）  & $> \dfrac{r}{\delta r} \dfrac{n}{f_{\symup{D}}}$ &         $\dfrac{f_{\symup{D}}}{n}$         &     $\dfrac{r}{\delta r}$      &           是           &           否           &            $f_{\symup{D}} < f_{\symup{r}}$            & \raggedright\arraybackslash 杂波抑制比尚不明确，但可能不是极高．                   \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 调幅多普勒系统（\zcref{sec:pulse-mod-doppler}）            &            $\dfrac{1}{f_{\symup{n}}}$            & $\dfrac{f_{\symup{n}}}{f_{\symup{r}}\tau}$ & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 可抑制极强杂波；$f_{\symup{n}}$ 为噪声抑制滤波器的带宽． \\
+        \raggedright\arraybackslash 调幅多普勒系统（\zcref{sec:pulse-mod-doppler}）                    &            $\dfrac{1}{f_{\symup{n}}}$            & $\dfrac{f_{\symup{n}}}{f_{\symup{r}}\tau}$ & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 可抑制极强杂波；$f_{\symup{n}}$ 为噪声抑制滤波器的带宽． \\
         \bottomrule
     \end{tabular}
 \end{table}

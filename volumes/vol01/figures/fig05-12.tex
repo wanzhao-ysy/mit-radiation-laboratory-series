@@ -1,0 +1,60 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={
+            line width=0.58pt,
+            -{Stealth[length=3.8pt, width=2.3pt]}
+        }
+    ]
+    % 上图：瞬时发射频率（实线）与接收频率（虚线）随时间的变化
+    \begin{scope}[shift={(0, 3.05)}]
+        % 坐标轴
+        \draw[line width=0.72pt] (0, -1.35) -- (0, 1.65);
+        \draw[line width=0.72pt] (-1.00, 0) -- (6.35, 0);
+        \node[font=\footnotesize, anchor=east] at (-0.12, 0.56) {$f_{\symup{t}}$};
+        \node[font=\footnotesize, anchor=north] at (1.58, -0.06) {$t$};
+
+        % 发射频率三角波（实线，周期 T = 4.80，振幅 A = 0.88）
+        \draw[line width=0.92pt]
+        (-0.75, -0.55) -- (0, 0) -- (1.20, 0.88) -- (2.40, 0) -- (3.60, -0.88) -- (4.80, 0) -- (5.85, 0.77);
+
+        % 接收频率三角波（短虚线，右移 tau = 0.34）
+        \draw[line width=0.84pt, dash pattern=on 2.6pt off 1.8pt]
+        (-0.41, -0.55) -- (0.34, 0) -- (1.54, 0.88) -- (2.74, 0) -- (3.94, -0.88) -- (5.14, 0) -- (6.05, 0.667);
+
+        % 时延 2r/c 标注
+        \draw[line width=0.52pt] (1.20, 0.94) -- (1.20, 1.50);
+        \draw[line width=0.52pt] (1.54, 0.94) -- (1.54, 1.50);
+        \draw[arr] (0.76, 1.24) -- (1.19, 1.24);
+        \draw[arr] (1.98, 1.24) -- (1.55, 1.24);
+        \node[font=\scriptsize, anchor=west] at (2.02, 1.24) {$2r/c$};
+
+        % 总频偏 Delta f 标注
+        \draw[line width=0.50pt, dash pattern=on 3pt off 2pt] (1.54, 0.88) -- (4.45, 0.88);
+        \draw[line width=0.50pt, dash pattern=on 3pt off 2pt] (3.94, -0.88) -- (4.45, -0.88);
+        \draw[arr] (3.60, 0.28) -- (3.60, 0.87);
+        \draw[arr] (3.60, -0.28) -- (3.60, -0.87);
+        \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (3.60, 0) {$\mupDelta f$};
+
+        % 调制周期 1/f_r 标注
+        \draw[line width=0.52pt, dash pattern=on 3pt off 2pt] (4.80, 0.65) -- (4.80, -1.35);
+        \draw[arr] (2.00, -1.24) -- (0.02, -1.24);
+        \draw[arr] (2.90, -1.24) -- (4.78, -1.24);
+        \node[font=\scriptsize] at (2.45, -1.24) {$1/f_{\symup{r}}$};
+    \end{scope}
+
+    % 下图：发射频率与接收频率之差（拍频）随时间的变化
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.72pt] (0, -0.62) -- (0, 1.85);
+        \draw[line width=0.72pt] (-1.00, 0) -- (6.35, 0);
+        \node[rotate=90, font=\footnotesize, anchor=south] at (-0.16, 0.92) {拍频};
+        \node[font=\footnotesize, anchor=north] at (2.40, -0.34) {$t$};
+
+        % 梯形拍频波形（严格对齐上图峰谷与过零过渡区间）
+        \draw[line width=0.92pt]
+        (-0.75, 0.26) -- (1.20, 0.26) -- (1.54, -0.26) -- (3.60, -0.26) -- (3.94, 0.26) -- (6.05, 0.26);
+    \end{scope}
+\end{tikzpicture}

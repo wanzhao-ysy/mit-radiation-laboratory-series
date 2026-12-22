@@ -1,0 +1,75 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round
+    ]
+    % (a) 静止目标在 1 点处的电压
+    \begin{scope}[shift={(0, 6.75)}]
+        \draw[line width=0.70pt] (0, -0.05) -- (0, 1.32);
+        \draw[line width=0.70pt] (-0.52, 0) -- (6.75, 0);
+        \node[font=\footnotesize, anchor=east] at (-0.12, 0.62) {(a)};
+
+        \draw[line width=0.88pt]
+        (0, 0) -- (0.95, 0) -- (0.95, 0.74) -- (1.42, 0.74) -- (1.42, 0)
+        -- (2.55, 0) -- (2.55, 0.74) -- (3.02, 0.74) -- (3.02, 0)
+        -- (4.15, 0) -- (4.15, 0.74) -- (4.62, 0.74) -- (4.62, 0)
+        -- (5.75, 0) -- (5.75, 0.74) -- (6.22, 0.74) -- (6.22, 0) -- (6.65, 0);
+    \end{scope}
+
+    % (b) 运动目标在 1 点处的电压（多普勒正弦包络）
+    \begin{scope}[shift={(0, 4.45)}]
+        \draw[line width=0.70pt] (0, -0.45) -- (0, 1.38);
+        \draw[line width=0.70pt] (-0.52, 0) -- (6.75, 0);
+        \node[font=\footnotesize, anchor=east] at (-0.12, 0.62) {(b)};
+
+        % 虚线多普勒包络 E(x) = 0.88 * sin(pi * x / 5.12)
+        \draw[line width=0.76pt, dash pattern=on 3.2pt off 2.2pt]
+        plot[domain=0:6.55, samples=110] (\x, {0.88*sin(deg(pi*\x/5.12))});
+
+        % 四个被包络调制的脉冲（第 4 个脉冲倒向横轴下方）
+        \foreach \xa/\xb in {0.95/1.42, 2.55/3.02, 4.15/4.62, 5.75/6.22} {
+            \pgfmathsetmacro{\ya}{0.88*sin(deg(pi*\xa/5.12))}
+            \pgfmathsetmacro{\yb}{0.88*sin(deg(pi*\xb/5.12))}
+            \draw[line width=0.88pt]
+            (\xa, 0) -- (\xa, \ya)
+            plot[domain=\xa:\xb, samples=16] (\x, {0.88*sin(deg(pi*\x/5.12))})
+            -- (\xb, 0);
+        }
+    \end{scope}
+
+    % (c) 经全波整流器后的电压（3 点处）
+    \begin{scope}[shift={(0, 2.15)}]
+        \draw[line width=0.70pt] (0, -0.05) -- (0, 1.38);
+        \draw[line width=0.70pt] (-0.52, 0) -- (6.75, 0);
+        \node[font=\footnotesize, anchor=east] at (-0.12, 0.62) {(c)};
+
+        % 虚线全波整流包络 |E(x)|
+        \draw[line width=0.76pt, dash pattern=on 3.2pt off 2.2pt]
+        plot[domain=0:5.12, samples=90] (\x, {0.88*sin(deg(pi*\x/5.12))})
+        plot[domain=5.12:6.55, samples=30] (\x, {-0.88*sin(deg(pi*\x/5.12))});
+
+        % 四个正向脉冲
+        \foreach \xa/\xb in {0.95/1.42, 2.55/3.02, 4.15/4.62, 5.75/6.22} {
+            \pgfmathsetmacro{\ya}{abs(0.88*sin(deg(pi*\xa/5.12)))}
+            \draw[line width=0.88pt]
+            (\xa, 0) -- (\xa, \ya)
+            plot[domain=\xa:\xb, samples=16] (\x, {abs(0.88*sin(deg(pi*\x/5.12)))})
+            -- (\xb, 0);
+        }
+    \end{scope}
+
+    % (d) 经噪声与多普勒滤波器滤波后的电压（4 点处）
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.70pt] (0, -0.05) -- (0, 1.32);
+        \draw[line width=0.70pt] (-0.52, 0) -- (6.75, 0);
+        \node[font=\footnotesize, anchor=east] at (-0.12, 0.62) {(d)};
+
+        \draw[line width=0.88pt]
+        (0, 0) -- (0.95, 0) -- (0.95, 0.62) -- (1.42, 0.62) -- (1.42, 0)
+        -- (2.55, 0) -- (2.55, 0.62) -- (3.02, 0.62) -- (3.02, 0)
+        -- (4.15, 0) -- (4.15, 0.62) -- (4.62, 0.62) -- (4.62, 0)
+        -- (5.75, 0) -- (5.75, 0.62) -- (6.22, 0.62) -- (6.22, 0) -- (6.65, 0);
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,50 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={
+            line width=0.55pt,
+            -{Stealth[length=3.8pt, width=2.3pt]}
+        }
+    ]
+    % 上图：发射机频谱（f_0 与 f_0 + f_r）
+    \begin{scope}[shift={(0, 3.65)}]
+        \draw[line width=0.72pt] (0, 2.55) -- (0, 0) -- (6.30, 0);
+        \node[rotate=90, anchor=south, font=\footnotesize, align=center] at (-0.16, 1.28) {发射机分量振幅};
+        % 两条等高谱线
+        \draw[line width=0.95pt] (3.45, 0) -- (3.45, 1.28);
+        \draw[line width=0.95pt] (4.30, 0) -- (4.30, 1.28);
+        \node[anchor=north, font=\scriptsize] at (3.45, -0.06) {$f_0$};
+        \node[anchor=north, font=\scriptsize] at (4.42, -0.06) {$f_0 + f_{\symup{r}}$};
+        % 频率轴箭头
+        \node[anchor=north, font=\scriptsize] at (5.72, -0.06) {$f$};
+        \draw[arr] (5.92, -0.22) -- (6.32, -0.22);
+    \end{scope}
+
+    % 下图：接收机频谱（泄漏 f_0, f_0+f_r 与目标多普勒分量 f_0+f_D, f_0+f_r+f_{D'}）
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.72pt] (0, 2.55) -- (0, 0) -- (6.30, 0);
+        \node[rotate=90, anchor=south, font=\footnotesize, align=center] at (-0.16, 1.28) {接收机分量振幅};
+        % 发射机泄漏谱线与目标回波谱线（对称位于各自泄漏谱线右侧，与原图一致）
+        \draw[line width=0.95pt] (3.45, 0) -- (3.45, 1.24);
+        \draw[line width=0.82pt] (3.68, 0) -- (3.68, 0.28);
+        \draw[line width=0.95pt] (4.30, 0) -- (4.30, 1.24);
+        \draw[line width=0.82pt] (4.54, 0) -- (4.54, 0.28);
+
+        % 间距 f_D 标注
+        \draw[arr] (2.86, -0.22) -- (3.43, -0.22);
+        \draw[arr] (4.10, -0.22) -- (3.70, -0.22);
+        \node[anchor=west, font=\scriptsize] at (4.12, -0.22) {$f_{\symup{D}}$};
+
+        % 间距 f_{D'} 标注（错开下移一行避免重叠）
+        \draw[arr] (3.72, -0.56) -- (4.28, -0.56);
+        \draw[arr] (4.96, -0.56) -- (4.56, -0.56);
+        \node[anchor=west, font=\scriptsize] at (4.98, -0.56) {$f_{\symup{D}'}$};
+
+        % 频率轴箭头
+        \node[anchor=north, font=\scriptsize] at (5.72, -0.06) {$f$};
+        \draw[arr] (5.92, -0.22) -- (6.32, -0.22);
+    \end{scope}
+\end{tikzpicture}

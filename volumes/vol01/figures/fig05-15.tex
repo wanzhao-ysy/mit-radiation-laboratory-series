@@ -1,0 +1,215 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.74pt,
+            align=center,
+            font=\small,
+            fill=white
+        },
+        sig/.style={
+            line width=0.66pt,
+            -{Stealth[length=4.2pt, width=2.4pt]}
+        },
+        circ/.style={
+            draw,
+            circle,
+            line width=0.62pt,
+            inner sep=1.1pt,
+            font=\scriptsize,
+            fill=white
+        },
+        jdot/.style={
+            fill=black,
+            circle,
+            inner sep=1.15pt
+        }
+    ]
+    % === 左侧常规功能框 ===
+    \node[blk, minimum width=2.15cm, minimum height=1.02cm] (ang) at (1.65, 6.50) {角度数据\\[-1pt]发送器};
+    \node[blk, minimum width=2.15cm, minimum height=0.98cm] (atr) at (1.65, 4.65) {ATR};
+    \node[blk, minimum width=2.15cm, minimum height=0.96cm] (mod) at (1.65, 3.00) {调制器};
+    \node[blk, minimum width=2.15cm, minimum height=1.02cm] (sqg) at (1.65, 1.20) {方波\\[-1pt]发生器};
+
+    \node[blk, minimum width=1.95cm, minimum height=1.02cm] (mix1) at (4.65, 6.50) {混频器};
+    \node[blk, minimum width=1.95cm, minimum height=0.98cm] (tr) at (4.65, 4.65) {TR};
+
+    \node[blk, minimum width=2.15cm, minimum height=1.02cm] (if30) at (7.45, 6.50) {中频\\[-1pt]（\qty{30}{MHz}）};
+    \node[blk, minimum width=2.15cm, minimum height=0.98cm] (mix2) at (7.45, 4.65) {混频器};
+    \node[blk, minimum width=2.15cm, minimum height=0.96cm] (osc0) at (7.45, 3.00) {振荡器\\[-1pt]频率 $f_0$};
+
+    \node[blk, minimum width=2.10cm, minimum height=1.02cm] (mix3) at (10.25, 6.50) {混频器};
+    \node[blk, minimum width=2.10cm, minimum height=0.98cm] (osc30) at (10.25, 4.65) {\qty{30}{MHz}\\[-1pt]振荡器};
+
+    % === 右侧滤波器与后级处理框 ===
+    \draw[line width=0.74pt, fill=white] (12.20, 4.95) rectangle (15.30, 7.35);
+    \node[font=\small] at (13.75, 7.06) {杂波滤波器};
+
+    % 杂波滤波器内部响应曲线（在 0, f_r, 2f_r, 3f_r 处深陷零值）
+    \begin{scope}[shift={(12.36, 5.42)}]
+        \draw[line width=0.58pt] (0, 1.32) -- (0, 0) -- (2.78, 0);
+        \draw[line width=0.76pt]
+        (0.02, 0.02) .. controls (0.04, 0.62) and (0.08, 0.72) .. (0.18, 0.72)
+        -- (0.58, 0.72) .. controls (0.68, 0.72) and (0.71, 0.62) .. (0.73, 0.02)
+        .. controls (0.75, 0.62) and (0.79, 0.72) .. (0.89, 0.72)
+        -- (1.27, 0.72) .. controls (1.37, 0.72) and (1.40, 0.62) .. (1.42, 0.02)
+        .. controls (1.44, 0.62) and (1.48, 0.72) .. (1.58, 0.72)
+        -- (1.96, 0.72) .. controls (2.06, 0.72) and (2.09, 0.62) .. (2.11, 0.02)
+        .. controls (2.14, 0.56) and (2.20, 0.62) .. (2.30, 0.60)
+        .. controls (2.44, 0.55) and (2.56, 0.16) .. (2.76, 0.02);
+        \node[font=\scriptsize, anchor=north] at (0.73, -0.02) {$f_{\symup{r}}$};
+        \node[font=\scriptsize, anchor=north] at (1.42, -0.02) {$2f_{\symup{r}}$};
+        \node[font=\scriptsize, anchor=north] at (2.11, -0.02) {$3f_{\symup{r}}$};
+    \end{scope}
+
+    \draw[line width=0.74pt, fill=white] (16.00, 4.95) rectangle (19.10, 7.35);
+    \node[font=\small, align=center] at (17.55, 6.95) {噪声与多普勒\\[-1pt]滤波器};
+
+    % 噪声与多普勒滤波器内部响应曲线（仅在 0, f_r, 2f_r, 3f_r 处窄带导通）
+    \begin{scope}[shift={(16.24, 5.42)}]
+        \draw[line width=0.58pt] (0, 1.15) -- (0, 0) -- (2.64, 0);
+        \draw[line width=0.76pt]
+        (0.01, 0.76) .. controls (0.04, 0.78) and (0.07, 0.76) .. (0.08, 0.10)
+        .. controls (0.09, 0.02) and (0.12, 0.01) .. (0.18, 0.01)
+        -- (0.60, 0.01) .. controls (0.66, 0.01) and (0.68, 0.05) .. (0.70, 0.25)
+        -- (0.72, 0.72) .. controls (0.73, 0.78) and (0.77, 0.78) .. (0.78, 0.72)
+        -- (0.80, 0.25) .. controls (0.82, 0.05) and (0.84, 0.01) .. (0.90, 0.01)
+        -- (1.30, 0.01) .. controls (1.36, 0.01) and (1.38, 0.05) .. (1.40, 0.25)
+        -- (1.42, 0.72) .. controls (1.43, 0.78) and (1.47, 0.78) .. (1.48, 0.72)
+        -- (1.50, 0.25) .. controls (1.52, 0.05) and (1.54, 0.01) .. (1.60, 0.01)
+        -- (2.00, 0.01) .. controls (2.06, 0.01) and (2.08, 0.05) .. (2.10, 0.25)
+        -- (2.12, 0.72) .. controls (2.13, 0.78) and (2.17, 0.78) .. (2.18, 0.72)
+        -- (2.20, 0.25) .. controls (2.22, 0.05) and (2.24, 0.01) .. (2.30, 0.01)
+        -- (2.60, 0.01);
+    \end{scope}
+
+    \node[blk, minimum width=2.00cm, minimum height=0.92cm] (att) at (13.20, 3.00) {衰减器};
+    \node[blk, minimum width=1.95cm, minimum height=0.92cm] (rect) at (15.70, 3.00) {整流器};
+    \node[blk, minimum width=1.95cm, minimum height=1.02cm] (lim) at (18.20, 3.00) {限幅器与\\[-1pt]微分器};
+    \node[blk, minimum width=3.10cm, minimum height=2.00cm] (ppi) at (13.75, 0.70) {由方波触发的\\[-1pt]PPI 扫描};
+
+    % === 天线符号（三齿阵）与机械虚线连接 ===
+    \draw[line width=0.72pt] (2.82, 7.62) -- (3.48, 7.62);
+    \draw[line width=0.72pt] (2.82, 7.62) -- (2.82, 8.05);
+    \draw[line width=0.72pt] (3.15, 7.62) -- (3.15, 8.05);
+    \draw[line width=0.72pt] (3.48, 7.62) -- (3.48, 8.05);
+    \draw[line width=0.68pt, dash pattern=on 4pt off 2.5pt]
+    (3.15, 7.62) -- (2.85, 7.34) -- (1.65, 7.34) -- (ang.north);
+
+    % 天线主馈线及收发双向箭头 -> ATR / TR 节点
+    \draw[line width=0.66pt] (3.15, 7.62) -- (3.15, 4.65);
+    \draw[sig] (3.15, 7.15) -- (3.15, 6.45);
+    \draw[sig] (3.15, 5.75) -- (3.15, 6.45);
+    \node[jdot] at (3.15, 4.65) {};
+    \draw[sig] (3.15, 4.65) -- (atr.east);
+    \draw[sig] (3.15, 4.65) -- (tr.west);
+
+    % 角度数据发送器 -> PPI 扫描（左绕底线）
+    \draw[line width=0.66pt] (ang.west) -- (0.00, 6.50) -- (0.00, 0.35) -- (ppi.west |- 0, 0.35);
+    \draw[sig] (5.50, 0.35) -- (6.45, 0.35);
+
+    % 方波发生器 -> 调制器、ATR/TR 选通、中频选通、衰减器、PPI 扫描
+    \draw[sig] (sqg.north) -- (mod.south);
+    \draw[line width=0.66pt] (sqg.east) -- (3.15, 1.20) -- (3.15, 3.88);
+    \draw[sig] (3.15, 1.45) -- (3.15, 1.92);
+    \draw[sig] (3.15, 2.28) -- (3.15, 2.75);
+    \node[jdot] at (3.15, 2.08) {};
+    \node[jdot] at (3.15, 3.88) {};
+    % ATR 与 TR 底部选通分支
+    \draw[line width=0.66pt] (3.15, 3.88) -- (2.25, 3.88) -- (2.25, 4.16);
+    \draw[sig] (2.92, 3.88) -- (2.55, 3.88);
+    \draw[line width=0.66pt] (3.15, 3.88) -- (4.05, 3.88) -- (4.05, 4.16);
+    \draw[sig] (3.38, 3.88) -- (3.75, 3.88);
+
+    % 方波水平总线
+    \draw[line width=0.66pt] (3.15, 2.08) -- (13.20, 2.08);
+    \draw[sig] (4.30, 2.08) -- (5.05, 2.08);
+    \draw[sig] (8.10, 2.08) -- (8.85, 2.08);
+
+    % 中频选通支路（从方波总线向上至中频左下侧）
+    \node[jdot] at (5.92, 2.08) {};
+    \draw[line width=0.66pt] (5.92, 2.08) -- (5.92, 6.22) -- (if30.west |- 0, 6.22);
+    \draw[sig] (5.92, 3.55) -- (5.92, 4.35);
+
+    % 衰减器与 PPI 扫描支路
+    \node[jdot] at (13.20, 2.08) {};
+    \draw[sig] (13.20, 2.08) -- (att.south);
+    \draw[sig] (13.20, 2.08) -- (13.20, 1.70);
+
+    % 振荡器 f_0 -> 调制器 -> ATR
+    \draw[line width=0.66pt] (osc0.west) -- (mod.east);
+    \draw[sig] (5.15, 3.00) -- (4.30, 3.00);
+    \draw[sig] (1.15, 3.48) -- (1.15, 4.16);
+
+    % TR -> 混频器 1 -> 中频 -> 混频器 3 -> 点 1 -> 杂波滤波器
+    \draw[sig] (4.20, 5.14) -- (4.20, 5.99);
+    \draw[sig] (mix1.east) -- (if30.west);
+    \draw[sig] (if30.east) -- (mix3.west);
+    \draw[line width=0.66pt] (mix3.east) -- (12.20, 6.50);
+    \node[jdot] at (11.75, 6.50) {};
+
+    % 衰减器输出 -> 汇入点 1 之后
+    \draw[line width=0.66pt] (att.west) -- (11.75, 3.00) -- (11.75, 6.50);
+    \draw[sig] (11.75, 4.10) -- (11.75, 4.95);
+
+    % 振荡器 f_0 -> 混频器 2 -> 混频器 1；30 MHz 振荡器 -> 混频器 3 与 混频器 2
+    \draw[sig] (osc0.north) -- (mix2.south);
+    \draw[line width=0.66pt] (mix2.north) -- (7.45, 5.60) -- (5.15, 5.60) -- (5.15, 5.99);
+    \draw[sig] (6.45, 5.60) -- (5.68, 5.60);
+
+    \draw[line width=0.66pt] (osc30.north) -- (mix3.south);
+    \draw[sig] (10.25, 5.18) -- (10.25, 5.56);
+    \node[jdot] at (10.25, 5.64) {};
+    \draw[line width=0.66pt] (10.25, 5.64) -- (8.92, 5.64) -- (8.92, 4.65) -- (mix2.east);
+    \draw[sig] (9.85, 5.64) -- (9.28, 5.64);
+
+    % 杂波滤波器 -> 点 2 -> 整流器 -> 噪声与多普勒滤波器 -> 点 4 -> 限幅器与微分器
+    \draw[line width=0.66pt] (15.05, 4.95) -- (15.05, 3.46);
+    \draw[sig] (15.05, 4.55) -- (15.05, 3.92);
+
+    \draw[line width=0.66pt] (16.35, 3.46) -- (16.35, 4.95);
+    \draw[sig] (16.35, 3.92) -- (16.35, 4.55);
+
+    \draw[line width=0.66pt] (18.20, 4.95) -- (18.20, 3.51);
+    \draw[sig] (18.20, 4.60) -- (18.20, 3.98);
+
+    % === 探针编号 ① ② ③ ④（严格保持原图位置） ===
+    \node[circ] at (11.75, 7.02) {1};
+    \node[circ] at (15.46, 4.22) {2};
+    \node[circ] at (17.55, 7.75) {3};
+    \node[circ] at (17.74, 3.80) {4};
+
+    % === 阴极射线管（CRT）与连接 ===
+    % 管体轮廓（荧光屏、锥体、管颈）
+    \draw[line width=0.72pt]
+    (16.25, 1.56) .. controls (16.65, 1.88) and (17.15, 1.88) .. (17.55, 1.56);
+    \draw[line width=0.72pt] (16.25, 1.56) -- (16.58, 0.50) -- (16.58, -0.45);
+    \draw[line width=0.72pt] (17.55, 1.56) -- (17.22, 0.50) -- (17.22, -0.45);
+    % 管底
+    \draw[line width=0.72pt] (16.58, -0.45) -- (17.22, -0.45);
+    % 偏转板（上下、左右各一对，几何中心对齐 y = 0.70）
+    \draw[line width=0.80pt] (16.74, 0.92) -- (17.06, 0.92);
+    \draw[line width=0.80pt] (16.74, 0.48) -- (17.06, 0.48);
+    \draw[line width=0.80pt] (16.68, 0.54) -- (16.68, 0.86);
+    \draw[line width=0.80pt] (17.12, 0.54) -- (17.12, 0.86);
+    % 栅极（虚线）与阴极
+    \draw[line width=0.70pt, dash pattern=on 2.5pt off 1.8pt] (16.66, -0.16) -- (17.14, -0.16);
+    \draw[line width=0.70pt] (16.82, -0.62) -- (16.82, -0.32) -- (16.98, -0.32) -- (16.98, -0.45);
+
+    % PPI 扫描输出 -> CRT 偏转板
+    \draw[line width=0.66pt] (ppi.east) -- (16.68, 0.70);
+    \draw[sig] (15.45, 0.70) -- (15.86, 0.70);
+    \node[jdot] at (16.05, 0.70) {};
+    \draw[line width=0.66pt] (16.05, 0.70) -- (16.05, 1.24) -- (16.90, 1.24) -- (16.90, 0.92);
+    \draw[line width=0.66pt] (16.05, 0.70) -- (16.05, 0.14) -- (17.42, 0.14) -- (17.42, 0.70) -- (17.12, 0.70);
+    \draw[line width=0.66pt] (16.90, 0.48) -- (16.90, 0.14);
+    \node[jdot] at (16.90, 0.14) {};
+
+    % 限幅器与微分器 -> CRT 栅极（辉度调制）
+    \draw[line width=0.66pt] (lim.south) -- (18.20, -0.16) -- (17.14, -0.16);
+    \draw[sig] (18.20, 1.65) -- (18.20, 0.95);
+\end{tikzpicture}

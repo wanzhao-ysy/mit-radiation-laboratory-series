@@ -1,0 +1,39 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={
+            line width=0.55pt,
+            -{Stealth[length=3.8pt, width=2.3pt]}
+        }
+    ]
+    % 上图：发射机辐射的单一傅里叶分量 f_0
+    \begin{scope}[shift={(0, 3.15)}]
+        \draw[line width=0.72pt] (0, 2.35) -- (0, 0) -- (5.50, 0);
+        \node[rotate=90, anchor=south, font=\footnotesize] at (-0.18, 1.18) {分量振幅};
+        % 谱线 f_0
+        \draw[line width=0.95pt] (3.60, 0) -- (3.60, 1.28);
+        \node[anchor=north, font=\scriptsize] at (3.60, -0.06) {$f_0$};
+        % 频率轴箭头
+        \node[anchor=north, font=\scriptsize] at (4.92, -0.06) {$f$};
+        \draw[arr] (5.12, -0.22) -- (5.52, -0.22);
+    \end{scope}
+
+    % 下图：接收机中的分量（发射机泄漏 f_0 与目标回波 f_0 +/- f_D）
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.72pt] (0, 2.35) -- (0, 0) -- (5.50, 0);
+        \node[rotate=90, anchor=south, font=\footnotesize] at (-0.18, 1.18) {分量振幅};
+        % 发射机泄漏谱线 f_0 与较弱的目标多普勒谱线（图示位于左侧）
+        \draw[line width=0.95pt] (3.60, 0) -- (3.60, 1.18);
+        \draw[line width=0.85pt] (3.20, 0) -- (3.20, 0.20);
+        % 间距 f_D 标注箭头
+        \node[anchor=east, font=\scriptsize] at (2.48, -0.24) {$f_{\symup{D}}$};
+        \draw[arr] (2.52, -0.24) -- (3.18, -0.24);
+        \draw[arr] (4.15, -0.24) -- (3.62, -0.24);
+        % 频率轴箭头
+        \node[anchor=north, font=\scriptsize] at (4.92, -0.06) {$f$};
+        \draw[arr] (5.12, -0.22) -- (5.52, -0.22);
+    \end{scope}
+\end{tikzpicture}

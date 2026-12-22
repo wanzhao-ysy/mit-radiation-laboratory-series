@@ -85,7 +85,7 @@ description: >-
   - `radlab.sty` 会自动为每个编号章、节、小节、图、表与公式注册确定性结构锚点（`ch:N`、`app:A`、`sec:N.M`、`subsec:N.M.K`、`fig:N.M`、`tab:N.M`、`eq:N.M`；手写 `\label{...}` 保持语义英文名以防冲突）．**指向本卷尚未译出章节/节/图/表/公式时，首次编写即须使用 `\fwdref{<结构锚点>}{<占位文本>}` 预埋**（章用汉字如 `\fwdref{ch:12}{第十二章}`，节/图/表/公式用阿拉伯数字如 `\fwdref{sec:6.9}{第 6.9 节}`、`图 12.3`、`表 6.2`、`公式 (12.5)`）：目标章尚未编译时静默降级输出占位文本，目标章编入后下一次编译自动升级为可点击的 `\zcref` 超链接，**无需回头手工改前序章源码**．
   - 跨卷引用（如 `第 12 卷第 5 章`、`第 24 卷第 8.2 节`）在单卷独立 PDF 中保持纯文本；`just check` 自动拦截一切正文裸写的卷内编号、拦截指向已建成章节却未解析的 `\fwdref`（抓出拼写错误），整卷封板时运行 `just check <vol> --strict` 强制要求待解析 `\fwdref` 严格清零．
 - **表格排版样板**：
-  - 统一使用 `booktabs` 三线表（`\toprule`、`\midrule`、`\bottomrule`，无竖线，首尾列加 `@{}`）；纯数值对齐列优先采用 `siunitx` 的 `S[table-format=...]` 列型（非数值表头须加 `{...}` 保护）．
+  - 统一使用 `booktabs` 三线表（`\toprule`、`\midrule`、`\bottomrule`，无竖线，首尾列加 `@{}`）；纯数值对齐列优先采用 `siunitx` 的 `S[table-format=...]` 列型（非数值表头须加 `{...}` 保护）；跨页超宽参数汇总表可直接使用 `radlab.sty` 已预载的 `pdflscape`（`\begin{landscape}...\end{landscape}`）作单页横向排印．
   - 原书无标题表（仅有表号如 `TABLE 2.3`）使用空 `\caption{}` 保留表号；表注严禁放进 `\caption`，统一置于 `tabular` 下方 `{\footnotesize \begin{minipage}{...} \hangindent=0.8em\noindent$^{*}$ ...\end{minipage}}` 内．
 - **术语注册与拼音索引（`common/terms.tex`）**：
   - 完整语法：

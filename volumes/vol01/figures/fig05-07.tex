@@ -1,0 +1,73 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        lbl/.style={
+            font=\scriptsize,
+            inner sep=0.8pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1284 x 820）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=12.4cm]{figures/fig05-07.png}%
+    };
+
+    % 在归一化 [0,1]x[0,1] 坐标系中精确遮盖外围英文标注并覆写对应中文标注（保留硬件实拍与全部引线箭头）
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 左上至左下标注
+        \fill[white] (0.078, 0.920) rectangle (0.306, 0.958);
+        \node[lbl, anchor=east] at (0.304, 0.935) {温控风门};
+
+        \fill[white] (0.054, 0.828) rectangle (0.207, 0.862);
+        \node[lbl, anchor=east, align=right] at (0.206, 0.846) {滤波器-混频器\\[-1pt]电缆};
+
+        \fill[white] (0.040, 0.688) rectangle (0.164, 0.724);
+        \node[lbl, anchor=east] at (0.163, 0.702) {晶体混频器};
+
+        \fill[white] (0.034, 0.600) rectangle (0.172, 0.640);
+        \node[lbl, anchor=east] at (0.171, 0.620) {中频-混频器电缆};
+
+        \fill[white] (0.030, 0.392) rectangle (0.145, 0.425);
+        \fill[white] (0.044, 0.348) rectangle (0.126, 0.394);
+        \node[lbl, anchor=east, align=right] at (0.125, 0.386) {中频放大器\\[-1pt]机箱};
+
+        \fill[white] (0.048, 0.148) rectangle (0.215, 0.216);
+        \node[lbl, anchor=north, align=center] at (0.122, 0.216) {接电源与\\[-1pt]控制箱};
+
+        % 底部与右下标注
+        \fill[white] (0.476, 0.014) rectangle (0.664, 0.050);
+        \node[lbl, anchor=west] at (0.478, 0.034) {接接收反射器};
+
+        \fill[white] (0.555, 0.062) rectangle (0.674, 0.098);
+        \node[lbl, anchor=west] at (0.557, 0.082) {插入式滤波器};
+
+        \fill[white] (0.721, 0.104) rectangle (0.898, 0.168);
+        \node[lbl, anchor=north west, align=left] at (0.723, 0.168) {音频放大器与\\[-1pt]移频器机箱};
+
+        \fill[white] (0.755, 0.192) rectangle (0.894, 0.256);
+        \node[lbl, anchor=north, align=center] at (0.822, 0.254) {接发射\\[-1pt]反射器};
+
+        % 右上与顶部标注
+        \fill[white] (0.764, 0.726) rectangle (0.948, 0.760);
+        \node[lbl, anchor=west] at (0.766, 0.743) {本机振荡器电缆};
+
+        \fill[white] (0.746, 0.778) rectangle (0.964, 0.814);
+        \node[lbl, anchor=west] at (0.748, 0.796) {发射机输出电缆};
+
+        \fill[white] (0.715, 0.832) rectangle (0.840, 0.868);
+        \node[lbl, anchor=west] at (0.717, 0.850) {鼓风机电机};
+
+        \fill[white] (0.631, 0.884) rectangle (0.810, 0.918);
+        \node[lbl, anchor=west] at (0.633, 0.900) {本机振荡器滤波器};
+
+        \fill[white] (0.609, 0.934) rectangle (0.812, 0.970);
+        \node[lbl, anchor=west] at (0.611, 0.952) {发射机调制器};
+    \end{scope}
+\end{tikzpicture}

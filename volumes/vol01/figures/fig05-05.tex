@@ -1,0 +1,65 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.70pt,
+            align=center,
+            font=\footnotesize,
+            fill=white
+        },
+        sig/.style={
+            line width=0.65pt,
+            -{Stealth[length=4.2pt, width=2.5pt]}
+        }
+    ]
+    % 第一行功能模块
+    \node[blk, minimum width=1.65cm, minimum height=0.68cm] (osc) at (1.50, 2.35) {振荡器};
+    \node[blk, minimum width=1.80cm, minimum height=0.82cm] (mod) at (4.55, 2.20) {调制器};
+    \node[blk, minimum width=1.55cm, minimum height=0.88cm] (mix) at (7.80, 2.20) {晶体\\[-1pt]混频器};
+    \node[blk, minimum width=1.65cm, minimum height=0.88cm] (ifa) at (10.00, 2.20) {\qty{30}{MHz}\\[-1pt]中频放大器};
+    \node[blk, minimum width=1.65cm, minimum height=0.82cm] (det) at (12.15, 2.20) {第二\\[-1pt]检波器};
+
+    % 第二行功能模块
+    \node[blk, minimum width=1.95cm, minimum height=0.96cm] (xtal) at (4.55, 0.72) {\qty{15}{MHz}\\[-1pt]晶体振荡器};
+    \node[blk, minimum width=1.65cm, minimum height=0.78cm] (af) at (10.25, 0.56) {音频\\[-1pt]放大器};
+    \node[blk, minimum width=1.65cm, minimum height=0.78cm] (ind) at (12.40, 0.56) {显示器};
+
+    % 发射天线（开口向上，位于振荡器正上方）
+    \draw[line width=0.65pt] (osc.north) -- (1.50, 4.18);
+    \draw[sig] (1.50, 2.69) -- (1.50, 3.22);
+    \draw[line width=0.65pt] (1.30, 4.18) -- (1.70, 4.18);
+    \draw[line width=0.85pt] (0.18, 4.22) .. controls (1.05, 3.65) and (1.95, 3.65) .. (2.82, 4.22);
+    \node[font=\footnotesize, anchor=south] at (1.50, 4.26) {发射天线};
+    \node[font=\scriptsize, anchor=west] at (1.60, 3.35) {\qty{3000}{MHz}};
+
+    % 发射机馈线分支至调制器
+    \draw[line width=0.65pt] (1.50, 3.05) -- (3.18, 3.05) -- (3.18, 2.20) -- (mod.west);
+
+    % 15 MHz 晶体振荡器 -> 调制器
+    \draw[sig] (xtal.north) -- (mod.south);
+
+    % 调制器 -> 晶体混频器 (3030 MHz)
+    \draw[line width=0.65pt] (mod.east) -- (mix.west);
+    \draw[sig] (5.95, 2.20) -- (6.52, 2.20);
+    \node[font=\scriptsize, anchor=south] at (6.24, 2.25) {\qty{3030}{MHz}};
+
+    % 接收天线（开口向上，位于晶体混频器正上方）
+    \draw[line width=0.65pt] (7.80, 4.18) -- (mix.north);
+    \draw[sig] (7.80, 3.60) -- (7.80, 3.05);
+    \draw[line width=0.65pt] (7.60, 4.18) -- (8.00, 4.18);
+    \draw[line width=0.85pt] (6.48, 4.22) .. controls (7.35, 3.65) and (8.25, 3.65) .. (9.12, 4.22);
+    \node[font=\footnotesize, anchor=south] at (7.80, 4.26) {接收天线};
+
+    % 晶体混频器 -> 中放 -> 第二检波器
+    \draw[sig] (mix.east) -- (ifa.west);
+    \draw[sig] (ifa.east) -- (det.west);
+
+    % 第二检波器 -> 音频放大器 -> 显示器（保持原图回折走线）
+    \draw[sig]
+    (det.east) -- (13.45, 2.20) -- (13.45, 1.32) -- (8.90, 1.32) -- (8.90, 0.56) -- (af.west);
+    \draw[sig] (af.east) -- (ind.west);
+\end{tikzpicture}

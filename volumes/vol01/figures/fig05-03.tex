@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={
+            line width=0.55pt,
+            -{Stealth[length=3.8pt, width=2.3pt]}
+        }
+    ]
+    % 坐标轴
+    \draw[line width=0.72pt] (0, 2.85) -- (0, 0) -- (6.50, 0);
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.18, 1.42) {分量振幅};
+
+    % 脉冲序列频谱梳状谱线（以 f_0 = 4.10 为中心，间距 df = 0.165）
+    % 包络近似为 sinc 主瓣：cos^2(pi * k / 14) 形状与原图高度一致
+    \foreach \k/\h in {
+        -6/0.06, -5/0.20, -4/0.46, -3/0.82, -2/1.18, -1/1.44,
+        0/1.54,
+        1/1.44,  2/1.18,  3/0.82,  4/0.46,  5/0.20,  6/0.06
+    } {
+        \pgfmathsetmacro{\xk}{4.10 + \k * 0.165}
+        \draw[line width=0.80pt] (\xk, 0) -- (\xk, \h);
+    }
+
+    % 中心载频 f_0 刻度
+    \draw[line width=0.60pt] (4.10, 0) -- (4.10, -0.14);
+    \node[anchor=north, font=\scriptsize] at (4.10, -0.16) {$f_0$};
+
+    % 相邻谱线间距 f_r 标注（置于峰顶上方，指明 k=0 与 k=1 间距）
+    \draw[arr] (3.48, 1.72) -- (4.09, 1.72);
+    \draw[arr] (4.88, 1.72) -- (4.27, 1.72);
+    \node[anchor=west, font=\scriptsize] at (4.92, 1.72) {$f_{\symup{r}}$};
+
+    % 包络宽度 1/tau 标注（置于半高附近）
+    \draw[arr] (2.82, 0.90) -- (3.55, 0.90);
+    \draw[arr] (5.38, 0.90) -- (4.65, 0.90);
+    \node[anchor=west, font=\scriptsize] at (5.44, 0.90) {$\dfrac{1}{\tau}$};
+
+    % 频率轴箭头
+    \node[anchor=north, font=\scriptsize] at (5.92, -0.08) {$f$};
+    \draw[arr] (6.12, -0.24) -- (6.52, -0.24);
+\end{tikzpicture}

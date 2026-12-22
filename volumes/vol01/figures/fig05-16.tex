@@ -1,0 +1,55 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={
+            line width=0.56pt,
+            -{Stealth[length=3.6pt, width=2.2pt]}
+        }
+    ]
+    % (a) 发射功率随时间的变化
+    \begin{scope}[shift={(0, 1.95)}]
+        \node[font=\footnotesize, anchor=east] at (-0.65, 0.36) {(a)};
+        \draw[line width=0.88pt]
+        (-0.50, 0) -- (0, 0) -- (0, 0.74) -- (1.20, 0.74) -- (1.20, 0)
+        -- (2.40, 0) -- (2.40, 0.74) -- (3.60, 0.74) -- (3.60, 0)
+        -- (4.80, 0) -- (4.80, 0.74) -- (6.00, 0.74) -- (6.00, 0) -- (6.95, 0);
+
+        % 周期 1/f_r 标注
+        \draw[line width=0.50pt] (0, 0.80) -- (0, 1.32);
+        \draw[line width=0.50pt] (2.40, 0.80) -- (2.40, 1.32);
+        \draw[arr] (0.78, 1.06) -- (0.02, 1.06);
+        \draw[arr] (1.62, 1.06) -- (2.38, 1.06);
+        \node[font=\scriptsize] at (1.20, 1.06) {$1/f_{\symup{r}}$};
+
+        % 时间方向 t ->
+        \node[font=\scriptsize, anchor=east] at (2.44, -0.28) {$t$};
+        \draw[arr] (2.52, -0.28) -- (3.08, -0.28);
+    \end{scope}
+
+    % (b) 接收功率随时间的变化（发射机开启时接收机关闭，被抑制部分以虚线示出）
+    \begin{scope}[shift={(0, 0)}]
+        \node[font=\footnotesize, anchor=east] at (-0.65, 0.36) {(b)};
+
+        % 三个周期的基线与实线接收段
+        \draw[line width=0.88pt]
+        (-0.50, 0) -- (1.20, 0) -- (1.20, 0.74) -- (1.72, 0.74) -- (1.72, 0)
+        -- (3.60, 0) -- (3.60, 0.74) -- (4.12, 0.74) -- (4.12, 0)
+        -- (6.00, 0) -- (6.00, 0.74) -- (6.52, 0.74) -- (6.52, 0) -- (6.95, 0);
+
+        % 被接收机关闭门控抑制的脉冲前沿（虚线）
+        \foreach \xstart in {0, 2.40, 4.80} {
+            \draw[line width=0.80pt, dash pattern=on 3pt off 2pt]
+            ({\xstart + 0.52}, 0) -- ({\xstart + 0.52}, 0.74) -- ({\xstart + 1.20}, 0.74);
+        }
+
+        % 时延 2r/c 标注
+        \draw[line width=0.50pt] (0, 0.14) -- (0, 1.32);
+        \draw[line width=0.50pt] (0.52, 0.80) -- (0.52, 1.32);
+        \draw[arr] (-0.42, 1.06) -- (-0.01, 1.06);
+        \draw[arr] (0.95, 1.06) -- (0.53, 1.06);
+        \node[font=\scriptsize, anchor=west] at (0.98, 1.06) {$2r/c$};
+    \end{scope}
+\end{tikzpicture}

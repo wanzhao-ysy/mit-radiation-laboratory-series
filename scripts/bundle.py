@@ -36,10 +36,10 @@ def resolve_topdown_point(
 ) -> pymupdf.Point:
     if pt is None:
         return pymupdf.Point(0, 0)
+    page = doc[target_page]
     if kind == pymupdf.LINK_NAMED:
-        page_h = doc[target_page].rect.height
-        return pymupdf.Point(pt.x, page_h - pt.y)
-    return pt
+        return pymupdf.Point(pt.x, page.mediabox.height - pt.y)
+    return pt * page.derotation_matrix if page.rotation else pt
 
 
 def copy_volume_links(
@@ -49,12 +49,18 @@ def copy_volume_links(
 ) -> int:
     copied = 0
     for page_idx in range(src_doc.page_count):
-        src_links = src_doc[page_idx].get_links()
+        src_page = src_doc[page_idx]
+        src_links = src_page.get_links()
         if not src_links:
             continue
         dst_page = merged[start_page + page_idx]
         for link in src_links:
             kind = link.get("kind")
+            from_rect = (
+                link["from"] * src_page.derotation_matrix
+                if src_page.rotation
+                else link["from"]
+            )
             new_link: dict[str, object] | None = None
             if kind in (pymupdf.LINK_NAMED, pymupdf.LINK_GOTO):
                 tgt = link.get("page", -1)
@@ -63,7 +69,7 @@ def copy_volume_links(
                 to_pt = resolve_topdown_point(src_doc, tgt, kind, link.get("to"))
                 new_link = {
                     "kind": pymupdf.LINK_GOTO,
-                    "from": link["from"],
+                    "from": from_rect,
                     "page": start_page + tgt,
                     "to": to_pt,
                     "zoom": link.get("zoom", 0.0),
@@ -71,7 +77,7 @@ def copy_volume_links(
             elif kind == pymupdf.LINK_URI and link.get("uri"):
                 new_link = {
                     "kind": pymupdf.LINK_URI,
-                    "from": link["from"],
+                    "from": from_rect,
                     "uri": link["uri"],
                 }
 

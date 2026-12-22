@@ -1,0 +1,65 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={
+            line width=0.58pt,
+            -{Stealth[length=3.8pt, width=2.3pt]}
+        }
+    ]
+    % 上图：一般时延情形（实线=发射频率，点线=接收信号，虚线=拍频）
+    \begin{scope}[shift={(0, 3.55)}]
+        \draw[line width=0.72pt] (0, -1.28) -- (0, 1.92);
+        \draw[line width=0.72pt] (-0.60, 0) -- (6.20, 0);
+        \node[font=\footnotesize, anchor=east] at (-0.12, 0.72) {$f$};
+        \node[font=\footnotesize, anchor=north] at (1.72, -0.06) {$t$};
+
+        % 瞬时发射频率（实线正弦波）
+        \draw[line width=0.92pt]
+        plot[domain=-0.20:5.75, samples=120] (\x, {1.02*sin(deg(2*pi*\x/5.20))});
+
+        % 接收信号（点线：右移 tau=0.35，上移 f_D=0.26）
+        \draw[line width=0.94pt, dash pattern=on 1.5pt off 1.6pt]
+        plot[domain=-0.05:5.85, samples=120] (\x, {0.26 + 1.02*sin(deg(2*pi*(\x - 0.35)/5.20))});
+
+        % 拍频（长虚线：f_rx - f_tx）
+        \draw[line width=0.80pt, dash pattern=on 6pt off 3.2pt]
+        plot[domain=-0.10:5.80, samples=120]
+        (\x, {0.26 + 1.02*sin(deg(2*pi*(\x - 0.35)/5.20)) - 1.02*sin(deg(2*pi*\x/5.20))});
+
+        % 多普勒频移 f_D 标注
+        \draw[line width=0.50pt] (0.30, 1.02) -- (1.30, 1.02);
+        \draw[line width=0.50pt] (0.30, 1.28) -- (1.65, 1.28);
+        \draw[arr] (0.56, 1.66) -- (0.56, 1.29);
+        \draw[arr] (0.56, 0.64) -- (0.56, 1.01);
+        \node[font=\scriptsize, anchor=south] at (0.56, 1.68) {$f_{\symup{D}}$};
+
+        % 时延 2r/c 标注
+        \draw[line width=0.50pt] (1.30, 1.02) -- (1.30, 1.82);
+        \draw[line width=0.50pt] (1.65, 1.28) -- (1.65, 1.82);
+        \draw[arr] (0.90, 1.62) -- (1.29, 1.62);
+        \draw[arr] (2.06, 1.62) -- (1.66, 1.62);
+        \node[font=\scriptsize, anchor=west] at (2.10, 1.62) {$2r/c$};
+    \end{scope}
+
+    % 下图：2r/c 为调制周期整数倍情形（拍频恒等于多普勒频率 f_D）
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.72pt] (0, -1.28) -- (0, 1.68);
+        \draw[line width=0.72pt] (-0.60, 0) -- (6.20, 0);
+        \node[font=\footnotesize, anchor=east] at (-0.12, 0.72) {$f$};
+        \node[font=\footnotesize, anchor=north] at (1.72, -0.06) {$t$};
+
+        % 瞬时发射频率（实线正弦波）
+        \draw[line width=0.92pt]
+        plot[domain=-0.20:5.75, samples=120] (\x, {1.02*sin(deg(2*pi*\x/5.20))});
+
+        % 接收信号（点线：仅垂直上移 f_D=0.26）
+        \draw[line width=0.94pt, dash pattern=on 1.5pt off 1.6pt]
+        plot[domain=-0.20:5.75, samples=120] (\x, {0.26 + 1.02*sin(deg(2*pi*\x/5.20))});
+
+        % 恒定拍频（长虚线：y = f_D）
+        \draw[line width=0.80pt, dash pattern=on 6pt off 3.2pt] (-0.10, 0.26) -- (5.80, 0.26);
+    \end{scope}
+\end{tikzpicture}

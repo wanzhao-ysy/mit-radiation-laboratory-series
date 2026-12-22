@@ -1,0 +1,84 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.70pt,
+            align=center,
+            font=\footnotesize,
+            fill=white
+        },
+        sig/.style={
+            line width=0.65pt,
+            -{Stealth[length=4.2pt, width=2.6pt]}
+        }
+    ]
+    % 射频功率源
+    \node[blk, minimum width=2.10cm, minimum height=0.95cm] (src) at (1.05, 3.15) {射频功率源};
+
+    % 天线馈线与抛物面反射器
+    \draw[line width=0.65pt] (src.east) -- (4.72, 3.15);
+    \draw[sig] (2.40, 3.15) -- (2.95, 3.15);
+    % T 型偶极子馈源
+    \draw[line width=0.65pt] (4.72, 3.00) -- (4.72, 3.30);
+    % 抛物面天线反射面（开口向右）
+    \draw[line width=0.85pt] (4.58, 4.35) .. controls (4.05, 3.55) and (4.05, 2.75) .. (4.58, 1.95);
+
+    % 向下分支至整流器
+    \draw[line width=0.65pt] (3.12, 3.15) -- (3.12, 1.15) -- (3.55, 1.15);
+    \draw[sig] (3.12, 2.40) -- (3.12, 1.85);
+    \node[blk, minimum width=1.60cm, minimum height=0.72cm] (rect) at (4.35, 1.15) {整流器};
+
+    % 高通滤波器大框及其内部频率响应图
+    \draw[line width=0.70pt, fill=white] (5.65, 0.30) rectangle (9.80, 2.35);
+    \node[font=\footnotesize] at (7.72, 2.08) {高通滤波器};
+
+    % 内部坐标系
+    \draw[line width=0.55pt] (6.48, 1.75) -- (6.48, 0.72) -- (9.50, 0.72);
+    \node[rotate=90, anchor=south, font=\scriptsize] at (6.36, 1.24) {传输特性};
+    \node[anchor=north, font=\scriptsize] at (7.68, 0.67) {频率};
+    \draw[line width=0.50pt, -{Stealth[length=3.6pt, width=2.2pt]}] (8.18, 0.50) -- (8.98, 0.50);
+
+    % 高通/带通滤波曲线（与原图一致：在低频处陡升、中段平坦、高频端平缓滚降）
+    \draw[line width=0.85pt]
+    (6.48, 0.72)
+    .. controls (6.58, 0.73) and (6.64, 0.85) .. (6.72, 1.25)
+    .. controls (6.76, 1.44) and (6.84, 1.48) .. (7.05, 1.48)
+    -- (8.25, 1.48)
+    .. controls (8.60, 1.48) and (8.82, 1.20) .. (9.08, 0.92)
+    .. controls (9.22, 0.78) and (9.34, 0.74) .. (9.48, 0.73);
+
+    % 整流器 -> 高通滤波器 -> 显示器
+    \draw[sig] (rect.east) -- (5.65, 1.15);
+    \draw[sig] (9.80, 1.15) -- (10.60, 1.15);
+    \node[blk, minimum width=2.15cm, minimum height=0.98cm] (ind) at (11.68, 1.15) {显示器};
+
+    % 右上方目标飞机轮廓及标注
+    \begin{scope}[shift={(9.25, 3.25)}, scale=0.82]
+        % 机身与机翼（机头朝左，与原图飞行轮廓一致）
+        \draw[line width=0.75pt, fill=white]
+        (-0.62, 0.00)
+        .. controls (-0.52, 0.10) and (-0.28, 0.11) .. (-0.12, 0.11)
+        -- (-0.06, 0.52)
+        .. controls (-0.02, 0.60) and (0.06, 0.58) .. (0.10, 0.48)
+        -- (0.18, 0.10)
+        -- (0.64, 0.07)
+        -- (0.76, 0.24)
+        .. controls (0.82, 0.24) and (0.84, 0.16) .. (0.82, 0.05)
+        -- (0.82, -0.05)
+        .. controls (0.84, -0.16) and (0.82, -0.24) .. (0.76, -0.24)
+        -- (0.64, -0.07)
+        -- (0.18, -0.10)
+        -- (0.10, -0.48)
+        .. controls (0.06, -0.58) and (-0.02, -0.60) .. (-0.06, -0.52)
+        -- (-0.12, -0.11)
+        .. controls (-0.28, -0.11) and (-0.52, -0.10) .. (-0.62, 0.00) -- cycle;
+        % 机身中线细节
+        \draw[line width=0.45pt] (0.18, 0.00) -- (0.76, 0.00);
+    \end{scope}
+    \node[anchor=west, font=\footnotesize] (tgt) at (10.48, 4.35) {目标};
+    \draw[sig] (10.44, 4.35) -- (10.12, 4.35) -- (9.46, 3.55);
+\end{tikzpicture}

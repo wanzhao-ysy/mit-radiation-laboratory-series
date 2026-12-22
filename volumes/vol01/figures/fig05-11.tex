@@ -1,0 +1,48 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            align=center,
+            font=\footnotesize,
+            fill=white
+        },
+        sig/.style={
+            line width=0.68pt,
+            -{Stealth[length=4.2pt, width=2.5pt]}
+        }
+    ]
+    % 四个功能模块
+    \node[blk, minimum width=2.25cm, minimum height=1.08cm] (tx) at (1.50, 1.00) {调频\\[-1pt]发射机};
+    \node[blk, minimum width=1.65cm, minimum height=0.82cm] (mix) at (5.05, 1.00) {混频器};
+    \node[blk, minimum width=2.25cm, minimum height=1.08cm] (amp) at (8.10, 1.00) {放大器与\\[-1pt]限幅器};
+    \node[blk, minimum width=2.05cm, minimum height=0.90cm] (fmet) at (11.50, 1.00) {频率计};
+
+    % 发射天线（开口向上，位于调频发射机上方）
+    \draw[line width=0.68pt] (tx.north) -- (1.50, 2.86);
+    \draw[sig] (1.50, 1.62) -- (1.50, 2.18);
+    \draw[line width=0.68pt] (1.30, 2.86) -- (1.70, 2.86);
+    \draw[line width=0.88pt] (0.20, 2.90) .. controls (1.05, 2.36) and (1.95, 2.36) .. (2.80, 2.90);
+    \node[font=\footnotesize, anchor=south] at (1.50, 2.94) {发射天线};
+
+    % 发射机直接馈入混频器的连接通道
+    \draw[line width=0.68pt] (1.50, 1.98) -- (3.35, 1.98) -- (3.35, 1.00) -- (mix.west);
+    \draw[sig] (2.25, 1.98) -- (2.82, 1.98);
+
+    % 接收天线（开口向上，位于混频器上方）
+    \draw[line width=0.68pt] (5.05, 2.86) -- (mix.north);
+    \draw[sig] (5.05, 2.30) -- (5.05, 1.76);
+    \draw[line width=0.68pt] (4.85, 2.86) -- (5.25, 2.86);
+    \draw[line width=0.88pt] (3.75, 2.90) .. controls (4.60, 2.36) and (5.50, 2.36) .. (6.35, 2.90);
+    \node[font=\footnotesize, anchor=south] at (5.05, 2.94) {接收天线};
+
+    % 混频器 -> 放大器与限幅器 -> 频率计
+    \draw[line width=0.68pt] (mix.east) -- (amp.west);
+    \draw[sig] (6.15, 1.00) -- (6.58, 1.00);
+    \draw[line width=0.68pt] (amp.east) -- (fmet.west);
+    \draw[sig] (9.55, 1.00) -- (10.02, 1.00);
+\end{tikzpicture}

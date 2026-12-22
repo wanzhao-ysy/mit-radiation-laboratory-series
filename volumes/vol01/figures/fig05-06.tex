@@ -1,0 +1,71 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        lbl/.style={
+            font=\scriptsize,
+            inner sep=0.8pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1284 x 1409）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=11.0cm]{figures/fig05-06.png}%
+    };
+
+    % 在归一化 [0,1]x[0,1] 坐标系中精确遮盖外围英文标注并覆写对应中文标注（保留硬件实拍与全部引线箭头）
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部与右侧标注
+        \fill[white] (0.580, 0.957) rectangle (0.848, 0.992);
+        \node[lbl, anchor=south] at (0.705, 0.958) {收发机单元};
+
+        \fill[white] (0.804, 0.856) rectangle (0.922, 0.908);
+        \node[lbl, anchor=west, align=left] at (0.806, 0.884) {接收抛物面\\[-1pt]天线};
+
+        \fill[white] (0.805, 0.695) rectangle (0.874, 0.722);
+        \node[lbl, anchor=west] at (0.806, 0.705) {电缆};
+
+        \fill[white] (0.758, 0.624) rectangle (0.905, 0.651);
+        \node[lbl, anchor=west] at (0.759, 0.636) {方位刻度盘};
+
+        \fill[white] (0.742, 0.584) rectangle (0.845, 0.611);
+        \node[lbl, anchor=west] at (0.744, 0.597) {水准泡};
+
+        \fill[white] (0.701, 0.518) rectangle (0.928, 0.570);
+        \node[lbl, anchor=north west, align=left] at (0.718, 0.568) {竖轴与驱动\\[-1pt]电机组件};
+
+        \fill[white] (0.726, 0.462) rectangle (0.928, 0.490);
+        \node[lbl, anchor=west] at (0.728, 0.474) {方位手轮};
+
+        \fill[white] (0.800, 0.350) rectangle (0.934, 0.379);
+        \node[lbl, anchor=south] at (0.848, 0.351) {千斤顶螺杆};
+
+        % 下部与左侧标注
+        \fill[white] (0.476, 0.225) rectangle (0.666, 0.250);
+        \node[lbl, anchor=north] at (0.550, 0.250) {电源单元};
+
+        \fill[white] (0.148, 0.124) rectangle (0.270, 0.149);
+        \node[lbl, anchor=north] at (0.205, 0.149) {千斤顶螺杆};
+
+        \fill[white] (0.242, 0.295) rectangle (0.382, 0.319);
+        \node[lbl, anchor=north] at (0.342, 0.319) {接线盒};
+
+        \fill[white] (0.014, 0.300) rectangle (0.176, 0.344);
+        \node[lbl, anchor=east] at (0.170, 0.332) {横轴与叉架};
+
+        \fill[white] (0.018, 0.360) rectangle (0.132, 0.410);
+        \node[lbl, anchor=east] at (0.131, 0.387) {俯仰手轮};
+
+        \fill[white] (0.026, 0.456) rectangle (0.152, 0.504);
+        \node[lbl, anchor=east, align=right] at (0.150, 0.486) {发射\\[-1pt]抛物面天线};
+
+        \fill[white] (0.020, 0.548) rectangle (0.170, 0.574);
+        \node[lbl, anchor=east] at (0.169, 0.564) {俯仰刻度盘};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,59 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+    % 双对数坐标图：横轴最大不模糊距离 r_max in [10, 2000] km -> x = 3.5 * (log10(r) - 1) in [0, 8.054]
+    % 纵轴最大重复/调制频率 f_r in [100, 10000] Hz -> y = 3.5 * (log10(f_r) - 2) in [0, 7.000]
+    % 精确 SI 解析式：f_r = c / (2 r_max), c = 2.99792458e8 m/s
+    \def\W{8.054}
+    \def\H{7.000}
+
+    % 垂直对数网格（10..2000 km）
+    \foreach \dec in {0, 1} {
+        \foreach \m in {2, 3, 4, 5, 6, 7, 8, 9} {
+            \pgfmathsetmacro{\xp}{3.5*(\dec + log10(\m))}
+            \draw[line width=0.28pt, black!35] (\xp, 0) -- (\xp, \H);
+        }
+    }
+    % 1000..2000 km 区间内分度（1200, 1400, 1600, 1800 km? 保持标准对数副网格仅到 2000）
+    \foreach \val in {1200, 1400, 1600, 1800} {
+        \pgfmathsetmacro{\xp}{3.5*(log10(\val) - 1)}
+        \draw[line width=0.28pt, black!35] (\xp, 0) -- (\xp, \H);
+    }
+    \draw[line width=0.48pt, black!60] (3.500, 0) -- (3.500, \H);
+    \draw[line width=0.48pt, black!60] (7.000, 0) -- (7.000, \H);
+
+    % 水平对数网格（100..10000 Hz）
+    \foreach \dec in {0, 1} {
+        \foreach \m in {2, 3, 4, 5, 6, 7, 8, 9} {
+            \pgfmathsetmacro{\yp}{3.5*(\dec + log10(\m))}
+            \draw[line width=0.28pt, black!35] (0, \yp) -- (\W, \yp);
+        }
+    }
+    \draw[line width=0.48pt, black!60] (0, 3.500) -- (\W, 3.500);
+
+    % 外框
+    \draw[line width=0.75pt] (0, 0) rectangle (\W, \H);
+
+    % 横轴刻度与标题（避开 800/1000 拥挤碰撞，与原图刻度疏密风格一致）
+    \foreach \lbl/\val in {
+        10/10, 20/20, 40/40, 60/60,
+        100/100, 200/200, 400/400, 600/600,
+        1000/1000, 2000/2000
+    } {
+        \pgfmathsetmacro{\xp}{3.5*(log10(\val) - 1)}
+        \node[anchor=north, font=\scriptsize] at (\xp, -0.08) {\lbl};
+    }
+    \node[anchor=north, font=\footnotesize] at (4.027, -0.56) {$r_{\text{max}}$ / \unit{km}};
+
+    % 纵轴刻度与标题
+    \foreach \lbl/\val in {
+        100/100, 200/200, 400/400, 600/600, 800/800,
+        1000/1000, 2000/2000, 4000/4000, 6000/6000, 8000/8000, 10\,000/10000
+    } {
+        \pgfmathsetmacro{\yp}{3.5*(log10(\val) - 2)}
+        \node[anchor=east, font=\scriptsize] at (-0.08, \yp) {\lbl};
+    }
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-1.02, 3.500) {$f_{\symup{r}}$ / \unit{Hz}};
+
+    % 精确关系直线 f_r = c / (2 r_max)：(14.990 km, 10000 Hz) -> (1498.962 km, 100 Hz)
+    \draw[line width=0.95pt] (0.615, 7.000) -- (7.615, 0.000);
+\end{tikzpicture}

@@ -1,0 +1,120 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        heading/.style={line width=0.58pt, dash pattern=on 4.8pt off 2.8pt, black!85},
+        airway/.style={line width=0.72pt},
+        arw/.style={-{Stealth[length=5.2pt, width=3.1pt]}, line width=0.75pt},
+        pip/.style={fill=black}
+    ]
+    \def\R{4.35}
+
+    % ====== 圆内裁剪区域 ======
+    \begin{scope}
+        \clip (0, 0) circle (\R);
+
+        % 1. 平行虚线航向指示盘（倾角约 -24 度）
+        \begin{scope}[rotate=-24]
+            \foreach \y in {-3.85, -3.05, -2.25, -1.45, -0.65, 0.15, 0.95, 1.75, 2.55, 3.35, 4.15} {
+                \draw[heading] (-\R - 0.5, \y) -- (\R + 0.5, \y);
+            }
+        \end{scope}
+
+        % 2. 相邻泰勒兰地面台频率频道扇区界弧（右上 10-6，左下 12-6）
+        \draw[line width=0.78pt] (0.28, 4.45) .. controls (1.05, 2.75) and (2.55, 1.85) .. (4.45, 1.55);
+        \draw[line width=0.78pt] (-4.40, -1.20) .. controls (-2.85, -1.85) and (-1.85, -2.90) .. (-1.35, -4.45);
+
+        % 3. 东北-西南双向航路（两条平行实线，靠右飞行箭头）
+        % 左侧车道（向西南）
+        \draw[airway] (1.05, 4.45) -- (-3.95, -2.55);
+        \draw[arw] (-0.25, 2.63) -- (-1.12, 1.41);
+        \draw[arw] (-1.35, 1.09) -- (-2.12, 0.01);
+        % 右侧车道（向东北）
+        \draw[airway] (2.00, 4.30) -- (-3.30, -3.12);
+        \draw[arw] (-1.90, -1.16) -- (-1.18, -0.15);
+        \draw[arw] (-0.95, 0.17) -- (-0.20, 1.22);
+        \draw[arw] (0.35, 1.99) -- (1.08, 3.01);
+
+        % 4. 西北-东南双向航路（两条平行实线，靠右飞行箭头）
+        % 上方车道（向西北）
+        \draw[airway] (-4.45, 0.52) -- (4.35, -2.08);
+        \draw[arw] (3.00, -1.68) -- (2.15, -1.43);
+        \draw[arw] (1.50, -1.24) -- (0.70, -1.00);
+        \draw[arw] (-0.45, -0.66) -- (-1.22, -0.43);
+        \draw[arw] (-2.90, 0.06) -- (-3.65, 0.28);
+        % 下方车道（向东南，共 4 支箭头严格对齐原图）
+        \draw[airway] (-4.45, -0.42) -- (3.95, -2.90);
+        \draw[arw] (-3.85, -0.59) -- (-3.05, -0.83);
+        \draw[arw] (-2.20, -1.08) -- (-0.95, -1.45);
+        \draw[arw] (0.10, -1.76) -- (1.08, -2.05);
+        \draw[arw] (1.75, -2.25) -- (2.60, -2.50);
+
+        % 5. 穿过本机光点的明亮径向询问线（自圆心射向东南偏南）
+        % 几何求交：从 (0,0) 沿方向 (0.52, -0.854) 穿过下方车道上点 (1.37, -2.14)
+        \draw[line width=1.18pt] (0, 0) -- (2.68, -4.18);
+
+        % 6. 中心泰勒兰地面台符号（圆圈加十字准星）
+        \draw[fill=white, line width=0.82pt] (0, 0) circle (0.19);
+        \draw[line width=0.72pt] (-0.27, 0) -- (0.27, 0) (0, -0.27) -- (0, 0.27);
+
+        % 7. 两座城镇多边形轮廓
+        % 左侧城镇 Enville（恩维尔，还原原书阶梯矩形轮廓）
+        \draw[line width=0.78pt, fill=white, fill opacity=0.80]
+        (-2.68, 1.46) -- (-2.12, 1.12) -- (-2.50, 0.44) -- (-2.88, 0.66) -- (-2.80, 0.80) -- (-3.24, 1.06) -- (-3.10, 1.28) -- (-2.88, 1.14) -- cycle;
+        \node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south east] at (-2.72, 1.42) {恩维尔};
+
+        % 右上无名 L 形城镇
+        \draw[line width=0.78pt, fill=white, fill opacity=0.75]
+        (2.55, 1.36) -- (3.06, 1.11) -- (2.82, 0.65) -- (2.62, 0.75) -- (2.77, 1.03) -- (2.46, 1.18) -- cycle;
+
+        % 8. 两座机场符号（航空图四凸齿圆圈）
+        \foreach \ax/\ay in {-1.78/1.44, -3.14/-0.22} {
+            \draw[fill=white, line width=0.78pt] (\ax, \ay) circle (0.11);
+            \foreach \ang in {0, 90, 180, 270} {
+                \draw[line width=0.85pt] ({\ax + 0.11*cos(\ang)}, {\ay + 0.11*sin(\ang)}) -- ({\ax + 0.165*cos(\ang)}, {\ay + 0.165*sin(\ang)});
+            }
+        }
+
+        % 9. 全部 10 个飞机光点（含径向线穿过的本机光点）
+        \foreach \px/\py in {
+            -0.25/3.22,
+            1.37/3.42,
+            0.28/0.98,
+            1.60/1.02,
+            2.22/-0.66,
+            3.10/-1.64,
+            1.37/-2.14,
+            -0.26/-1.60,
+            -2.01/-0.20,
+            -2.96/-2.65
+        } {
+            \fill[pip] (\px, \py) circle (1.9pt);
+        }
+
+        % 10. 顶部指北符号（装饰箭头 + “北”）
+        \draw[line width=0.78pt, fill=white]
+        (0, 4.30) -- (-0.10, 4.10) -- (-0.04, 4.14) -- (-0.04, 3.98) -- (-0.09, 3.94) -- (0, 3.86) -- (0.09, 3.94) -- (0.04, 3.98) -- (0.04, 4.14) -- (0.10, 4.10) -- cycle;
+        \node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north] at (0, 3.80) {北};
+
+        % 11. 频道编号与中心台标高（白底避让背景虚线）
+        \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (1.10, 3.80) {10-6};
+        \node[font=\scriptsize, align=center, fill=white, inner sep=1.5pt, anchor=west] at (0.38, 0.02) {11-6\\高度 \qty{350}{m}};
+        \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (-3.32, -2.30) {12-6};
+
+        % 12. 底部高度层与风速信息框
+        \node[
+            draw,
+            line width=0.82pt,
+            fill=white,
+            align=center,
+            font=\scriptsize,
+            inner xsep=6pt,
+            inner ysep=3.5pt
+        ] at (-0.52, -2.62) {高度 \num{3000}--\qty{4000}{m}\\风向 \qty{225}{\degree}，\qty{32}{km/h}};
+    \end{scope}
+
+    % ====== 外圆边框 ======
+    \draw[line width=0.95pt] (0, 0) circle (\R);
+\end{tikzpicture}

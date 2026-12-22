@@ -1,0 +1,137 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        box/.style={
+            draw,
+            line width=0.75pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3.5pt
+        },
+        knob/.style={
+            draw,
+            line width=0.75pt,
+            fill=white
+        },
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt}
+    ]
+    % ====== 左侧：真空速、复示罗盘与地面位置积分器 ======
+    \node[box, minimum width=1.40cm, minimum height=1.05cm] (tas) at (0.68, 5.75) {真空速};
+    \node[box, minimum width=1.35cm, minimum height=1.05cm] (comp) at (2.28, 5.75) {复示\\罗盘};
+    \node[box, minimum width=2.95cm, minimum height=1.75cm] (integ) at (1.475, 3.25) {南北与东西分量\\地面位置积分器};
+
+    % 真空速与复示罗盘向下进入积分器
+    \draw[line width=0.65pt] (tas.south) -- (0.68, 4.125);
+    \draw[arr] (0.68, 4.95) -- (0.68, 4.55);
+    \draw[line width=0.65pt] (comp.south) -- (2.28, 4.125);
+    \draw[arr] (2.28, 4.95) -- (2.28, 4.55);
+
+    % ====== 上、下可调恒速机构 ======
+    \node[box, minimum width=2.25cm, minimum height=1.15cm] (csmN) at (4.55, 5.30) {可调恒速\\机构};
+    \node[box, minimum width=2.25cm, minimum height=1.15cm] (csmE) at (4.55, 1.20) {可调恒速\\机构};
+
+    % 南北风输入（上方可调恒速机构 -> 积分器顶部）
+    \draw[line width=0.65pt] (csmN.west) -| (2.62, 4.125);
+    \draw[arr] (2.62, 4.78) -- (2.62, 4.42);
+    \node[font=\scriptsize, anchor=west] at (2.68, 4.60) {南北风};
+
+    % 东西风输入（下方可调恒速机构 -> 积分器底部）
+    \draw[line width=0.65pt] (csmE.west) -| (2.62, 2.375);
+    \draw[arr] (2.62, 1.72) -- (2.62, 2.08);
+    \node[font=\scriptsize, anchor=west] at (2.68, 1.90) {东西风};
+
+    % ====== 中部机械差动器（方框内绘交叉对角线） ======
+    \coordinate (diffNc) at (7.35, 3.85);
+    \coordinate (diffEc) at (7.35, 2.65);
+
+    \draw[line width=0.75pt, fill=white] (6.85, 3.60) rectangle (7.85, 4.10);
+    \draw[line width=0.65pt] (6.85, 3.60) -- (7.85, 4.10) (6.85, 4.10) -- (7.85, 3.60);
+
+    \draw[line width=0.75pt, fill=white] (6.85, 2.40) rectangle (7.85, 2.90);
+    \draw[line width=0.65pt] (6.85, 2.40) -- (7.85, 2.90) (6.85, 2.90) -- (7.85, 2.40);
+
+    % ====== 上方：南北定位旋钮与南北速率旋钮 ======
+    \draw[knob] (6.88, 5.95) rectangle (7.82, 6.23);
+    \node[font=\scriptsize, anchor=south] at (7.35, 6.26) {南北定位旋钮};
+    \draw[line width=0.65pt] (7.35, 5.95) -- (7.35, 4.10);
+    \draw[arr] (7.35, 5.20) -- (7.35, 4.82);
+
+    % 同轴外圈（南北速率旋钮）
+    \draw[knob] (6.88, 5.42) rectangle (7.21, 5.72);
+    \draw[knob] (7.49, 5.42) rectangle (7.82, 5.72);
+    \node[font=\scriptsize, anchor=west] at (7.92, 5.57) {南北速率旋钮};
+    \draw[arr] (6.88, 5.57) -- (5.675, 5.57);
+    \node[font=\scriptsize, anchor=south] at (6.28, 5.62) {速度控制};
+
+    % ====== 下方：东西定位旋钮与东西速率旋钮 ======
+    \draw[knob] (6.88, 0.27) rectangle (7.82, 0.55);
+    \node[font=\scriptsize, anchor=north] at (7.35, 0.24) {东西定位旋钮};
+    \draw[line width=0.65pt] (7.35, 0.55) -- (7.35, 2.40);
+    \draw[arr] (7.35, 1.30) -- (7.35, 1.68);
+
+    % 同轴外圈（东西速率旋钮）
+    \draw[knob] (6.88, 0.78) rectangle (7.21, 1.08);
+    \draw[knob] (7.49, 0.78) rectangle (7.82, 1.08);
+    \node[font=\scriptsize, anchor=west] at (7.92, 0.93) {东西速率旋钮};
+    \draw[arr] (6.88, 0.93) -- (5.675, 0.93);
+    \node[font=\scriptsize, anchor=north] at (6.28, 0.88) {速度控制};
+
+    % ====== 主水平信号线、度盘指示器与直角-极坐标变换器 ======
+    \node[box, minimum width=1.45cm, minimum height=0.68cm] (dial) at (8.92, 3.25) {度盘\\指示器};
+    \node[box, minimum width=1.95cm, minimum height=1.70cm] (res) at (10.95, 3.25) {直角坐标-\\极坐标\\变换器};
+
+    % 南北位置线（左段与右段）
+    \draw[line width=0.65pt] (2.95, 3.85) -- (6.85, 3.85);
+    \draw[arr] (4.70, 3.85) -- (5.12, 3.85);
+    \node[font=\scriptsize, anchor=south] at (4.90, 3.90) {南北位置};
+
+    \draw[line width=0.65pt] (7.85, 3.85) -- (9.975, 3.85);
+    \draw[arr] (9.12, 3.85) -- (9.50, 3.85);
+    \node[font=\scriptsize, anchor=south] at (8.92, 3.90) {南北位置};
+
+    % 东西位置线（左段与右段）
+    \draw[line width=0.65pt] (2.95, 2.65) -- (6.85, 2.65);
+    \draw[arr] (4.70, 2.65) -- (5.12, 2.65);
+    \node[font=\scriptsize, anchor=south] at (4.90, 2.70) {东西位置};
+
+    \draw[line width=0.65pt] (7.85, 2.65) -- (9.975, 2.65);
+    \draw[arr] (9.12, 2.65) -- (9.50, 2.65);
+    \node[font=\scriptsize, anchor=north] at (8.92, 2.60) {东西位置};
+
+    % 支接至度盘指示器
+    \fill[black] (8.92, 3.85) circle (1.3pt);
+    \draw[arr] (8.92, 3.85) -- (dial.north);
+    \fill[black] (8.92, 2.65) circle (1.3pt);
+    \draw[arr] (8.92, 2.65) -- (dial.south);
+
+    % ====== 右侧：斜距电路、高度旋钮与方位标记电路 ======
+    \node[box, minimum width=1.45cm, minimum height=1.18cm] (slant) at (13.68, 4.02) {斜距\\电路};
+    \node[box, minimum width=1.45cm, minimum height=1.18cm] (azm) at (13.68, 2.48) {方位标记\\电路};
+
+    % 地距与方位角连线
+    \draw[line width=0.65pt] (11.925, 3.85) -- (12.955, 3.85);
+    \draw[arr] (12.25, 3.85) -- (12.68, 3.85);
+    \node[font=\scriptsize, anchor=south] at (12.44, 3.90) {地距};
+
+    \draw[line width=0.65pt] (11.925, 2.65) -- (12.955, 2.65);
+    \draw[arr] (12.25, 2.65) -- (12.68, 2.65);
+    \node[font=\scriptsize, anchor=south] at (12.44, 2.70) {方位角};
+
+    % 高度旋钮
+    \draw[knob] (13.28, 5.20) rectangle (14.08, 5.48);
+    \node[font=\scriptsize, anchor=south] at (13.68, 5.52) {高度旋钮};
+    \draw[arr] (13.68, 5.20) -- (slant.north);
+
+    % 来自雷达扫描器的方位角
+    \draw[arr] (13.68, 0.96) -- (azm.south);
+    \node[font=\scriptsize, align=center, anchor=north] at (13.68, 0.92) {来自雷达扫描器\\的方位角};
+
+    % 输出至雷达显示器
+    \draw[arr] (14.405, 3.85) -- (14.92, 3.85);
+    \draw[arr] (14.405, 2.65) -- (14.92, 2.65);
+    \node[font=\scriptsize, rotate=90] at (15.18, 3.25) {至雷达显示器};
+\end{tikzpicture}

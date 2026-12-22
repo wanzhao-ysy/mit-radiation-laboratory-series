@@ -1,0 +1,72 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        lbl/.style={
+            font=\footnotesize,
+            inner sep=0.8pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1226 x 1984）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.72\textwidth]{figures/fig07-07.png}%
+    };
+
+    % 在归一化 [0,1]x[0,1] 坐标系中用纯白局部遮罩覆盖左右边距的 11 处出版商英文标注，
+    % 完整保留设备实拍图像及全部 11 条黑色引出线与箭头
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 1. Developer -> 显影液
+        \fill[white] (0.214, 0.865) rectangle (0.343, 0.892);
+        \node[lbl, anchor=east] at (0.340, 0.879) {显影液};
+
+        % 2. Camera and processing -> 照相机与冲洗装置
+        \fill[white] (0.060, 0.790) rectangle (0.343, 0.818);
+        \node[lbl, anchor=east] at (0.340, 0.804) {照相机与冲洗装置};
+
+        % 3. Indicator -> 显示器
+        \fill[white] (0.042, 0.476) rectangle (0.149, 0.498);
+        \node[lbl, anchor=east] at (0.147, 0.487) {显示器};
+
+        % 4. Fixer -> 定影液
+        \fill[white] (0.661, 0.883) rectangle (0.729, 0.908);
+        \node[lbl, anchor=west] at (0.663, 0.896) {定影液};
+
+        % 5. Projection lamp -> 投影灯
+        \fill[white] (0.662, 0.826) rectangle (0.854, 0.852);
+        \node[lbl, anchor=west] at (0.664, 0.839) {投影灯};
+
+        % 6. Motor -> 电动机
+        \fill[white] (0.772, 0.788) rectangle (0.850, 0.812);
+        \node[lbl, anchor=west] at (0.774, 0.800) {电动机};
+
+        % 7. Record film -> 记录胶片
+        \fill[white] (0.811, 0.665) rectangle (0.954, 0.690);
+        \node[lbl, anchor=west] at (0.813, 0.678) {记录胶片};
+
+        % 8. Blower -> 鼓风机
+        \fill[white] (0.816, 0.571) rectangle (0.906, 0.594);
+        \node[lbl, anchor=west] at (0.818, 0.583) {鼓风机};
+
+        % 9. Waste chemicals -> 废弃药液（避让左侧引出线端点 u = 0.827, v = 0.533）
+        \fill[white]
+        (0.831, 0.548) -- (0.918, 0.548) -- (0.918, 0.528)
+        -- (0.940, 0.528) -- (0.940, 0.508) -- (0.814, 0.508)
+        -- (0.814, 0.526) -- (0.831, 0.526) -- cycle;
+        \node[lbl, anchor=west] at (0.832, 0.532) {废弃药液};
+
+        % 10. Pressure chamber -> 压力室（避让左侧引出线端点 u = 0.862, v = 0.405）
+        \fill[white] (0.865, 0.382) rectangle (0.976, 0.422);
+        \node[lbl, anchor=west] at (0.868, 0.403) {压力室};
+
+        % 11. Vacuum pump -> 真空泵（底边止于 v = 0.317，完整保留下方引出线）
+        \fill[white] (0.876, 0.317) rectangle (0.978, 0.354);
+        \node[lbl, anchor=center] at (0.928, 0.336) {真空泵};
+    \end{scope}
+\end{tikzpicture}

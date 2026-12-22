@@ -1,0 +1,174 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.55pt},
+        ray/.style={line width=0.62pt},
+        iray/.style={dashed, dash pattern=on 3pt off 2pt, line width=0.55pt}
+    ]
+    % ====== 主光轴（水平、左照明竖轴、右投影竖轴） ======
+    \draw[dashed, dash pattern=on 6pt off 2.5pt, line width=0.45pt, black!75]
+    (1.25, 2.20) -- (11.55, 2.20);
+    \draw[dashed, dash pattern=on 6pt off 2.5pt, line width=0.45pt, black!75]
+    (2.35, 5.28) -- (2.35, 2.20);
+    \draw[dashed, dash pattern=on 6pt off 2.5pt, line width=0.45pt, black!75]
+    (9.80, 1.55) -- (9.80, 5.95);
+
+    % ====== 左上方照明支路：反射镜 R、H-5 汞弧灯、聚光镜 L1/L2、45° 反射镜 ======
+    % 球面反射镜 R（圆心在灯心 (2.35, 4.42)，半径 0.56）
+    \draw[line width=0.75pt, fill=black!8]
+    ({2.35 + 0.54*cos(132)}, {4.42 + 0.54*sin(132)})
+    arc (132:48:0.54)
+    -- ({2.35 + 0.64*cos(48)}, {4.42 + 0.64*sin(48)})
+    arc (48:132:0.64) -- cycle;
+    \node[font=\footnotesize, anchor=west] at (2.86, 4.86) {$R$};
+
+    % H-5 汞弧灯
+    \draw[line width=0.75pt, fill=white] (2.35, 4.42) circle (0.28);
+    \draw[line width=0.50pt] (2.35, 4.24) -- (2.35, 4.60);
+    \node[font=\footnotesize, anchor=west] at (2.70, 4.42) {\textit{H}-5};
+
+    % 聚光镜 L1（上平凸）与 L2（下平凸）
+    \draw[line width=0.75pt, fill=black!5]
+    (1.88, 3.74) -- (2.82, 3.74)
+    .. controls (2.58, 3.50) and (2.12, 3.50) .. (1.88, 3.74);
+    \draw[line width=0.75pt, fill=black!5]
+    (1.88, 3.24) -- (2.82, 3.24)
+    .. controls (2.58, 3.48) and (2.12, 3.48) .. (1.88, 3.24);
+    \node[font=\footnotesize, anchor=west] at (2.88, 3.66) {$L_1$};
+    \node[font=\footnotesize, anchor=west] at (2.88, 3.28) {$L_2$};
+
+    % 左侧大括号指向聚光镜
+    \draw[line width=0.60pt]
+    (1.78, 3.76) .. controls (1.66, 3.76) and (1.68, 3.54) .. (1.58, 3.49)
+    .. controls (1.68, 3.44) and (1.66, 3.22) .. (1.78, 3.22);
+
+    % 45° 小反射镜
+    \draw[line width=0.75pt, fill=black!8]
+    (1.82, 2.73) -- (2.88, 1.67) -- (2.80, 1.59) -- (1.74, 2.65) -- cycle;
+
+    % 照明支路虚线光束
+    \draw[iray] (2.35, 4.42) -- (2.06, 4.86);
+    \draw[iray] (2.35, 4.42) -- (2.64, 4.86);
+    \draw[iray] (2.35, 4.42) -- (1.92, 3.74) -- (1.92, 3.24) -- (2.06, 2.49) -- (3.58, 2.49);
+    \draw[iray] (2.35, 4.42) -- (2.78, 3.74) -- (2.78, 3.24) -- (2.64, 1.91) -- (3.58, 1.91);
+
+    % ====== 场镜（位于球面反射镜中央开孔处） ======
+    \draw[line width=0.75pt, fill=black!5]
+    (3.60, 2.66) .. controls (3.76, 2.42) and (3.76, 1.98) .. (3.60, 1.74)
+    .. controls (3.44, 1.98) and (3.44, 2.42) .. (3.60, 2.66);
+
+    % 经场镜会聚并照明球面 CRT 管面的虚线光束
+    \draw[iray] (3.64, 2.49) -- (4.89, 1.76);
+    \draw[iray] (3.64, 1.91) -- (4.89, 2.64);
+
+    % ====== 球面反射镜 S1（圆心 C = (7.20, 2.20)，半径 3.48 / 3.58） ======
+    % 上半瓣（170° 至 143°）
+    \draw[line width=0.75pt, fill=black!8]
+    ({7.20 + 3.48*cos(170)}, {2.20 + 3.48*sin(170)})
+    arc (170:143:3.48)
+    -- ({7.20 + 3.58*cos(143)}, {2.20 + 3.58*sin(143)})
+    arc (143:170:3.58) -- cycle;
+    % 下半瓣（190° 至 217°）
+    \draw[line width=0.75pt, fill=black!8]
+    ({7.20 + 3.48*cos(190)}, {2.20 + 3.48*sin(190)})
+    arc (190:217:3.48)
+    -- ({7.20 + 3.58*cos(217)}, {2.20 + 3.58*sin(217)})
+    arc (217:190:3.58) -- cycle;
+    \node[font=\footnotesize, anchor=west] at (4.46, 0.10) {$S_1$};
+
+    % ====== 球面 CRT 示波管（管面同心于 C = (7.20, 2.20)，半径 2.34） ======
+    \draw[line width=0.80pt, fill=white]
+    ({7.20 + 2.34*cos(165)}, {2.20 + 2.34*sin(165)})
+    arc (165:195:2.34)
+    -- (5.68, 1.62)
+    .. controls (5.92, 1.64) and (5.98, 1.96) .. (6.16, 2.02)
+    -- (8.92, 2.02) -- (8.92, 2.38) -- (6.16, 2.38)
+    .. controls (5.98, 2.44) and (5.92, 2.76) .. (5.68, 2.78)
+    -- cycle;
+
+    % ====== 施密特校正板 S2（位于管颈附近 x = 6.12） ======
+    % 上半段非球面轮廓
+    \draw[line width=0.72pt, fill=black!5]
+    (6.08, 2.86) -- (6.18, 2.86)
+    .. controls (6.19, 3.24) and (6.13, 3.60) .. (6.19, 3.96)
+    -- (6.08, 3.96)
+    .. controls (6.06, 3.58) and (6.08, 3.22) .. (6.08, 2.86);
+    % 下半段非球面轮廓
+    \draw[line width=0.72pt, fill=black!5]
+    (6.08, 1.54) -- (6.18, 1.54)
+    .. controls (6.19, 1.16) and (6.13, 0.80) .. (6.19, 0.44)
+    -- (6.08, 0.44)
+    .. controls (6.06, 0.82) and (6.08, 1.18) .. (6.08, 1.54);
+    \node[font=\footnotesize, anchor=east] at (6.00, 0.44) {$S_2$};
+
+    % ====== 偏转线圈（紧贴管颈上下） ======
+    \draw[line width=0.75pt, fill=black!10] (6.36, 2.48) rectangle (7.02, 2.60);
+    \draw[line width=0.75pt, fill=black!10] (6.36, 1.80) rectangle (7.02, 1.92);
+
+    % ====== 右侧：45° 前表面反射镜（前反射面方程 y = x - 7.60） ======
+    \draw[line width=0.80pt, fill=black!6]
+    (7.92, 0.32) -- (12.15, 4.55) -- (12.27, 4.43) -- (8.04, 0.20) -- cycle;
+
+    % ====== 顶部：水平像面（y = 5.62） ======
+    \draw[line width=0.85pt] (6.15, 5.62) -- (12.55, 5.62);
+
+    % ====== 成像光线（严格落于 S1 内反射面 r=3.48 与 45° 前表面反射镜 y=x-7.60 并满足镜面反射定律） ======
+    \coordinate (objP) at (4.88, 1.94);
+    \coordinate (mTop) at (4.086, 3.753);
+    \coordinate (mBot) at (3.973, 0.896);
+    \coordinate (fTop) at (10.385, 2.785);
+    \coordinate (fBot) at (9.340, 1.740);
+    \coordinate (imgP) at (9.95, 5.62);
+
+    % 上支成像光线
+    \draw[ray] (objP) -- (mTop) -- (fTop) -- (imgP);
+    \draw[arr] ($(objP)!0.42!(mTop)$) -- ($(objP)!0.58!(mTop)$);
+    \draw[arr] ($(mTop)!0.18!(fTop)$) -- ($(mTop)!0.26!(fTop)$);
+    \draw[arr] ($(mTop)!0.52!(fTop)$) -- ($(mTop)!0.60!(fTop)$);
+    \draw[arr] ($(fTop)!0.42!(imgP)$) -- ($(fTop)!0.56!(imgP)$);
+
+    % 下支成像光线
+    \draw[ray] (objP) -- (mBot) -- (fBot) -- (imgP);
+    \draw[arr] ($(objP)!0.42!(mBot)$) -- ($(objP)!0.58!(mBot)$);
+    \draw[arr] ($(mBot)!0.22!(fBot)$) -- ($(mBot)!0.32!(fBot)$);
+    \draw[arr] ($(mBot)!0.55!(fBot)$) -- ($(mBot)!0.65!(fBot)$);
+    \draw[arr] ($(fBot)!0.18!(imgP)$) -- ($(fBot)!0.28!(imgP)$);
+    \draw[arr] ($(fBot)!0.58!(imgP)$) -- ($(fBot)!0.68!(imgP)$);
+
+    % ====== 中文标注与引线 ======
+    \node[font=\footnotesize, anchor=east] (lblMR) at (1.12, 4.92) {反射镜};
+    \draw[arr] (lblMR.east) -- (1.88, 4.92);
+
+    \node[font=\footnotesize, anchor=east, align=right] (lblLamp) at (1.12, 4.24) {汞弧灯};
+    \draw[arr] (lblLamp.east) -- (1.66, 4.24) -- (1.98, 4.38);
+
+    \node[font=\footnotesize, anchor=east] (lblCond) at (1.12, 3.49) {聚光镜};
+    \draw[line width=0.55pt] (lblCond.east) -- (1.54, 3.49);
+
+    \node[font=\footnotesize, anchor=east] (lblM45) at (1.12, 2.40) {反射镜};
+    \draw[arr] (lblM45.east) -- (1.56, 2.40) -- (1.92, 2.58);
+
+    \node[font=\footnotesize, anchor=east] (lblField) at (3.22, 0.96) {场镜};
+    \draw[arr] (lblField.east) -- (3.36, 0.96) -- (3.56, 1.72);
+
+    \node[font=\footnotesize, anchor=west] (lblSM) at (4.30, 4.92) {球面反射镜};
+    \draw[arr] (lblSM.south west) -- (4.42, 4.30);
+
+    \node[font=\footnotesize, anchor=west] (lblCRT) at (5.05, 4.52) {球面阴极射线管管面};
+    \draw[arr] (5.25, 4.32) -- (4.94, 2.82);
+
+    \node[font=\footnotesize, align=center, anchor=west] (lblSch) at (6.72, 4.02) {施密特\\校正板};
+    \draw[arr] (lblSch.west) -- (6.22, 3.92);
+
+    \node[font=\footnotesize, anchor=west] (lblDefl) at (6.95, 0.72) {偏转线圈};
+    \draw[arr] (lblDefl.north) -- (6.76, 1.78);
+
+    \node[font=\footnotesize, align=center] (lblImg) at (7.30, 5.10) {像面};
+    \draw[arr] (lblImg.north) -- (7.48, 5.60);
+
+    \node[font=\footnotesize, align=center, anchor=west] (lblFS) at (10.18, 0.78) {前表面\\反射镜};
+    \draw[arr] (lblFS.west) -- (9.52, 0.78) -- (9.16, 1.56);
+\end{tikzpicture}

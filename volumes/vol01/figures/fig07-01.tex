@@ -1,0 +1,126 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.55pt},
+        ray/.style={dashed, dash pattern=on 3pt off 2pt, line width=0.60pt}
+    ]
+    % ====== 右上方：PPI 示波管面板（斜投影） ======
+    \coordinate (ppiTL) at (6.00, 5.20);
+    \coordinate (ppiTR) at (9.00, 3.90);
+    \coordinate (ppiBR) at (9.00, 1.95);
+    \coordinate (ppiBL) at (6.00, 3.25);
+    \coordinate (ppiC) at (7.50, 3.575);
+
+    \draw[line width=0.80pt, fill=white]
+    (ppiTL) -- (ppiTR) -- (ppiBR) -- (ppiBL) -- cycle;
+
+    % PPI 圆形荧光屏在斜面上的投影与十字基准线
+    \begin{scope}[cm={0.917, -0.398, 0, 1, (7.50, 3.575)}]
+        \draw[line width=0.70pt] (0, 0) circle (0.68);
+        \draw[line width=0.45pt] (0, -0.92) -- (0, 0.92);
+        \draw[line width=0.45pt] (-0.92, 0) -- (0.92, 0);
+    \end{scope}
+
+    \node[font=\footnotesize, align=center] at (8.42, 2.75) {PPI\\示波管};
+
+    % ====== 中心：透明反射镜（倾斜半反射玻璃板） ======
+    \coordinate (tmTL) at (4.42, 3.12);
+    \coordinate (tmTR) at (4.60, 3.22);
+    \coordinate (tmBR) at (5.92, 1.94);
+    \coordinate (tmBL) at (5.74, 1.84);
+    \coordinate (tmC) at (5.16, 2.53);
+
+    % 背面边框厚度与主面
+    \draw[line width=0.75pt, fill=black!8]
+    (tmTL) -- (tmTR) -- (tmBR) -- (tmBL) -- cycle;
+    \draw[line width=0.85pt] (tmTL) -- (tmBL);
+    % 透光区小椭圆示意见影交汇处
+    \begin{scope}[shift={(5.12, 2.52)}, rotate=-44]
+        \draw[line width=0.55pt, fill=white] (0, 0) ellipse (0.46 and 0.16);
+    \end{scope}
+
+    \node[font=\footnotesize, anchor=east] (lblTM) at (3.78, 3.18) {透明反射镜};
+    \draw[arr] (lblTM.east) -- (4.42, 3.06);
+
+    % ====== 左侧：观测者（简明光学眼睛符号） ======
+    \coordinate (eyeP) at (1.55, 1.38);
+    \begin{scope}[shift={(1.38, 1.32)}, rotate=20]
+        \draw[line width=0.75pt] (-0.34, 0.20) .. controls (-0.12, 0.14) and (0.04, 0.08) .. (0.14, 0.00);
+        \draw[line width=0.75pt] (-0.34, -0.20) .. controls (-0.12, -0.14) and (0.04, -0.08) .. (0.14, 0.00);
+        \draw[line width=0.65pt] (-0.16, 0.13) arc (125:235:0.16);
+        \fill[black] (-0.21, 0.00) circle (0.055);
+    \end{scope}
+    \node[font=\footnotesize] at (1.20, 0.78) {观测者};
+
+    % ====== 下方支路：下反射镜、投影屏与投影仪 ======
+    % 下反射镜（斜投影）
+    \coordinate (mTL) at (3.55, 1.15);
+    \coordinate (mTR) at (4.78, 0.62);
+    \coordinate (mBR) at (4.78, -0.22);
+    \coordinate (mBL) at (3.55, 0.31);
+    \coordinate (mC) at (4.16, 0.46);
+    \draw[line width=0.80pt, fill=black!6]
+    (mTL) -- (mTR) -- (mBR) -- (mBL) -- cycle;
+    \begin{scope}[cm={0.917, -0.398, 0, 1, (4.16, 0.46)}]
+        \draw[line width=0.45pt, dashed] (0, -0.38) -- (0, 0.38);
+        \draw[line width=0.45pt, dashed] (-0.42, 0) -- (0.42, 0);
+    \end{scope}
+    \node[font=\footnotesize, anchor=north] at (3.92, -0.18) {反射镜};
+
+    % 投影屏（斜投影）
+    \coordinate (sTL) at (5.42, 0.36);
+    \coordinate (sTR) at (6.65, -0.17);
+    \coordinate (sBR) at (6.65, -1.01);
+    \coordinate (sBL) at (5.42, -0.48);
+    \coordinate (sC) at (6.03, -0.32);
+    \draw[line width=0.80pt, fill=white]
+    (sTL) -- (sTR) -- (sBR) -- (sBL) -- cycle;
+    \begin{scope}[cm={0.917, -0.398, 0, 1, (6.03, -0.32)}]
+        \draw[line width=0.45pt, dashed] (0, -0.38) -- (0, 0.38);
+        \draw[line width=0.45pt, dashed] (-0.42, 0) -- (0.42, 0);
+    \end{scope}
+    \node[font=\footnotesize, anchor=north] at (5.82, -0.98) {投影屏};
+
+    % 底部导轨基线
+    \draw[line width=0.65pt] (mBL) -- (sBL) -- (7.82, -1.52);
+
+    % 投影仪外壳（含透镜与胶片）
+    \begin{scope}[shift={(7.55, -0.98)}, rotate=-23.5]
+        \draw[line width=0.80pt, fill=black!5] (-0.48, -0.36) rectangle (0.52, 0.36);
+        % 透镜（双凸）
+        \draw[line width=0.70pt, fill=white]
+        (-0.30, -0.20) .. controls (-0.21, -0.06) and (-0.21, 0.06) .. (-0.30, 0.20)
+        .. controls (-0.39, 0.06) and (-0.39, -0.06) .. (-0.30, -0.20);
+        % 胶片片门
+        \draw[line width=0.85pt] (0.04, -0.24) -- (0.04, 0.24);
+        % 光源灯泡示意
+        \draw[line width=0.55pt] (0.28, 0) circle (0.10);
+        \coordinate (lensTop) at (-0.30, 0.24);
+        \coordinate (filmTop) at (0.04, 0.26);
+    \end{scope}
+
+    \node[font=\footnotesize, anchor=west] (lblLens) at (7.75, 0.56) {透镜};
+    \draw[arr] (lblLens.west) -- (7.38, 0.56) -- (7.38, -0.60);
+
+    \node[font=\footnotesize, anchor=west] (lblFilm) at (8.25, -0.10) {胶片};
+    \draw[arr] (lblFilm.west) -- (7.78, -0.10) -- (7.70, -0.74);
+
+    \node[font=\footnotesize, anchor=north] at (7.58, -1.54) {投影仪};
+
+    % ====== 光路虚线（黄光与蓝光） ======
+    % 黄光：PPI 荧光屏上下沿 -> 透射过透明反射镜 -> 观测者
+    \draw[ray] (7.42, 4.24) -- (eyeP);
+    \draw[ray] (7.58, 2.91) -- (eyeP);
+    \draw[ray] (ppiC) -- (eyeP);
+
+    % 投影仪 -> 投影屏 -> 下反射镜 -> 透明反射镜下表面（折点精确重合）
+    \draw[ray] (7.28, -0.86) -- (5.92, -0.02) -- (4.12, 0.77) -- (4.92, 2.66);
+    \draw[ray] (7.28, -0.86) -- (6.12, -0.62) -- (4.20, 0.15) -- (5.32, 2.38);
+
+    % 光束标签（白底防压线）
+    \node[font=\scriptsize, rotate=20, fill=white, inner sep=1pt] at (3.30, 2.24) {黄光};
+    \node[font=\scriptsize, rotate=65, fill=white, inner sep=1pt] at (4.65, 1.48) {蓝光};
+\end{tikzpicture}

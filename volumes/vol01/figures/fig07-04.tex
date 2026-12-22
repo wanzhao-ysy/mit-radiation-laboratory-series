@@ -1,0 +1,69 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.55pt}
+    ]
+    % ====== 左侧：阴极射线管轮廓（管面朝右） ======
+    \draw[line width=0.80pt]
+    (0.00, 2.64) -- (0.68, 2.64)
+    .. controls (1.08, 3.12) and (1.58, 3.44) .. (2.06, 3.60)
+    .. controls (2.24, 2.95) and (2.24, 2.05) .. (2.06, 1.40)
+    .. controls (1.58, 1.56) and (1.08, 1.88) .. (0.68, 2.36)
+    -- (0.00, 2.36);
+
+    % ====== 中部：45° 半反射镜 ======
+    % 下右表面为 10%~20% 反射面，上左表面为无反射面
+    \coordinate (mBL) at (2.40, 1.24);
+    \coordinate (mBR) at (4.92, 3.76);
+    \coordinate (mTR) at (4.76, 3.92);
+    \coordinate (mTL) at (2.24, 1.40);
+    \draw[line width=0.75pt, fill=black!5]
+    (mBL) -- (mBR) -- (mTR) -- (mTL) -- cycle;
+
+    % 上方两个表面标注
+    \node[font=\footnotesize, anchor=east] (lblNR) at (3.30, 4.18) {无反射面};
+    \draw[arr] (lblNR.east) -- (3.92, 3.08);
+
+    \node[font=\footnotesize, anchor=west] (lblRef) at (4.65, 4.34) {\qty{10}{\percent} 至 \qty{20}{\percent} 反射};
+    \draw[arr] (5.45, 4.10) -- (4.42, 3.26);
+
+    % ====== 右侧：观测者与水平视线 ======
+    \draw[line width=0.65pt] (6.46, 2.50) -- (2.22, 2.50);
+    \draw[arr] (3.12, 2.50) -- (2.78, 2.50);
+
+    % 观测者眼睛符号（朝左看）
+    \begin{scope}[shift={(6.62, 2.50)}]
+        \draw[line width=0.75pt] (0.34, 0.20) .. controls (0.12, 0.14) and (-0.04, 0.08) .. (-0.14, 0.00);
+        \draw[line width=0.75pt] (0.34, -0.20) .. controls (0.12, -0.14) and (-0.04, -0.08) .. (-0.14, 0.00);
+        \draw[line width=0.65pt] (0.16, 0.13) arc (55:-55:0.16);
+        \fill[black] (0.21, 0.00) circle (0.055);
+    \end{scope}
+    \node[font=\footnotesize] at (6.72, 2.94) {观测者};
+
+    % ====== 底部：边缘照明刻度板 S 与照明灯 ======
+    % 光学虚像辅助虚线（等光程）
+    \draw[dashed, dash pattern=on 3pt off 2pt, line width=0.55pt]
+    (3.66, 2.50) -- (3.66, 1.06);
+    \draw[dashed, dash pattern=on 3pt off 2pt, line width=0.55pt]
+    (2.06, 1.40) -- (2.06, 1.06) -- (2.68, 1.06);
+
+    % 刻度板 S
+    \draw[line width=0.75pt, fill=black!5] (2.68, 0.88) rectangle (5.72, 1.06);
+
+    % 照明灯外壳与灯泡符号
+    \draw[line width=0.75pt, fill=white] (5.66, 0.80) rectangle (6.24, 1.14);
+    \draw[line width=0.60pt] (5.96, 0.97) circle (0.11);
+    \draw[line width=0.50pt] (5.92, 0.93) -- (5.96, 1.01) -- (6.00, 0.93);
+
+    % 下方与右侧标注
+    \node[font=\footnotesize] (lblS) at (3.44, 0.34) {$S$};
+    \draw[arr] (lblS.north) -- (3.18, 0.88);
+
+    \node[font=\footnotesize, align=center] at (4.92, 0.38) {边缘照明\\刻度板};
+
+    \node[font=\footnotesize, anchor=east] (lblLamp) at (5.38, 1.78) {照明灯};
+    \draw[arr] (lblLamp.east) -- (5.88, 1.16);
+\end{tikzpicture}

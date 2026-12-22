@@ -1,0 +1,50 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.55pt}
+    ]
+    % ====== 遮光罩外壳 ======
+    \draw[line width=0.80pt] (0.00, 3.24) -- (6.92, 3.24);
+    \draw[line width=0.80pt] (0.00, 1.36) -- (6.92, 1.36);
+    % 右端挡板（中央留出小观察孔径 y = 2.10 至 2.50）
+    \draw[line width=0.80pt] (6.92, 3.24) -- (6.92, 2.50);
+    \draw[line width=0.80pt] (6.92, 1.36) -- (6.92, 2.10);
+
+    % ====== 左侧：阴极射线管（CRT） ======
+    \draw[line width=0.80pt, fill=white]
+    (0.00, 2.40) -- (0.76, 2.40)
+    .. controls (1.22, 2.86) and (1.82, 3.16) .. (2.36, 3.24)
+    .. controls (2.56, 2.66) and (2.56, 1.94) .. (2.36, 1.36)
+    .. controls (1.82, 1.44) and (1.22, 1.74) .. (0.76, 2.20)
+    -- (0.00, 2.20);
+    \node[font=\footnotesize] at (1.58, 2.30) {CRT};
+
+    % ====== 待复制的透明底片（紧贴 CRT 管面） ======
+    \draw[line width=0.75pt, fill=black!8] (2.60, 1.36) rectangle (2.74, 3.24);
+
+    % ====== 右侧：光电倍增管外壳与管体示意 ======
+    \draw[line width=0.75pt, fill=white] (7.02, 1.96) rectangle (7.84, 2.64);
+    % 光电倍增管内部玻壳轮廓
+    \draw[line width=0.65pt]
+    (7.30, 2.02) -- (7.30, 2.42)
+    arc (180:0:0.15)
+    -- (7.60, 2.02) -- cycle;
+    \draw[line width=0.55pt] (7.30, 2.14) -- (7.60, 2.14);
+    \draw[line width=0.50pt] (7.38, 2.14) -- (7.38, 2.40) (7.52, 2.14) -- (7.52, 2.40);
+
+    % ====== 中文标注与引线 ======
+    \node[font=\footnotesize, anchor=east] (lblPM) at (5.42, 4.46) {光电倍增管};
+    \draw[arr] (lblPM.east) -- (5.86, 4.46) -- (7.42, 2.58);
+
+    \node[font=\footnotesize, anchor=west] (lblShield) at (3.40, 3.92) {遮光罩};
+    \draw[arr] (lblShield.west) -- (3.16, 3.92) -- (4.35, 3.25);
+
+    \node[font=\footnotesize, align=center] (lblTrans) at (2.42, 0.36) {待复制的\\透明底片};
+    \draw[arr] (lblTrans.east) -- (3.48, 0.36) -- (2.76, 1.92);
+
+    \node[font=\footnotesize, anchor=east] (lblAp) at (6.95, 0.62) {观察孔径};
+    \draw[arr] (lblAp.east) -- (7.42, 0.62) -- (6.95, 2.12);
+\end{tikzpicture}

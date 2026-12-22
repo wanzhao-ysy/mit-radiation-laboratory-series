@@ -1,0 +1,87 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        box/.style={
+            draw,
+            line width=0.8pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=4pt
+        },
+        ctrl/.style={line width=0.8pt},
+        rep/.style={line width=0.75pt, dash pattern=on 4.2pt off 2.5pt},
+        station/.style={draw, line width=0.8pt, fill=white}
+    ]
+    % ====== 左上角图例 ======
+    \draw[ctrl] (0.20, 8.78) -- (1.60, 8.78);
+    \node[font=\footnotesize, anchor=west] at (1.74, 8.78) {引导};
+    \draw[rep] (0.20, 8.30) -- (1.60, 8.30);
+    \node[font=\footnotesize, anchor=west] at (1.74, 8.30) {报知};
+
+    % ====== 顶部：总部雷达与战斗机引导中心 ======
+    \node[box, minimum width=2.85cm, minimum height=0.95cm] (hq) at (7.55, 8.60) {总部雷达};
+    \node[box, minimum width=2.85cm, minimum height=0.95cm] (fcc) at (7.55, 7.10) {战斗机引导中心};
+
+    % 总部雷达 <-> 战斗机引导中心（左实线、右虚线）
+    \draw[ctrl] (7.38, 8.125) -- (7.38, 7.575);
+    \draw[rep] (7.72, 8.125) -- (7.72, 7.575);
+
+    % ====== 第三层：三座前沿指挥所（FDP） ======
+    \node[box, minimum width=3.15cm, minimum height=1.18cm] (fdpa) at (3.30, 5.42) {前沿指挥所“A”\\15 型、11 型、13 型};
+    \node[box, minimum width=2.85cm, minimum height=1.18cm] (fdpc) at (7.55, 5.42) {前沿指挥所“C”\\MEW + 13 型};
+    \node[box, minimum width=3.15cm, minimum height=1.18cm] (fdpb) at (11.80, 5.42) {前沿指挥所“B”\\15 型、11 型、13 型};
+
+    % 战斗机引导中心 <-> 三座 FDP（成对实线与虚线）
+    \draw[ctrl] (fcc.west |- 0, 7.25) -| (3.13, 6.01);
+    \draw[rep] (fcc.west |- 0, 6.95) -| (3.47, 6.01);
+
+    \draw[ctrl] (7.38, 6.625) -- (7.38, 6.01);
+    \draw[rep] (7.72, 6.625) -- (7.72, 6.01);
+
+    \draw[ctrl] (fcc.east |- 0, 7.25) -| (11.97, 6.01);
+    \draw[rep] (fcc.east |- 0, 6.95) -| (11.63, 6.01);
+
+    % 三座 FDP 之间的横向引导实线
+    \draw[ctrl] (fdpa.east) -- (fdpc.west);
+    \draw[ctrl] (fdpc.east) -- (fdpb.west);
+
+    % ====== 第四层：三座 SCR-584 雷达 ======
+    \node[box, minimum width=2.45cm, minimum height=0.88cm] (scra) at (1.30, 3.60) {SCR-584};
+    \node[box, minimum width=2.45cm, minimum height=0.88cm] (scrc) at (5.55, 3.60) {SCR-584};
+    \node[box, minimum width=2.45cm, minimum height=0.88cm] (scrb) at (9.80, 3.60) {SCR-584};
+
+    % FDP <-> SCR-584 引导实线
+    \draw[ctrl] (fdpa.west) -| (scra.north);
+    \draw[ctrl] (fdpc.west |- 0, 5.12) -| (scrc.north);
+    \draw[ctrl] (fdpb.west |- 0, 5.12) -| (scrb.north);
+
+    % ====== 第五层：三组主/备 NCS 与地面观察哨 ======
+    \foreach \xc/\fnode in {3.30/fdpa, 7.55/fdpc, 11.80/fdpb} {
+        % FDP 向下至主 NCS 的垂直报知虚线
+        \draw[rep] (\fnode.south) -- (\xc, 1.48);
+
+        % 备用 NCS 与主 NCS 的连线
+        \draw[rep] (\xc - 0.82, 1.40) -- (\xc - 0.08, 1.40);
+
+        % 主 NCS 至三座地面观察哨的报知虚线
+        \draw[rep] (\xc, 1.32) -- (\xc - 1.25, 0.72);
+        \draw[rep] (\xc, 1.32) -- (\xc - 0.56, 0.72);
+        \draw[rep] (\xc, 1.32) -- (\xc, 0.72);
+
+        % 站点空心圆圈
+        \draw[station] (\xc, 1.40) circle (2.2pt);
+        \draw[station] (\xc - 0.90, 1.40) circle (2.2pt);
+        \draw[station] (\xc - 1.30, 0.68) circle (2.2pt);
+        \draw[station] (\xc - 0.58, 0.68) circle (2.2pt);
+        \draw[station] (\xc, 0.68) circle (2.2pt);
+
+        % 站点标注
+        \node[font=\scriptsize, anchor=west] at (\xc + 0.11, 1.40) {NCS};
+        \node[font=\scriptsize, align=center, anchor=east] at (\xc - 1.00, 1.40) {备用\\NCS};
+        \node[font=\scriptsize, anchor=north] at (\xc - 0.65, 0.46) {地面观察哨};
+    }
+\end{tikzpicture}

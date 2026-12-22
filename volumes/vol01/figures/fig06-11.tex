@@ -1,0 +1,77 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt}
+    ]
+    % C 型显示器：横轴方位角 in [-75°, +75°] (sx = 0.034 cm/deg)，纵轴俯仰角 in [-25°, +25°] (sy = 0.102 cm/deg)
+    \def\R{2.55}
+    \def\sx{0.034}
+    \def\sy{0.102}
+
+    \begin{scope}
+        \clip (0, 0) circle (\R);
+
+        % 地面回波波状地平线及 45° 斜影线填充（原生裁剪绘制，无需 patterns 库）
+        \begin{scope}
+            \clip
+            (-2.70, -1.24) -- (-2.25, -1.16) -- (-1.85, -1.20) -- (-1.50, -1.14)
+            -- (-1.15, -1.32) -- (-0.82, -1.36) -- (-0.42, -1.22) -- (-0.08, -1.32)
+            -- (0.35, -1.12) -- (0.78, -1.24) -- (1.18, -1.14) -- (1.58, -1.28)
+            -- (2.02, -1.20) -- (2.70, -1.16) -- (2.70, -2.75) -- (-2.70, -2.75) -- cycle;
+            \foreach \k in {-3.8, -3.65, ..., 3.8} {
+                \draw[line width=0.45pt] (\k, -2.75) -- ({\k + 2.0}, -0.75);
+            }
+        \end{scope}
+
+        % 波状地面回波上边界轮廓
+        \draw[line width=0.80pt]
+        (-2.70, -1.24) -- (-2.25, -1.16) -- (-1.85, -1.20) -- (-1.50, -1.14)
+        -- (-1.15, -1.32) -- (-0.82, -1.36) -- (-0.42, -1.22) -- (-0.08, -1.32)
+        -- (0.35, -1.12) -- (0.78, -1.24) -- (1.18, -1.14) -- (1.58, -1.28)
+        -- (2.02, -1.20) -- (2.70, -1.16);
+
+        % 正交角度网格（方位每 15°，俯仰每 5°；0° 主轴略加粗）
+        \foreach \az in {-60, -45, -30, -15, 15, 30, 45, 60} {
+            \draw[line width=0.45pt, black!70] ({\az*\sx}, -\R) -- ({\az*\sx}, \R);
+        }
+        \draw[line width=0.72pt] (0, -\R) -- (0, \R);
+
+        \foreach \el in {-20, -15, -10, -5, 5, 10, 15, 20} {
+            \draw[line width=0.45pt, black!70] (-\R, {\el*\sy}) -- (\R, {\el*\sy});
+        }
+        \draw[line width=0.72pt] (-\R, 0) -- (\R, 0);
+
+        % 目标信号椭圆光斑（方位约 -14°，俯仰约 +4.5°）
+        \fill[black] (-0.48, 0.46) ellipse (0.21 and 0.43);
+
+        % “目标信号”图内压网格白底标注与指向箭头
+        \node[anchor=east, font=\scriptsize, fill=white, inner sep=1.4pt, align=center] at (-0.98, 0.68) {目标\\[-1pt]信号};
+        \draw[arr] (-0.96, 0.68) -- (-0.70, 0.60);
+    \end{scope}
+
+    % CRT 荧光屏外圆轮廓
+    \draw[line width=0.80pt] (0, 0) circle (\R);
+
+    % 横轴刻度与轴标题（方位角）
+    \node[anchor=north, font=\scriptsize] at ({-60*\sx}, -2.68) {\num{-60}};
+    \node[anchor=north, font=\scriptsize] at ({-30*\sx}, -2.68) {\num{-30}};
+    \node[anchor=north, font=\scriptsize] at (0, -2.68) {\num{0}};
+    \node[anchor=north, font=\scriptsize] at ({30*\sx}, -2.68) {\num{+30}};
+    \node[anchor=north, font=\scriptsize] at ({60*\sx}, -2.68) {\num{+60}};
+    \node[anchor=north, font=\footnotesize] at (0, -3.12) {方位角 / \unit{\degree}};
+
+    % 纵轴刻度与轴标题（俯仰角）
+    \node[anchor=east, font=\scriptsize] at (-2.72, {20*\sy}) {\num{+20}};
+    \node[anchor=east, font=\scriptsize] at (-2.72, {10*\sy}) {\num{+10}};
+    \node[anchor=east, font=\scriptsize] at (-2.72, 0) {\num{0}};
+    \node[anchor=east, font=\scriptsize] at (-2.72, {-10*\sy}) {\num{-10}};
+    \node[anchor=east, font=\scriptsize] at (-2.72, {-20*\sy}) {\num{-20}};
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-3.50, 0) {俯仰角 / \unit{\degree}};
+
+    % 右下角“地面回波”外部引线标注
+    \node[anchor=west, font=\scriptsize, align=left] at (2.42, -1.78) {地面\\[-1pt]回波};
+    \draw[arr] (2.40, -1.74) -- (1.92, -1.46);
+\end{tikzpicture}

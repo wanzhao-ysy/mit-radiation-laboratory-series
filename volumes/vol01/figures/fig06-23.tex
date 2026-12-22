@@ -1,0 +1,88 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.60pt}
+    ]
+    % 13 型雷达距离-高度显示器（原书 Fig. 6.23，SI 换算）
+    % 横轴：距离 R in [0, 120] km -> x = 0.065 * R in [0, 7.80]
+    % 纵轴：高度 H in [0, 14] km -> y = 0.36 * H in [0, 5.04]
+    % 左侧 20° 仰角边界：R = H / sin(20°) -> H=14 km 时 R=40.93 km (x=2.661)
+
+    \begin{scope}
+        \clip (0, 0) -- (2.661, 5.04) -- (7.80, 5.04) -- (7.80, 0) -- cycle;
+
+        % 竖直距离网格线（每 20 km 一条）
+        \foreach \r in {20, 40, 60, 80, 100} {
+            \draw[line width=0.45pt, black!55] ({0.065*\r}, 0) -- ({0.065*\r}, 5.04);
+        }
+
+        % 水平等高线（3, 6, 9, 12 km 实线；1.5, 4.5, 7.5, 10.5, 13.5 km 虚线）
+        \foreach \H in {3, 6, 9, 12} {
+            \draw[line width=0.50pt, black!65] (0, {0.36*\H}) -- (7.80, {0.36*\H});
+        }
+        \foreach \H in {1.5, 4.5, 7.5, 10.5, 13.5} {
+            \draw[dash pattern=on 4pt off 3pt, line width=0.42pt, black!55]
+            (0, {0.36*\H}) -- (7.80, {0.36*\H});
+        }
+
+        % 0° 仰角视距曲线（4/3 等效地球半径 R_e' = 8495 km，120 km 处约 0.85 km）
+        \draw[line width=0.65pt]
+        plot[domain=0:120, samples=40] ({0.065*\x}, {0.36*(\x/100)*(\x/100)*0.588582});
+
+        % 地面回波黑色轮廓（0 至 46 km，42.5 至 46 km 处有高凸山体回波）
+        \fill[black]
+        (0.00, 0.00) -- (0.18, 0.34) -- (0.35, 0.44) -- (0.50, 0.32)
+        -- (0.68, 0.36) -- (0.85, 0.25) -- (1.02, 0.45) -- (1.22, 0.56)
+        -- (1.42, 0.48) -- (1.62, 0.52) -- (1.82, 0.46) -- (2.05, 0.55)
+        -- (2.25, 0.48) -- (2.42, 0.26) -- (2.56, 0.05) -- (2.72, 0.08)
+        -- (2.78, 0.98) -- (2.88, 0.94) -- (2.94, 0.98) -- (3.00, 0.16)
+        -- (3.04, 0.00) -- cycle;
+
+        % 三个飞机目标回波短竖条（分别位于约 11 km、53 km、79 km）
+        \fill[black] (0.71, 0.52) rectangle (0.77, 0.72);
+        \fill[black] (3.42, 1.56) rectangle (3.50, 2.00);
+        \fill[black] (5.10, 1.88) rectangle (5.18, 2.48);
+    \end{scope}
+
+    % 梯形外框
+    \draw[line width=0.75pt] (0, 0) -- (2.661, 5.04) -- (7.80, 5.04) -- (7.80, 0) -- cycle;
+
+    % 底部距离刻度（每 20 km 主刻度，每 10 km 次刻度）
+    \foreach \r in {20, 40, 60, 80, 100, 120} {
+        \draw[line width=0.55pt] ({0.065*\r}, 0) -- ({0.065*\r}, 0.10);
+        \node[anchor=north, font=\scriptsize] at ({0.065*\r}, -0.06) {\r};
+    }
+    \foreach \r in {10, 30, 50, 70, 90, 110} {
+        \draw[line width=0.45pt] ({0.065*\r}, 0) -- ({0.065*\r}, 0.07);
+    }
+
+    % 左侧斜边高度刻度（3, 6, 9, 12 km）
+    \foreach \H in {3, 6, 9, 12} {
+        \pgfmathsetmacro{\xh}{0.065*\H/sin(20)}
+        \draw[line width=0.55pt] (\xh, {0.36*\H}) -- ({\xh - 0.10}, {0.36*\H});
+        \node[anchor=east, font=\scriptsize] at ({\xh - 0.10}, {0.36*\H}) {\H};
+    }
+
+    % 顶边仰角刻度（20°, 15°, 10°, 8°）
+    \foreach \ang/\rtop in {20/40.93, 15/54.09, 10/80.62, 8/100.60} {
+        \draw[line width=0.55pt] ({0.065*\rtop}, 5.04) -- ({0.065*\rtop + 0.05}, 5.14);
+        \node[anchor=south, font=\scriptsize] at ({0.065*\rtop + 0.08}, 5.14) {\qty{\ang}{\degree}};
+    }
+
+    % 右边仰角刻度（0° 至 6°，含地球曲率修正）
+    \foreach \ang in {0, 1, 2, 3, 4, 5, 6} {
+        \pgfmathsetmacro{\yang}{0.36*(120*sin(\ang) + 1.44*0.588582)}
+        \draw[line width=0.55pt] (7.80, \yang) -- (7.90, \yang);
+        \node[anchor=west, font=\scriptsize] at (7.92, \yang) {\qty{\ang}{\degree}};
+    }
+
+    % 坐标轴与地面回波标注
+    \node[anchor=north, font=\footnotesize] at (4.40, -0.50) {距离 / \unit{km}};
+    \node[rotate=62.2, anchor=south, font=\footnotesize] at (0.64, 2.75) {高度 / \unit{km}};
+
+    \node[anchor=north, font=\scriptsize] at (0.35, -0.78) {地面回波};
+    \draw[arr] (0.42, -0.76) -- (0.76, -0.02);
+\end{tikzpicture}

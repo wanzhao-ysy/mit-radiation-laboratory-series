@@ -1,0 +1,80 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.58pt}
+    ]
+    % 简单 V 形波束显示器（原书 Fig. 6.27，SI 换算并按精确公式绘制等高线）
+    % 横轴：距离 R in [0, 100] km -> x = 0.065 * R in [0, 6.50]
+    % 纵轴：方位角 phi in [0, 45] deg -> y = 0.15 * phi in [0, 6.75]
+    % 垂直波束视频信号占据 [0°, 10°]（目标 A 居中于 5°），10° 固定间隔对应零高度基线 A' 位于 15°
+
+    % 网格线
+    \foreach \r in {20, 40, 60, 80} {
+        \draw[line width=0.42pt, black!50] ({0.065*\r}, 0) -- ({0.065*\r}, 6.75);
+    }
+    % 水平基准线：A 所在 5° 线、10° 切换线、A' 零高度 15° 线
+    \draw[line width=0.50pt, black!70] (0, 0.75) -- (6.50, 0.75);
+    \draw[line width=0.65pt] (0, 1.50) -- (6.50, 1.50);
+    \draw[line width=0.65pt] (0, 2.25) -- (6.50, 2.25);
+
+    % 四条精确等高线：phi = 15 + arcsin(H / sqrt(R^2 - H^2))，H = 3, 6, 9, 12 km
+    \begin{scope}
+        \clip (0, 0) rectangle (6.50, 6.75);
+        \foreach \H/\rmin in {3/6.71, 6/13.42, 9/20.12, 12/26.83} {
+            \draw[line width=0.90pt]
+            plot[domain=\rmin:100, samples=90]
+            ({0.065*\x}, {0.15*(15.0 + asin((\H/10)/sqrt((\x/10)*(\x/10) - (\H/10)*(\H/10))))});
+        }
+    \end{scope}
+
+    % 目标信号光斑（位于 R = 20 km，即 x = 1.30）：A（5°）、虚线 A'（15°）、B（约 27°，位于 3 km 与 6 km 之间）
+    \fill[black] (1.26, 0.62) rectangle (1.34, 0.88);
+    \node[anchor=north west, font=\scriptsize] at (1.35, 0.66) {$A$};
+
+    \draw[densely dashed, line width=1.6pt] (1.30, 2.08) -- (1.30, 2.44);
+    \node[anchor=north west, font=\scriptsize] at (1.35, 2.18) {$A'$};
+
+    \fill[black] (1.26, 3.88) rectangle (1.34, 4.16);
+    \node[anchor=west, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.37, 4.02) {$B$};
+
+    % 10° 延迟间距双向箭头（位于 A 线与 A' 线之间）
+    \draw[arr] (0.62, 1.72) -- (0.62, 2.23);
+    \draw[arr] (0.62, 1.28) -- (0.62, 0.77);
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0.62, 1.50) {\qty{10}{\degree}};
+
+    % 等高线高度标注（精准定位在各自曲线上，白底防压网格且彼此错开）
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (2.25, 3.00) {\qty{3}{km}};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (1.62, 4.40) {\qty{6}{km}};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (1.53, 5.93) {\qty{9}{km}};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (2.47, 5.16) {\qty{12}{km}};
+
+    % 右侧视频信号分区大括号与标注
+    \draw[line width=0.55pt]
+    (6.62, 1.48) .. controls (6.72, 1.48) and (6.72, 1.40) .. (6.72, 1.25)
+    -- (6.72, 0.88) .. controls (6.72, 0.78) and (6.78, 0.75) .. (6.84, 0.75)
+    .. controls (6.78, 0.75) and (6.72, 0.72) .. (6.72, 0.62)
+    -- (6.72, 0.25) .. controls (6.72, 0.10) and (6.72, 0.02) .. (6.62, 0.02);
+    \node[anchor=west, font=\scriptsize, align=left] at (6.90, 0.75) {垂直波束\\视频信号};
+
+    \draw[line width=0.55pt]
+    (6.62, 6.73) .. controls (6.72, 6.73) and (6.72, 6.62) .. (6.72, 6.45)
+    -- (6.72, 4.30) .. controls (6.72, 4.18) and (6.78, 4.12) .. (6.84, 4.12)
+    .. controls (6.78, 4.12) and (6.72, 4.06) .. (6.72, 3.94)
+    -- (6.72, 1.80) .. controls (6.72, 1.62) and (6.72, 1.52) .. (6.62, 1.52);
+    \node[anchor=west, font=\scriptsize, align=left] at (6.90, 4.12) {倾斜波束\\视频信号};
+
+    % 外框与坐标刻度
+    \draw[line width=0.75pt] (0, 0) rectangle (6.50, 6.75);
+    \foreach \r in {20, 40, 60, 80, 100} {
+        \node[anchor=north, font=\scriptsize] at ({0.065*\r}, -0.08) {\r};
+    }
+    \node[anchor=east, font=\scriptsize] at (-0.08, 0.00) {0};
+    \node[anchor=east, font=\scriptsize] at (-0.08, 1.50) {\qty{10}{\degree}};
+    \node[anchor=east, font=\scriptsize] at (-0.08, 6.75) {\qty{45}{\degree}};
+
+    \node[anchor=north, font=\footnotesize] at (3.25, -0.50) {距离 / \unit{km}};
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.65, 3.38) {方位角 / \unit{\degree}};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        lbl/.style={
+            font=\scriptsize,
+            inner sep=0.6pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1247 x 1297），宽度严格遵循方形荧光屏 0.57\textwidth 约定
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.57\textwidth]{figures/fig06-09.png}%
+    };
+
+    % 在归一化 [0,1]x[0,1] 坐标系中仅遮罩右下白边英文“Movable height line set for 10,000 ft”
+    % 完整保留原黑色引线以及荧光屏内真实曝光刻度（40 mi / 50 mi）
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        \fill[white]
+        (0.883, 0.219) -- (0.996, 0.219) -- (0.996, 0.080)
+        -- (0.858, 0.080) -- (0.858, 0.189) -- (0.883, 0.194) -- cycle;
+        \node[lbl, anchor=north west, align=center] at (0.865, 0.217) {%
+            设定在\\[-2pt]\qty{3050}{m}\\[-2pt]处的可动\\[-2pt]高度线%
+        };
+    \end{scope}
+\end{tikzpicture}

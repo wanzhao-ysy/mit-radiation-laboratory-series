@@ -1,0 +1,81 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt}
+    ]
+    % E 型显示器：横轴斜距 R in [0, 85] km (sx = 0.050 cm/km)，纵轴俯仰角 theta in [0, 35] deg (sy = 0.100 cm/deg)
+    % 等高线 h = 3, 6, 9, 12, 15 km（对应原书 10,000 至 50,000 ft），精确按 theta = arcsin(h / R) 绘制
+    \def\xc{2.02}
+    \def\yc{1.55}
+    \def\R{2.84}
+
+    \begin{scope}
+        \clip (\xc, \yc) circle (\R);
+
+        % 第一象限网格线（每 10 km 竖线、每 5° 横线；主网格每 20 km 与 10°）
+        \foreach \rk in {10, 30, 50, 70} {
+            \draw[line width=0.32pt, black!40] ({0.05*\rk}, 0) -- ({0.05*\rk}, 4.5);
+        }
+        \foreach \rk in {20, 40, 60, 80} {
+            \draw[line width=0.50pt, black!65] ({0.05*\rk}, 0) -- ({0.05*\rk}, 4.5);
+        }
+        \foreach \th in {5, 15, 25, 35} {
+            \draw[line width=0.32pt, black!40] (0, {0.10*\th}) -- (4.8, {0.10*\th});
+        }
+        \foreach \th in {10, 20, 30} {
+            \draw[line width=0.50pt, black!65] (0, {0.10*\th}) -- (4.8, {0.10*\th});
+        }
+
+        % 坐标轴（斜距 R = 0 与俯仰角 0°）
+        \draw[line width=0.75pt] (0, 0) -- (4.8, 0);
+        \draw[line width=0.75pt] (0, 0) -- (0, 4.5);
+
+        % 五条等高双曲线：h = 3, 6, 9, 12, 15 km（虚线）
+        \foreach \h/\rmin in {3/4.5, 6/8.8, 9/13.2, 12/17.5, 15/21.8} {
+            \draw[densely dashed, line width=0.80pt]
+            plot[domain=\rmin:96, samples=80] ({0.05*\x}, {0.10*asin(\h/\x)});
+        }
+
+        % 地面回波黑色轮廓（R = 0..16 km，俯仰角约 0°..3.5°）
+        \fill[black]
+        (0, 0) -- (0, 0.34) -- (0.12, 0.28) -- (0.24, 0.22) -- (0.36, 0.38)
+        -- (0.48, 0.29) -- (0.60, 0.33) -- (0.72, 0.24) -- (0.82, 0.21)
+        -- (0.82, 0) -- cycle;
+
+        % 四个小型目标回波光斑（垂直短条，对应原图位置）
+        \fill[black] (0.94, 0.02) rectangle (1.01, 0.30);
+        \fill[black] (1.14, 0.30) rectangle (1.21, 0.56);
+        \fill[black] (2.58, 0.66) rectangle (2.65, 0.96);
+        \fill[black] (2.98, 0.28) rectangle (3.05, 0.58);
+    \end{scope}
+
+    % CRT 荧光屏外圆轮廓
+    \draw[line width=0.80pt] (\xc, \yc) circle (\R);
+
+    % 刻度数字（均置于圆周内侧空白月牙区，清晰无碰撞）
+    \node[anchor=north east, font=\scriptsize, inner sep=1.2pt] at (0.04, -0.04) {0};
+    \foreach \rk in {20, 40, 60, 80} {
+        \node[anchor=north, font=\scriptsize, inner sep=1.5pt] at ({0.05*\rk}, -0.05) {\rk};
+    }
+    \foreach \th in {10, 20, 30} {
+        \node[anchor=east, font=\scriptsize, inner sep=1.5pt] at (-0.04, {0.10*\th}) {\th};
+    }
+
+    % 外围坐标轴标题
+    \node[anchor=north, font=\footnotesize] at (2.10, -1.38) {斜距 / \unit{km}};
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-1.02, 1.65) {俯仰角 / \unit{\degree}};
+
+    % 等高线标注（3 km 与 15 km）及弧形引线箭头
+    \node[anchor=east, font=\scriptsize] at (-0.36, 4.32) {\qty{3}{km}};
+    \draw[arr] (-0.32, 4.30) to[bend left=22] (0.25, 3.76);
+
+    \node[anchor=west, font=\scriptsize] at (1.92, 4.80) {\qty{15}{km}};
+    \draw[arr] (1.88, 4.78) to[bend right=25] (1.11, 4.27);
+
+    % 地面回波标注及弧形引线箭头
+    \node[anchor=east, font=\scriptsize] at (-0.18, -1.00) {地面回波};
+    \draw[arr] (-0.14, -0.98) to[bend right=24] (0.48, -0.03);
+\end{tikzpicture}

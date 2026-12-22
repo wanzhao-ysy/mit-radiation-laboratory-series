@@ -1,0 +1,134 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt},
+        darr/.style={{Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt}
+    ]
+    % 辅助：在水平基线上绘制脉冲雷达接收机热噪声“草纹”
+    % (a) 带标记尖脉冲的 R 型显示器
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.75pt] (0, 0) circle (1.90);
+
+        % 左侧基线与热噪声草纹
+        \draw[line width=0.75pt] (-1.60, -0.18) -- (-0.48, -0.18);
+        \foreach \i in {0,...,36} {
+            \pgfmathsetmacro{\xx}{-1.60 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(43*\i + 11)*cos(23*\i + 7))}
+            \draw[line width=0.42pt] (\xx, -0.18) -- (\xx, {-0.18 + \hh});
+        }
+
+        % 信号前沿叠加窄尖脉冲标记 + 信号矩形脉冲顶部草纹
+        \draw[line width=0.75pt] (-0.48, -0.18) -- (-0.46, 0.94) -- (-0.43, 0.44) -- (0.04, 0.44) -- (0.06, -0.18);
+        \foreach \i in {0,...,15} {
+            \pgfmathsetmacro{\xx}{-0.43 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.06 + 0.12*abs(sin(51*\i + 3)*cos(29*\i + 13))}
+            \draw[line width=0.42pt] (\xx, 0.44) -- (\xx, {0.44 + \hh});
+        }
+
+        % 右侧基线与热噪声草纹
+        \draw[line width=0.75pt] (0.06, -0.18) -- (1.60, -0.18);
+        \foreach \i in {0,...,49} {
+            \pgfmathsetmacro{\xx}{0.07 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(37*\i + 19)*cos(19*\i + 5))}
+            \draw[line width=0.42pt] (\xx, -0.18) -- (\xx, {-0.18 + \hh});
+        }
+
+        % 标记箭头与标注
+        \draw[arr] (0.08, 0.96) -- (-0.38, 0.88);
+        \node[anchor=west, font=\scriptsize] at (0.10, 0.96) {标记};
+
+        % 下方原生贝塞尔大括号与“信号”标注
+        \draw[line width=0.60pt]
+        (-0.48, -0.30) .. controls (-0.48, -0.37) and (-0.23, -0.31) .. (-0.21, -0.39)
+        .. controls (-0.19, -0.31) and (0.06, -0.37) .. (0.06, -0.30);
+        \node[anchor=north, font=\scriptsize] at (-0.21, -0.43) {信号};
+
+        \node[anchor=north, font=\footnotesize] at (0, -2.06) {(a)};
+    \end{scope}
+
+    % (b) 带阶跃标记的 R 型显示器（M 型显示器）
+    \begin{scope}[shift={(4.65, 0)}]
+        \draw[line width=0.75pt] (0, 0) circle (1.90);
+
+        % 左侧高位基线
+        \draw[line width=0.75pt] (-1.62, 0.48) -- (-0.46, 0.48);
+        \foreach \i in {0,...,37} {
+            \pgfmathsetmacro{\xx}{-1.62 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(41*\i + 7)*cos(17*\i + 11))}
+            \draw[line width=0.42pt] (\xx, 0.48) -- (\xx, {0.48 + \hh});
+        }
+
+        % 阶跃下降、低谷、矩形信号脉冲与右侧低位基线
+        \draw[line width=0.75pt] (-0.46, 0.48) -- (-0.34, -1.14) -- (-0.30, -0.22) -- (0.46, -0.22) -- (0.50, -1.14) -- (1.42, -1.14);
+        \foreach \i in {0,...,24} {
+            \pgfmathsetmacro{\xx}{-0.29 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(47*\i + 5)*cos(23*\i + 3))}
+            \draw[line width=0.42pt] (\xx, -0.22) -- (\xx, {-0.22 + \hh});
+        }
+        \foreach \i in {0,...,29} {
+            \pgfmathsetmacro{\xx}{0.51 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(31*\i + 17)*cos(19*\i + 9))}
+            \draw[line width=0.42pt] (\xx, -1.14) -- (\xx, {-1.14 + \hh});
+        }
+
+        % 阶跃指示箭头
+        \draw[arr] (-0.46, 1.32) -- (-0.46, 0.76);
+        \node[anchor=west, font=\scriptsize] at (-0.38, 1.24) {阶跃};
+
+        % 下方原生贝塞尔大括号与“信号”标注
+        \draw[line width=0.60pt]
+        (-0.34, -1.24) .. controls (-0.34, -1.32) and (0.06, -1.25) .. (0.08, -1.34)
+        .. controls (0.10, -1.25) and (0.50, -1.32) .. (0.50, -1.24);
+        \node[anchor=north, font=\scriptsize] at (0.08, -1.37) {信号};
+
+        \node[anchor=north, font=\footnotesize] at (0, -2.06) {(b)};
+    \end{scope}
+
+    % (c) 带凹口的 R 型显示器
+    \begin{scope}[shift={(9.30, 0)}]
+        \draw[line width=0.75pt] (0, 0) circle (1.90);
+
+        % 左侧基线
+        \draw[line width=0.75pt] (-1.74, 0.04) -- (-0.68, 0.04);
+        \foreach \i in {0,...,34} {
+            \pgfmathsetmacro{\xx}{-1.74 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(39*\i + 13)*cos(29*\i + 4))}
+            \draw[line width=0.42pt] (\xx, 0.04) -- (\xx, {0.04 + \hh});
+        }
+
+        % 凹口下沉、信号脉冲与右侧恢复基线
+        \draw[line width=0.75pt]
+        (-0.68, 0.04) -- (-0.64, -1.16) -- (-0.60, -0.24) -- (0.36, -0.24)
+        -- (0.40, -1.16) -- (0.64, -1.16) -- (0.68, 0.04) -- (1.74, 0.04);
+        \foreach \i in {0,...,30} {
+            \pgfmathsetmacro{\xx}{-0.59 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(53*\i + 2)*cos(17*\i + 8))}
+            \draw[line width=0.42pt] (\xx, -0.24) -- (\xx, {-0.24 + \hh});
+        }
+        \foreach \i in {0,...,7} {
+            \pgfmathsetmacro{\xx}{0.41 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.05 + 0.08*abs(sin(43*\i + 9)*cos(13*\i + 3))}
+            \draw[line width=0.42pt] (\xx, -1.16) -- (\xx, {-1.16 + \hh});
+        }
+        \foreach \i in {0,...,34} {
+            \pgfmathsetmacro{\xx}{0.69 + \i*0.031}
+            \pgfmathsetmacro{\hh}{0.07 + 0.13*abs(sin(35*\i + 6)*cos(23*\i + 11))}
+            \draw[line width=0.42pt] (\xx, 0.04) -- (\xx, {0.04 + \hh});
+        }
+
+        % 凹口双向箭头与标注
+        \draw[darr] (-0.68, 0.68) -- (0.68, 0.68);
+        \node[anchor=south, font=\scriptsize] at (0, 0.72) {凹口};
+
+        % 下方原生贝塞尔大括号与“信号”标注
+        \draw[line width=0.60pt]
+        (-0.66, -1.26) .. controls (-0.66, -1.34) and (-0.15, -1.27) .. (-0.13, -1.36)
+        .. controls (-0.11, -1.27) and (0.40, -1.34) .. (0.40, -1.26);
+        \node[anchor=north, font=\scriptsize] at (-0.13, -1.39) {信号};
+
+        \node[anchor=north, font=\footnotesize] at (0, -2.06) {(c)};
+    \end{scope}
+\end{tikzpicture}

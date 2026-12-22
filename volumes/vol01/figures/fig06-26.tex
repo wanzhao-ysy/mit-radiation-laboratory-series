@@ -1,0 +1,85 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.60pt}
+    ]
+    % V 形波束原理示意图（原书 Fig. 6.26，清晰起见略去实用中的 10° 方位间隔）
+    \coordinate (O) at (1.00, 0.90);
+    \coordinate (G) at (7.35, 0.90);
+    \coordinate (Vtop) at (7.56, 2.75);
+    \coordinate (T) at (7.48, 2.22);
+    \coordinate (P) at (6.10, 1.48);
+    \coordinate (S) at (6.26, 2.58);
+    \coordinate (Stop) at (6.05, 3.02);
+
+    % 倾斜波束上缘与精确附着在三次贝塞尔曲线上的短斜影线
+    \draw[line width=0.75pt] (O) .. controls (2.80, 2.15) and (4.55, 2.75) .. (Stop) -- (S);
+    \foreach \t in {0.62, 0.67, 0.72, 0.77, 0.82, 0.87, 0.92, 0.97} {
+        \pgfmathsetmacro{\u}{1 - \t}
+        \pgfmathsetmacro{\xa}{\u*\u*\u*1.00 + 3*\u*\u*\t*2.80 + 3*\u*\t*\t*4.55 + \t*\t*\t*6.05}
+        \pgfmathsetmacro{\ya}{\u*\u*\u*0.90 + 3*\u*\u*\t*2.15 + 3*\u*\t*\t*2.75 + \t*\t*\t*3.02}
+        \draw[line width=0.40pt] (\xa, \ya) -- ++(0.08, -0.22);
+    }
+
+    % 垂直波束上缘与精确附着在三次贝塞尔曲线上的短竖直阴影线
+    \draw[line width=0.75pt] (O) .. controls (2.95, 1.98) and (5.10, 2.68) .. (Vtop) -- (G);
+    \foreach \t in {0.56, 0.60, 0.64, 0.68, 0.72, 0.76, 0.80} {
+        \pgfmathsetmacro{\u}{1 - \t}
+        \pgfmathsetmacro{\xb}{\u*\u*\u*1.00 + 3*\u*\u*\t*2.95 + 3*\u*\t*\t*5.10 + \t*\t*\t*7.56}
+        \pgfmathsetmacro{\yb}{\u*\u*\u*0.90 + 3*\u*\u*\t*1.98 + 3*\u*\t*\t*2.68 + \t*\t*\t*2.75}
+        \pgfmathsetmacro{\len}{0.14 + 0.20*(\t - 0.56)/0.24}
+        \draw[line width=0.40pt] (\xb, \yb) -- (\xb, {\yb - \len});
+    }
+
+    % 底边地距 D 与目标视线 R
+    \draw[line width=0.80pt] (O) -- (G);
+    \draw[line width=0.75pt] (O) -- (T);
+
+    % 倾斜波束几何辅助虚线（底面投影、高度垂线、45° 斜边与顶部水平段 h）
+    \draw[dash pattern=on 6pt off 3.5pt, line width=0.65pt] (O) -- (P);
+    \draw[dash pattern=on 4pt off 2.5pt, line width=0.65pt] (P) -- (S);
+    \draw[dash pattern=on 4pt off 2.5pt, line width=0.65pt] (P) -- (G);
+    \draw[dash pattern=on 4pt off 2.5pt, line width=0.65pt] (S) -- (G);
+    \draw[line width=0.70pt] (S) -- (T);
+
+    % 四个关键节点黑圆点（雷达、目标、倾斜波束截点与地面投影点）
+    \foreach \pt in {O, T, S, P} {
+        \fill[black] (\pt) circle (0.085);
+    }
+
+    % 旋转方向与方位角差 Δφ 弧线箭头
+    \draw[arr] (3.30, 1.12) to[bend left=18] (3.62, 0.92);
+    \draw[arr] (3.00, 0.72) to[bend left=12] (3.40, 0.36);
+
+    % 45° 倾角标识（位于斜边 S--G 与竖边 G--T 之间）
+    \draw[arr] (6.80, 1.44) to[bend right=15] (7.40, 1.48);
+    \node[anchor=west, font=\scriptsize] at (7.52, 1.38) {\qty{45}{\degree}};
+
+    % 顶部与底部两处 h 标注
+    \node[font=\footnotesize] at (7.00, 2.56) {$h$};
+    \draw[arr] (6.88, 2.56) to[bend right=25] (6.82, 2.40);
+
+    \node[font=\footnotesize] at (6.42, 1.66) {$h$};
+    \draw[arr] (6.52, 1.56) to[bend left=20] (6.50, 1.32);
+
+    % R、D、Δφ 符号标注
+    \node[font=\footnotesize] at (4.68, 1.94) {$R$};
+    \node[font=\footnotesize] at (4.72, 1.14) {$\mupDelta\phi$};
+    \node[font=\footnotesize] at (4.65, 0.62) {$D$};
+
+    % 中文部件标注与箭头
+    \node[anchor=north, font=\footnotesize] at (0.65, 0.42) {雷达};
+    \draw[arr] (0.68, 0.46) -- (0.94, 0.82);
+
+    \node[anchor=west, font=\footnotesize] at (7.12, 3.12) {倾斜波束};
+    \draw[arr] (7.06, 3.12) -- (6.18, 2.98);
+
+    \node[anchor=west, font=\footnotesize] at (8.36, 2.52) {垂直波束};
+    \draw[arr] (8.32, 2.52) -- (7.58, 2.48);
+
+    \node[anchor=west, font=\footnotesize] at (8.18, 1.88) {目标};
+    \draw[arr] (8.14, 1.90) -- (7.56, 2.16);
+\end{tikzpicture}

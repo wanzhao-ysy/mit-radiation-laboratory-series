@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt}
+    ]
+    % 仰角覆盖图（原书 Fig. 6.20）
+    % 横轴：俯仰角 e in [0, 6] deg -> x = 1.2 * e in [0, 7.2]
+    % 纵轴：相对信号强度 in [0, 1] -> y = 5.0 * s in [0, 5.0]
+
+    % 网格线
+    \foreach \e in {1, 2, 3, 4, 5} {
+        \draw[line width=0.45pt, black!55] ({1.2*\e}, 0) -- ({1.2*\e}, 5.0);
+    }
+    \foreach \k in {1, 2, 3, 4} {
+        \draw[line width=0.45pt, black!55] (0, {1.0*\k}) -- (7.2, {1.0*\k});
+    }
+
+    % 天线 1 第一波瓣（实线，0° 至 4°）
+    \draw[line width=0.95pt] plot[domain=0:4, samples=80]
+    ({1.2*\x}, {5.0*sin(45*\x)});
+
+    % 天线 2 第一波瓣（虚线，0° 至 6°）
+    \draw[densely dashed, line width=0.85pt] plot[domain=0:6, samples=80]
+    ({1.2*\x}, {5.0*sin(30*\x)});
+
+    % 外框与刻度
+    \draw[line width=0.75pt] (0, 0) rectangle (7.2, 5.0);
+    \foreach \e in {0, 1, 2, 3, 4, 5, 6} {
+        \node[anchor=north, font=\scriptsize] at ({1.2*\e}, -0.08) {\e};
+    }
+
+    % 顶部波瓣标签与引导箭头
+    \node[anchor=south, font=\scriptsize] at (3.25, 5.56) {天线 1 第一波瓣};
+    \draw[arr] (2.92, 5.55) -- (2.58, 4.98);
+
+    \node[anchor=south, font=\scriptsize] at (5.65, 5.18) {天线 2 第一波瓣};
+    \draw[arr] (4.72, 5.20) -- (4.38, 4.68);
+
+    \node[anchor=north, font=\footnotesize] at (3.6, -0.48) {俯仰角 / \unit{\degree}};
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.28, 2.50) {相对信号强度};
+\end{tikzpicture}

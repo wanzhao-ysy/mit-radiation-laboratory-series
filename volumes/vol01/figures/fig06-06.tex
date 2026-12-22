@@ -1,0 +1,71 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round
+    ]
+    % 展宽 PPI（垂直平面）：横轴地距 u / km (sx = 0.42 cm/km)，纵轴高度 v / km (sy = 1.008 cm/km)
+    % 垂直展宽比 sy / sx = 2.40，与原书实测比值 2.40 一致；虚线网格间距 3 km
+    % CRT 圆心 (2.05, 1.66)，半径 R = 3.02 cm（左侧留出充足月牙区容纳纵轴刻度与轴标题）
+    \def\xc{2.05}
+    \def\yc{1.66}
+    \def\R{3.02}
+    \def\sx{0.42}
+    \def\sy{1.008}
+
+    % 裁剪至 CRT 圆内绘制网格、俯仰角射线与等斜距椭圆
+    \begin{scope}
+        \clip (\xc, \yc) circle (\R);
+
+        % 3 km 正交虚线网格（u = 3, 6, 9 km；v = 3 km）
+        \foreach \u in {3, 6, 9} {
+            \draw[densely dashed, line width=0.55pt, black!75] ({\u*\sx}, 0) -- ({\u*\sx}, 5.0);
+        }
+        \draw[densely dashed, line width=0.55pt, black!75] (0, {3*\sy}) -- (5.2, {3*\sy});
+
+        % 坐标基线（u 轴 0° 与 v 轴 90°）
+        \draw[line width=0.80pt] (0, 0) -- (5.2, 0);
+        \draw[line width=0.80pt] (0, 0) -- (0, 5.0);
+
+        % 俯仰角射线：15°, 30°, 45°, 60°, 75°（严格满足 v = u * tan(theta)）
+        % 在原点附近略微收短避免密集交汇成黑团（与原图一致）
+        \foreach \th in {15, 30, 45, 60, 75} {
+            \pgfmathsetmacro{\dx}{cos(\th) * \sx}
+            \pgfmathsetmacro{\dy}{sin(\th) * \sy}
+            \pgfmathsetmacro{\dn}{sqrt(\dx*\dx + \dy*\dy)}
+            \pgfmathsetmacro{\ux}{\dx / \dn}
+            \pgfmathsetmacro{\uy}{\dy / \dn}
+            \draw[line width=0.72pt] ({0.28*\ux}, {0.28*\uy}) -- ({6.2*\ux}, {6.2*\uy});
+        }
+
+        % 等斜距椭圆弧：r = 3, 4.5, 6, 7.5, 9, 10.5 km（精确方程 x = sx*r*cos(t), y = sy*r*sin(t)）
+        \foreach \rr in {3, 4.5, 6, 7.5, 9, 10.5} {
+            \draw[line width=0.80pt] plot[domain=0:90, samples=70] ({\sx*\rr*cos(\x)}, {\sy*\rr*sin(\x)});
+        }
+    \end{scope}
+
+    % CRT 荧光屏外圆轮廓
+    \draw[line width=0.80pt] (\xc, \yc) circle (\R);
+
+    % 俯仰角外围标注（精确置于射线与圆周交点外侧）
+    \node[anchor=west, font=\scriptsize] at (4.65, -0.02) {\qty{0}{\degree}};
+    \node[anchor=west, font=\scriptsize] at (4.82, 3.08) {\qty{15}{\degree}};
+    \node[anchor=south west, font=\scriptsize] at (3.24, 4.50) {\qty{30}{\degree}};
+    \node[anchor=south, font=\scriptsize] at (1.95, 4.76) {\qty{45}{\degree}};
+    \node[anchor=south east, font=\scriptsize] at (1.08, 4.58) {\qty{60}{\degree}};
+    \node[anchor=south east, font=\scriptsize] at (0.46, 4.30) {\qty{75}{\degree}};
+    \node[anchor=south east, font=\scriptsize] at (-0.02, 3.94) {\qty{90}{\degree}};
+    \node[anchor=south, font=\footnotesize] at (\xc, 5.18) {俯仰角};
+
+    % 横轴刻度与轴标题（地距）
+    \foreach \u in {0, 3, 6, 9} {
+        \node[anchor=north, font=\scriptsize] at ({\u*\sx}, -0.06) {\u};
+    }
+    \node[anchor=north, font=\footnotesize] at (2.10, -0.44) {距离 / \unit{km}};
+
+    % 纵轴刻度与轴标题（高度，置于圆周内侧宽敞左月牙区，零碰撞）
+    \node[anchor=east, font=\scriptsize] at (-0.06, 0.14) {0};
+    \node[anchor=east, font=\scriptsize] at (-0.06, {3*\sy}) {3};
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.28, {1.5*\sy}) {高度 / \unit{km}};
+\end{tikzpicture}

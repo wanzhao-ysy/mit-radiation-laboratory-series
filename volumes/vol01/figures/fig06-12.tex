@@ -1,0 +1,130 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt}
+    ]
+    % 三维显示器：距离标尺统一按 SI 换算为 0..8 km（对应原书 0..5 mi = 8.05 km）
+    % 目标参数严格三图联动：
+    %   A：距离 2.4 km，方位 0°，俯仰 0°（位于扫描轴上）
+    %   C：距离 4.0 km，方位 +15°，正俯仰（螺旋扫描右上象限 40°）
+    %   B：距离 6.9 km，方位 -21°，负俯仰（螺旋扫描左下象限 205°）
+    \def\R{2.00}
+
+    % ====== (a) 双点显示器 ======
+    \begin{scope}[shift={(0, 0)}]
+        \draw[line width=0.75pt] (0, 0) circle (\R);
+
+        % 内部矩形网格框：方位 [-30°, +30°] -> x in [-1.06, +1.06]；距离 [0, 8] km -> y in [-1.52, +1.52]
+        \draw[line width=0.65pt] (-1.06, -1.52) rectangle (1.06, 1.52);
+        \draw[line width=0.60pt] (0, -1.52) -- (0, 1.52);
+        \foreach \yval in {-0.76, 0, 0.76} {
+            \draw[line width=0.55pt] (-1.06, \yval) -- (1.06, \yval);
+        }
+
+        % 中心参考小黑点
+        \fill[black] (0, 0) circle (0.045);
+
+        % 左侧距离刻度（2, 4, 6 km）与“距离 / km”标注
+        \node[anchor=east, font=\scriptsize, inner sep=1.2pt] at (-1.10, -0.76) {2};
+        \node[anchor=east, font=\scriptsize, inner sep=1.2pt] at (-1.10, 0) {4};
+        \node[anchor=east, font=\scriptsize, inner sep=1.2pt] at (-1.10, 0.76) {6};
+        \node[rotate=90, anchor=south, font=\scriptsize] at (-1.40, 0) {距离 / \unit{km}};
+
+        % 底部方位角刻度与轴标题（置于圆周下方，避免压线）
+        \node[anchor=north, font=\scriptsize, fill=white, inner sep=0.8pt] at (-1.06, -1.75) {\qty{-30}{\degree}};
+        \node[anchor=north, font=\scriptsize] at (0, -1.62) {0};
+        \node[anchor=north, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.06, -1.75) {\qty{+30}{\degree}};
+        \node[anchor=north, font=\scriptsize] at (0, -2.10) {方位角};
+
+        % 三个双点目标（每个目标由左右两短横点组成；右点相对左点的高度差反映俯仰角）
+        % 目标 A：2.4 km (y = -0.61)，方位 0°，零俯仰 -> 左右等高
+        \draw[line width=1.45pt] (-0.10, -0.61) -- (0.08, -0.61);
+        \draw[line width=1.45pt] (0.18, -0.61) -- (0.36, -0.61);
+        \node[anchor=east, font=\scriptsize] at (-0.12, -0.61) {$A$};
+
+        % 目标 B：6.9 km (y = 1.10)，方位 -21° (x = -0.74)，负俯仰 -> 右点低于左点
+        \draw[line width=1.45pt] (-0.96, 1.17) -- (-0.78, 1.17);
+        \draw[line width=1.45pt] (-0.68, 1.03) -- (-0.50, 1.03);
+        \node[anchor=south, font=\scriptsize] at (-0.73, 1.19) {$B$};
+
+        % 目标 C：4.0 km (y = 0.00)，方位 +15° (x = +0.53)，正俯仰 -> 右点高于左点
+        \draw[line width=1.45pt] (0.28, -0.06) -- (0.46, -0.06);
+        \draw[line width=1.45pt] (0.56, 0.08) -- (0.74, 0.08);
+        \node[anchor=south, font=\scriptsize] at (0.51, 0.12) {$C$};
+
+        \node[anchor=north, font=\footnotesize] at (0, -2.55) {(a)};
+    \end{scope}
+
+    % ====== (b) 螺旋扫描图形 ======
+    \begin{scope}[shift={(4.70, 0)}]
+        % 顺时针向外展开的 7.5 圈阿基米德螺线（半径 0..2.00 cm）
+        \draw[line width=0.72pt]
+        plot[domain=0:2700, samples=420] ({(2.00*\x/2700)*cos(90-\x)}, {(2.00*\x/2700)*sin(90-\x)});
+
+        % 内圈顺时针扫描方向小箭头
+        \draw[-{Stealth[length=3.6pt, width=2.2pt]}, line width=0.65pt]
+        (0.06, -0.45) -- (-0.14, -0.45);
+
+        % 目标 A（扫描轴中心）、C（右上 40°）、B（左下 205°）
+        \fill[black] (0, 0) circle (0.065);
+        \node[anchor=south west, font=\scriptsize, fill=white, inner sep=0.6pt] at (0.04, 0.02) {$A$};
+
+        \fill[black] (40:0.86) circle (0.065);
+        \node[anchor=east, font=\scriptsize, fill=white, inner sep=0.6pt] at (44:0.80) {$C$};
+
+        \fill[black] (205:1.78) circle (0.065);
+        \node[anchor=south, font=\scriptsize, fill=white, inner sep=0.6pt] at (200:1.74) {$B$};
+
+        % 天线波束瞬时位置（斜影线填充圆，原生裁剪实现）
+        \coordinate (beam) at (-18:1.82);
+        \begin{scope}
+            \clip (beam) circle (0.22);
+            \foreach \k in {-0.40, -0.30, ..., 0.40} {
+                \draw[line width=0.45pt] ($(beam) + (\k, -0.25)$) -- ($(beam) + ({\k + 0.35}, 0.25)$);
+            }
+        \end{scope}
+        \draw[line width=0.75pt] (beam) circle (0.22);
+
+        % 引线与标注
+        \draw[arr] (1.66, -2.14) -- (1.42, -2.14) -- ($(beam) + (-0.02, -0.22)$);
+        \node[anchor=west, font=\scriptsize, align=left] at (1.68, -2.18) {天线波束的\\[-1pt]瞬时位置};
+
+        \node[anchor=north, font=\footnotesize] at (0, -2.55) {(b)};
+    \end{scope}
+
+    % ====== (c) 径向时基（RTB）显示器 ======
+    \begin{scope}[shift={(9.40, 0)}]
+        \draw[line width=0.75pt] (0, 0) circle (\R);
+
+        % 4 个等距虚线距离圈：2, 4, 6, 8 km（r = 0.44, 0.88, 1.32, 1.76 cm）
+        \foreach \rr in {0.44, 0.88, 1.32, 1.76} {
+            \draw[densely dashed, line width=0.58pt, black!75] (0, 0) circle (\rr);
+        }
+
+        % 径向距离标尺箭头（沿 -116° 方向）
+        \draw[arr] (0, 0) -- (-116:1.96);
+        \node[font=\scriptsize, fill=white, inner sep=0.4pt] at (-116:0.35) {2};
+        \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-116:0.88) {4};
+        \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-116:1.32) {6};
+        \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-116:1.76) {8};
+        \node[font=\scriptsize, fill=white, inner sep=1pt, align=center] at (0.52, -0.96) {距离 / \unit{km}};
+
+        % 目标回波弧段（加粗实线）
+        % 目标 A：2.4 km (r = 0.53 cm)，轴上全圆
+        \draw[line width=1.40pt] (0, 0) circle (0.53);
+        \node[anchor=north west, font=\scriptsize, fill=white, inner sep=0.5pt] at (-36:0.57) {$A$};
+
+        % 目标 C：4.0 km (r = 0.88 cm)，中等长度圆弧（以 40° 为中心）
+        \draw[line width=1.40pt] (14:0.88) arc[start angle=14, end angle=64, radius=0.88];
+        \node[anchor=west, font=\scriptsize, fill=white, inner sep=0.6pt] at (38:0.96) {$C$};
+
+        % 目标 B：6.9 km (r = 1.52 cm)，短圆弧（以 205° 为中心）
+        \draw[line width=1.40pt] (193:1.52) arc[start angle=193, end angle=217, radius=1.52];
+        \node[anchor=east, font=\scriptsize, fill=white, inner sep=0.6pt] at (205:1.58) {$B$};
+
+        \node[anchor=north, font=\footnotesize] at (0, -2.55) {(c)};
+    \end{scope}
+\end{tikzpicture}

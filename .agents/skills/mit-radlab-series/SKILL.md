@@ -94,14 +94,14 @@ description: >-
     - `\newradterm[父级索引项]{id}{中文名}{英文原名}[纯汉字同音排序键]`：正文首次 `\gls{id}` 自动排印 `中文名（英文原名）`，后续自动排印 `中文名`，并写入索引；
     - `\newradbase[父级索引项]{id}{中文名}{英文原名}[纯汉字同音排序键]`：正文始终仅排印 `中文名`（不自动括注英文，适用于 `目标`/`距离`/`回波` 等高频基础词，或正文紧接手写全称解释的 `TR 开关`/`ATR 开关`），仍统一写入索引；
     - 仅插索引不印字用 `\glsidx{id}`；**浮动体 `\caption{...}` 内一律用 `\glstext{id}`**（禁用 `\gls{id}`）；全仓 `.tex` 严禁手写裸 `\index{...}`．
-  - **纯汉字同音排序键**：遇 ICU 多音字误排（如 `调制器` → `[条制器]`）或拉丁字母起首词（如 `A 型显示器` → `[阿型显示器]`、`C 型显示器` → `[擦型显示器]`、`TR 开关` → `[梯阿开关]`、`ATR 开关` → `[阿特阿开关]`），末尾排序键**必须使用纯同音汉字**（严禁混入拉丁字母，否则破坏拼音槽位并触发 `check.py` 与 AutoCorrect 报错）．
+  - **纯汉字同音排序键**：遇 ICU 78.2 多音字误排（已知高频陷阱：`调制` 误作 `diào` → 用 `条制`、`伺服` 误作 `cì` → 用 `四服`、`地` 作 `dì` 误作 `de` → 用 `弟`、`重` 作 `chóng` 误作 `zhòng` → 用 `崇`）、含连字符词条提前排序（如 `距离-高度显示器` → `[距离高度显示器]`）或拉丁字母起首词（如 `A/B/C/E/J/K/L/M/R/V` 分别映射 `阿/比/擦/额/杰/卡/拉/马/日/微`，`TR 开关` → `[梯阿开关]`、`ATR 开关` → `[阿特阿开关]`），末尾排序键**必须使用纯同音汉字**（严禁混入拉丁字母，否则破坏拼音槽位并触发 `check.py` 与 AutoCorrect 报错）．
 - **TikZ 纯黑白学术视觉规范与曲线精度标准**：
   - **预加载边界**：`radlab.sty` 仅加载 `tikz` 及 `arrows.meta, calc, positioning` 三个库；所有坐标曲线图、对数网格与框图默认用纯原生 TikZ 绘制（首行写 `% !TeX root = ../main.tex`，`\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]`）．若确需外部矢量 `.pdf`，须先经用户确认并置于 `volumes/volXX/figures/` 下（`.gitignore` 仅白名单放行 `!volumes/vol*/figures/*.pdf`）．
   - **纯黑白学术配色与线宽字号**：全图严格**纯黑白/灰度**（**严禁彩色曲线或色块**）——外框与主坐标轴 `0.7–0.75pt`，主数据曲线 `0.85–1.0pt`，虚线/次曲线 `0.8–0.9pt`，主网格 `0.45–0.5pt, black!60..65`，次网格 `0.28–0.35pt, black!35..45`，浅灰填充 `black!8`，压网格标签加 `fill=white, inner sep=1pt`；箭头用 `Stealth[length=4..4.5pt, width=2.4..3.0pt]`；刻度字号 `\scriptsize`，坐标轴标题与图内说明 `\footnotesize`．
   - **坐标轴标题与引入宽度**：坐标轴单位采用国标量纲除法形式 `物理量 / \unit{...}`，复合单位加圆括号如 `单程衰减 / (\unit{dB/km})`、`旋转速度 / (\unit{r/min})`；图内分式显式写 `\dfrac`；正文中按图幅长宽比用 `\resizebox{0.76..0.97\textwidth}{!}{\input{figures/figYY-ZZ}}` 或直接 `\input` 引入．
   - **曲线与散点数字化精度**：数据曲线和实验散点必须通过原物理方程解析生成，或在 250–300 DPI 原书扫描图上做精确像素采样（核准坐标轴上下边界刻度）后换算至 SI 坐标系，**严禁目测手估几个控制点草率描边**．
 - **历史光栅照片裁切规范**（经用户确认保留原图后）：
-  - 一律调用 `page.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY, clip=...)` 输出**单通道灰度** `volumes/volXX/figures/figYY-ZZ.png`（多子图命名 `figYY-ZZa.png` 配 `subcaption`），完整裁净原版英文图号、图题与页眉页脚；**严禁调用 `doc.extract_image(xref)`**（部分扫描页带负向垂直缩放矩阵，裸提图像流会导致上下颠倒）．
+  - 一律调用 `page.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY, clip=...)` 输出**单通道灰度** `volumes/volXX/figures/figYY-ZZ.png`（多子图命名 `figYY-ZZa.png` 配 `subcaption`），完整裁净原版英文图号、图题与页眉页脚；**严禁调用 `doc.extract_image(xref)`**（部分扫描页带负向垂直缩放矩阵，裸提图像流会导致上下颠倒）．原书小开本中旋转 90° 排印的宽幅历史照片（如 `Fig. 6.28`、`Fig. 6.34`）在 A4 竖页中直接正向横排（`0.92\textwidth`–`0.95\textwidth`），严禁旋转页面，保持全套 PDF 统一竖版 `/Rotate = 0`．
   - **密集方图/竖图宽度约定**：`radlab.sty` 已将浮动阈值设为 `\topfraction=0.85`、`\floatpagefraction=0.75`；连续出现的方形或偏高雷达荧光屏实拍图统一采用 `width=0.56\textwidth`–`0.58\textwidth`（单图加图注占版芯 `~44%–48%`），既与 1947 原书实印尺寸相当，又能保证图文轻松混排、积压时自动双图拼满一页，彻底避免半空白孤页．
 
 ## 5. 自动门禁（`just check`）与单次完工核查清单

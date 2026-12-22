@@ -1,0 +1,81 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.60pt}
+    ]
+    % 典型仰角波瓣方向图（球形地球坐标系，原书 Fig. 6.19，SI 换算）
+    % 距离 R in [0, 180] km -> x = 0.045 * R in [0, 8.10]
+    % 高度 H in [0, 6] km，地球曲率下沉 y(R, H) = 1.50 + 0.52 * (H - R^2 / 12742.0)
+
+    % 地球表面及其下方短斜影线
+    \draw[line width=0.80pt]
+    plot[domain=0:180, samples=40] ({0.045*\x}, {1.50 - 0.52*(\x/100)*(\x/100)*0.784806});
+    \foreach \r in {4, 10, ..., 178} {
+        \draw[line width=0.40pt, black!70]
+        ({0.045*\r}, {1.50 - 0.52*(\r/100)*(\r/100)*0.784806}) -- ++(-0.10, -0.18);
+    }
+
+    % 弯曲等高线（H = 2, 4, 6 km）
+    \foreach \H in {2, 4, 6} {
+        \draw[line width=0.45pt, black!60]
+        plot[domain=0:180, samples=40] ({0.045*\x}, {1.50 + 0.52*(\H - (\x/100)*(\x/100)*0.784806)});
+    }
+    % 竖直等距网格线（每 20 km 一条）
+    \foreach \r in {0, 20, 40, 60, 80, 100, 120, 140, 160, 180} {
+        \pgfmathsetmacro{\yb}{1.50 - 0.52*(\r/100)*(\r/100)*0.784806}
+        \pgfmathsetmacro{\yt}{1.50 + 0.52*(6.0 - (\r/100)*(\r/100)*0.784806)}
+        \draw[line width=0.45pt, black!60] ({0.045*\r}, \yb) -- ({0.045*\r}, \yt);
+    }
+    % 左右边界加粗
+    \draw[line width=0.75pt] (0, 1.50) -- (0, {1.50 + 0.52*6.0});
+    \draw[line width=0.75pt] (8.10, {1.50 - 0.52*3.24*0.784806}) -- (8.10, {1.50 + 0.52*(6.0 - 3.24*0.784806)});
+
+    % 三支干涉波瓣：网格内实线，超出 6 km 顶边界与 180 km 右边界的波瓣顶部用虚线绘出
+    % 波瓣 1（最低瓣）：下缘在 180 km 处约 H=4.9 km，上缘在 132 km 处跨出 6 km，虚线环至 ~198 km
+    \draw[line width=0.90pt]
+    (0, 1.50) .. controls (3.20, 1.78) and (6.20, 2.22) .. (8.10, 2.72);
+    \draw[line width=0.90pt]
+    (0, 1.50) .. controls (2.20, 2.22) and (4.30, 3.12) .. (5.94, 3.90);
+    \draw[densely dashed, line width=0.80pt]
+    (5.94, 3.90) .. controls (7.45, 4.48) and (8.85, 4.65) .. (9.08, 4.02)
+    .. controls (9.22, 3.55) and (8.70, 3.00) .. (8.10, 2.72);
+
+    % 波瓣 2（中瓣）：下缘在 108 km 处跨出 6 km，上缘在 80 km 处跨出 6 km，虚线环至 ~134 km
+    \draw[line width=0.90pt]
+    (0, 1.50) .. controls (1.90, 2.40) and (3.55, 3.32) .. (4.86, 4.14);
+    \draw[line width=0.90pt]
+    (0, 1.50) .. controls (1.45, 2.58) and (2.60, 3.55) .. (3.60, 4.36);
+    \draw[densely dashed, line width=0.80pt]
+    (3.60, 4.36) .. controls (4.85, 5.15) and (5.88, 5.45) .. (6.05, 5.05)
+    .. controls (6.16, 4.78) and (5.55, 4.45) .. (4.86, 4.14);
+
+    % 波瓣 3（高瓣）：下缘在 49 km 处跨出 6 km，上缘在 32 km 处跨出 6 km，虚线环至 ~70 km
+    \draw[line width=0.90pt]
+    (0, 1.50) .. controls (0.95, 2.72) and (1.68, 3.74) .. (2.21, 4.52);
+    \draw[line width=0.90pt]
+    (0, 1.50) .. controls (0.62, 2.78) and (1.08, 3.78) .. (1.44, 4.58);
+    \draw[densely dashed, line width=0.80pt]
+    (1.44, 4.58) .. controls (2.15, 5.55) and (2.88, 6.08) .. (3.12, 5.85)
+    .. controls (3.28, 5.68) and (2.78, 5.12) .. (2.21, 4.52);
+
+    % 左侧与右侧高度刻度
+    \foreach \H in {0, 2, 4, 6} {
+        \node[anchor=east, font=\scriptsize] at (-0.08, {1.50 + 0.52*\H}) {\H};
+        \node[anchor=west, font=\scriptsize] at (8.18, {1.50 + 0.52*(\H - 3.24*0.784806)}) {\H};
+    }
+
+    % 沿地球表面的距离刻度
+    \foreach \r in {0, 20, 40, 60, 80, 100, 120, 140, 160, 180} {
+        \pgfmathsetmacro{\yb}{1.50 - 0.52*(\r/100)*(\r/100)*0.784806}
+        \node[anchor=north, font=\scriptsize] at ({0.045*\r}, {\yb - 0.18}) {\r};
+    }
+
+    % 坐标轴与地球表面标注
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.52, 3.05) {目标高度 / \unit{km}};
+    \node[rotate=-11, anchor=north, font=\footnotesize] at (5.05, 0.28) {距离 / \unit{km}};
+    \node[anchor=east, font=\scriptsize] at (1.52, 0.34) {地球表面};
+    \draw[arr] (1.58, 0.36) to[bend right=25] (2.10, 1.38);
+\end{tikzpicture}

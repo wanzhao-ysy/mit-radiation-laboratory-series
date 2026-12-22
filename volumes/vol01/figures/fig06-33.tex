@@ -1,0 +1,336 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.55pt},
+        darr/.style={{Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}, line width=0.55pt}
+    ]
+    % =========================================================
+    % 上排左：波束方向图（俯视图）
+    % =========================================================
+    \begin{scope}[shift={(0.20, 0)}]
+        \def\cUpper{(0.62, 0.65) circle (0.90)}
+        \def\cLower{(0.62, -0.65) circle (0.90)}
+        \def\cTrans{(1.06, 0.00) circle (1.06)}
+
+        % 左（上）接收波瓣：+45° 剖面线
+        \begin{scope}
+            \clip \cUpper;
+            \fill[black!5] (-0.5, -0.5) rectangle (2.0, 1.8);
+            \foreach \t in {-2.2, -2.07, ..., 2.2} {
+                \draw[line width=0.32pt, black!65] (\t, -0.5) -- (\t+2.3, 1.8);
+            }
+        \end{scope}
+
+        % 右（下）接收波瓣：+45° 剖面线
+        \begin{scope}
+            \clip \cLower;
+            \fill[black!5] (-0.5, -1.8) rectangle (2.0, 0.5);
+            \foreach \t in {-2.2, -2.07, ..., 2.2} {
+                \draw[line width=0.32pt, black!65] (\t, -1.8) -- (\t+2.3, 0.5);
+            }
+        \end{scope}
+
+        % 发射波束：-45° 剖面线
+        \begin{scope}
+            \clip \cTrans;
+            \fill[black!6] (-0.2, -1.2) rectangle (2.3, 1.2);
+            \foreach \t in {-1.6, -1.47, ..., 2.6} {
+                \draw[line width=0.32pt, black!70] (\t, 1.2) -- (\t+2.4, -1.2);
+            }
+        \end{scope}
+
+        % 三重重叠区加深
+        \begin{scope}
+            \clip \cUpper;
+            \clip \cLower;
+            \clip \cTrans;
+            \fill[black!28] (-0.2, -0.5) rectangle (1.6, 0.5);
+            \foreach \t in {-0.5, -0.37, ..., 1.6} {
+                \draw[line width=0.30pt, black!80] (\t, -0.4) -- (\t, 0.4);
+            }
+        \end{scope}
+
+        % 轮廓线
+        \draw[line width=0.75pt] \cUpper;
+        \draw[line width=0.75pt] \cLower;
+        \draw[line width=0.80pt] \cTrans;
+
+        % 截击机俯视轮廓（原点处，机头朝右）
+        \fill[black]
+        (0.02, 0) -- (-0.06, 0.024) -- (-0.11, 0.21) -- (-0.16, 0.21)
+        -- (-0.16, 0.024) -- (-0.31, 0.018) -- (-0.34, 0.09) -- (-0.38, 0.09)
+        -- (-0.375, 0.015) -- (-0.41, 0) -- (-0.375, -0.015) -- (-0.38, -0.09)
+        -- (-0.34, -0.09) -- (-0.31, -0.018) -- (-0.16, -0.024) -- (-0.16, -0.21)
+        -- (-0.11, -0.21) -- (-0.06, -0.024) -- cycle;
+
+        % 目标飞机俯视轮廓（位于中心线偏左上方，机头朝右）
+        \begin{scope}[shift={(2.52, 0.42)}, scale=0.88]
+            \fill[black]
+            (0.08, 0) -- (-0.01, 0.026) -- (-0.07, 0.22) -- (-0.12, 0.22)
+            -- (-0.12, 0.026) -- (-0.28, 0.018) -- (-0.31, 0.09) -- (-0.35, 0.09)
+            -- (-0.345, 0.015) -- (-0.38, 0) -- (-0.345, -0.015) -- (-0.35, -0.09)
+            -- (-0.31, -0.09) -- (-0.28, -0.018) -- (-0.12, -0.026) -- (-0.12, -0.22)
+            -- (-0.07, -0.22) -- (-0.01, -0.026) -- cycle;
+        \end{scope}
+
+        % 引注箭头与文字
+        \node[font=\footnotesize, anchor=west] (topL) at (2.82, 1.12) {左接收天线};
+        \node[font=\footnotesize, anchor=west] (topT) at (2.82, -0.05) {发射波束};
+        \node[font=\footnotesize, anchor=west] (topR) at (2.82, -1.12) {右接收天线};
+        \draw[arr] (topL.west) -- (1.42, 1.10);
+        \draw[arr] (topT.west) -- (2.14, -0.05);
+        \draw[arr] (topR.west) -- (1.42, -1.10);
+
+        \node[font=\footnotesize, align=center] at (0.95, -2.02) {波束方向图\\（俯视图）};
+    \end{scope}
+
+    % =========================================================
+    % 上排右：波束方向图（侧视图）
+    % =========================================================
+    \begin{scope}[shift={(6.40, 0)}]
+        \def\cUpper{(0.62, 0.65) circle (0.90)}
+        \def\cLower{(0.62, -0.65) circle (0.90)}
+        \def\cTrans{(1.06, 0.00) circle (1.06)}
+
+        \begin{scope}
+            \clip \cUpper;
+            \fill[black!5] (-0.5, -0.5) rectangle (2.0, 1.8);
+            \foreach \t in {-2.2, -2.07, ..., 2.2} {
+                \draw[line width=0.32pt, black!65] (\t, -0.5) -- (\t+2.3, 1.8);
+            }
+        \end{scope}
+
+        \begin{scope}
+            \clip \cLower;
+            \fill[black!5] (-0.5, -1.8) rectangle (2.0, 0.5);
+            \foreach \t in {-2.2, -2.07, ..., 2.2} {
+                \draw[line width=0.32pt, black!65] (\t, -1.8) -- (\t+2.3, 0.5);
+            }
+        \end{scope}
+
+        \begin{scope}
+            \clip \cTrans;
+            \fill[black!6] (-0.2, -1.2) rectangle (2.3, 1.2);
+            \foreach \t in {-1.6, -1.47, ..., 2.6} {
+                \draw[line width=0.32pt, black!70] (\t, 1.2) -- (\t+2.4, -1.2);
+            }
+        \end{scope}
+
+        \begin{scope}
+            \clip \cUpper;
+            \clip \cLower;
+            \clip \cTrans;
+            \fill[black!28] (-0.2, -0.5) rectangle (1.6, 0.5);
+            \foreach \t in {-0.5, -0.37, ..., 1.6} {
+                \draw[line width=0.30pt, black!80] (\t, -0.4) -- (\t, 0.4);
+            }
+        \end{scope}
+
+        \draw[line width=0.75pt] \cUpper;
+        \draw[line width=0.75pt] \cLower;
+        \draw[line width=0.80pt] \cTrans;
+
+        % 截击机侧视轮廓（机头朝右，垂尾朝上）
+        \fill[black]
+        (0.02, 0.00) .. controls (-0.06, 0.05) and (-0.14, 0.06) .. (-0.22, 0.03)
+        -- (-0.34, 0.035) -- (-0.38, 0.14) -- (-0.42, 0.14) -- (-0.41, -0.01)
+        -- (-0.34, -0.03) -- (-0.08, -0.035) -- cycle;
+
+        % 目标飞机侧视轮廓（位于中心线偏下方，机头朝右）
+        \begin{scope}[shift={(2.56, -0.38)}, scale=0.92]
+            \fill[black]
+            (0.10, 0.00) .. controls (0.02, 0.05) and (-0.08, 0.06) .. (-0.16, 0.03)
+            -- (-0.30, 0.035) -- (-0.34, 0.14) -- (-0.38, 0.14) -- (-0.37, -0.01)
+            -- (-0.30, -0.03) -- (-0.02, -0.035) -- cycle;
+        \end{scope}
+
+        \node[font=\footnotesize, anchor=west] (sideU) at (2.82, 1.12) {上接收天线};
+        \node[font=\footnotesize, anchor=west] (sideT) at (2.82, 0.05) {发射波束};
+        \node[font=\footnotesize, anchor=west] (sideL) at (2.82, -1.12) {下接收天线};
+        \draw[arr] (sideU.west) -- (1.42, 1.10);
+        \draw[arr] (sideT.west) -- (2.14, 0.05);
+        \draw[arr] (sideL.west) -- (1.42, -1.10);
+
+        \node[font=\footnotesize, align=center] at (0.95, -2.02) {波束方向图\\（侧视图）};
+    \end{scope}
+
+    % =========================================================
+    % 下排左：方位显示器（距离自下而上）
+    % =========================================================
+    \begin{scope}[shift={(1.15, -4.75)}]
+        \draw[line width=0.75pt] (0, 0) circle (1.42);
+
+        % 管面内部波形裁剪在圆内
+        \begin{scope}
+            \clip (0, 0) circle (1.40);
+            % 底部发射主脉冲（零距基线 y = -1.18）
+            \draw[line width=0.75pt]
+            (-0.78, -1.18) .. controls (-0.42, -1.06) and (-0.15, -1.04) .. (-0.07, -1.02)
+            (0.78, -1.18) .. controls (0.42, -1.06) and (0.15, -1.04) .. (0.07, -1.02);
+
+            % 左右两条紧邻的竖直时基噪声草纹（y = -1.02 至 +0.20，避开目标回波 y = -0.22）
+            \draw[line width=0.50pt] (-0.07, -1.02)
+            \foreach \i in {1,...,23} {
+                -- ({-0.07 - (0.06 + 0.11*abs(sin(47*\i + 7)))}, {-1.02 + \i*0.032})
+                -- (-0.07, {-1.02 + \i*0.032 + 0.016})
+            };
+            \draw[line width=0.50pt] (0.07, -1.02)
+            \foreach \i in {1,...,23} {
+                -- ({0.07 + (0.06 + 0.11*abs(cos(53*\i + 11)))}, {-1.02 + \i*0.032})
+                -- (0.07, {-1.02 + \i*0.032 + 0.016})
+            };
+
+            % 目标回波尖峰（y = -0.22：左天线明显强于右天线）
+            \draw[line width=0.82pt]
+            (-0.07, -0.26) -- (-0.82, -0.22) -- (-0.07, -0.18);
+            \draw[line width=0.82pt]
+            (0.07, -0.26) -- (0.40, -0.22) -- (0.07, -0.18);
+
+            % 目标上方至地面回波前的噪声草纹（y = -0.17 至 +0.22）
+            \draw[line width=0.50pt] (-0.07, -0.17)
+            \foreach \i in {1,...,11} {
+                -- ({-0.07 - (0.06 + 0.10*abs(sin(61*\i + 3)))}, {-0.17 + \i*0.034})
+                -- (-0.07, {-0.17 + \i*0.034 + 0.017})
+            };
+            \draw[line width=0.50pt] (0.07, -0.17)
+            \foreach \i in {1,...,11} {
+                -- ({0.07 + (0.06 + 0.10*abs(cos(43*\i + 13)))}, {-0.17 + \i*0.034})
+                -- (0.07, {-0.17 + \i*0.034 + 0.017})
+            };
+
+            % 地面回波（自 y = +0.22 起向两侧大幅偏转，向上逐级衰减）
+            \draw[line width=0.62pt] (-0.07, 0.22)
+            \foreach \i in {1,...,27} {
+                -- ({-0.07 - (0.86*(1 - \i/29) * (0.42 + 0.58*abs(sin(59*\i + 5))))}, {0.22 + \i*0.042})
+                -- ({-0.07 - 0.10*(1 - \i/30)}, {0.22 + \i*0.042 + 0.021})
+            };
+            \draw[line width=0.62pt] (0.07, 0.22)
+            \foreach \i in {1,...,27} {
+                -- ({0.07 + (0.86*(1 - \i/29) * (0.42 + 0.58*abs(cos(51*\i + 9))))}, {0.22 + \i*0.042})
+                -- ({0.07 + 0.10*(1 - \i/30)}, {0.22 + \i*0.042 + 0.021})
+            };
+        \end{scope}
+
+        % 零距、目标距离与高度尺寸界线
+        \draw[line width=0.50pt] (-1.62, -1.18) -- (-0.80, -1.18);
+        \draw[line width=0.50pt] (0.80, -1.18) -- (1.62, -1.18);
+        \draw[line width=0.50pt] (-1.62, 0.22) -- (-0.94, 0.22);
+        \draw[line width=0.50pt] (0.45, -0.22) -- (1.58, -0.22);
+
+        % 左侧高度双向箭头（y = -1.18 至 +0.22）
+        \draw[darr] (-1.28, -1.18) -- (-1.28, 0.22);
+        % 右侧目标距离双向箭头（y = -1.18 至 -0.22）
+        \draw[darr] (1.16, -1.18) -- (1.16, -0.22);
+
+        % 左侧标签
+        \node[font=\footnotesize, anchor=east] (azGnd) at (-1.58, 1.06) {地面回波};
+        \draw[arr] (azGnd.east) -- (-0.42, 0.88);
+
+        \node[font=\footnotesize, anchor=east, align=right] (azEchoL) at (-1.66, -0.22) {目标回波：\\左天线};
+        \draw[arr] (azEchoL.east) -- (-0.86, -0.22);
+
+        \node[font=\footnotesize, anchor=east] (azAlt) at (-1.78, -0.92) {高度};
+        \draw[arr] (azAlt.east) -- (-1.28, -0.76);
+
+        % 右侧目标回波标签（位于两圆间隙中上方）
+        \node[font=\footnotesize, anchor=west, align=left] (azEchoR) at (1.92, -0.02) {目标回波：\\右天线};
+        \draw[arr] (azEchoR.west) -- (1.58, -0.22) -- (0.44, -0.22);
+
+        \node[font=\footnotesize] at (0, -1.86) {方位显示器};
+    \end{scope}
+
+    % =========================================================
+    % 下排右：俯仰显示器（距离自左向右）
+    % =========================================================
+    \begin{scope}[shift={(7.35, -4.75)}]
+        \draw[line width=0.75pt] (0, 0) circle (1.42);
+
+        \begin{scope}
+            \clip (0, 0) circle (1.40);
+            % 左侧发射主脉冲（零距基线 x = -1.18）
+            \draw[line width=0.75pt]
+            (-1.18, 0.78) .. controls (-1.06, 0.42) and (-1.04, 0.15) .. (-1.02, 0.07)
+            (-1.18, -0.78) .. controls (-1.06, -0.42) and (-1.04, -0.15) .. (-1.02, -0.07);
+
+            % 上下两条紧邻的水平时基噪声草纹（x = -1.02 至 -0.26）
+            \draw[line width=0.50pt] (-1.02, 0.07)
+            \foreach \i in {1,...,23} {
+                -- ({-1.02 + \i*0.032}, {0.07 + (0.06 + 0.11*abs(sin(47*\i + 7)))})
+                -- ({-1.02 + \i*0.032 + 0.016}, 0.07)
+            };
+            \draw[line width=0.50pt] (-1.02, -0.07)
+            \foreach \i in {1,...,23} {
+                -- ({-1.02 + \i*0.032}, {-0.07 - (0.06 + 0.11*abs(cos(53*\i + 11)))})
+                -- ({-1.02 + \i*0.032 + 0.016}, -0.07)
+            };
+
+            % 目标回波尖峰（x = -0.22：下接收天线明显强于上接收天线）
+            \draw[line width=0.82pt]
+            (-0.26, 0.07) -- (-0.22, 0.40) -- (-0.18, 0.07);
+            \draw[line width=0.82pt]
+            (-0.26, -0.07) -- (-0.22, -0.82) -- (-0.18, -0.07);
+
+            % 目标右侧至地面回波前的噪声草纹（x = -0.17 至 +0.22）
+            \draw[line width=0.50pt] (-0.17, 0.07)
+            \foreach \i in {1,...,11} {
+                -- ({-0.17 + \i*0.034}, {0.07 + (0.06 + 0.10*abs(sin(61*\i + 3)))})
+                -- ({-0.17 + \i*0.034 + 0.017}, 0.07)
+            };
+            \draw[line width=0.50pt] (-0.17, -0.07)
+            \foreach \i in {1,...,11} {
+                -- ({-0.17 + \i*0.034}, {-0.07 - (0.06 + 0.10*abs(cos(43*\i + 13)))})
+                -- ({-0.17 + \i*0.034 + 0.017}, -0.07)
+            };
+
+            % 地面回波（自 x = +0.22 起向上下大幅偏转，向右逐级衰减）
+            \draw[line width=0.62pt] (0.22, 0.07)
+            \foreach \i in {1,...,27} {
+                -- ({0.22 + \i*0.042}, {0.07 + (0.86*(1 - \i/29) * (0.42 + 0.58*abs(sin(59*\i + 5))))})
+                -- ({0.22 + \i*0.042 + 0.021}, {0.07 + 0.10*(1 - \i/30)})
+            };
+            \draw[line width=0.62pt] (0.22, -0.07)
+            \foreach \i in {1,...,27} {
+                -- ({0.22 + \i*0.042}, {-0.07 - (0.86*(1 - \i/29) * (0.42 + 0.58*abs(cos(51*\i + 9))))})
+                -- ({0.22 + \i*0.042 + 0.021}, {-0.07 - 0.10*(1 - \i/30)})
+            };
+        \end{scope}
+
+        % 零距、目标距离与高度尺寸界线
+        \draw[line width=0.50pt] (-1.18, 0.80) -- (-1.18, 1.38);
+        \draw[line width=0.50pt] (-1.18, -0.80) -- (-1.18, -1.32);
+        \draw[line width=0.50pt] (0.22, 0.94) -- (0.22, 1.38);
+        \draw[line width=0.50pt] (-0.22, -0.86) -- (-0.22, -1.32);
+
+        % 上方高度双向箭头（x = -1.18 至 +0.22）
+        \draw[darr] (-1.18, 1.24) -- (0.22, 1.24);
+        % 下方目标距离双向箭头（x = -1.18 至 -0.22）
+        \draw[darr] (-1.18, -1.16) -- (-0.22, -1.16);
+
+        % 上方高度标签
+        \node[font=\footnotesize, anchor=east] (elAlt) at (-0.60, 1.72) {高度};
+        \draw[arr] (elAlt.east) -- (-0.26, 1.72) -- (-0.48, 1.26);
+
+        % 右侧标签
+        \node[font=\footnotesize, anchor=west, align=left] (elEchoU) at (1.58, 1.12) {目标回波：\\上接收天线};
+        \draw[arr] (elEchoU.west) -- (-0.18, 0.44);
+
+        \node[font=\footnotesize, anchor=west] (elGnd) at (1.66, 0.00) {地面回波};
+        \draw[arr] (elGnd.west) -- (1.42, 0.28) -- (0.94, 0.30);
+        \draw[arr] (elGnd.west) -- (1.42, -0.28) -- (0.94, -0.30);
+
+        \node[font=\footnotesize, anchor=west, align=left] (elEchoL) at (1.58, -1.12) {目标回波：\\下接收天线};
+        \draw[arr] (elEchoL.west) -- (-0.16, -0.84);
+
+        \node[font=\footnotesize] at (0, -1.86) {俯仰显示器};
+    \end{scope}
+
+    % =========================================================
+    % 两显示器共用“目标距离”标注（居中置于两圆间隙下方）
+    % =========================================================
+    \node[font=\footnotesize] (sharedRng) at (4.20, -6.14) {目标距离};
+    \draw[arr] (sharedRng.west) -- (2.31, -5.54);
+    \draw[arr] (sharedRng.east) -- (6.65, -6.14) -- (6.65, -5.94);
+\end{tikzpicture}

@@ -1,0 +1,75 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.60pt},
+        dot/.style={circle, draw, fill=white, line width=0.75pt, inner sep=1.4pt}
+    ]
+    % ====== 左子图 (a)：带消隐的锯齿波扫频 ======
+    \begin{scope}
+        % 坐标轴
+        \draw[line width=0.75pt] (0, 0) -- (0, 2.95);
+        \draw[line width=0.75pt] (0, 0) -- (5.05, 0);
+
+        % 四条窄消隐区（双虚线竖带，周期 1.45 cm，宽 0.22 cm）
+        \foreach \xs in {0.18, 1.63, 3.08, 4.53} {
+            \draw[densely dashed, line width=0.55pt, black!75] (\xs, 0) -- (\xs, 2.18);
+            \draw[densely dashed, line width=0.55pt, black!75] ({\xs + 0.22}, 0) -- ({\xs + 0.22}, 2.18);
+        }
+
+        % 三段线性上升锯齿波
+        \draw[line width=0.95pt] (0.40, 0.62) -- (1.63, 1.88);
+        \draw[line width=0.95pt] (1.85, 0.62) -- (3.08, 1.88);
+        \draw[line width=0.95pt] (3.30, 0.62) -- (4.53, 1.88);
+
+        % 单条水平频率参考线（y = 1.36，交点等间距：1.1224, 2.5724, 4.0224）
+        \draw[line width=0.60pt] (0, 1.36) -- (4.95, 1.36);
+        \node[dot] at (1.1224, 1.36) {};
+        \node[dot] at (2.5724, 1.36) {};
+        \node[dot] at (4.0224, 1.36) {};
+
+        % “消隐”标注及四支折线指示箭头
+        \node[font=\footnotesize] (bl) at (2.46, 2.74) {消隐};
+        \draw[arr] (bl.west) -- (0.45, 2.74) -- (0.29, 2.24);
+        \draw[arr] (bl.south west) -- (1.74, 2.24);
+        \draw[arr] (bl.south east) -- (3.19, 2.24);
+        \draw[arr] (bl.east) -- (4.48, 2.74) -- (4.64, 2.24);
+
+        % 轴标题与子图标号
+        \node[rotate=90, anchor=south, font=\footnotesize] at (-0.18, 1.45) {频率};
+        \node[anchor=north, font=\footnotesize] at (2.52, -0.08) {时间};
+        \node[anchor=north, font=\footnotesize] at (2.52, -0.52) {(a)};
+    \end{scope}
+
+    % ====== 右子图 (b)：三角波扫频 ======
+    \begin{scope}[xshift=6.00cm]
+        % 坐标轴
+        \draw[line width=0.75pt] (0, 0) -- (0, 2.95);
+        \draw[line width=0.75pt] (0, 0) -- (5.55, 0);
+
+        % 对称连续三角波（两峰一谷）
+        \draw[line width=0.95pt]
+        (0.25, 0.90) -- (1.50, 2.15) -- (2.75, 0.90) -- (4.00, 2.15) -- (5.25, 0.90);
+
+        % 上水平频率参考线（y = 1.92，交点紧靠波峰成对分布）
+        \draw[line width=0.60pt] (0, 1.92) -- (5.45, 1.92);
+        \node[dot] at (1.27, 1.92) {};
+        \node[dot] at (1.73, 1.92) {};
+        \node[dot] at (3.77, 1.92) {};
+        \node[dot] at (4.23, 1.92) {};
+
+        % 下水平频率参考线（y = 1.54，交点近乎均匀分布）
+        \draw[line width=0.60pt] (0, 1.54) -- (5.45, 1.54);
+        \node[dot] at (0.89, 1.54) {};
+        \node[dot] at (2.11, 1.54) {};
+        \node[dot] at (3.39, 1.54) {};
+        \node[dot] at (4.61, 1.54) {};
+
+        % 轴标题与子图标号
+        \node[rotate=90, anchor=south, font=\footnotesize] at (-0.18, 1.45) {频率};
+        \node[anchor=north, font=\footnotesize] at (2.77, -0.08) {时间};
+        \node[anchor=north, font=\footnotesize] at (2.77, -0.52) {(b)};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,64 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        box/.style={
+            draw,
+            line width=0.75pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3.5pt
+        },
+        sig/.style={line width=0.65pt},
+        arr/.style={-{Stealth[length=4.2pt, width=2.6pt]}, line width=0.65pt}
+    ]
+    % ====== 顶部两副三叉式天线符号与标注 ======
+    % 接收天线
+    \draw[line width=0.75pt]
+    (0.98, 6.20) -- (1.42, 6.20)
+    (0.98, 6.20) -- (0.98, 6.46)
+    (1.20, 6.20) -- (1.20, 6.46)
+    (1.42, 6.20) -- (1.42, 6.46);
+    \node[font=\footnotesize, align=right, anchor=east] at (0.88, 6.32) {接收天线};
+
+    % 发射天线
+    \draw[line width=0.75pt]
+    (2.18, 6.20) -- (2.62, 6.20)
+    (2.18, 6.20) -- (2.18, 6.46)
+    (2.40, 6.20) -- (2.40, 6.46)
+    (2.62, 6.20) -- (2.62, 6.46);
+    \node[font=\footnotesize, align=left, anchor=west] at (2.72, 6.32) {发射天线};
+
+    % ====== 五个功能方框 ======
+    \node[box, minimum width=2.30cm, minimum height=1.00cm] (tx) at (4.30, 4.40) {发射机};
+    \node[box, minimum width=2.30cm, minimum height=1.00cm] (mod) at (7.30, 4.40) {调制器};
+    \node[box, minimum width=2.30cm, minimum height=1.00cm] (rx) at (4.30, 0.80) {接收机};
+    \node[box, minimum width=2.30cm, minimum height=1.00cm] (dec) at (7.30, 0.80) {译码器\\（可选）};
+    \node[box, minimum width=1.68cm, minimum height=1.56cm] (cod) at (9.75, 2.60) {编码器\\或简单\\触发器};
+
+    % ====== 逆时针信号通路与方向箭头 ======
+    % 接收天线 -> 接收机
+    \draw[sig] (1.20, 6.20) |- (rx.west);
+    \draw[arr] (1.20, 3.80) -- (1.20, 3.15);
+
+    % 接收机 -> 译码器（可选）
+    \draw[arr] (rx.east) -- (dec.west);
+
+    % 译码器（可选） -> 编码器或简单触发器
+    \draw[sig] (dec.east) -| (cod.south);
+    \draw[arr] (dec.east) -- (9.22, 0.80);
+
+    % 编码器或简单触发器 -> 调制器
+    \draw[sig] (cod.north) |- (mod.east);
+    \draw[arr] (9.75, 4.40) -- (9.02, 4.40);
+
+    % 调制器 -> 发射机
+    \draw[arr] (mod.west) -- (tx.east);
+
+    % 发射机 -> 发射天线
+    \draw[sig] (tx.west) -| (2.40, 6.20);
+    \draw[arr] (2.40, 4.90) -- (2.40, 5.55);
+\end{tikzpicture}

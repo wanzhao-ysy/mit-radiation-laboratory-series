@@ -1,0 +1,91 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.60pt}
+    ]
+    % 对数极坐标方向图（原书 Fig. 8.7，按 300 DPI 扫描图采样：10 dB = 1.15 cm）
+    % 阈值圆 b 半径 17.0 dB = 1.955 cm；主瓣峰值 31.5 dB = 3.62 cm
+    % 框体边界（相对极心 O）：x in [-2.86, 2.86], y in [-2.76, 4.18]
+    \def\Rten{1.15}
+    \def\Rtwenty{2.30}
+    \def\Rthirty{3.45}
+    \def\Rb{1.955}
+
+    \begin{scope}
+        \clip (-2.86, -2.76) rectangle (2.86, 4.18);
+
+        % 同心分贝虚线圆（10 dB、20 dB、30 dB）
+        \draw[densely dashed, line width=0.55pt, black!75] (0, 0) circle (\Rten);
+        \draw[densely dashed, line width=0.55pt, black!75] (0, 0) circle (\Rtwenty);
+        \draw[densely dashed, line width=0.55pt, black!75] (0, 0) circle (\Rthirty);
+
+        % 阈值功率实线圆 b
+        \draw[line width=0.75pt] (0, 0) circle (\Rb);
+
+        % 天线方向图曲线 a（主瓣、左右四对旁瓣及后瓣，严格对称采样还原）
+        % 主瓣与第一旁瓣（沿扇区边界 OA、OA' 汇聚向极心 O）
+        \draw[line width=0.95pt]
+        (0, 3.62)
+        .. controls (0.14, 3.62) and (0.24, 3.45) .. (0.26, 3.05)
+        .. controls (0.28, 2.60) and (0.26, 2.25) .. (0.245, 1.940)
+        -- (0.045, 0.14)
+        % 右侧第一旁瓣（峰值 ~10.4 dB，方位 +21.5°）
+        .. controls (0.09, 0.36) and (0.22, 0.80) .. (0.35, 1.07)
+        .. controls (0.42, 1.19) and (0.51, 1.16) .. (0.50, 1.03)
+        .. controls (0.48, 0.85) and (0.31, 0.45) .. (0.12, 0.16)
+        % 右侧第二旁瓣（峰值 ~4.4 dB，方位 +47°）
+        .. controls (0.24, 0.30) and (0.37, 0.42) .. (0.43, 0.38)
+        .. controls (0.47, 0.34) and (0.42, 0.24) .. (0.16, 0.08)
+        % 右侧第三旁瓣（峰值 ~3.3 dB，方位 +86°）
+        .. controls (0.30, 0.11) and (0.40, 0.07) .. (0.39, 0.01)
+        .. controls (0.38, -0.05) and (0.28, -0.07) .. (0.15, -0.05)
+        % 右侧第四旁瓣（峰值 ~3.0 dB，方位 +122°）
+        .. controls (0.28, -0.10) and (0.34, -0.18) .. (0.29, -0.23)
+        .. controls (0.24, -0.28) and (0.16, -0.22) .. (0.08, -0.13)
+        % 后瓣（峰值 ~2.5 dB，方位 180°）
+        .. controls (0.09, -0.24) and (0.06, -0.30) .. (0, -0.30)
+        .. controls (-0.06, -0.30) and (-0.09, -0.24) .. (-0.08, -0.13)
+        % 左侧第四旁瓣
+        .. controls (-0.16, -0.22) and (-0.24, -0.28) .. (-0.29, -0.23)
+        .. controls (-0.34, -0.18) and (-0.28, -0.10) .. (-0.15, -0.05)
+        % 左侧第三旁瓣
+        .. controls (-0.28, -0.07) and (-0.38, -0.05) .. (-0.39, 0.01)
+        .. controls (-0.40, 0.07) and (-0.30, 0.11) .. (-0.16, 0.08)
+        % 左侧第二旁瓣
+        .. controls (-0.42, 0.24) and (-0.47, 0.34) .. (-0.43, 0.38)
+        .. controls (-0.37, 0.42) and (-0.24, 0.30) .. (-0.12, 0.16)
+        % 左侧第一旁瓣
+        .. controls (-0.31, 0.45) and (-0.48, 0.85) .. (-0.50, 1.03)
+        .. controls (-0.51, 1.16) and (-0.42, 1.19) .. (-0.35, 1.07)
+        .. controls (-0.22, 0.80) and (-0.09, 0.36) .. (-0.045, 0.14)
+        -- (-0.245, 1.940)
+        .. controls (-0.26, 2.25) and (-0.28, 2.60) .. (-0.26, 3.05)
+        .. controls (-0.24, 3.45) and (-0.14, 3.62) .. (0, 3.62)
+        -- cycle;
+
+        % 极心 O 中心点及阈值交点 A、A'
+        \fill (0, 0) circle (0.9pt);
+        \fill (-0.245, 1.940) circle (1.6pt);
+        \fill (0.245, 1.940) circle (1.6pt);
+        \node[font=\footnotesize, anchor=north east, inner sep=1.5pt] at (-0.26, 1.88) {$A$};
+        \node[font=\footnotesize, anchor=north west, inner sep=1.5pt] at (0.26, 1.88) {$A'$};
+
+        % 曲线 a 与阈值圆 b 标注
+        \node[font=\footnotesize, anchor=west, inner sep=1.5pt] (la) at (0.64, 2.96) {$a$};
+        \draw[arr] (la.west) -- (0.29, 2.96);
+
+        \node[font=\footnotesize, anchor=east, inner sep=1.5pt] (lb) at (1.42, 1.16) {$b$};
+        \draw[arr] (lb.east) -- (1.64, 1.06);
+
+        % 同心圆分贝刻度标注（切向倾斜）
+        \node[font=\scriptsize, rotate=-45, fill=white, inner sep=1pt] at (0.95, 0.95) {\qty{10}{dB}};
+        \node[font=\scriptsize, rotate=-45, fill=white, inner sep=1pt] at (1.76, 1.76) {\qty{20}{dB}};
+        \node[font=\scriptsize, rotate=-45, fill=white, inner sep=1pt] at (2.44, 2.58) {\qty{30}{dB}};
+    \end{scope}
+
+    % 矩形外框
+    \draw[line width=0.75pt] (-2.86, -2.76) rectangle (2.86, 4.18);
+\end{tikzpicture}

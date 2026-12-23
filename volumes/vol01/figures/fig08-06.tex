@@ -1,0 +1,36 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round
+    ]
+    % 300 DPI 单通道灰度历史照片底图（608 x 988，已柔和抹净底端原 0-3 ft 英制标尺）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.90\linewidth]{figures/fig08-06.png}%
+    };
+
+    % 归一化 [0,1]x[0,1] 坐标系：底缘下方叠加精确像素定标的 SI 厘米标尺
+    % 原图 0-3 ft 实测像素宽 L_3ft = 439.217 px -> L_90cm = 439.217 * (90 / 91.44) = 432.300 px
+    % 归一化 90 cm 总宽 du_90 = 432.300 / 608 = 0.711020，10 cm 步距 du_10 = 0.0790022
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        \draw[line width=0.65pt] (0.140436, -0.026) -- (0.851456, -0.026);
+        \foreach \k in {0,...,9} {
+            \draw[line width=0.42pt]
+            ({0.140436 + \k * 0.0790022}, -0.026)
+            -- ({0.140436 + \k * 0.0790022}, -0.017);
+        }
+        \foreach \k/\lbl in {0/0, 3/30, 6/60, 9/90} {
+            \draw[line width=0.65pt]
+            ({0.140436 + \k * 0.0790022}, -0.026)
+            -- ({0.140436 + \k * 0.0790022}, -0.011);
+            \node[font=\scriptsize, anchor=north, inner sep=1.5pt]
+            at ({0.140436 + \k * 0.0790022}, -0.030) {\lbl};
+        }
+        \node[font=\scriptsize, anchor=north west, inner sep=1.5pt] at (0.880, -0.030) {\unit{cm}};
+    \end{scope}
+\end{tikzpicture}

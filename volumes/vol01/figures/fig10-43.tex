@@ -1,0 +1,81 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.55pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % === 1. 旋转绝缘圆盘（3/4 透视，带左侧厚度棱边） ===
+    % 背面 12 根钨火花针的左半伸出段（位于圆盘后方，先画）
+    \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+        \pgfmathsetmacro{\px}{3.60 + 0.90*cos(\ang)}
+        \pgfmathsetmacro{\py}{2.55 + 1.88*sin(\ang)}
+        \draw[line width=0.72pt] ({\px - 0.44}, \py) -- (\px, \py);
+    }
+
+    % 圆盘外厚边（左侧边缘填充浅灰体现三维立体厚度）
+    \draw[line width=0.78pt, fill=black!10]
+    (3.48, 4.60) arc (90:270:1.06 and 2.05) -- (3.60, 0.50)
+    arc (270:90:1.06 and 2.05) -- cycle;
+
+    % 圆盘正面椭圆（白色遮盖后半段火花针，营造干净遮挡关系）
+    \draw[line width=0.80pt, fill=white] (3.60, 2.55) ellipse (1.06 and 2.05);
+
+    % 正面 12 根钨火花针的右半伸出段（穿过圆盘正面指向右侧）
+    \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+        \pgfmathsetmacro{\px}{3.60 + 0.90*cos(\ang)}
+        \pgfmathsetmacro{\py}{2.55 + 1.88*sin(\ang)}
+        \fill (\px, \py) circle (0.032);
+        \draw[line width=0.76pt] (\px, \py) -- ({\px + 0.44}, \py);
+    }
+
+    % === 2. 中心轮毂与旋转驱动轴 ===
+    % 轮毂外圆与内圆
+    \draw[line width=0.72pt, fill=white] (3.55, 2.55) ellipse (0.22 and 0.34);
+    \draw[line width=0.72pt, fill=white] (3.62, 2.55) ellipse (0.20 and 0.32);
+    % 水平转轴（向右侧延伸）
+    \draw[line width=0.75pt, fill=white] (3.62, 2.47) rectangle (5.68, 2.63);
+    \draw[line width=0.72pt, fill=white] (5.68, 2.55) ellipse (0.045 and 0.08);
+    % 绕轴旋转方向箭头（三维弧线）
+    \draw[line width=0.65pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+    (5.38, 2.40) .. controls (5.45, 2.18) and (5.84, 2.28) .. (5.84, 2.55)
+    .. controls (5.84, 2.86) and (5.42, 2.94) .. (5.32, 2.70);
+
+    % === 3. 顶部左右两个固定火花点（A' 与 A，带剖面斜线绝缘座，与 12 点钟火花针 y = 4.43 对齐） ===
+    % 左侧固定绝缘座与电极棒 A'
+    \begin{scope}
+        \clip (2.05, 4.02) rectangle (2.27, 4.86);
+        \foreach \y in {3.88, 4.05, ..., 5.00} {
+            \draw[line width=0.35pt, black!75] (2.00, \y) -- (2.32, {\y + 0.24});
+        }
+    \end{scope}
+    \draw[wire] (2.05, 4.02) rectangle (2.27, 4.86);
+    % 电极棒穿过左侧绝缘座指向顶部火花针左侧（留出火花间隙）
+    \draw[line width=0.80pt, fill=white] (1.58, 4.38) rectangle (2.96, 4.48);
+    \node[font=\footnotesize, anchor=south] at (1.76, 4.52) {$A'$};
+
+    % 右侧固定绝缘座与电极棒 A
+    \begin{scope}
+        \clip (4.93, 4.02) rectangle (5.15, 4.86);
+        \foreach \y in {3.88, 4.05, ..., 5.00} {
+            \draw[line width=0.35pt, black!75] (4.88, \y) -- (5.20, {\y + 0.24});
+        }
+    \end{scope}
+    \draw[wire] (4.93, 4.02) rectangle (5.15, 4.86);
+    % 电极棒穿过右侧绝缘座指向顶部火花针右侧（留出火花间隙）
+    \draw[line width=0.80pt, fill=white] (4.24, 4.38) rectangle (5.62, 4.48);
+    \node[font=\footnotesize, anchor=south] at (5.44, 4.52) {$A$};
+
+    % === 4. 中文标注与引线 ===
+    \node[lbl] (lbl-fixed) at (3.60, 5.26) {固定火花点};
+    \draw[arr] (lbl-fixed.south west) -- (2.94, 4.52);
+    \draw[arr] (lbl-fixed.south east) -- (4.26, 4.52);
+
+    \node[lbl, anchor=west] (lbl-disk) at (5.42, 3.68) {旋转圆盘};
+    \draw[arr] (lbl-disk.west) -- (4.48, 3.36);
+
+    \node[lbl, anchor=east] (lbl-pins) at (1.58, 2.52) {火花针};
+    \draw[arr] (lbl-pins.east) -- (2.15, 2.55);
+    \draw[arr] (lbl-pins.south east) -- (2.30, 1.65);
+\end{tikzpicture}

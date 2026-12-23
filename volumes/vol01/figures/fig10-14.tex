@@ -1,0 +1,46 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round
+    ]
+    % 8 腔孔槽阳极块 + 中心阴极（非振荡磁控管中的环形空间电荷层）
+    \def\Rout{2.85}
+    \def\Rint{1.18}
+    \def\Rcath{0.44}
+    \def\Rhc{1.98}
+    \def\Rhole{0.44}
+    \def\sw{0.105}
+
+    \draw[line width=0.85pt] (0,0) circle (\Rout);
+    \draw[line width=0.75pt] (0,0) circle (\Rcath);
+
+    % asin(0.105/1.18) = 5.11 deg; x1 = 1.175
+    % asin(0.105/0.44) = 13.80 deg; dx = 0.427 -> x2 = 1.98 - 0.427 = 1.553
+    \foreach \k in {0,...,7} {
+        \begin{scope}[rotate={45*\k}]
+            \draw[line width=0.75pt]
+            (5.11:\Rint) -- (1.553, \sw)
+            arc (166.20:-166.20:\Rhole) -- (-5.11:\Rint);
+            \draw[line width=0.75pt]
+            (5.11:\Rint) arc (5.11:39.89:\Rint);
+        \end{scope}
+    }
+
+    % 空间电荷点云环带（延伸至阴极到阳极距离约一半处，r = 0.48 .. 0.85，内密外疏）
+    \foreach \r/\n/\off in {
+        0.50/28/0,
+        0.55/32/5,
+        0.60/34/2,
+        0.65/34/7,
+        0.70/32/4,
+        0.75/28/9,
+        0.80/24/3,
+        0.85/18/11
+    } {
+        \foreach \k in {1,...,\n} {
+            \pgfmathsetmacro{\ang}{\off + \k * (360/\n) + 3.5*sin(71*\k + 19*\off)}
+            \pgfmathsetmacro{\rr}{\r + 0.014*cos(53*\k + 13*\off)}
+            \fill (\ang:\rr) circle (0.017);
+        }
+    }
+\end{tikzpicture}

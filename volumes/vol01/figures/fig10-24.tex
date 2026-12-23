@@ -1,0 +1,97 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=0.032cm, y=0.056cm,
+        line cap=round, line join=round,
+        curve/.style={line width=0.95pt},
+        lbl/.style={font=\scriptsize, fill=white, inner sep=1pt}
+    ]
+    % 坐标系：x = f - 2900 (0..286 对应 2900..3186 MHz)，y = 0..100
+    % y = 100 对应 峰值输出功率 1000 kW / 牵引系数 25 MHz / 效率 50% / 调谐器转数 50
+
+    % --- 1. 水平网格与外框 ---
+    \foreach \y in {20, 40, 60, 80} {
+        \draw[line width=0.42pt, black!55] (0, \y) -- (286, \y);
+    }
+    \draw[line width=0.72pt] (0, 0) rectangle (286, 100);
+
+    % --- 2. 标称频带垂直虚线 (3000 MHz -> x=100, 3120 MHz -> x=220) ---
+    \draw[line width=0.60pt, dashed] (100, 0) -- (100, 100);
+    \draw[line width=0.60pt, dashed] (220, 0) -- (220, 100);
+
+    % 标称频带双箭头
+    \draw[line width=0.62pt, {Stealth[length=4pt, width=2.4pt]}-{Stealth[length=4pt, width=2.4pt]}]
+    (100, 11.5) -- (220, 11.5);
+    \node[lbl] at (160, 11.5) {标称频带};
+
+    % 横轴刻度与标题
+    \node[below=2.5pt, font=\scriptsize] at (100, 0) {3000};
+    \node[below=2.5pt, font=\scriptsize] at (220, 0) {3120};
+    \node[below=13pt, font=\footnotesize] at (143, 0) {频率 / \unit{MHz}};
+
+    % --- 3. 四条纵轴（左二、右二，加宽双轴间距彻底避免文字碰撞） ---
+    % 内左轴：牵引系数 (0..25 MHz)
+    \foreach \y/\t in {0/0, 20/5, 40/10, 60/15, 80/20, 100/25} {
+        \node[left=2.5pt, font=\scriptsize] at (0, \y) {\t};
+    }
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-20, 50) {牵引系数 / \unit{MHz}};
+
+    % 外左轴：峰值输出功率 (0..1000 kW)
+    \draw[line width=0.72pt] (-48, 0) -- (-48, 100);
+    \foreach \y/\t in {0/0, 20/200, 40/400, 60/600, 80/800, 100/1000} {
+        \draw[line width=0.65pt] (-48, \y) -- (-44.5, \y);
+        \node[left=2.5pt, font=\scriptsize] at (-48, \y) {\t};
+    }
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-76, 50) {峰值输出功率 / \unit{kW}};
+
+    % 内右轴：效率 (0..50 %)
+    \foreach \y/\t in {0/0, 20/10, 40/20, 60/30, 80/40, 100/50} {
+        \node[right=2.5pt, font=\scriptsize] at (286, \y) {\t};
+    }
+    \node[rotate=90, anchor=north, font=\footnotesize] at (306, 50) {效率 / \unit{\percent}};
+
+    % 外右轴：调谐器转数 (0..40，顶部刻度未标，对应原图)
+    \draw[line width=0.72pt] (334, 0) -- (334, 100);
+    \foreach \y/\t in {0/0, 20/10, 40/20, 60/30, 80/40} {
+        \draw[line width=0.65pt] (334, \y) -- (330.5, \y);
+        \node[right=2.5pt, font=\scriptsize] at (334, \y) {\t};
+    }
+    \draw[line width=0.65pt] (334, 100) -- (330.5, 100);
+    \node[rotate=90, anchor=north, font=\footnotesize] at (354, 50) {调谐器转数};
+
+    % =========================================================
+    % 4. 四条特性曲线（像素精确数字化自 orig_351.png）
+    % =========================================================
+    % 峰值功率曲线
+    \draw[curve] plot[smooth, tension=0.6] coordinates {
+        (22, 72.5) (30, 75.5) (40, 77.7) (50, 78.3) (60, 78.3) (70, 78.6)
+        (80, 79.1) (90, 80.1) (100, 81.2) (120, 83.4) (140, 85.4) (160, 87.0)
+        (180, 88.0) (195, 88.4) (210, 87.9) (220, 86.7) (230, 85.0) (240, 82.1)
+        (250, 78.2) (260, 72.3) (270, 64.2) (280, 52.4) (282, 50.5)
+    };
+    \node[lbl, rotate=9] at (154, 90.6) {峰值功率};
+
+    % 效率曲线
+    \draw[curve] plot[smooth, tension=0.6] coordinates {
+        (20, 67.8) (30, 71.8) (40, 73.6) (50, 74.1) (60, 74.1) (70, 74.2)
+        (80, 74.8) (90, 75.6) (100, 76.5) (120, 78.1) (140, 79.6) (160, 80.9)
+        (180, 81.9) (195, 82.3) (210, 81.6) (220, 80.0) (230, 78.5) (240, 75.7)
+        (250, 71.8) (260, 65.8) (270, 58.1) (280, 47.7) (282, 46.0)
+    };
+    \node[lbl, rotate=7] at (166, 77.4) {效率};
+
+    % 调谐器转数曲线（3000 MHz 处约 42.3 转单调降至 3120 MHz 处 0 转）
+    \draw[curve] plot[smooth, tension=0.55] coordinates {
+        (100, 84.5) (110, 80.2) (120, 75.5) (130, 70.3) (140, 64.5)
+        (150, 58.4) (160, 51.8) (170, 44.5) (180, 36.8) (190, 28.4)
+        (200, 19.2) (210, 9.8) (220, 0.0)
+    };
+    \node[lbl, rotate=-52] at (158, 56.5) {调谐器转数};
+
+    % 牵引系数曲线
+    \draw[curve] plot[smooth, tension=0.6] coordinates {
+        (23, 25.4) (40, 24.1) (60, 23.1) (80, 23.1) (100, 23.6) (120, 24.5)
+        (140, 25.8) (160, 27.4) (180, 28.4) (195, 28.4) (210, 27.9) (220, 27.2)
+        (230, 26.3) (240, 25.0) (250, 23.2) (260, 21.3) (270, 18.4) (280, 15.0)
+    };
+    \node[lbl, rotate=8] at (142, 29.8) {牵引系数};
+\end{tikzpicture}

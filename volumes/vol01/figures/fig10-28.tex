@@ -1,0 +1,72 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.58pt},
+        dot/.style={fill=black, circle, inner sep=1.55pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 坐标轴
+    \draw[line width=0.75pt] (0, 0) -- (0, 6.15);
+    \draw[line width=0.75pt] (0, 0) -- (6.35, 0);
+
+    % 坐标轴标签与箭头
+    \node[font=\footnotesize] at (-0.65, 3.25) {$V$};
+    \draw[arr] (-0.65, 3.55) -- (-0.65, 4.45);
+    \node[font=\footnotesize] at (3.25, -0.45) {$I$};
+    \draw[arr] (3.55, -0.45) -- (4.35, -0.45);
+
+    % 纵轴参考标记：2V_L 与 V_L
+    \node[left=3pt, font=\scriptsize] at (0, 5.00) {$2V_L$};
+    \node[left=3pt, font=\scriptsize] at (0, 2.50) {$V_L$};
+
+    % V_L 水平虚线至期望工作点 (2.35, 2.50)
+    \draw[line width=0.55pt, dash pattern=on 3.5pt off 2.5pt] (0, 2.50) -- (2.35, 2.50);
+
+    % 磁控管 pi 模 V-I 曲线（斜向上穿过期望工作点 (2.35, 2.50)）
+    \draw[line width=0.72pt, dash pattern=on 3.5pt off 2.5pt] (0, 2.18) -- (1.45, 2.38);
+    \draw[line width=0.92pt] (1.45, 2.38) -- (4.35, 2.77);
+    \draw[line width=0.72pt, dash pattern=on 3.5pt off 2.5pt] (4.35, 2.77) -- (5.55, 2.93);
+    \node[above=2pt, font=\scriptsize, rotate=8] at (4.10, 2.78) {$\muppi$ 模};
+
+    % 磁控管 3pi/4 模 V-I 曲线（位于 pi 模上方）
+    \draw[line width=0.72pt, dash pattern=on 3.5pt off 2.5pt] (0, 3.30) -- (1.00, 3.44);
+    \draw[line width=0.92pt] (1.00, 3.44) -- (4.45, 3.92);
+    \draw[line width=0.72pt, dash pattern=on 3.5pt off 2.5pt] (4.45, 3.92) -- (5.55, 4.07);
+    \node[above=3pt, font=\scriptsize, rotate=8] at (3.75, 3.92) {$\dfrac{3\muppi}{4}$ 模磁控管 $V\text{-}I$ 特性};
+
+    % 曲线 A：线型脉冲发生器直线负载线（自 (0, 5.00) 经 (2.35, 2.50) 至 (4.70, 0)）
+    \draw[line width=0.95pt] (0, 5.00) -- (4.70, 0);
+    \node[font=\scriptsize] at (0.45, 4.90) {$A$};
+    \node[font=\scriptsize] at (4.55, 0.35) {$A$};
+
+    % 曲线 B：硬管脉冲发生器（发射充分，左端位于 3pi/4 模之下，不与之相交）
+    \draw[line width=0.95pt] plot[smooth, tension=0.65] coordinates {
+        (0, 2.95) (1.10, 2.77) (2.35, 2.50) (3.65, 1.88) (4.60, 0.96) (5.15, 0)
+    };
+    \node[font=\scriptsize] at (0.35, 3.12) {$B$};
+    \node[font=\scriptsize] at (5.30, 0.35) {$B$};
+
+    % 曲线 C：接近饱和的硬管脉冲发生器（左端高于 3pi/4 模，穿过 3pi/4 模与工作点后急降）
+    \draw[line width=0.95pt] plot[smooth, tension=0.60] coordinates {
+        (0, 3.85) (1.10, 3.45) (1.85, 2.98) (2.35, 2.50) (2.92, 1.62) (3.35, 0.72) (3.62, 0)
+    };
+    \node[font=\scriptsize] at (0.35, 3.98) {$C$};
+    \node[font=\scriptsize] at (3.22, 0.35) {$C$};
+
+    % 三个交点黑圆点
+    % 期望工作点：(2.35, 2.50)
+    \node[dot] (op-good) at (2.35, 2.50) {};
+    % 不良工作点 1：C 与 3pi/4 模交点约 (1.10, 3.45)
+    \node[dot] (op-bad1) at (1.10, 3.45) {};
+    % 不良工作点 2：A 与 3pi/4 模交点：5 - 5*x/4.7 = 3.30 + 0.14*x => 1.70 = 1.2038*x => x=1.41, y=3.50
+    \node[dot] (op-bad2) at (1.41, 3.50) {};
+
+    % 标注与指向箭头
+    \node[lbl] (lbl-bad) at (2.95, 5.20) {可能的不良\\工作点};
+    \draw[arr] (lbl-bad.south west) -- (1.16, 3.56);
+    \draw[arr] ($(lbl-bad.south west) + (0.28, -0.02)$) -- (1.46, 3.60);
+
+    \node[lbl] (lbl-good) at (1.35, 1.32) {期望工作点};
+    \draw[arr] (lbl-good.north east) -- (2.25, 2.40);
+\end{tikzpicture}

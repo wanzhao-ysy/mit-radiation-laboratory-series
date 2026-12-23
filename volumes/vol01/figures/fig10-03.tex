@@ -1,0 +1,116 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        hatch/.style={line width=0.32pt, black!80}
+    ]
+    % (a) 槽型磁控管（10 个径向矩形槽）
+    \begin{scope}[shift={(0, 0)}]
+        \def\Rout{1.70}
+        \def\Rint{0.56}
+        \def\Rslot{1.24}
+        \def\sw{0.085}
+
+        % 外圆斜线填充
+        \begin{scope}
+            \clip (0,0) circle (\Rout);
+            \foreach \i in {-3.5, -3.30, ..., 3.5} {
+                \draw[hatch] (\i, -1.8) -- (\i + 3.6, 1.8);
+            }
+        \end{scope}
+        \draw[line width=0.85pt] (0,0) circle (\Rout);
+
+        % 镂空中心圆与 10 条槽
+        \fill[white] (0,0) circle (\Rint);
+        \foreach \k in {0,...,9} {
+            \begin{scope}[rotate={90 + 36*\k}]
+                \fill[white] (0.50, -\sw) rectangle (\Rslot, \sw);
+            \end{scope}
+        }
+        % 精确描出内轮廓（交替圆弧与矩形槽）
+        % asin(0.085/0.56) = 8.73 deg
+        \foreach \k in {0,...,9} {
+            \begin{scope}[rotate={90 + 36*\k}]
+                \draw[line width=0.75pt]
+                (8.73:\Rint) -- (\Rslot, \sw) -- (\Rslot, -\sw) -- (-8.73:\Rint);
+                \draw[line width=0.75pt]
+                (8.73:\Rint) arc (8.73:27.27:\Rint);
+            \end{scope}
+        }
+        \node[font=\footnotesize] at (0, -2.12) {(a)};
+    \end{scope}
+
+    % (b) 孔槽型磁控管（8 个孔槽谐振腔）
+    \begin{scope}[shift={(4.45, 0)}]
+        \def\Rout{1.70}
+        \def\Rint{0.56}
+        \def\Rhc{1.15}
+        \def\Rhole{0.285}
+        \def\sw{0.075}
+
+        \begin{scope}
+            \clip (0,0) circle (\Rout);
+            \foreach \i in {-3.5, -3.30, ..., 3.5} {
+                \draw[hatch] (\i, -1.8) -- (\i + 3.6, 1.8);
+            }
+        \end{scope}
+        \draw[line width=0.85pt] (0,0) circle (\Rout);
+
+        \fill[white] (0,0) circle (\Rint);
+        \foreach \k in {0,...,7} {
+            \begin{scope}[rotate={45*\k}]
+                \fill[white] (0.50, -\sw) rectangle (1.02, \sw);
+                \fill[white] (\Rhc, 0) circle (\Rhole);
+            \end{scope}
+        }
+        % asin(0.075/0.56) = 7.70 deg; x1 = 0.555
+        % asin(0.075/0.285) = 15.26 deg; dx = 0.275 -> x2 = 1.15 - 0.275 = 0.875
+        \foreach \k in {0,...,7} {
+            \begin{scope}[rotate={45*\k}]
+                \draw[line width=0.75pt]
+                (7.70:\Rint) -- (0.875, \sw)
+                arc (164.74:-164.74:\Rhole) -- (-7.70:\Rint);
+                \draw[line width=0.75pt]
+                (7.70:\Rint) arc (7.70:37.30:\Rint);
+            \end{scope}
+        }
+        \node[font=\footnotesize] at (0, -2.12) {(b)};
+    \end{scope}
+
+    % (c) 叶片型磁控管（外环 +45 deg 剖面，10 个钎焊叶片 -45 deg 剖面）
+    \begin{scope}[shift={(8.90, 0)}]
+        \def\Rout{1.70}
+        \def\Rvane{1.28}
+        \def\Rint{0.58}
+        \def\vw{0.085}
+
+        % 外环 +45 deg 剖面线
+        \begin{scope}
+            \clip (0,0) circle (\Rout);
+            \foreach \i in {-3.5, -3.30, ..., 3.5} {
+                \draw[hatch] (\i, -1.8) -- (\i + 3.6, 1.8);
+            }
+        \end{scope}
+        \fill[white] (0,0) circle (\Rvane);
+        \draw[line width=0.85pt] (0,0) circle (\Rout);
+        \draw[line width=0.75pt] (0,0) circle (\Rvane);
+
+        % 10 个径向叶片（相反方向 -45 deg 剖面线）
+        % asin(0.085/1.28) = 3.81 deg; x_out = 1.277
+        \foreach \k in {0,...,9} {
+            \begin{scope}[rotate={90 + 36*\k}]
+                \begin{scope}
+                    \clip (\Rint, -\vw) -- (1.277, -\vw) arc (-3.81:3.81:\Rvane) -- (\Rint, \vw) -- cycle;
+                    \foreach \j in {-1.2, -1.04, ..., 1.8} {
+                        \draw[hatch] (\j, 0.45) -- (\j + 0.90, -0.45);
+                    }
+                \end{scope}
+                \draw[line width=0.75pt]
+                (\Rint, -\vw) -- (1.277, -\vw)
+                (\Rint, \vw) -- (1.277, \vw)
+                (\Rint, -\vw) -- (\Rint, \vw);
+            \end{scope}
+        }
+        \node[font=\footnotesize] at (0, -2.12) {(c)};
+    \end{scope}
+\end{tikzpicture}

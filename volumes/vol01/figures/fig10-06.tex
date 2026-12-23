@@ -1,0 +1,138 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        ef/.style={densely dashed, -{Stealth[length=3.3pt, width=2.0pt]}, line width=0.50pt},
+        sef/.style={densely dashed, -{Stealth[length=2.2pt, width=1.4pt]}, line width=0.46pt},
+        cur/.style={-{Stealth[length=3.4pt, width=2.1pt]}, line width=0.55pt}
+    ]
+    % 辅助绘制 8 腔孔槽阳极块轮廓 + 阴极
+    \newcommand{\drawBlock}{%
+        \draw[line width=0.80pt] (0,0) circle (2.25);
+        \draw[line width=0.70pt] (0,0) circle (0.36);
+        % r_int = 0.86, sw = 0.095 -> asin(0.095/0.86) = 6.34 deg, x1 = 0.855
+        % r_hc = 1.56, r_hole = 0.37 -> asin(0.095/0.37) = 14.88 deg, dx = 0.358 -> x2 = 1.202
+        \foreach \k in {0,...,7} {
+            \begin{scope}[rotate={45*\k}]
+            \draw[line width=0.70pt]
+            (6.34:0.86) -- (1.202, 0.095)
+            arc (165.12:-165.12:0.37) -- (-6.34:0.86);
+            \draw[line width=0.70pt]
+            (6.34:0.86) arc (6.34:38.66:0.86);
+            \end{scope}
+        }
+    }
+
+    % ---------------------------------------------------------
+    % (a) 电荷极大瞬时的射频电场与电荷分布
+    % ---------------------------------------------------------
+    \begin{scope}[shift={(0, 0)}]
+        \drawBlock
+        % 8 个槽与互作用区电场线（偶数为正段在逆时针侧，奇数为负段）
+        % 段 22.5, 112.5, 202.5, 292.5 为正(+); 段 67.5, 157.5, 247.5, 337.5 为负(-)
+        \foreach \k in {0,...,3} {
+            \begin{scope}[rotate={90*\k}]
+                % 正段中心 22.5 deg，其两侧为 0 deg 槽与 45 deg 槽
+                % 0 deg 槽：从上方（+ 侧，y>0）指向下方（- 侧，y<0）
+                \draw[sef] (0.93, 0.09) -- (0.93, -0.09);
+                \draw[sef] (1.07, 0.09) -- (1.07, -0.09);
+                \draw[sef] (1.19, 0.09) .. controls (1.26, 0.03) and (1.26, -0.03) .. (1.19, -0.09);
+                \draw[ef] (1.25, 0.16) .. controls (1.42, 0.08) and (1.42, -0.08) .. (1.25, -0.16);
+                % 槽口内侧互作用区弧线（绕 0 deg 槽，由 +22.5 指向 -22.5）
+                \draw[ef] (11:0.85) .. controls (3:0.74) and (-3:0.74) .. (-11:0.85);
+                \draw[ef] (19:0.85) .. controls (6:0.62) and (-6:0.62) .. (-19:0.85);
+                \draw[ef] (22.5:0.85) .. controls (8:0.50) and (-8:0.50) .. (-22.5:0.85);
+
+                % 45 deg 槽：由下方（+22.5 侧）指向逆时针上方（+67.5 负侧）
+                \begin{scope}[rotate=45]
+                    \draw[sef] (0.93, -0.09) -- (0.93, 0.09);
+                    \draw[sef] (1.07, -0.09) -- (1.07, 0.09);
+                    \draw[sef] (1.19, -0.09) .. controls (1.26, -0.03) and (1.26, 0.03) .. (1.19, 0.09);
+                    \draw[ef] (1.25, -0.16) .. controls (1.42, -0.08) and (1.42, 0.08) .. (1.25, 0.16);
+                    \draw[ef] (-11:0.85) .. controls (-3:0.74) and (3:0.74) .. (11:0.85);
+                    \draw[ef] (-19:0.85) .. controls (-6:0.62) and (6:0.62) .. (19:0.85);
+                    \draw[ef] (-22.5:0.85) .. controls (-8:0.50) and (8:0.50) .. (22.5:0.85);
+                \end{scope}
+
+                % 正负号标注
+                \node[font=\tiny, inner sep=0pt] at (13:0.97) {$+$};
+                \node[font=\tiny, inner sep=0pt] at (22.5:0.97) {$+$};
+                \node[font=\tiny, inner sep=0pt] at (32:0.97) {$+$};
+                \node[font=\tiny, inner sep=0pt] at (58:0.97) {$-$};
+                \node[font=\tiny, inner sep=0pt] at (67.5:0.97) {$-$};
+                \node[font=\tiny, inner sep=0pt] at (77:0.97) {$-$};
+            \end{scope}
+        }
+        \node[font=\footnotesize] at (0, -2.62) {(a)};
+    \end{scope}
+
+    % ---------------------------------------------------------
+    % (b) 四分之一周期后的电流与磁场分布
+    % ---------------------------------------------------------
+    \begin{scope}[shift={(5.15, 0)}]
+        \drawBlock
+        % 0, 90, 180, 270 deg 孔：磁通穿出纸面 (点)，腔壁逆时针电流
+        \foreach \ang in {0, 90, 180, 270} {
+            \begin{scope}[rotate=\ang, shift={(1.56, 0)}]
+                \foreach \px/\py in {0/0, 0.17/0.04, -0.17/-0.03, 0.06/0.18, -0.08/0.16, 0.09/-0.16, -0.07/-0.17} {
+                    \draw[line width=0.40pt] (\px, \py) circle (0.045);
+                    \fill (\px, \py) circle (0.013);
+                }
+                \draw[cur] (-45:0.315) arc (-45:55:0.315);
+                \draw[cur] (135:0.315) arc (135:235:0.315);
+            \end{scope}
+        }
+        % 45, 135, 225, 315 deg 孔：磁通穿入纸面 (叉)，腔壁顺时针电流
+        \foreach \ang in {45, 135, 225, 315} {
+            \begin{scope}[rotate=\ang, shift={(1.56, 0)}]
+                \foreach \px/\py in {0/0, 0.17/0.04, -0.17/-0.03, 0.06/0.18, -0.08/0.16, 0.09/-0.16, -0.07/-0.17} {
+                    \draw[line width=0.40pt] (\px, \py) circle (0.045);
+                    \draw[line width=0.35pt] (\px-0.025, \py-0.025) -- (\px+0.025, \py+0.025)
+                    (\px-0.025, \py+0.025) -- (\px+0.025, \py-0.025);
+                }
+                \draw[cur] (55:0.315) arc (55:-45:0.315);
+                \draw[cur] (235:0.315) arc (235:135:0.315);
+            \end{scope}
+        }
+        \node[font=\footnotesize] at (0, -2.62) {(b)};
+    \end{scope}
+
+    % ---------------------------------------------------------
+    % (c) 半个周期后（与 (a) 极性相反）
+    % ---------------------------------------------------------
+    \begin{scope}[shift={(10.30, 0)}]
+        \drawBlock
+        \foreach \k in {0,...,3} {
+            \begin{scope}[rotate={90*\k}]
+                % 0 deg 槽：极性反转，由下方（+ 侧）向上方（- 侧）
+                \draw[sef] (0.93, -0.09) -- (0.93, 0.09);
+                \draw[sef] (1.07, -0.09) -- (1.07, 0.09);
+                \draw[sef] (1.19, -0.09) .. controls (1.26, -0.03) and (1.26, 0.03) .. (1.19, 0.09);
+                \draw[ef] (1.25, -0.16) .. controls (1.42, -0.08) and (1.42, 0.08) .. (1.25, 0.16);
+                \draw[ef] (-11:0.85) .. controls (-3:0.74) and (3:0.74) .. (11:0.85);
+                \draw[ef] (-19:0.85) .. controls (-6:0.62) and (6:0.62) .. (19:0.85);
+                \draw[ef] (-22.5:0.85) .. controls (-8:0.50) and (8:0.50) .. (22.5:0.85);
+
+                % 45 deg 槽：极性反转，由上方（+67.5 侧）指向下方（+22.5 负侧）
+                \begin{scope}[rotate=45]
+                    \draw[sef] (0.93, 0.09) -- (0.93, -0.09);
+                    \draw[sef] (1.07, 0.09) -- (1.07, -0.09);
+                    \draw[sef] (1.19, 0.09) .. controls (1.26, 0.03) and (1.26, -0.03) .. (1.19, -0.09);
+                    \draw[ef] (1.25, 0.16) .. controls (1.42, 0.08) and (1.42, -0.08) .. (1.25, -0.16);
+                    \draw[ef] (11:0.85) .. controls (3:0.74) and (-3:0.74) .. (-11:0.85);
+                    \draw[ef] (19:0.85) .. controls (6:0.62) and (-6:0.62) .. (-19:0.85);
+                    \draw[ef] (22.5:0.85) .. controls (8:0.50) and (-8:0.50) .. (-22.5:0.85);
+                \end{scope}
+
+                % 反转后的正负号
+                \node[font=\tiny, inner sep=0pt] at (13:0.97) {$-$};
+                \node[font=\tiny, inner sep=0pt] at (22.5:0.97) {$-$};
+                \node[font=\tiny, inner sep=0pt] at (32:0.97) {$-$};
+                \node[font=\tiny, inner sep=0pt] at (58:0.97) {$+$};
+                \node[font=\tiny, inner sep=0pt] at (67.5:0.97) {$+$};
+                \node[font=\tiny, inner sep=0pt] at (77:0.97) {$+$};
+            \end{scope}
+        }
+        \node[font=\footnotesize] at (0, -2.62) {(c)};
+    \end{scope}
+\end{tikzpicture}

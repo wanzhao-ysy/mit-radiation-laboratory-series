@@ -1,0 +1,67 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.58pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 坐标轴
+    \draw[line width=0.75pt] (0, 0) -- (0, 6.15);
+    \draw[line width=0.75pt] (0, 0) -- (5.85, 0);
+
+    % 坐标轴标题
+    \node[rotate=90, above=6pt, font=\footnotesize] at (0, 2.0) {脉冲电压};
+    \node[below=4pt, font=\footnotesize] at (2.8, 0) {脉冲电流};
+
+    % 纵轴特征电压刻度：V_0, V_c, V_s
+    \draw[line width=0.60pt] (-0.10, 5.55) -- (0, 5.55);
+    \node[left=2pt, font=\scriptsize] at (-0.10, 5.55) {$V_0$};
+
+    \draw[line width=0.60pt] (-0.10, 4.18) -- (0, 4.18);
+    \node[left=2pt, font=\scriptsize] at (-0.10, 4.18) {$V_c$};
+
+    \draw[line width=0.60pt] (-0.10, 3.25) -- (0, 3.25);
+    \node[left=2pt, font=\scriptsize] at (-0.10, 3.25) {$V_s$};
+
+    % 工作点 (4.20, 4.02)
+    % 脉冲发生器负载线（长虚线，自 V_0 斜向下经工作点）
+    \draw[line width=0.82pt, dash pattern=on 8pt off 3.5pt]
+    (0, 5.55) -- (4.72, 3.83);
+
+    % 恒定磁场 B 磁控管伏安特性曲线（实线，自起振电压略高处向右缓升经工作点）
+    \draw[line width=0.88pt]
+    plot[smooth, tension=0.6] coordinates {
+        (0.55, 3.32) (1.20, 3.46) (2.50, 3.70) (4.20, 4.02) (5.15, 4.22)
+    };
+
+    % 振荡时的 V-I 曲线（所需模式：密点线/短虚线，从原点上升至 V_s 附近低于 V_c 后折向右沿恒定磁场线至工作点）
+    \draw[line width=0.78pt, dash pattern=on 2.2pt off 1.8pt]
+    plot[smooth, tension=0.55] coordinates {
+        (0.05, 0.05) (0.20, 1.50) (0.35, 3.15) (0.48, 3.75) (0.85, 3.92)
+        (1.65, 3.89) (2.95, 3.94) (4.20, 4.02)
+    };
+
+    % 非振荡时的 V-I 曲线（跳模：中虚线，从原点近乎竖直上冲越过 V_s、V_c 直达 V_0）
+    \draw[line width=0.78pt, dash pattern=on 5pt off 2.6pt]
+    plot[smooth, tension=0.55] coordinates {
+        (0.03, 0.05) (0.14, 1.75) (0.24, 3.35) (0.27, 4.18) (0.14, 4.92) (0.02, 5.55)
+    };
+
+    % 工作电流竖直虚线
+    \draw[line width=0.62pt, dash pattern=on 6pt off 3pt] (4.20, 4.02) -- (4.20, 0);
+
+    % 标注与引出箭头（全中文，布局清爽无遮挡）
+    \node[lbl, anchor=west] (lbl-load) at (1.75, 5.55) {脉冲发生器负载线};
+    \draw[arr] (lbl-load.west) -- (1.08, 5.16);
+
+    \node[lbl, anchor=north west] at (4.42, 3.95) {恒定磁场 $B$};
+
+    \node[lbl, anchor=west] (lbl-osc) at (1.15, 2.65) {振荡时的 $V\text{-}I$ 曲线\\（所需模式）};
+    \draw[arr] (lbl-osc.west) -- (0.34, 2.52);
+
+    \node[lbl, anchor=west] (lbl-skip) at (1.15, 1.48) {非振荡时的 $V\text{-}I$ 曲线\\（跳模）};
+    \draw[arr] (lbl-skip.west) -- (0.14, 1.52);
+
+    \node[lbl, anchor=west] (lbl-op) at (4.55, 0.58) {工作电流 $I$};
+    \draw[arr] (lbl-op.west) -- (4.24, 0.14);
+\end{tikzpicture}

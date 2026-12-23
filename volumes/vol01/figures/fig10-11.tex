@@ -1,0 +1,57 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.55pt},
+        sarr/.style={-{Stealth[length=3.4pt, width=2.0pt]}, line width=0.55pt}
+    ]
+    % 8 腔孔槽阳极块 + 中心阴极
+    \def\Rout{2.85}
+    \def\Rint{1.18}
+    \def\Rcath{0.46}
+    \def\Rhc{1.98}
+    \def\Rhole{0.44}
+    \def\sw{0.105}
+
+    \draw[line width=0.85pt] (0,0) circle (\Rout);
+    \draw[line width=0.75pt] (0,0) circle (\Rcath);
+
+    % asin(0.105/1.18) = 5.11 deg; x1 = 1.175
+    % asin(0.105/0.44) = 13.80 deg; dx = 0.427 -> x2 = 1.98 - 0.427 = 1.553
+    \foreach \k in {0,...,7} {
+        \begin{scope}[rotate={45*\k}]
+            \draw[line width=0.75pt]
+            (5.11:\Rint) -- (1.553, \sw)
+            arc (166.20:-166.20:\Rhole) -- (-5.11:\Rint);
+            \draw[line width=0.75pt]
+            (5.11:\Rint) arc (5.11:39.89:\Rint);
+        \end{scope}
+    }
+
+    % 慢旋转轨道半径 R_0 虚线圆与指示半径
+    \draw[densely dashed, line width=0.55pt] (212:0.69) arc (212:278:0.69);
+    \draw[line width=0.55pt] (0,0) -- (248:0.69);
+    \node[above left, inner sep=1pt, font=\footnotesize] at (228:0.18) {$R_0$};
+    % R_0 顺时针慢旋转方向小箭头
+    \draw[sarr] (278:0.32) arc (278:248:0.32);
+
+    % 电子快速 r_0 滚轮式小环轨道（沿 R_0 圆顺时针滚动，位于阴极左下方）
+    \draw[line width=0.68pt]
+    (268:0.46) .. controls (266:0.78) and (256:0.86) .. (248:0.82)
+    .. controls (242:0.77) and (243:0.54) .. (247:0.47);
+    \draw[line width=0.68pt]
+    (247:0.47) .. controls (244:0.76) and (234:0.86) .. (226:0.82)
+    .. controls (220:0.76) and (222:0.55) .. (227:0.48);
+    \draw[line width=0.68pt]
+    (227:0.48) .. controls (223:0.74) and (214:0.84) .. (206:0.78);
+    % 轨道方向箭头
+    \draw[sarr] (263:0.73) -- (255:0.81);
+    \draw[sarr] (240:0.74) -- (231:0.81);
+    \draw[sarr] (220:0.72) -- (211:0.78);
+
+    % r_0 半径示意小虚线圆与标注
+    \draw[densely dashed, line width=0.45pt] (252:0.65) circle (0.17);
+    \draw[line width=0.50pt] (252:0.65) -- ++(-45:0.17);
+    \draw[line width=0.45pt] ($(252:0.65) + (-45:0.17)$) -- ++(0.24, -0.16)
+    node[right, inner sep=1pt, font=\footnotesize] {$r_0$};
+\end{tikzpicture}

@@ -1,0 +1,141 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        frame/.style={line width=0.72pt},
+        grid/.style={line width=0.45pt, black!60},
+        subgrid/.style={line width=0.32pt, black!40},
+        curve/.style={line width=0.95pt},
+        dcurve/.style={line width=0.82pt, dash pattern=on 4pt off 2.6pt},
+        arr/.style={-{Stealth[length=3.4pt, width=2.0pt]}, line width=0.52pt},
+        tick/.style={font=\scriptsize},
+        lbl/.style={font=\footnotesize}
+    ]
+    % =========================================================
+    % 子图 (a)：直流谐振充电网络电压波形（0 .. 3T，0 .. 2V_s）
+    % x: 1.65 cm / T（总宽 4.95 cm），y: 1.15 cm / V_s（总高 2.30 cm）
+    % =========================================================
+    \begin{scope}[shift={(0, 0.35)}]
+        % 外框与主次网格
+        \draw[frame] (0, 0) rectangle (4.95, 2.30);
+        \draw[grid] (0, 1.15) -- (4.95, 1.15);
+        \foreach \k in {1, 2} {
+            \draw[grid] ({1.65*\k}, 0) -- ({1.65*\k}, 2.30);
+        }
+        \foreach \k in {0.5, 1.5, 2.5} {
+            \draw[subgrid] ({1.65*\k}, 0) -- ({1.65*\k}, 2.30);
+        }
+        % 1.9 V_s 水平虚线与标注
+        \draw[line width=0.55pt, dash pattern=on 4pt off 2.5pt] (0, 2.185) -- (4.95, 2.185);
+        \node[tick, fill=white, inner sep=0.8pt] (lbl-19) at (0.48, 1.62) {$1.9V_s$};
+        \draw[arr] (lbl-19.north) -- (0.68, 2.16);
+
+        % 三个充电周期的解析实线：V(t) = V_s (1 - e^{-alpha tau} cos(pi tau)), alpha = -ln(0.9) = 0.10536
+        \foreach \c in {0, 1, 2} {
+            \draw[curve]
+            plot[domain=0:1, samples=45, variable=\t]
+            ({1.65*(\c + \t)}, {1.15*(1 - exp(-0.10536*\t)*cos(180*\t))});
+        }
+        % T 与 2T 处开关导通垂直放电线
+        \draw[curve] (1.65, 2.185) -- (1.65, 0);
+        \draw[curve] (3.30, 2.185) -- (3.30, 0);
+
+        % 失火时的续延虚线 x（t in [T, 3T]）
+        \draw[dcurve]
+        plot[domain=1:3, samples=90, variable=\t]
+        ({1.65*\t}, {1.15*(1 - exp(-0.10536*\t)*cos(180*\t))});
+        \node[tick, fill=white, inner sep=0.8pt] at (2.06, 1.78) {$x$};
+
+        % 坐标轴刻度与标题
+        \node[tick, anchor=east] at (-0.08, 0) {$0$};
+        \node[tick, anchor=east] at (-0.08, 1.15) {$V_s$};
+        \node[tick, anchor=east] at (-0.08, 2.30) {$2V_s$};
+        \node[tick, below=2pt] at (0, 0) {$0$};
+        \node[tick, below=2pt] at (1.65, 0) {$T$};
+        \node[tick, below=2pt] at (3.30, 0) {$2T$};
+        \node[tick, below=2pt] at (4.95, 0) {$3T$};
+        \node[lbl] at (2.48, -0.62) {时间 $t$};
+        \node[lbl] at (2.48, -1.91) {(a)};
+    \end{scope}
+
+    % =========================================================
+    % 子图 (b)：交流非谐振充电最大升压比波形（0 .. 4pi，-2 .. +4）
+    % x: 1.40 cm / pi（总宽 5.60 cm），y: 0.50 cm / 单位（总高 3.00 cm，0 在 y = 1.00）
+    % =========================================================
+    \begin{scope}[shift={(6.35, 0)}]
+        % 外框与网格线（y = -2, 0, +1, +2, +4；x = 0, pi, 2pi, 3pi, 4pi）
+        \draw[frame] (0, 0) rectangle (5.60, 3.00);
+        \foreach \yv in {1.00, 1.50, 2.00} {
+            \draw[grid] (0, \yv) -- (5.60, \yv);
+        }
+        \foreach \xv in {1.40, 2.80, 4.20} {
+            \draw[grid] (\xv, 0) -- (\xv, 3.00);
+        }
+
+        % 虚线外加交流电压 v（幅值 1，峰值在 2pi - phi 与 4pi - phi，即略早于放电时刻 21 deg）
+        \draw[dcurve]
+        plot[domain=0:720, samples=120, variable=\deg]
+        ({5.60*\deg/720}, {1.00 + 0.50*cos(\deg + 28)});
+        \node[tick, fill=white, inner sep=0.8pt] at (1.96, 1.24) {$v$};
+
+        % 实线网络电压 E_c/E（两周期，基于原书图 10.44b 精确网格标定采样）
+        \foreach \xsh in {0, 2.80} {
+            \draw[curve]
+            plot[smooth, tension=0.65] coordinates {
+                ({\xsh + 0.000}, 1.000)
+                ({\xsh + 0.117}, 1.018)
+                ({\xsh + 0.233}, 1.120)
+                ({\xsh + 0.467}, 1.315)
+                ({\xsh + 0.700}, 1.470)
+                ({\xsh + 0.817}, 1.472)
+                ({\xsh + 0.933}, 1.370)
+                ({\xsh + 1.050}, 1.200)
+                ({\xsh + 1.167}, 0.930)
+                ({\xsh + 1.283}, 0.560)
+                ({\xsh + 1.400}, 0.270)
+                ({\xsh + 1.517}, 0.090)
+                ({\xsh + 1.633}, 0.015)
+                ({\xsh + 1.711}, 0.000)
+                ({\xsh + 1.867}, 0.105)
+                ({\xsh + 1.983}, 0.315)
+                ({\xsh + 2.100}, 0.650)
+                ({\xsh + 2.217}, 1.070)
+                ({\xsh + 2.333}, 1.585)
+                ({\xsh + 2.450}, 2.085)
+                ({\xsh + 2.567}, 2.420)
+                ({\xsh + 2.683}, 2.615)
+                ({\xsh + 2.800}, 2.710)
+            };
+        }
+        % 2pi 处开关导通垂直放电线
+        \draw[curve] (2.80, 2.710) -- (2.80, 1.000);
+
+        % 峰值相位角 phi = 21 deg 竖向虚线与双向指针对标
+        \draw[line width=0.52pt, dash pattern=on 3.5pt off 2.2pt] (2.582, 0.04) -- (2.582, 2.12);
+        \draw[arr] (2.22, 1.64) -- (2.57, 1.64);
+        \draw[arr] (3.16, 1.64) -- (2.81, 1.64);
+        \node[tick, fill=white, inner sep=1pt, anchor=west] at (3.18, 1.74) {$\phi = \qty{21}{\degree}$};
+
+        % 纵轴刻度与标签
+        \node[tick, anchor=east] at (-0.08, 0.00) {$-2$};
+        \node[tick, anchor=east] at (-0.08, 1.00) {$0$};
+        \node[tick, anchor=east] at (-0.08, 1.50) {$+1$};
+        \node[tick, anchor=east] at (-0.08, 2.00) {$+2$};
+        \node[tick, anchor=east] at (-0.08, 3.00) {$+4$};
+        \node[lbl, anchor=east] at (-0.52, 1.68) {$\dfrac{E_c}{E}$};
+
+        % 横轴双排刻度与标题
+        \node[tick, below=2pt] at (0.00, 0) {$0$};
+        \node[tick, below=2pt] at (1.40, 0) {$\muppi$};
+        \node[tick, below=2pt] at (2.80, 0) {$2\muppi$};
+        \node[tick, below=2pt] at (4.20, 0) {$3\muppi$};
+        \node[tick, below=2pt] at (5.60, 0) {$4\muppi$};
+        \node[tick] at (2.80, -0.52) {$\omega t$};
+
+        \node[tick] at (0.00, -0.84) {$0$};
+        \node[tick] at (2.80, -0.84) {$T$};
+        \node[tick] at (5.60, -0.84) {$2T$};
+        \node[lbl] at (2.80, -1.16) {时间 $t$};
+        \node[lbl] at (2.80, -1.56) {(b)};
+    \end{scope}
+\end{tikzpicture}

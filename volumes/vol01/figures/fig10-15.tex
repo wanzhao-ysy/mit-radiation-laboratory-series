@@ -1,0 +1,103 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        cur/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.58pt},
+        sarr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.60pt},
+        spoke/.style={densely dashed, line width=0.65pt}
+    ]
+    % 8 腔孔槽阳极块 + 中心阴极（振荡磁控管中的 4 轮辐空间电荷）
+    \def\Rout{3.00}
+    \def\Rint{1.24}
+    \def\Rcath{0.46}
+    \def\Rhc{2.08}
+    \def\Rhole{0.46}
+    \def\sw{0.115}
+
+    \draw[line width=0.85pt] (0,0) circle (\Rout);
+    \draw[line width=0.75pt] (0,0) circle (\Rcath);
+
+    % asin(0.115/1.24) = 5.32 deg; x1 = 1.235
+    % asin(0.115/0.46) = 14.48 deg; dx = 0.445 -> x2 = 2.08 - 0.445 = 1.635
+    \foreach \k in {0,...,7} {
+        \begin{scope}[rotate={45*\k}]
+            \draw[line width=0.75pt]
+            (5.32:\Rint) -- (1.635, \sw)
+            arc (165.52:-165.52:\Rhole) -- (-5.32:\Rint);
+            \draw[line width=0.75pt]
+            (5.32:\Rint) arc (5.32:39.68:\Rint);
+        \end{scope}
+    }
+
+    % 交替磁场圆孔（0, 90, 180, 270 穿出点 + 逆时针电流；45, 135, 225, 315 穿入叉 + 顺时针电流）
+    \foreach \ang in {0, 90, 180, 270} {
+        \begin{scope}[rotate=\ang, shift={(\Rhc, 0)}]
+            \foreach \px/\py in {0/0, 0.22/0.06, -0.22/-0.05, 0.08/0.23, -0.10/0.21, 0.11/-0.21, -0.09/-0.22, -0.23/0.14} {
+                \draw[line width=0.45pt] (\px, \py) circle (0.055);
+                \fill (\px, \py) circle (0.015);
+            }
+            \draw[cur] (-50:0.40) arc (-50:55:0.40);
+            \draw[cur] (130:0.40) arc (130:235:0.40);
+        \end{scope}
+    }
+    \foreach \ang in {45, 135, 225, 315} {
+        \begin{scope}[rotate=\ang, shift={(\Rhc, 0)}]
+            \foreach \px/\py in {0/0, 0.22/0.06, -0.22/-0.05, 0.08/0.23, -0.10/0.21, 0.11/-0.21, -0.09/-0.22, -0.23/0.14} {
+                \draw[line width=0.45pt] (\px, \py) circle (0.055);
+                \draw[line width=0.38pt] (\px-0.03, \py-0.03) -- (\px+0.03, \py+0.03)
+                (\px-0.03, \py+0.03) -- (\px+0.03, \py-0.03);
+            }
+            \draw[cur] (55:0.40) arc (55:-50:0.40);
+            \draw[cur] (235:0.40) arc (235:130:0.40);
+        \end{scope}
+    }
+
+    % 4 轮辐空间电荷边界虚线（逆时针旋转，4 根辐条分别扫过 112.5, 22.5, 292.5, 202.5 阳极段）
+    \foreach \rot in {0, 90, 180, 270} {
+        \begin{scope}[rotate=\rot]
+            % 辐条前后两条边界虚线（连接阴极套层与 112.5 deg 阳极段）
+            \draw[spoke]
+            (144:0.58) .. controls (130:0.65) and (122:0.86) .. (119:1.23);
+            \draw[spoke]
+            (108:1.23) .. controls (104:0.88) and (88:0.72) .. (54:0.58);
+        \end{scope}
+    }
+
+    % 轮辐与核心旋转方向箭头（逆时针，置于 202.5, 292.5, 22.5 三根空白辐条及核心层中）
+    \foreach \rot in {90, 180, 270} {
+        \begin{scope}[rotate=\rot]
+            % 核心层逆时针箭头
+            \draw[sarr] (150:0.64) arc (150:192:0.64);
+            % 辐条中部切向箭头
+            \draw[sarr] (119:0.98) -- (108:1.02);
+        \end{scope}
+    }
+
+    % 顶部左侧辐条（112.5 deg）内部详细电子摆线轨迹（实线）
+    \draw[line width=0.66pt]
+    (82:\Rcath) .. controls (92:0.68) and (105:0.76) .. (112:0.84)
+    .. controls (116:0.94) and (114:1.10) .. (111:1.23);
+    \draw[line width=0.66pt]
+    (96:\Rcath) .. controls (104:0.68) and (116:0.80) .. (117:0.92)
+    .. controls (112:0.95) and (115:1.09) .. (115:1.23);
+    \draw[line width=0.66pt]
+    (108:\Rcath) .. controls (115:0.68) and (123:0.82) .. (120:0.96)
+    .. controls (115:1.02) and (118:1.12) .. (118:1.23);
+    % 辐条中部摆线回环细节
+    \draw[line width=0.55pt]
+    (114:0.78) .. controls (121:0.80) and (120:0.88) .. (114:0.87)
+    .. controls (109:0.86) and (110:0.78) .. (114:0.78);
+    \draw[line width=0.55pt]
+    (115:0.99) .. controls (121:1.01) and (120:1.09) .. (114:1.08)
+    .. controls (109:1.06) and (110:1.00) .. (115:0.99);
+    % 轨道方向小箭头
+    \draw[sarr] (88:0.60) -- (94:0.68);
+    \draw[sarr] (102:0.61) -- (108:0.69);
+    \draw[sarr] (113:0.62) -- (117:0.70);
+
+    % 不利相位迅速撞回阴极的微小电子回环（位于主辐条两侧阴极表面）
+    \draw[line width=0.68pt]
+    (56:\Rcath) .. controls (53:0.62) and (61:0.64) .. (64:\Rcath);
+    \draw[line width=0.68pt]
+    (136:\Rcath) .. controls (135:0.62) and (144:0.63) .. (146:\Rcath);
+\end{tikzpicture}

@@ -1,0 +1,66 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=0.38cm, y=0.36cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.58pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 4J77 磁控管 V-I 特性（像素精确数字化自 400 DPI 扫描 orig_364.png）
+    % 坐标轴：I ∈ [0, 15.6] A，V ∈ [0, 21.0] kV
+    \draw[line width=0.75pt] (0, 0) -- (0, 21.2);
+    \draw[line width=0.75pt] (0, 0) -- (15.5, 0);
+
+    % 纵轴刻度（每 1 kV 一次刻度，每 5 kV 主刻度标数）
+    \foreach \v in {1, 2, ..., 20} {
+        \draw[line width=0.50pt] (0, \v) -- (0.28, \v);
+    }
+    \foreach \v in {0, 5, 10, 15, 20} {
+        \draw[line width=0.68pt] (0, \v) -- (0.48, \v);
+        \node[left=3pt, font=\scriptsize] at (0, \v) {\v};
+    }
+
+    % 横轴刻度（每 1 A 一次刻度，每 5 A 主刻度标数）
+    \foreach \i in {1, 2, ..., 15} {
+        \draw[line width=0.50pt] (\i, 0) -- (\i, 0.28);
+    }
+    \foreach \i in {0, 5, 10, 15} {
+        \draw[line width=0.68pt] (\i, 0) -- (\i, 0.48);
+        \node[below=2.5pt, font=\scriptsize] at (\i, 0) {\i};
+    }
+
+    % 坐标轴标题（国标量纲除法形式）
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-1.85, 10.5) {峰值屏极电压 / \unit{kV}};
+    \node[below=13pt, font=\footnotesize] at (7.5, 0) {峰值屏极电流 / \unit{A}};
+
+    % 辅助虚线（对应工作点 (13.5 A, 20 kV) 与换模折点 (6.5 A, 17 kV)）
+    \draw[line width=0.58pt, dash pattern=on 4pt off 3pt] (0, 20.0) -- (13.5, 20.0) -- (13.5, 0);
+    \draw[line width=0.58pt, dash pattern=on 4pt off 3pt] (0, 17.0) -- (13.5, 17.0);
+    \draw[line width=0.58pt, dash pattern=on 4pt off 3pt] (6.5, 17.0) -- (6.5, 0);
+
+    % 静态阻抗直线：从原点 (0, 0) 至工作点 (13.5, 20.0)
+    \draw[line width=0.62pt] (0, 0) -- (13.5, 20.0);
+
+    % 4J77 磁控管实测 V-I 特性曲线（粗实线）
+    % 陡升段与过渡弯曲段（0..6.5 A）+ 线性工作段（6.5..15.5 A，斜率 3 kV / 7 A = 428.6 Ω）
+    \draw[line width=1.15pt]
+    plot[smooth, tension=0.55] coordinates {
+        (0.00, 0.00) (0.58, 5.00) (0.84, 7.00) (1.12, 9.00) (1.24, 10.00)
+        (1.37, 11.00) (1.60, 12.00) (1.81, 12.50) (2.19, 13.00) (2.50, 13.48)
+        (3.00, 13.97) (3.50, 14.41) (4.00, 14.85) (4.50, 15.31) (5.00, 15.76)
+        (5.50, 16.38) (6.00, 16.81) (6.50, 17.00)
+    }
+    -- (13.50, 20.00) -- (15.50, 20.86);
+
+    % 标注与引出曲线箭头
+    \node[lbl, anchor=east] (lbl-op) at (11.5, 21.8) {工作点};
+    \draw[arr] (lbl-op.east) to[out=-5, in=105] (13.45, 20.20);
+
+    \node[lbl, anchor=west] (lbl-mc) at (0.6, 18.0) {换模};
+    \draw[arr] (lbl-mc.east) to[out=-15, in=165] (5.95, 16.88);
+
+    \node[lbl] (lbl-dyn) at (7.4, 19.25) {$\dfrac{\mupDelta V}{\mupDelta I} = \qty{430}{\ohm}$};
+    \draw[arr] (7.2, 18.45) to[out=-85, in=130] (7.75, 17.65);
+
+    \node[lbl, fill=white, inner sep=1pt] (lbl-stat) at (11.4, 8.6) {$\dfrac{V}{I} = \dfrac{20\,000}{13.5} = \qty{1480}{\ohm}$};
+    \draw[arr] (11.0, 9.5) to[out=85, in=-20] (8.65, 12.65);
+\end{tikzpicture}

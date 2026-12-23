@@ -1,0 +1,71 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.55pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % === 1. 触发管玻璃泡壳轮廓 ===
+    \draw[wire]
+    (2.60, 5.18)
+    .. controls (1.50, 5.05) and (0.85, 4.18) .. (0.85, 3.15)
+    .. controls (0.85, 2.30) and (1.18, 1.80) .. (1.42, 1.32)
+    .. controls (1.52, 1.10) and (1.56, 0.90) .. (1.76, 0.82)
+    -- (3.44, 0.82)
+    .. controls (3.64, 0.90) and (3.68, 1.10) .. (3.78, 1.32)
+    .. controls (4.02, 1.80) and (4.35, 2.30) .. (4.35, 3.15)
+    .. controls (4.35, 4.18) and (3.70, 5.05) .. (2.60, 5.18);
+
+    % === 2. 顶部封口柱、引线 A' 与蘑菇形阴极 ===
+    \draw[wire, fill=white] (2.52, 4.92) .. controls (2.52, 5.26) and (2.68, 5.26) .. (2.68, 4.92)
+    -- (2.64, 4.80) -- (2.56, 4.80) -- cycle;
+    \draw[wire] (2.60, 5.38) -- (2.60, 3.80);
+    \node[above left=0pt and 2pt, font=\footnotesize] at (2.56, 5.16) {$A'$};
+
+    % 阴极座与向下凸出的半球形阴极
+    \draw[wire, fill=white] (2.48, 3.80) -- (2.72, 3.80) -- (2.76, 3.66) -- (2.44, 3.66) -- cycle;
+    \draw[wire, fill=white]
+    (2.22, 3.66) -- (2.98, 3.66)
+    .. controls (2.98, 3.44) and (2.82, 3.36) .. (2.60, 3.36)
+    .. controls (2.38, 3.36) and (2.22, 3.44) .. (2.22, 3.66);
+    \draw[line width=0.52pt] (2.24, 3.56) -- (2.96, 3.56);
+
+    % === 3. 底部阳极结构（带中心绝缘通道）与引线 A ===
+    % 阳极宽圆顶与裙部支架（中心留出触发棒通道）
+    \draw[wire]
+    (1.74, 2.25)
+    .. controls (1.74, 2.48) and (2.06, 2.55) .. (2.46, 2.55)
+    -- (2.46, 2.02) -- (1.88, 2.02)
+    .. controls (1.78, 2.05) and (1.74, 2.12) .. (1.74, 2.25);
+    \draw[wire]
+    (3.46, 2.25)
+    .. controls (3.46, 2.48) and (3.14, 2.55) .. (2.74, 2.55)
+    -- (2.74, 2.02) -- (3.32, 2.02)
+    .. controls (3.42, 2.05) and (3.46, 2.12) .. (3.46, 2.25);
+    % 阳极下部圆筒裙与右侧引出杆 A
+    \draw[wire] (1.98, 2.02) -- (1.98, 1.52) -- (2.48, 1.52);
+    \draw[wire] (3.22, 2.02) -- (3.22, 1.52) -- (3.08, 1.52);
+    \draw[wire, fill=white] (2.94, 0.42) rectangle (3.06, 1.88);
+    \node[below=1pt, font=\footnotesize] at (3.00, 0.42) {$A$};
+
+    % === 4. 中央触发电极（穿过阳极中心并向上弯曲成钩状） ===
+    \draw[wire, fill=white] (2.56, 0.42) -- (2.56, 2.74)
+    .. controls (2.56, 2.94) and (2.28, 2.92) .. (2.16, 2.74)
+    -- (2.23, 2.69)
+    .. controls (2.32, 2.81) and (2.48, 2.82) .. (2.48, 2.70)
+    -- (2.48, 0.42) -- cycle;
+    % 底部玻璃芯柱封口示意
+    \draw[line width=0.52pt] (2.42, 0.82) -- (2.42, 1.65);
+    \draw[line width=0.52pt] (2.78, 0.82) -- (2.78, 1.65);
+
+    % === 5. 标注与引线 ===
+    \node[lbl, anchor=west] (lbl-cat) at (4.42, 4.95) {阴极};
+    \draw[arr] (lbl-cat.west) -- (2.72, 5.14);
+
+    \node[lbl, anchor=east] (lbl-trg) at (1.58, 0.45) {触发输入};
+    \draw[arr] (lbl-trg.east) -- (2.46, 0.62);
+
+    \node[lbl, anchor=west] (lbl-ano) at (4.05, 0.45) {阳极};
+    \draw[arr] (lbl-ano.west) -- (3.08, 0.64);
+\end{tikzpicture}

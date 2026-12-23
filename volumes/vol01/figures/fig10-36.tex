@@ -1,0 +1,166 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.20pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.58pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % === 1. 左侧能源 V ===
+    \draw[wire] (0.55, 3.65) -- (0.55, 4.95) -- (1.95, 4.95);
+    \draw[wire] (0.55, 2.55) -- (0.55, 1.85) -- (4.42, 1.85);
+    % 上下圆端子与虚线双向箭头
+    \draw[wire, fill=white] (0.55, 3.65) circle (0.075);
+    \draw[wire, fill=white] (0.55, 2.55) circle (0.075);
+    \draw[line width=0.55pt] (0.05, 3.65) -- (0.47, 3.65);
+    \draw[line width=0.55pt] (0.05, 2.55) -- (0.47, 2.55);
+    \draw[arr, dash pattern=on 3pt off 2pt] (0.18, 3.28) -- (0.18, 3.65);
+    \draw[arr, dash pattern=on 3pt off 2pt] (0.18, 2.92) -- (0.18, 2.55);
+    \node[font=\footnotesize] at (0.18, 3.10) {$V$};
+    \node[lbl, anchor=west] at (0.68, 3.10) {能源};
+
+    % === 2. 隔离或充电阻抗（顶部 3 匝电感） ===
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] ({1.95 + 0.22*\k}, 4.95) arc (180:0:0.11 and 0.14);
+    }
+    \draw[wire] (2.61, 4.95) -- (4.95, 4.95);
+    \node[lbl] at (2.28, 5.45) {隔离或充电阻抗};
+
+    % === 3. 节点 A' 与开关 ===
+    \node[dot] at (3.85, 4.95) {};
+    \node[above right=0.5pt and 1pt, font=\footnotesize] at (3.85, 4.95) {$A'$};
+    \draw[wire] (3.85, 4.95) -- (3.85, 3.65);
+    \draw[wire, fill=white] (3.68, 2.72) rectangle (4.02, 3.65);
+    \draw[wire] (3.85, 2.72) -- (3.85, 1.85);
+    \node[dot] at (3.85, 1.85) {};
+    \node[below left=0.5pt and 2pt, font=\footnotesize] at (3.85, 1.85) {$A$};
+    % A 处接地符号
+    \draw[wire] (3.85, 1.85) -- (3.85, 1.62);
+    \draw[wire] (3.65, 1.62) -- (4.05, 1.62);
+    \draw[wire] (3.72, 1.54) -- (3.98, 1.54);
+    \draw[wire] (3.79, 1.46) -- (3.91, 1.46);
+    % 触发输入与开关标注
+    \draw[arr] (2.05, 3.22) -- (3.68, 3.22);
+    \node[lbl, above=1pt] at (2.82, 3.22) {触发输入};
+    \node[lbl, anchor=east] at (3.60, 2.86) {开关};
+
+    % === 4. 脉冲形成网络（虚线框 + 16 匝电感 + 4 只电容） ===
+    \draw[line width=0.62pt, dash pattern=on 4pt off 2.5pt]
+    (4.32, 3.68) rectangle (8.02, 5.48);
+    \node[lbl, above=1pt] at (6.17, 5.48) {脉冲形成网络};
+    \node[lbl] at (6.17, 5.26) {阻抗 $= Z_0$};
+    % 16 匝连续螺旋电感（x = 4.95 .. 7.67，每匝宽 0.17）
+    \foreach \k in {0, 1, ..., 15} {
+        \draw[wire] ({4.95 + 0.17*\k}, 4.95) arc (180:0:0.085 and 0.12);
+    }
+    % 4 只电容（分别接在第 4、8、12、16 匝处）
+    \foreach \cx in {5.63, 6.31, 6.99, 7.67} {
+        \node[dot] at (\cx, 4.95) {};
+        \draw[wire] (\cx, 4.95) -- (\cx, 4.46);
+        \draw[line width=0.92pt] (\cx-0.13, 4.46) -- (\cx+0.13, 4.46);
+        \draw[line width=0.92pt] (\cx-0.13, 4.34) -- (\cx+0.13, 4.34);
+        \draw[wire] (\cx, 4.34) -- (\cx, 3.88);
+    }
+    % PFN 底部母线并向下引入同轴电缆内导体
+    \draw[wire] (5.63, 3.88) -- (7.67, 3.88);
+    \node[dot] at (5.63, 3.88) {};
+    \draw[wire] (5.63, 3.88) -- (5.63, 3.08);
+
+    % === 5. 脉冲传输电缆（L 形同轴线） ===
+    % 外屏蔽左竖段与接地连接
+    \draw[wire] (4.42, 1.85) -- (4.42, 2.70) -- (5.46, 2.70);
+    % 外屏蔽上端椭圆（围绕内导体 x = 5.63）
+    \draw[wire] (5.63, 3.08) ellipse (0.17 and 0.085);
+    % 外屏蔽弯管轮廓
+    \draw[wire] (5.46, 3.08) -- (5.46, 2.18)
+    .. controls (5.46, 1.85) and (5.65, 1.72) .. (5.98, 1.72) -- (7.02, 1.72);
+    \draw[wire] (5.80, 3.08) -- (5.80, 2.26)
+    .. controls (5.80, 2.12) and (5.88, 2.06) .. (6.05, 2.06) -- (7.02, 2.06);
+    % 右端椭圆
+    \draw[wire] (7.02, 1.89) ellipse (0.085 and 0.17);
+    % 电缆标注
+    \node[lbl, align=left, anchor=west] at (5.96, 2.86) {脉冲传输电缆\\阻抗 $= Z_0$};
+
+    % 电缆外屏蔽向右下方接地，内导体向右引出
+    \draw[wire] (6.52, 1.72) -- (6.52, 0.18) -- (10.55, 0.18);
+    \node[dot] at (6.52, 1.72) {};
+    % 左侧接地符号
+    \draw[wire] (6.52, 0.18) -- (6.52, -0.04);
+    \draw[wire] (6.32, -0.04) -- (6.72, -0.04);
+    \draw[wire] (6.39, -0.12) -- (6.65, -0.12);
+    \draw[wire] (6.46, -0.20) -- (6.58, -0.20);
+
+    % 电缆内导体引出线
+    \draw[wire] (7.02, 1.89) -- (8.16, 1.89);
+
+    % === 6. 削尖电路（R-C 串联支路） ===
+    \node[dot] at (7.30, 1.89) {};
+    \draw[wire] (7.30, 1.89) -- (7.30, 1.56)
+    -- (7.20, 1.50) -- (7.40, 1.40) -- (7.20, 1.30) -- (7.40, 1.20) -- (7.20, 1.10) -- (7.30, 1.04)
+    -- (7.30, 0.90);
+    \draw[line width=0.92pt] (7.17, 0.90) -- (7.43, 0.90);
+    \draw[line width=0.92pt] (7.17, 0.78) -- (7.43, 0.78);
+    \draw[wire] (7.30, 0.78) -- (7.30, 0.18);
+    \node[dot] at (7.30, 0.18) {};
+    \node[lbl] (lbl-despike) at (5.42, 0.56) {削尖电路};
+    \draw[arr] (lbl-despike.east) -- (7.12, 1.08);
+
+    % === 7. 脉冲变压器（虚线框 + 变比公式） ===
+    \draw[line width=0.62pt, dash pattern=on 4pt off 2.5pt]
+    (7.68, -0.02) rectangle (9.22, 2.15);
+    % 初级绕组 n_p
+    \draw[wire] (8.16, 1.89) -- (8.16, 1.50);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (8.16, {1.50 - 0.15*\k}) arc (90:-90:0.10 and 0.075);
+    }
+    \draw[wire] (8.16, 0.90) -- (8.16, 0.18);
+    \node[dot] at (8.16, 0.18) {};
+    \node[font=\scriptsize, anchor=east, fill=white, inner sep=1pt] at (8.08, 1.20) {$n_p$};
+    % 铁芯双竖线
+    \draw[wire] (8.40, 0.85) -- (8.40, 1.55);
+    \draw[wire] (8.49, 0.85) -- (8.49, 1.55);
+    % 次级绕组 n_s
+    \draw[wire] (8.74, 1.89) -- (8.74, 1.50);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (8.74, {1.50 - 0.15*\k}) arc (90:270:0.10 and 0.075);
+    }
+    \draw[wire] (8.74, 0.90) -- (8.74, 0.18);
+    \node[dot] at (8.74, 0.18) {};
+    \node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] at (8.82, 1.20) {$n_s$};
+    % 底部阻抗比公式
+    \node[font=\scriptsize] at (8.45, -0.52) {$\dfrac{Z_0}{R} = \left( \dfrac{n_p}{n_s} \right)^2$};
+
+    % 次级输出母线
+    \draw[wire] (8.74, 1.89) -- (10.55, 1.89);
+
+    % === 8. 阻尼网络（R-L 串联支路） ===
+    \node[dot] at (9.52, 1.89) {};
+    \draw[wire] (9.52, 1.89) -- (9.52, 1.66)
+    -- (9.42, 1.60) -- (9.62, 1.50) -- (9.42, 1.40) -- (9.62, 1.30) -- (9.42, 1.20) -- (9.52, 1.14)
+    -- (9.52, 0.98);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] (9.52, {0.98 - 0.16*\k}) arc (90:-90:0.10 and 0.08);
+    }
+    \draw[wire] (9.52, 0.50) -- (9.52, 0.18);
+    \node[dot] at (9.52, 0.18) {};
+    \node[lbl] (lbl-damp) at (9.88, 2.38) {阻尼网络};
+    \draw[arr] (lbl-damp.south) -- (9.66, 1.52);
+
+    % === 9. 右侧磁控管负载 ===
+    \coordinate (mag) at (10.55, 1.08);
+    \draw[wire] (mag) circle (0.42);
+    % 顶部灯丝/阴极
+    \draw[wire] (10.55, 1.89) -- (10.55, 1.44);
+    \draw[wire] (10.36, 1.44) -- (10.55, 1.12) -- (10.74, 1.44);
+    % 底部阳极板与耦合环
+    \draw[line width=1.0pt] (10.32, 0.92) -- (10.78, 0.92);
+    \draw[wire] (10.78, 0.92) -- (10.95, 1.02) -- (11.20, 1.02);
+    \draw[wire] (10.55, 0.92) -- (10.55, 0.18);
+    % 右侧接地符号
+    \draw[wire] (10.55, 0.18) -- (10.55, -0.04);
+    \draw[wire] (10.35, -0.04) -- (10.75, -0.04);
+    \draw[wire] (10.42, -0.12) -- (10.68, -0.12);
+    \draw[wire] (10.49, -0.20) -- (10.61, -0.20);
+    \node[lbl, anchor=west] at (10.96, 1.42) {负载};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4.5pt, width=2.6pt]}, line width=0.72pt}
+    ]
+    % 左侧竖直电磁力平衡矢线（向上 evB，向下 -eE）
+    \draw[arr] (0, 0) -- (0, 1.75);
+    \node[right, inner sep=3pt, font=\footnotesize] at (0.05, 1.48) {$evB$};
+
+    \draw[arr] (0, 0) -- (0, -1.75);
+    \node[right, inner sep=3pt, font=\footnotesize] at (0.05, -1.58) {$-eE$};
+
+    % 三条电子运动轨迹（对应 v > E/B, v = E/B, v < E/B）
+    % v > E/B：向上弯曲（偏向磁场力方向）
+    \draw[arr] (0, 0) .. controls (1.15, 0.12) and (2.05, 0.52) .. (2.90, 1.12);
+    \node[right, inner sep=3pt, font=\footnotesize] at (2.92, 1.14) {$v > \dfrac{E}{B}$};
+
+    % v = E/B：直线
+    \draw[arr] (0, 0) -- (2.90, 0);
+    \node[right, inner sep=3pt, font=\footnotesize] at (2.92, 0) {$v = \dfrac{E}{B}$};
+
+    % v < E/B：向下弯曲（偏向电场力方向）
+    \draw[arr] (0, 0) .. controls (1.15, -0.12) and (2.05, -0.52) .. (2.90, -1.12);
+    \node[right, inner sep=3pt, font=\footnotesize] at (2.92, -1.14) {$v < \dfrac{E}{B}$};
+\end{tikzpicture}

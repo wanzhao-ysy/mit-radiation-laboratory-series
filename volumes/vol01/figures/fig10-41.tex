@@ -1,0 +1,93 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.55pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % === 1. 氢闸流管玻璃外壳 ===
+    \draw[wire]
+    (3.20, 6.28)
+    .. controls (2.45, 6.22) and (1.82, 5.56) .. (1.82, 4.78)
+    -- (1.82, 2.95)
+    .. controls (1.82, 2.38) and (2.06, 1.92) .. (2.18, 1.56)
+    .. controls (2.24, 1.38) and (2.34, 1.32) .. (2.52, 1.32)
+    -- (3.88, 1.32)
+    .. controls (4.06, 1.32) and (4.16, 1.38) .. (4.22, 1.56)
+    .. controls (4.34, 1.92) and (4.58, 2.38) .. (4.58, 2.95)
+    -- (4.58, 4.78)
+    .. controls (4.58, 5.56) and (3.95, 6.22) .. (3.20, 6.28);
+
+    % === 2. 顶部 A' 引线、绝缘玻璃套管与圆盘阳极 ===
+    \draw[wire, fill=white] (3.14, 5.00) rectangle (3.26, 6.46);
+    % 绝缘玻璃套管（外护套）
+    \draw[wire] (3.04, 6.26) -- (3.04, 5.14) -- (2.90, 5.14);
+    \draw[wire] (3.36, 6.26) -- (3.36, 5.14) -- (3.50, 5.14);
+    \node[above right=0pt and 2pt, font=\footnotesize] at (3.28, 6.25) {$A'$};
+
+    % 平板阳极圆盘（厚金属盘）
+    \draw[line width=1.15pt] (2.68, 4.96) -- (3.72, 4.96);
+    \draw[wire] (2.68, 5.04) -- (3.72, 5.04);
+
+    % === 3. 栅极屏蔽罩、栅极多孔板与离子挡板 ===
+    % 外层栅极屏蔽圆筒（顶部包围阳极，下部包围阴极与热屏蔽）
+    \draw[wire] (2.50, 5.10) -- (2.50, 2.66) -- (2.82, 2.66);
+    \draw[wire] (3.90, 5.10) -- (3.90, 2.66) -- (3.58, 2.66);
+    \draw[wire] (2.50, 5.10) -- (3.00, 5.10);
+    \draw[wire] (3.40, 5.10) -- (3.90, 5.10);
+
+    % 多孔栅极水平隔板（虚线分段表示栅孔）
+    \draw[line width=0.95pt, dash pattern=on 5pt off 3pt] (2.54, 4.74) -- (3.86, 4.74);
+
+    % 离子挡板（实心金属圆盘，与筒壁之间留有环形通道）
+    \draw[line width=1.10pt] (2.78, 4.50) -- (3.62, 4.50);
+    \draw[wire] (2.78, 4.50) -- (2.78, 4.42);
+    \draw[wire] (3.62, 4.50) -- (3.62, 4.42);
+
+    % === 4. 热屏蔽筒、阴极圆筒与内部交叉加热丝 ===
+    % 热屏蔽筒
+    \draw[wire] (2.70, 4.30) -- (2.70, 2.92) -- (3.70, 2.92) -- (3.70, 4.30);
+    % 阴极圆筒
+    \draw[wire] (2.92, 4.24) rectangle (3.48, 3.22);
+    % 内部加热丝（螺旋交叉网纹）
+    \foreach \yk in {3.30, 3.52, 3.74, 3.96} {
+        \draw[line width=0.58pt] (2.96, \yk) -- (3.44, {\yk + 0.22});
+        \draw[line width=0.58pt] (3.44, \yk) -- (2.96, {\yk + 0.22});
+    }
+
+    % === 5. 底部芯柱与三根引出线（触发输入、加热丝、A） ===
+    % 底部横向支撑环
+    \draw[wire] (2.25, 2.55) -- (4.15, 2.55);
+    % 左引线：接栅极屏蔽罩（触发输入）
+    \draw[wire] (2.68, 2.66) -- (2.68, 0.56);
+    \draw[wire] (2.78, 2.66) -- (2.78, 0.56);
+    % 中引线：接加热丝左端
+    \draw[wire] (3.08, 3.22) -- (3.08, 0.56);
+    % 右引线：接阴极与加热丝右端（标注 A）
+    \draw[wire] (3.34, 3.22) -- (3.34, 0.56);
+    \draw[wire] (3.44, 3.22) -- (3.44, 0.56);
+    \node[below=1pt, font=\footnotesize] at (3.39, 0.56) {$A$};
+
+    % === 6. 左右两侧清晰中文标注与引线 ===
+    \node[lbl, anchor=east] (lbl-baffle) at (1.35, 5.10) {离子挡板};
+    \draw[arr] (lbl-baffle.east) -- (2.76, 4.52);
+
+    \node[lbl, anchor=east] (lbl-shield) at (1.35, 4.02) {热屏蔽};
+    \draw[arr] (lbl-shield.east) -- (2.68, 3.78);
+
+    \node[lbl, anchor=east] (lbl-heater) at (1.35, 3.22) {加热丝};
+    \draw[arr] (lbl-heater.east) -- (3.05, 3.60);
+
+    \node[lbl, anchor=east] (lbl-trg) at (1.88, 0.52) {触发输入};
+    \draw[arr] (lbl-trg.east) -- (2.65, 0.78);
+
+    \node[lbl, anchor=west] (lbl-ano) at (4.92, 5.38) {阳极};
+    \draw[arr] (lbl-ano.west) -- (3.74, 5.00);
+
+    \node[lbl, anchor=west] (lbl-grd) at (4.92, 4.62) {栅极};
+    \draw[arr] (lbl-grd.west) -- (3.92, 4.74);
+
+    \node[lbl, anchor=west] (lbl-cat) at (4.92, 3.85) {阴极};
+    \draw[arr] (lbl-cat.west) -- (3.50, 3.62);
+\end{tikzpicture}

@@ -1,0 +1,181 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        hatchA/.style={line width=0.28pt, black!75},
+        hatchB/.style={line width=0.28pt, black!75}
+    ]
+    % =========================================================
+    % 上部主图：带非对称调谐腔磁控管三维工程剖视线图
+    % 严格由后到前分层，无悬空杂线、无锯齿越界切口
+    % =========================================================
+
+    % --- 1. 右后方矩形阳极壳体 ---
+    \draw[line width=0.82pt, fill=white]
+    (-0.20, 3.05) -- (1.85, 3.68) -- (4.92, 2.52) -- (4.92, -0.25)
+    -- (1.68, -1.72) -- (0.68, -1.22) -- cycle;
+    \draw[line width=0.76pt] (1.68, 1.38) -- (4.92, 2.52);
+    \draw[line width=0.76pt] (1.68, 1.38) -- (1.68, -1.72);
+
+    % --- 2. 顶部圆孔内的 12 叶片阳极块与双跨接环（白底径向扇腔向内敞开） ---
+    \begin{scope}[shift={(1.92, 2.56)}, yscale=0.52]
+        % 外壁实心浅灰金属基体
+        \draw[line width=0.78pt, fill=black!12] (0, 0) circle (1.84);
+        \draw[line width=0.65pt, fill=black!16] (0, -0.06) circle (1.66);
+        % 12 个向内敞开的纯白径向谐振腔（中间夹着金属叶片）
+        \foreach \k in {0, 1, ..., 11} {
+            \pgfmathsetmacro{\ang}{\k * 30}
+            \begin{scope}[rotate=\ang]
+                \draw[line width=0.60pt, fill=white]
+                (0.94, -0.15) -- (1.58, -0.26)
+                arc (-9.5:9.5:1.58)
+                -- (0.94, 0.15) -- cycle;
+            \end{scope}
+        }
+        % 凹陷双跨接环
+        \draw[line width=0.72pt, fill=white, even odd rule]
+        (0, 0.04) circle (1.02) (0, 0.04) circle (0.92);
+        \draw[line width=0.68pt, fill=white, even odd rule]
+        (0, 0.04) circle (0.82) (0, 0.04) circle (0.73);
+        % 中央互作用空间深孔（带竖向腔壁阴影线）
+        \fill[white] (0, 0.04) circle (0.71);
+        \draw[line width=0.72pt] (0, 0.04) circle (0.71);
+        \begin{scope}
+            \clip (0, 0.04) circle (0.71);
+            \foreach \xx in {-0.56, -0.37, -0.18, 0.0, 0.18, 0.37, 0.56} {
+                \draw[line width=0.42pt, black!65] (\xx, -0.85) -- (\xx, 0.85);
+            }
+        \end{scope}
+    \end{scope}
+
+    % --- 3. 左前方大型圆柱形非对称调谐腔壳体（右上四分之一干净径向剖切） ---
+    \begin{scope}
+        % 裁剪保留除右上剖切区 (x > -0.18 且 y > 1.08) 以外的完整圆柱与波纹膜片
+        \clip (-4.5, -3.5) -- (5.5, -3.5) -- (5.5, 1.08) -- (0.72, 1.08)
+        -- (-0.18, 1.85) -- (-0.18, 4.5) -- (-4.5, 4.5) -- cycle;
+        \begin{scope}[shift={(-1.12, 0.82)}, rotate=18]
+            % 后外轮廓（形成圆柱壁厚）与前外圆盘
+            \draw[line width=0.86pt, fill=white] (0.28, 0) ellipse (2.32 and 3.05);
+            \draw[line width=0.80pt, fill=white] (0, 0) ellipse (2.32 and 3.05);
+            % 调谐腔内孔轮廓
+            \draw[line width=0.74pt, fill=black!3] (0.02, 0) ellipse (1.92 and 2.58);
+            % 同心波纹膜片轮廓线
+            \draw[line width=0.58pt] (0.04, 0) ellipse (1.58 and 2.14);
+            \draw[line width=0.50pt, black!75] (0.06, 0) ellipse (1.34 and 1.82);
+            \draw[line width=0.50pt, black!75] (0.08, 0) ellipse (1.06 and 1.44);
+            \draw[line width=0.62pt, fill=white] (0.10, 0) ellipse (0.72 and 0.96);
+            % 中心凸台与向左前方伸出的调谐柱塞杆
+            \draw[line width=0.72pt, fill=white]
+            (-0.08, 0.42) arc (90:-90:0.32 and 0.42) -- (-1.12, -0.38)
+            arc (-90:90:0.26 and 0.38) -- cycle;
+            \draw[line width=0.72pt, fill=white] (-1.12, 0) ellipse (0.26 and 0.38);
+        \end{scope}
+    \end{scope}
+
+    % --- 4. 剖切口干净封闭的剖面断面与内部耦合腔（无悬空棱线） ---
+    % 切口内耦合腔室后壁
+    \draw[line width=0.68pt, fill=black!4]
+    (-0.18, 1.85) -- (0.72, 1.08) -- (1.68, 1.38) -- (0.78, 2.08) -- cycle;
+
+    % 上端圆环厚壁封闭剖切断面（准确落于外/内椭圆边界之间）
+    \begin{scope}
+        \clip (-0.18, 3.24) -- (0.12, 3.16) -- (0.12, 2.38) -- (-0.18, 2.54) -- cycle;
+        \foreach \y in {2.2, 2.36, ..., 3.4} {
+            \draw[hatchB] (-0.30, \y) -- (0.25, \y + 0.30);
+        }
+    \end{scope}
+    \draw[line width=0.76pt]
+    (-0.18, 3.24) -- (0.12, 3.16) -- (0.12, 2.38) -- (-0.18, 2.54) -- cycle;
+
+    % 下端圆环厚壁封闭剖切断面
+    \begin{scope}
+        \clip (0.72, 1.08) -- (1.18, 1.08) -- (1.58, 0.78) -- (1.12, 0.56) -- (0.72, 0.72) -- cycle;
+        \foreach \y in {0.4, 0.56, ..., 1.25} {
+            \draw[hatchB] (0.60, \y) -- (1.70, \y + 0.35);
+        }
+    \end{scope}
+    \draw[line width=0.76pt]
+    (0.72, 1.08) -- (1.18, 1.08) -- (1.58, 0.78) -- (1.12, 0.56) -- (0.72, 0.72) -- cycle;
+
+    % 阳极壳体前角局部剖切断面（仅切于矩形块前棱，不侵入阳极叶片圆孔）
+    \begin{scope}
+        \clip (0.78, 1.78) -- (1.68, 1.38) -- (2.12, 1.54) -- (1.56, 1.88) -- (0.96, 1.98) -- cycle;
+        \foreach \x in {0.5, 0.66, ..., 2.4} {
+            \draw[hatchA] (\x, 1.30) -- (\x + 0.55, 2.10);
+        }
+    \end{scope}
+    \draw[line width=0.76pt]
+    (0.78, 1.78) -- (1.68, 1.38) -- (2.12, 1.54) -- (1.56, 1.88) -- (0.96, 1.98) -- cycle;
+
+    % 切口内膜片截断边缘（平滑封闭连接上下剖切壁）
+    \draw[line width=0.72pt]
+    (-0.18, 2.54) -- (-0.18, 1.85) -- (0.72, 1.08);
+    \draw[line width=0.68pt] (0.12, 2.38) -- (0.78, 2.08);
+    \draw[line width=0.78pt] (1.68, 1.38) -- (1.68, -1.72);
+
+    % =========================================================
+    % 右下角插图：非对称调谐腔与 12 叶片阳极块二维横截面图
+    % =========================================================
+    \begin{scope}[shift={(3.75, -2.55)}, scale=0.88]
+        % 外框三边（上、左、下）
+        \draw[line width=0.75pt] (1.36, 1.36) -- (-1.36, 1.36) -- (-1.36, -1.36) -- (1.36, -1.36);
+
+        % 阳极块主圆孔（右侧留出耦合槽开口）
+        \draw[line width=0.72pt] (8:1.24) arc (8:352:1.24);
+
+        % 12 个扇形阳极谐振腔（右侧 0 deg 处耦合至调谐腔）
+        \foreach \k in {1, 2, ..., 11} {
+            \pgfmathsetmacro{\ang}{\k * 30}
+            \begin{scope}[rotate=\ang]
+                \draw[line width=0.62pt]
+                (0.68, -0.10) -- (1.14, -0.22)
+                arc (-11:11:1.14)
+                -- (0.68, 0.10) -- cycle;
+            \end{scope}
+        }
+        % 右侧 0 deg 谐振腔向耦合槽敞开
+        \draw[line width=0.62pt] (0.68, 0.10) -- (1.12, 0.22) -- (1.12, 0.11) -- (1.52, 0.11);
+        \draw[line width=0.62pt] (0.68, -0.10) -- (1.12, -0.22) -- (1.12, -0.11) -- (1.52, -0.11);
+
+        % 双跨接环与相间小连接点
+        \draw[line width=0.68pt] (0, 0) circle (0.68);
+        \draw[line width=0.55pt] (0, 0) circle (0.60);
+        \foreach \k in {0, 2, 4, 6, 8, 10} {
+            \pgfmathsetmacro{\ang}{\k * 30 + 15}
+            \fill (\ang:0.64) circle (0.045);
+        }
+
+        % 耦合槽右侧竖向调谐腔上下实壁剖面（与腔内竖线严格封闭衔接）
+        \begin{scope}
+            \clip (1.36, 0.55) rectangle (1.82, 1.36);
+            \foreach \y in {0.4, 0.56, ..., 1.5} {
+                \draw[hatchA] (1.30, \y) -- (1.90, \y + 0.35);
+            }
+        \end{scope}
+        \begin{scope}
+            \clip (1.36, -2.05) rectangle (1.82, -1.15);
+            \foreach \y in {-2.2, -2.04, ..., -1.0} {
+                \draw[hatchA] (1.30, \y) -- (1.90, \y + 0.35);
+            }
+        \end{scope}
+        \draw[line width=0.72pt] (1.36, 1.36) -- (1.36, 0.11);
+        \draw[line width=0.72pt] (1.36, -0.11) -- (1.36, -2.05);
+        \draw[line width=0.72pt] (1.36, 1.36) -- (1.82, 1.36) -- (1.82, 0.55) -- (1.36, 0.55);
+        \draw[line width=0.72pt] (1.36, -2.05) -- (1.82, -2.05) -- (1.82, -1.15) -- (1.36, -1.15);
+
+        % 调谐腔内壁竖线（准确止于 y = 0.55 与 y = -1.15 封闭边界，无悬空）
+        \draw[line width=0.68pt] (1.52, 0.55) -- (1.52, 0.11);
+        \draw[line width=0.68pt] (1.52, -0.11) -- (1.52, -1.15);
+
+        % 右侧弹性波纹膜片（圆滑波纹 + 中心柱塞杆）
+        \draw[line width=0.72pt]
+        (1.82, 0.55)
+        .. controls (1.72, 0.45) and (1.92, 0.33) .. (1.82, 0.22)
+        .. controls (1.78, 0.18) and (1.80, 0.16) .. (1.84, 0.16)
+        -- (2.28, 0.16) -- (2.28, -0.22) -- (1.84, -0.22)
+        .. controls (1.80, -0.22) and (1.78, -0.25) .. (1.82, -0.32)
+        .. controls (1.92, -0.44) and (1.72, -0.56) .. (1.82, -0.68)
+        .. controls (1.92, -0.80) and (1.72, -0.92) .. (1.82, -1.04)
+        -- (1.82, -1.15);
+    \end{scope}
+\end{tikzpicture}

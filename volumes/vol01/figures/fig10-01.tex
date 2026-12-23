@@ -1,0 +1,210 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4.2pt, width=2.6pt]}, line width=0.55pt},
+        hatch/.style={line width=0.28pt, black!75}
+    ]
+    % =========================================================
+    % 上图：垂直于管轴的横截面（以 (0, 4.4) 为中心）
+    % =========================================================
+    \begin{scope}[shift={(0, 4.4)}]
+        \def\Rout{2.42}
+        \def\Rmid{2.16}
+        \def\Rint{0.82}
+        \def\Rcath{0.27}
+        \def\RholeC{1.48}
+        \def\Rhole{0.34}
+        \def\sw{0.10}
+
+        % 水平与垂直中心线
+        \draw[dash pattern=on 8pt off 2.5pt on 1.5pt off 2.5pt, line width=0.38pt, black!70]
+        (-2.75, 0) -- (5.55, 0);
+        \draw[dash pattern=on 8pt off 2.5pt on 1.5pt off 2.5pt, line width=0.38pt, black!70]
+        (0, -3.15) -- (0, 2.70);
+
+        % 右侧阴极引线外管（在阳极外圆右侧）
+        \draw[line width=0.75pt] (2.37, 0.48) -- (2.78, 0.56) -- (4.55, 0.56) -- (4.55, -0.56) -- (2.78, -0.56) -- (2.37, -0.48);
+        \draw[line width=0.65pt] (2.78, 0.56) -- (2.78, -0.56);
+        \draw[line width=0.75pt] (4.55, 0.44) -- (5.45, 0.44) (4.55, -0.44) -- (5.45, -0.44);
+        \draw[line width=0.55pt] (5.45, 0.44) .. controls (5.38, 0.25) and (5.52, 0.10) .. (5.45, 0)
+        .. controls (5.38, -0.15) and (5.52, -0.30) .. (5.45, -0.44);
+        % 玻璃封接内轮廓虚线
+        \draw[densely dashed, line width=0.45pt] (4.98, 0.44) -- (4.98, -0.44);
+        \draw[densely dashed, line width=0.45pt] (4.98, 0.28) -- (5.45, 0.28) (4.98, -0.28) -- (5.45, -0.28);
+
+        % 底部同轴线输出口过渡锥
+        \draw[line width=0.75pt] (-0.54, -2.36) -- (-0.82, -3.10) (0.54, -2.36) -- (0.82, -3.10);
+        \draw[line width=0.55pt] (-0.82, -3.10) .. controls (-0.45, -3.02) and (-0.20, -3.16) .. (0, -3.10)
+        .. controls (0.25, -3.04) and (0.55, -3.16) .. (0.82, -3.10);
+        % 同轴输出内导体虚线
+        \draw[densely dashed, line width=0.45pt] (-0.11, -1.68) -- (-0.11, -3.08) (0.11, -1.68) -- (0.11, -3.08);
+
+        % 阳极外壳双圆
+        \fill[white] (0,0) circle (\Rout);
+        \draw[line width=0.85pt] (0,0) circle (\Rout);
+        \draw[line width=0.72pt] (0,0) circle (\Rmid);
+
+        % 8 个孔槽型谐振腔（角度 0, 45, ..., 315）
+        \draw[line width=0.72pt] (0,0) circle (\Rint);
+        \foreach \ang in {0,45,...,315} {
+            \begin{scope}[rotate=\ang]
+                % 槽口与圆孔连通轮廓（先用白色遮盖圆周交界再描边）
+                \fill[white] (0.76, -\sw) rectangle (1.28, \sw);
+                \fill[white] (\RholeC, 0) circle (\Rhole);
+                % 计算槽侧壁与圆孔、内圆的交点（解析近似精确值）
+                % Rint=0.82, sw=0.10 -> x1 = sqrt(0.82^2 - 0.10^2) = 0.8139
+                % Rhole=0.34, sw=0.10 -> dx = sqrt(0.34^2 - 0.10^2) = 0.3250 -> x2 = 1.48 - 0.3250 = 1.1550
+                % 角度 alpha = asin(0.10/0.34) = 17.105 deg
+                \draw[line width=0.70pt] (0.814, \sw) -- (1.155, \sw)
+                arc (162.9:-162.9:\Rhole) -- (0.814, -\sw);
+            \end{scope}
+        }
+
+        % 单环跨接环 S（连接相间阳极段）
+        \draw[line width=0.55pt] (0,0) circle (0.93);
+        \draw[line width=0.55pt] (0,0) circle (1.01);
+        \foreach \ang in {22.5, 112.5, 202.5, 292.5} {
+            \fill[black!75, rotate=\ang] (0.93, -0.05) rectangle (1.01, 0.05);
+        }
+
+        % 底部 6 点钟腔内的输出耦合环 L
+        \draw[line width=0.78pt] (-0.11, -1.82) -- (-0.11, -1.48)
+        arc (180:0:0.11) -- (0.11, -1.82);
+
+        % 中心阴极 C 及向右伸出的两根阴极引线
+        \fill[white] (0.20, -0.07) rectangle (2.38, 0.07);
+        \draw[line width=0.55pt] (0.24, 0.06) -- (2.38, 0.06) (0.24, -0.06) -- (2.38, -0.06);
+        \fill[white] (0,0) circle (\Rcath);
+        \draw[line width=0.75pt] (0,0) circle (\Rcath);
+        \draw[line width=0.50pt] (0,0) circle (0.15);
+        \draw[line width=0.45pt] (0,0) circle (0.06);
+
+        % 上图标注（保留原书字母 R, S, I, A, C, L）
+        \draw[arr] (-2.05, 2.38) -- (-1.18, 1.25);
+        \node[above left, inner sep=1pt, font=\footnotesize] at (-2.05, 2.38) {$R$};
+
+        \draw[arr] (1.25, 2.40) -- (0.36, 0.90);
+        \node[above right, inner sep=1pt, font=\footnotesize] at (1.25, 2.40) {$S$};
+
+        \draw[arr] (1.88, 2.08) -- (0.20, 0.42);
+        \node[above right, inner sep=1pt, font=\footnotesize] at (1.88, 2.08) {$I$};
+
+        \draw[arr] (2.65, 1.38) -- (1.42, 0.60);
+        \node[right, inner sep=1.5pt, font=\footnotesize] at (2.65, 1.38) {$A$};
+
+        \draw[arr] (2.25, -2.18) -- (0.14, -0.14);
+        \node[below right, inner sep=1pt, font=\footnotesize] at (2.25, -2.18) {$C$};
+
+        \draw[arr] (1.72, -3.12) -- (0.08, -1.48);
+        \node[below right, inner sep=1pt, font=\footnotesize] at (1.72, -3.12) {$L$};
+    \end{scope}
+
+    % =========================================================
+    % 下图：沿管轴的纵剖面（中心线对齐 x = 0, y = -1.25）
+    % =========================================================
+    \begin{scope}[shift={(0, -1.25)}]
+        % 上下外盖板（剖面斜线填充）
+        \begin{scope}
+            \clip (-2.42, 1.62) rectangle (2.42, 1.92);
+            \foreach \i in {-3.0, -2.85, ..., 3.0} {
+                \draw[hatch] (\i, 1.58) -- (\i + 0.36, 1.96);
+            }
+        \end{scope}
+        \begin{scope}
+            \clip (-2.42, -1.92) rectangle (2.42, -1.62);
+            \foreach \i in {-3.0, -2.85, ..., 3.0} {
+                \draw[hatch] (\i, -1.96) -- (\i + 0.36, -1.58);
+            }
+        \end{scope}
+        \draw[line width=0.75pt] (-2.42, 1.62) rectangle (2.42, 1.92);
+        \draw[line width=0.75pt] (-2.42, -1.92) rectangle (2.42, -1.62);
+
+        % 左右阳极主体壁剖面（斜线填充）
+        \begin{scope}
+            \clip (-2.42, -1.05) rectangle (-1.82, 1.05);
+            \foreach \i in {-3.8, -3.62, ..., -0.4} {
+                \draw[hatch] (\i, -1.10) -- (\i + 2.20, 1.10);
+            }
+        \end{scope}
+        \begin{scope}
+            \clip (1.82, -1.05) rectangle (2.42, 1.05);
+            \foreach \i in {0.4, 0.58, ..., 3.8} {
+                \draw[hatch] (\i, -1.10) -- (\i + 2.20, 1.10);
+            }
+        \end{scope}
+        % 外壁上下延伸至端盖
+        \draw[line width=0.75pt] (-2.42, -1.62) -- (-2.42, 1.62);
+        \draw[line width=0.75pt] (2.42, -1.62) -- (2.42, 1.62);
+        \draw[line width=0.70pt] (-2.42, 1.05) -- (2.42, 1.05);
+        \draw[line width=0.70pt] (-2.42, -1.05) -- (2.42, -1.05);
+        \draw[line width=0.70pt] (-1.82, -1.05) -- (-1.82, 1.05);
+        \draw[line width=0.70pt] (1.82, -1.05) -- (1.82, 1.05);
+        \draw[line width=0.55pt] (-2.16, 1.05) -- (-2.16, 1.62) (-2.16, -1.05) -- (-2.16, -1.62);
+        \draw[line width=0.55pt] (2.16, 1.05) -- (2.16, 1.62) (2.16, -1.05) -- (2.16, -1.62);
+
+        % 内部阳极谐振腔投影竖线
+        \draw[line width=0.60pt] (-0.98, -1.05) -- (-0.98, 1.05) (0.98, -1.05) -- (0.98, 1.05);
+        \draw[line width=0.60pt] (-0.65, -1.05) -- (-0.65, 1.05) (0.65, -1.05) -- (0.65, 1.05);
+
+        % 跨接环 S 截面（位于阳极段上下端角槽中）
+        \foreach \sx/\sy in {-0.86/0.92, 0.75/0.92, -0.86/-1.05, 0.75/-1.05} {
+            \draw[line width=0.60pt, fill=white] (\sx, \sy) rectangle (\sx+0.13, \sy+0.13);
+            \draw[line width=0.45pt] (\sx+0.03, \sy+0.03) rectangle (\sx+0.10, \sy+0.10);
+        }
+
+        % 中心阴极 C（套筒 + 内部螺旋加热灯丝 + 上下帽盖 H）
+        \draw[line width=0.72pt, fill=white] (-0.22, -1.08) rectangle (0.22, 1.08);
+        % 内部螺旋加热丝
+        \foreach \yy in {-0.96, -0.84, ..., 0.96} {
+            \draw[line width=0.48pt] (-0.15, \yy) -- (0.15, \yy + 0.06);
+            \draw[line width=0.35pt, black!70] (0.15, \yy + 0.06) -- (-0.15, \yy + 0.12);
+        }
+        % 上下端屏蔽（帽盖 H）
+        \draw[line width=0.72pt, fill=white] (-0.34, 1.08) rectangle (0.34, 1.16);
+        \draw[line width=0.72pt, fill=white] (-0.34, -1.16) rectangle (0.34, -1.08);
+        % 阴极支杆延伸至上下引线横杆
+        \draw[line width=0.65pt] (0, 1.16) -- (0, 1.38) (0, -1.16) -- (0, -1.38);
+        \draw[line width=0.72pt] (-0.52, 1.38) -- (0.52, 1.38) (-0.52, -1.38) -- (0.52, -1.38);
+
+        % 右侧上下两套同轴玻璃绝缘阴极引出杆
+        \foreach \yc in {1.38, -1.38} {
+            \begin{scope}[shift={(0, \yc)}]
+                % 穿过外壳的端口开口遮白
+                \fill[white] (2.05, -0.24) rectangle (2.52, 0.24);
+                % 金属过渡套筒（剖面线）
+                \begin{scope}
+                    \clip (2.16, 0.20) -- (2.78, 0.44) -- (5.55, 0.44) -- (5.55, 0.28) -- (2.82, 0.28) -- (2.35, 0.10) -- (2.16, 0.10) -- cycle;
+                    \foreach \i in {1.8, 1.98, ..., 5.8} {
+                        \draw[hatch] (\i, 0.05) -- (\i + 0.45, 0.50);
+                    }
+                \end{scope}
+                \begin{scope}
+                    \clip (2.16, -0.20) -- (2.78, -0.44) -- (5.55, -0.44) -- (5.55, -0.28) -- (2.82, -0.28) -- (2.35, -0.10) -- (2.16, -0.10) -- cycle;
+                    \foreach \i in {1.8, 1.98, ..., 5.8} {
+                        \draw[hatch] (\i, -0.50) -- (\i + 0.45, -0.05);
+                    }
+                \end{scope}
+                \draw[line width=0.70pt] (2.16, 0.20) -- (2.78, 0.44) -- (5.55, 0.44);
+                \draw[line width=0.65pt] (2.16, 0.10) -- (2.35, 0.10) -- (2.82, 0.28) -- (5.55, 0.28);
+                \draw[line width=0.70pt] (2.16, -0.20) -- (2.78, -0.44) -- (5.55, -0.44);
+                \draw[line width=0.65pt] (2.16, -0.10) -- (2.35, -0.10) -- (2.82, -0.28) -- (5.55, -0.28);
+                % 内部中心支杆与玻璃绝缘管
+                \draw[line width=0.65pt, fill=white] (0.52, -0.06) rectangle (5.10, 0.06);
+                \draw[line width=0.55pt] (2.82, 0.28) -- (2.82, 0.14) -- (4.95, 0.14) -- (5.10, 0.06);
+                \draw[line width=0.55pt] (2.82, -0.28) -- (2.82, -0.14) -- (4.95, -0.14) -- (5.10, -0.06);
+                \draw[line width=0.55pt] (5.55, 0.44) -- (5.55, 0.28) (5.55, -0.44) -- (5.55, -0.28);
+            \end{scope}
+        }
+
+        % 下图标注（C, H, S）
+        \draw[arr] (-1.38, 2.38) -- (-0.18, 0.55);
+        \node[above left, inner sep=1pt, font=\footnotesize] at (-1.38, 2.38) {$C$};
+
+        \draw[arr] (-0.65, -2.30) -- (-0.22, -1.16);
+        \node[below, inner sep=1.5pt, font=\footnotesize] at (-0.65, -2.30) {$H$};
+
+        \draw[arr] (1.38, -2.30) -- (0.83, -1.05);
+        \node[below, inner sep=1.5pt, font=\footnotesize] at (1.38, -2.30) {$S$};
+    \end{scope}
+\end{tikzpicture}

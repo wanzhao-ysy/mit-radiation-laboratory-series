@@ -1,0 +1,14 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        lbl/.style={font=\scriptsize, align=center, anchor=north}
+    ]
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=12.6cm]{figures/fig10-46.png}%
+    };
+    % 四台脉冲变压器对应中文 + SI 标注（整齐排布于裁切干净的图幅底缘下方）
+    \node[lbl] at (1.18, -0.10) {(a) \qty{225}{kW}\\脉冲变压器};
+    \node[lbl] at (2.75, -0.10) {(b) (a) 的铁芯\\与线圈组件};
+    \node[lbl] at (4.85, -0.10) {(c) \qty{2}{MW}\\脉冲变压器};
+    \node[lbl] at (9.45, -0.10) {(d) \qty{10}{MW} 脉冲变压器};
+\end{tikzpicture}

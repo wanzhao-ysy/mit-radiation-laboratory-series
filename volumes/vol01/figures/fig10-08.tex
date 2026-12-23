@@ -1,0 +1,102 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        ef/.style={densely dashed, -{Stealth[length=3.8pt, width=2.2pt]}, line width=0.55pt},
+        sarr/.style={-{Stealth[length=3.5pt, width=2.0pt]}, line width=0.55pt}
+    ]
+    % 8 腔孔槽阳极块 + 中心阴极（pi/2 模，即 n=2 模）
+    \def\Rout{3.00}
+    \def\Rint{1.22}
+    \def\Rcath{0.46}
+    \def\Rhc{2.08}
+    \def\Rhole{0.47}
+    \def\sw{0.115}
+
+    \draw[line width=0.85pt] (0,0) circle (\Rout);
+    \draw[line width=0.75pt] (0,0) circle (\Rcath);
+
+    % asin(0.115/1.22) = 5.41 deg; x1 = 1.215
+    % asin(0.115/0.47) = 14.16 deg; dx = 0.456 -> x2 = 2.08 - 0.456 = 1.624
+    \foreach \k in {0,...,7} {
+        \begin{scope}[rotate={45*\k}]
+            \draw[line width=0.75pt]
+            (5.41:\Rint) -- (1.624, \sw)
+            arc (165.84:-165.84:\Rhole) -- (-5.41:\Rint);
+            \draw[line width=0.75pt]
+            (5.41:\Rint) arc (5.41:39.59:\Rint);
+        \end{scope}
+    }
+
+    % 2 重旋转对称（180 deg 重复）：+ 峰在 157.5 与 -22.5，- 峰在 67.5 与 -112.5
+    \foreach \rot in {0, 180} {
+        \begin{scope}[rotate=\rot]
+            % --- 157.5 deg 阳极段：全为正电荷 (+) ---
+            \node[font=\scriptsize, inner sep=0pt] at (172:1.42) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (171:1.58) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (163:1.33) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (154:1.33) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (144:1.42) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (144:1.58) {$+$};
+
+            % --- 112.5 deg 过渡段：左侧(--)面对 135 槽，右侧(++)面对 90 槽 ---
+            \node[font=\scriptsize, inner sep=0pt] at (127:1.42) {$-$};
+            \node[font=\scriptsize, inner sep=0pt] at (126:1.58) {$-$};
+            \node[font=\scriptsize, inner sep=0pt] at (98:1.42) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (98:1.58) {$+$};
+
+            % --- 67.5 deg 阳极段：全为负电荷 (-) ---
+            \node[font=\scriptsize, inner sep=0pt] at (82:1.42) {$-$};
+            \node[font=\scriptsize, inner sep=0pt] at (82:1.58) {$-$};
+            \node[font=\scriptsize, inner sep=0pt] at (53:1.42) {$-$};
+            \node[font=\scriptsize, inner sep=0pt] at (54:1.58) {$-$};
+
+            % --- 22.5 deg 过渡段：左侧(++)面对 45 槽，右侧(--)面对 0 槽 ---
+            \node[font=\scriptsize, inner sep=0pt] at (37:1.42) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (36:1.58) {$+$};
+            \node[font=\scriptsize, inner sep=0pt] at (8:1.42) {$-$};
+            \node[font=\scriptsize, inner sep=0pt] at (8:1.58) {$-$};
+
+            % --- 各槽内短电场箭头 ---
+            % 180 deg 槽：由上(+157.5) 指向下(-157.5)
+            \draw[sarr] (-1.33, 0.10) -- (-1.33, -0.10);
+            \draw[sarr] (-1.52, 0.10) -- (-1.52, -0.10);
+            % 135 deg 槽：由左下(+157.5) 指向右上(-112.5)
+            \begin{scope}[rotate=135]
+                \draw[sarr] (1.33, 0.10) -- (1.33, -0.10);
+                \draw[sarr] (1.52, 0.10) -- (1.52, -0.10);
+            \end{scope}
+            % 90 deg 槽：由左(+112.5) 指向右(-67.5)
+            \begin{scope}[rotate=90]
+                \draw[sarr] (1.33, 0.10) -- (1.33, -0.10);
+                \draw[sarr] (1.52, 0.10) -- (1.52, -0.10);
+            \end{scope}
+            % 45 deg 槽：由右下(+22.5) 指向左上(-67.5)
+            \begin{scope}[rotate=45]
+                \draw[sarr] (1.33, -0.10) -- (1.33, 0.10);
+                \draw[sarr] (1.52, -0.10) -- (1.52, 0.10);
+            \end{scope}
+
+            % --- 互作用空间内的射频电场线（深入延伸至阴极，显示场随半径衰减较慢） ---
+            % 局部跨槽小弧：180 槽、135 槽、90 槽、45 槽
+            \draw[ef] (172:1.21) .. controls (180:1.05) .. (188:1.21);
+            \draw[ef] (143:1.21) .. controls (135:1.05) .. (127:1.21);
+            \draw[ef] (98:1.21) .. controls (90:1.05) .. (82:1.21);
+            \draw[ef] (37:1.21) .. controls (45:1.05) .. (53:1.21);
+
+            % 沿 67.5 deg 负段面附近的小段虚线（模拟原图沿负段表面的切向贴合线）
+            \draw[densely dashed, line width=0.50pt] (79:1.30) arc (79:56:1.30);
+
+            % 由 +157.5 段向上跨过过渡段指向 -67.5 负段的长弧线
+            \draw[ef] (148:1.21) .. controls (120:0.95) and (95:0.95) .. (76:1.21);
+            \draw[ef] (154:1.21) .. controls (125:0.75) and (92:0.75) .. (70:1.21);
+            % 直达阴极并由阴极射出到 -67.5 负段的场线
+            \draw[ef] (159:1.21) -- (158:0.46);
+            \draw[ef] (64:0.46) -- (62:1.21);
+
+            % 由 +157.5 段向下绕过阴极左侧指向 -112.5 负段的长弧线（与 180 槽小弧及径向线无交叉）
+            \draw[ef] (166:1.21) .. controls (194:0.86) and (218:0.86) .. (238:1.21);
+            \draw[ef] (163:1.21) .. controls (196:0.66) and (222:0.66) .. (245:1.21);
+        \end{scope}
+    }
+\end{tikzpicture}

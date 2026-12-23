@@ -1,0 +1,84 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.55pt},
+        darr/.style={{Stealth[length=3.6pt, width=2.1pt]}-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.55pt},
+        lbl/.style={font=\scriptsize}
+    ]
+    % === 1. E 型脉冲形成网络原理图 ===
+    % 左侧端口端子与 Z_0 标注
+    \draw[wire] (0.55, 4.55) -- (1.28, 4.55);
+    \draw[wire] (0.55, 3.25) -- (7.80, 3.25);
+    \draw[wire, fill=white] (0.55, 4.55) circle (0.075);
+    \draw[wire, fill=white] (0.55, 3.25) circle (0.075);
+    \draw[arr, dash pattern=on 3pt off 2pt] (0.55, 4.18) -- (0.55, 4.46);
+    \draw[arr, dash pattern=on 3pt off 2pt] (0.55, 3.62) -- (0.55, 3.34);
+    \node[font=\footnotesize, anchor=east] at (0.45, 3.90) {$Z_0$};
+
+    % 绝缘圆柱筒与外绕连续螺线管（25 匝，分 5 节，每节 5 匝，覆盖 x = 1.28 .. 7.80）
+    \draw[line width=0.65pt, fill=black!5] (1.28, 4.46) rectangle (7.80, 4.64);
+    % 螺旋线圈（25 匝，每匝宽 0.2608 cm）
+    \foreach \k in {0, 1, ..., 24} {
+        \pgfmathsetmacro{\xcur}{1.28 + 0.2608*\k}
+        \draw[wire] (\xcur, 4.46) .. controls ({\xcur - 0.05}, 4.78) and ({\xcur + 0.22}, 4.78) .. ({\xcur + 0.2608}, 4.46);
+    }
+    % 线圈全长 nl 尺寸线
+    \draw[line width=0.50pt] (1.28, 4.74) -- (1.28, 5.10);
+    \draw[line width=0.50pt] (7.80, 4.74) -- (7.80, 5.10);
+    \draw[darr] (1.28, 4.98) -- (7.80, 4.98);
+    \node[lbl, fill=white, inner sep=2pt] at (4.54, 4.98) {$nl$};
+
+    % 线圈直径 d 标注（右端）
+    \draw[arr] (8.25, 4.96) -- (7.82, 4.62);
+    \node[lbl, align=center] at (8.40, 5.20) {直径\\$d$};
+
+    % 5 只并联电容 C（分别在 x = 2.584, 3.888, 5.192, 6.496, 7.800）
+    \foreach \cx in {2.584, 3.888, 5.192, 6.496, 7.800} {
+        \node[dot] at (\cx, 4.46) {};
+        \draw[wire] (\cx, 4.46) -- (\cx, 3.92);
+        \draw[line width=0.92pt] (\cx-0.16, 3.92) -- (\cx+0.16, 3.92);
+        \draw[line width=0.92pt] (\cx-0.16, 3.78) -- (\cx+0.16, 3.78);
+        \draw[wire] (\cx, 3.78) -- (\cx, 3.25);
+        \node[lbl, anchor=west] at (\cx+0.08, 3.55) {$C$};
+    }
+    \foreach \cx in {2.584, 3.888, 5.192, 6.496} {
+        \node[dot] at (\cx, 3.25) {};
+    }
+
+    % 各节电感标注（L, L_0, L_0, L_0, L）
+    \draw[darr] (1.30, 4.18) -- (2.56, 4.18);
+    \node[lbl, fill=white, inner sep=1.2pt] at (1.93, 4.18) {$L$};
+    \draw[darr] (2.61, 4.18) -- (3.86, 4.18);
+    \node[lbl, fill=white, inner sep=1.2pt] at (3.24, 4.18) {$L_0$};
+    \draw[darr] (3.91, 4.18) -- (5.17, 4.18);
+    \node[lbl, fill=white, inner sep=1.2pt] at (4.54, 4.18) {$L_0$};
+    \draw[darr] (5.22, 4.18) -- (6.47, 4.18);
+    \node[lbl, fill=white, inner sep=1.2pt] at (5.84, 4.18) {$L_0$};
+    \draw[darr] (6.52, 4.18) -- (7.78, 4.18);
+    \node[lbl, fill=white, inner sep=1.2pt] at (7.15, 4.18) {$L$};
+
+    % === 2. 下部设计公式与符号说明（与原书图 10.37 一致） ===
+    \node[font=\footnotesize, anchor=north west, align=left] at (0.85, 2.78) {%
+        $\begin{aligned}
+             Z_0            & = \sqrt{\dfrac{L_0}{C}}          \\[4pt]
+             \tau_0         & = 2n\sqrt{L_0 C}                 \\[4pt]
+             \dfrac{l}{d}   & = \dfrac{4}{3}                   \\[4pt]
+             \dfrac{L}{L_0} & = \num{1.1} \text{ 至 } \num{1.2}
+         \end{aligned}$%
+    };
+    \node[font=\scriptsize, anchor=north west, align=left] at (4.55, 2.74) {%
+        $\begin{aligned}
+             L_0    & = \text{每节电感}   \\
+             L      & = \text{端部电感}   \\
+             C      & = \text{每节电容}   \\
+             n      & = \text{节数}     \\
+             Z_0    & = \text{波阻抗}    \\
+             \tau_0 & = \text{脉冲宽度}   \\
+             l      & = \text{单节线圈长度} \\
+             d      & = \text{线圈直径}
+         \end{aligned}$%
+    };
+\end{tikzpicture}

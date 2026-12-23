@@ -1,0 +1,217 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=5.0cm, y=2.05cm,
+        line cap=round, line join=round,
+        majgrid/.style={line width=0.52pt, black!70},
+        mingrid/.style={line width=0.30pt, black!45},
+        dot/.style={circle, fill=black, inner sep=0pt, minimum size=3.4pt},
+        tarr/.style={line width=0.72pt, {Stealth[length=3.4pt, width=2.2pt]}-{Stealth[length=3.4pt, width=2.2pt]}},
+        inarr/.style={line width=0.68pt, -{Stealth[length=3.2pt, width=2.1pt]}},
+        lbl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}
+    ]
+    % 对数坐标变换（频率先除以 1000 化为 GHz 以彻底规避 TeX 16384 定点上限）：
+    % X = log10(f_GHz) in [0, 2]      (f = 1000 .. 100000 MHz -> f_GHz = 1 .. 100)
+    % Y = log10(P / 0.01) in [0, 6]   (P = 0.010 .. 10000 kW)
+
+    % --- 1. 垂直对数网格 (f = 1000 .. 100000 MHz) ---
+    \foreach \dec in {0, 1} {
+        \foreach \m in {2, 3, 4, 5, 6, 7, 8, 9} {
+            \pgfmathsetmacro{\xx}{\dec + log10(\m)}
+            \draw[mingrid] (\xx, 0) -- (\xx, 6);
+        }
+    }
+    \draw[majgrid] (1, 0) -- (1, 6);
+
+    % --- 2. 水平对数网格 (P = 0.010 .. 10000 kW，每十倍程绘制 1, 2.5, 5, 7.5) ---
+    \foreach \dec in {0, 1, 2, 3, 4, 5} {
+        \ifnum\dec>0
+        \draw[majgrid] (0, \dec) -- (2, \dec);
+        \fi
+        \foreach \m in {2.5, 5.0, 7.5} {
+            \pgfmathsetmacro{\yy}{\dec + log10(\m)}
+            \draw[mingrid] (0, \yy) -- (2, \yy);
+        }
+    }
+
+    % 外框
+    \draw[line width=0.75pt] (0, 0) rectangle (2, 6);
+
+    % --- 3. 坐标刻度与轴标题 ---
+    \foreach \fg/\txt in {
+        1/1000, 3/3000, 5/5000, 10/{10\,000},
+        30/{30\,000}, 50/{50\,000}, 100/{100\,000}
+    } {
+        \pgfmathsetmacro{\xx}{log10(\fg)}
+        \node[below=2.5pt, font=\scriptsize] at (\xx, 0) {\txt};
+    }
+    \node[below=15pt, font=\footnotesize] at (1.0, 0) {频率 / \unit{MHz}};
+
+    \foreach \P/\txt in {
+        0.010/0.010, 0.025/0.025, 0.050/0.050, 0.075/0.075,
+        0.10/0.10, 0.25/0.25, 0.50/0.50, 0.75/0.75,
+        1.0/1.0, 2.5/2.5, 5.0/5.0, 7.5/7.5,
+        10/10, 25/25, 50/50, 75/75,
+        100/100, 250/250, 500/500, 750/750,
+        1000/1000, 2500/2500, 5000/5000, 7500/7500, 10000/{10\,000}
+    } {
+        \pgfmathsetmacro{\yy}{log10(\P) + 2}
+        \node[left=2.5pt, font=\scriptsize] at (0, \yy) {\txt};
+    }
+    % 纵轴标题放在最宽刻度 "10 000" 左侧，留出充足间距避免碰撞
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.25, 3.0) {脉冲输出功率 / \unit{kW}};
+
+    % =========================================================
+    % 4. 各型号磁控管数据点与频段范围（像素精确数字化自 orig_342.png）
+    % =========================================================
+    % HP 10V: (2.8 GHz, 3000 kW)
+    \pgfmathsetmacro{\xHP}{log10(2.8)}
+    \pgfmathsetmacro{\yHP}{log10(3000)+2}
+    \node[dot] at (\xHP, \yHP) {};
+    \node[lbl, right=3pt] at (\xHP, \yHP) {HP 10V};
+
+    % 4J70-4J77 (可调谐，2.65--3.7 GHz, 1040 kW) 与 4J31-4J41 (固定单频点列，2.65--3.7 GHz, 910 kW)
+    \pgfmathsetmacro{\xJa}{log10(2.65)}
+    \pgfmathsetmacro{\xJb}{log10(3.70)}
+    \pgfmathsetmacro{\yJtop}{log10(1040)+2}
+    \pgfmathsetmacro{\yJbot}{log10(910)+2}
+    \draw[tarr] (\xJa, \yJtop) -- (\xJb, \yJtop);
+    \foreach \k in {0,...,9} {
+        \pgfmathsetmacro{\xk}{\xJa + (\xJb - \xJa)*\k/9}
+        \fill (\xk, \yJbot) circle[radius=1.15pt];
+    }
+    \node[lbl, right=3pt] at (\xJb, \yJtop + 0.09) {4J70--4J77};
+    \node[lbl, right=3pt] at (\xJb, \yJbot - 0.08) {4J31--4J41};
+
+    % HPX: (9.3 GHz, 750 kW)
+    \pgfmathsetmacro{\xHPX}{log10(9.3)}
+    \pgfmathsetmacro{\yHPX}{log10(750)+2}
+    \node[dot] at (\xHPX, \yHPX) {};
+    \node[lbl, right=3pt] at (\xHPX, \yHPX) {HPX};
+
+    % 4J21-25: 可调谐 1.2--1.5 GHz, 620 kW
+    \pgfmathsetmacro{\xFa}{log10(1.2)}
+    \pgfmathsetmacro{\xFb}{log10(1.5)}
+    \pgfmathsetmacro{\yF}{log10(620)+2}
+    \draw[tarr] (\xFa, \yF) -- (\xFb, \yF);
+    \node[lbl, right=2pt] at (\xFb, \yF - 0.02) {4J21--25};
+
+    % 2J22-2J34: 固定单频点列 2.6--3.2 GHz, 300 kW
+    \pgfmathsetmacro{\xCa}{log10(2.6)}
+    \pgfmathsetmacro{\xCb}{log10(3.2)}
+    \pgfmathsetmacro{\yC}{log10(300)+2}
+    \foreach \k in {0,...,6} {
+        \pgfmathsetmacro{\xk}{\xCa + (\xCb - \xCa)*\k/6}
+        \fill (\xk, \yC) circle[radius=1.1pt];
+    }
+    \node[lbl, right=3pt] at (\xCb, \yC) {2J22--2J34};
+
+    % 4J54-4J59: 固定单频点列 6.1--6.9 GHz, 295 kW
+    \pgfmathsetmacro{\xDa}{log10(6.1)}
+    \pgfmathsetmacro{\xDb}{log10(6.9)}
+    \pgfmathsetmacro{\yD}{log10(295)+2}
+    \foreach \k in {0,...,4} {
+        \pgfmathsetmacro{\xk}{\xDa + (\xDb - \xDa)*\k/4}
+        \fill (\xk, \yD) circle[radius=1.1pt];
+    }
+    \node[lbl, right=2pt] at (\xDb, \yD + 0.07) {4J54--4J59};
+
+    % 4J50: (9.35 GHz, 250 kW)
+    \pgfmathsetmacro{\xE}{log10(9.35)}
+    \pgfmathsetmacro{\yE}{log10(250)+2}
+    \node[dot] at (\xE, \yE) {};
+    \node[lbl, right=3pt] at (\xE, \yE - 0.02) {4J50};
+
+    % 2J54: 窄范围可调谐 (向内箭头) 3.0--3.12 GHz, 150 kW
+    \pgfmathsetmacro{\xGa}{log10(3.0)}
+    \pgfmathsetmacro{\xGb}{log10(3.12)}
+    \pgfmathsetmacro{\yG}{log10(150)+2}
+    \draw[inarr] (\xGa - 0.042, \yG) -- (\xGa, \yG);
+    \draw[inarr] (\xGb + 0.042, \yG) -- (\xGb, \yG);
+    \draw[line width=0.68pt] (\xGa, \yG) -- (\xGb, \yG);
+    \node[lbl, right=3pt] at (\xGb + 0.04, \yG) {2J54};
+
+    % 2J61: 窄范围可调谐 (向内箭头) 3.0--3.12 GHz, 100 kW
+    \pgfmathsetmacro{\yH}{log10(100)+2}
+    \draw[inarr] (\xGa - 0.042, \yH) -- (\xGa, \yH);
+    \draw[inarr] (\xGb + 0.042, \yH) -- (\xGb, \yH);
+    \draw[line width=0.68pt] (\xGa, \yH) -- (\xGb, \yH);
+    \node[lbl, right=3pt] at (\xGb + 0.04, \yH) {2J61};
+
+    % 725: (9.375 GHz, 80 kW)
+    \pgfmathsetmacro{\xK}{log10(9.375)}
+    \pgfmathsetmacro{\yK}{log10(80)+2}
+    \node[dot] at (\xK, \yK) {};
+    \node[lbl, right=3pt] at (\xK, \yK + 0.03) {725};
+
+    % 2J51: 可调谐 8.4--9.6 GHz, 58 kW
+    \pgfmathsetmacro{\xLa}{log10(8.4)}
+    \pgfmathsetmacro{\xLb}{log10(9.6)}
+    \pgfmathsetmacro{\yL}{log10(58)+2}
+    \draw[tarr] (\xLa, \yL) -- (\xLb, \yL);
+    \node[lbl, right=3pt] at (\xLb, \yL) {2J51};
+
+    % 3J21: (24 GHz, 55 kW)
+    \pgfmathsetmacro{\xM}{log10(24)}
+    \pgfmathsetmacro{\yM}{log10(55)+2}
+    \node[dot] at (\xM, \yM) {};
+    \node[lbl, right=3pt] at (\xM, \yM + 0.02) {3J21};
+
+    % 2J39: (3.3 GHz, 10 kW)
+    \pgfmathsetmacro{\xN}{log10(3.3)}
+    \pgfmathsetmacro{\yN}{log10(10)+2}
+    \node[dot] at (\xN, \yN) {};
+    \node[lbl, right=3pt] at (\xN, \yN) {2J39};
+
+    % 2J42: (9.375 GHz, 8.0 kW)
+    \pgfmathsetmacro{\xP}{log10(9.375)}
+    \pgfmathsetmacro{\yP}{log10(8.0)+2}
+    \node[dot] at (\xP, \yP) {};
+    \node[lbl, right=3pt] at (\xP, \yP + 0.03) {2J42};
+
+    % (XCR): (9.3 GHz, 0.50 kW)
+    \pgfmathsetmacro{\xQ}{log10(9.3)}
+    \pgfmathsetmacro{\yQ}{log10(0.50)+2}
+    \node[dot] at (\xQ, \yQ) {};
+    \node[lbl, right=3pt] at (\xQ, \yQ + 0.05) {(XCR)};
+
+    % 2J4: (9.3 GHz, 0.39 kW，原书如此印制)
+    \pgfmathsetmacro{\yR}{log10(0.39)+2}
+    \node[dot] at (\xQ, \yR) {};
+    \node[lbl, right=3pt] at (\xQ, \yR - 0.03) {2J4};
+
+    % 4J60-4J65: 可调谐 2.7--3.45 GHz, 0.060 kW
+    \pgfmathsetmacro{\xSa}{log10(2.7)}
+    \pgfmathsetmacro{\xSb}{log10(3.45)}
+    \pgfmathsetmacro{\yS}{log10(0.060)+2}
+    \draw[tarr] (\xSa, \yS) -- (\xSb, \yS);
+    \node[lbl, right=3pt] at (\xSb, \yS) {4J60--4J65};
+
+    % (BM50): (9.7 GHz, 0.022 kW)
+    \pgfmathsetmacro{\xT}{log10(9.7)}
+    \pgfmathsetmacro{\yT}{log10(0.022)+2}
+    \node[dot] at (\xT, \yT) {};
+    \node[lbl, right=3pt] at (\xT, \yT) {(BM50)};
+
+    % =========================================================
+    % 5. 右上角图例框（白底遮罩网格，清晰易读）
+    % =========================================================
+    \fill[white] (1.07, 5.10) rectangle (1.96, 5.93);
+    \draw[line width=0.40pt, black!45] (1.07, 5.10) rectangle (1.96, 5.93);
+
+    % 图例 1：可调谐管
+    \draw[tarr] (1.11, 5.78) -- (1.19, 5.78);
+    \draw[inarr] (1.22, 5.78) -- (1.255, 5.78);
+    \draw[inarr] (1.32, 5.78) -- (1.285, 5.78);
+    \node[right=3pt, font=\scriptsize] at (1.33, 5.78) {可调谐管};
+
+    % 图例 2：覆盖该频段的固定单频管
+    \foreach \k in {0,...,6} {
+        \pgfmathsetmacro{\xk}{1.13 + 0.16*\k/6}
+        \fill (\xk, 5.53) circle[radius=1.1pt];
+    }
+    \node[right=3pt, font=\scriptsize, align=left] at (1.33, 5.52) {覆盖该频段的\\固定单频管};
+
+    % 图例 3：连续波工作
+    \node[font=\scriptsize] at (1.21, 5.24) {( \ )};
+    \node[right=3pt, font=\scriptsize] at (1.33, 5.24) {连续波工作};
+\end{tikzpicture}

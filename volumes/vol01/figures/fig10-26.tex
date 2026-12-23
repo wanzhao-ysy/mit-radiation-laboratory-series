@@ -1,0 +1,49 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.75pt},
+        box/.style={draw, line width=0.75pt, minimum width=2.05cm, minimum height=0.82cm, align=center, font=\footnotesize, fill=white},
+        term/.style={draw, line width=0.72pt, circle, inner sep=1.7pt, fill=white},
+        dot/.style={fill=black, circle, inner sep=1.35pt},
+        arr/.style={-{Stealth[length=4.2pt, width=2.5pt]}, line width=0.62pt},
+        darr/.style={{Stealth[length=4.2pt, width=2.5pt]}-{Stealth[length=4.2pt, width=2.5pt]}, line width=0.62pt}
+    ]
+    % 左端电源端子
+    \node[term] (sup-top) at (0, 2.05) {};
+    \node[term] (sup-bot) at (0, 1.05) {};
+    \node[font=\footnotesize] at (0, 1.55) {电源};
+
+    % 上支路：隔离元件 -> 开关节点 -> 储能元件 -> 负载上端
+    \draw[wire] (sup-top) -- (0, 2.75) -- (1.15, 2.75);
+    \node[box] (iso) at (2.20, 2.75) {隔离元件};
+    \draw[wire] (iso.east) -- (4.35, 2.75);
+    \node[dot] (sw-top-j) at (3.80, 2.75) {};
+    \node[box, minimum width=2.25cm] (sto) at (5.50, 2.75) {储能元件};
+    \draw[wire] (sto.east) -- (8.30, 2.75) -- (8.30, 2.05);
+
+    % 储能元件上方 V_C 标注
+    \draw[darr] (4.05, 3.42) -- (6.95, 3.42);
+    \node[above=2pt, font=\footnotesize] at (5.50, 3.42) {$V_C$};
+
+    % 开关支路
+    \draw[wire] (sw-top-j) -- (3.80, 1.88);
+    \node[term] (sw-a) at (3.80, 1.80) {};
+    \node[term] (sw-b) at (3.80, 1.00) {};
+    \draw[wire] (sw-b) -- (4.18, 1.72);
+    \draw[wire] (sw-b) -- (3.80, 0);
+    \node[dot] (sw-bot-j) at (3.80, 0) {};
+    \node[right=7pt, font=\footnotesize] at (3.95, 1.40) {开关 $S$};
+
+    % 负载电阻 R_L（标准折线电阻）
+    \draw[wire] (8.30, 2.05) -- (8.12, 1.92) -- (8.48, 1.72) -- (8.12, 1.52)
+    -- (8.48, 1.32) -- (8.12, 1.12) -- (8.48, 0.92) -- (8.30, 0.78) -- (8.30, 0);
+    \node[right=4pt, font=\footnotesize] at (8.46, 1.42) {$R_L$};
+
+    % 右侧 V_L 双向箭头
+    \draw[darr] (9.35, 0) -- (9.35, 2.75);
+    \node[right=3pt, font=\footnotesize] at (9.35, 1.42) {$V_L$};
+
+    % 底部回线
+    \draw[wire] (8.30, 0) -- (0, 0) -- (sup-bot);
+\end{tikzpicture}

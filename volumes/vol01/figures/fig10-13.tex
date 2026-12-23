@@ -1,0 +1,95 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        ef/.style={densely dashed, -{Stealth[length=3.8pt, width=2.2pt]}, line width=0.52pt},
+        sarr/.style={-{Stealth[length=3.3pt, width=1.9pt]}, line width=0.52pt},
+        epath/.style={line width=0.95pt},
+        earr/.style={-{Stealth[length=4.2pt, width=2.6pt]}, line width=0.88pt},
+        lblarr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.52pt}
+    ]
+    % 8 腔孔槽阳极块 + 中心阴极（pi 模射频电场下的电子轨迹 A 与 B）
+    \def\Rout{3.00}
+    \def\Rint{1.24}
+    \def\Rcath{0.48}
+    \def\Rhc{2.08}
+    \def\Rhole{0.46}
+    \def\sw{0.115}
+
+    \draw[line width=0.85pt] (0,0) circle (\Rout);
+    \draw[line width=0.75pt] (0,0) circle (\Rcath);
+
+    % asin(0.115/1.24) = 5.32 deg; x1 = 1.235
+    % asin(0.115/0.46) = 14.48 deg; dx = 0.445 -> x2 = 2.08 - 0.445 = 1.635
+    \foreach \k in {0,...,7} {
+        \begin{scope}[rotate={45*\k}]
+            \draw[line width=0.75pt]
+            (5.32:\Rint) -- (1.635, \sw)
+            arc (165.52:-165.52:\Rhole) -- (-5.32:\Rint);
+            \draw[line width=0.75pt]
+            (5.32:\Rint) arc (5.32:39.68:\Rint);
+        \end{scope}
+    }
+
+    % 4 重旋转对称（90 deg）：+ 段在 22.5, 112.5, 202.5, 292.5；- 段在 67.5, 157.5, 247.5, 337.5
+    \foreach \k in {0,...,3} {
+        \begin{scope}[rotate={90*\k}]
+            % 0 deg 槽（上为 +22.5，下为 -337.5）：向下箭头
+            \draw[sarr] (1.32, 0.105) -- (1.32, -0.105);
+            \draw[sarr] (1.46, 0.105) -- (1.46, -0.105);
+            \draw[sarr] (1.59, 0.105) -- (1.59, -0.105);
+            % 槽侧与阳极段正负电荷
+            \node[font=\tiny, inner sep=0pt] at (13:1.36) {$+$};
+            \node[font=\tiny, inner sep=0pt] at (22.5:1.35) {$+$};
+            \node[font=\tiny, inner sep=0pt] at (32:1.36) {$+$};
+            \node[font=\tiny, inner sep=0pt] at (9:1.45) {$+$};
+            \node[font=\tiny, inner sep=0pt] at (8:1.58) {$+$};
+            \node[font=\tiny, inner sep=0pt] at (-9:1.45) {$-$};
+            \node[font=\tiny, inner sep=0pt] at (-8:1.58) {$-$};
+
+            % 45 deg 槽（下为 +22.5，上为 -67.5）：逆时针向上箭头
+            \begin{scope}[rotate=45]
+                \draw[sarr] (1.32, -0.105) -- (1.32, 0.105);
+                \draw[sarr] (1.46, -0.105) -- (1.46, 0.105);
+                \draw[sarr] (1.59, -0.105) -- (1.59, 0.105);
+                \node[font=\tiny, inner sep=0pt] at (-9:1.45) {$+$};
+                \node[font=\tiny, inner sep=0pt] at (-8:1.58) {$+$};
+                \node[font=\tiny, inner sep=0pt] at (9:1.45) {$-$};
+                \node[font=\tiny, inner sep=0pt] at (8:1.58) {$-$};
+            \end{scope}
+
+            \node[font=\tiny, inner sep=0pt] at (58:1.36) {$-$};
+            \node[font=\tiny, inner sep=0pt] at (67.5:1.35) {$-$};
+            \node[font=\tiny, inner sep=0pt] at (77:1.36) {$-$};
+
+            % 互作用区射频电场虚线
+            % 跨 0 deg 槽弧（由 +22.5 指向 -337.5）
+            \draw[ef] (10:1.22) .. controls (0:1.10) .. (-10:1.22);
+            \draw[ef] (18:1.22) .. controls (0:0.92) .. (-18:1.22);
+            % 跨 45 deg 槽弧（由 +22.5 指向 -67.5）
+            \draw[ef] (35:1.22) .. controls (45:1.10) .. (55:1.22);
+            \draw[ef] (27:1.22) .. controls (45:0.92) .. (63:1.22);
+            % 径向分量虚线（+ 段指向阴极，阴极指向 - 段）
+            \draw[ef] (22.5:1.22) -- (22.5:0.48);
+            \draw[ef] (67.5:0.48) -- (67.5:1.22);
+        \end{scope}
+    }
+
+    % --- 电子轨迹 A（位于阴极左侧加速射频场中，曲率半径缩小并迅速撞回阴极） ---
+    \draw[earr]
+    (166:\Rcath) .. controls (164:0.80) and (184:0.84) .. (194:0.68)
+    .. controls (202:0.56) and (201:0.50) .. (196:\Rcath);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] (lblA) at (-0.98, 0.36) {$A$};
+    \draw[lblarr] (lblA) -- (-0.70, 0.08);
+
+    % --- 电子轨迹 B（位于右下方减速射频场中，曲率半径增大，逆时针呈扇贝状移向阳极） ---
+    \draw[epath]
+    (285:\Rcath) .. controls (294:0.74) and (318:0.76) .. (334:0.64)
+    .. controls (346:0.95) and (6:1.05) .. (20:0.93)
+    .. controls (28:1.15) and (35:1.22) .. (38:1.24);
+    % 轨迹 B 方向小箭头
+    \draw[earr] (308:0.73) -- (316:0.72);
+    \draw[earr] (356:0.98) -- (6:1.00);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] (lblB) at (0.56, -0.44) {$B$};
+    \draw[lblarr] (lblB) -- (0.40, -0.63);
+\end{tikzpicture}

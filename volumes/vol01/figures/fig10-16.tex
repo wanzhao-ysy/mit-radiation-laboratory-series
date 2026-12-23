@@ -1,0 +1,253 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=0.115cm, y=0.40cm,
+        line cap=round, line join=round,
+        field/.style={line width=0.65pt},
+        power/.style={line width=1.05pt},
+        eff/.style={line width=0.65pt, dash pattern=on 6.5pt off 3.2pt},
+        freq/.style={line width=0.65pt, dash pattern=on 2.6pt off 2.2pt},
+        pt/.style={circle, draw=black, fill=white, line width=0.55pt, inner sep=0pt, minimum size=3.4pt},
+        lbl/.style={font=\scriptsize, fill=white, inner sep=0.9pt}
+    ]
+    % 坐标系：x = 电流 I (0..80 A), y = 磁控管电压 V (8..32 kV)
+
+    % --- 主网格 ---
+    \foreach \I in {10, 20, ..., 70} {
+        \draw[line width=0.35pt, black!45] (\I, 8) -- (\I, 32);
+    }
+    \foreach \V in {10, 15, 20, 25, 30} {
+        \draw[line width=0.35pt, black!45] (0, \V) -- (80, \V);
+    }
+
+    % --- 坐标框 ---
+    \draw[line width=0.75pt] (0, 8) rectangle (80, 32);
+
+    % --- 坐标刻度与轴标题 ---
+    \foreach \I in {0, 10, 20, ..., 80} {
+        \node[below=2pt, font=\scriptsize] at (\I, 8) {\I};
+    }
+    \foreach \V in {10, 15, 20, 25, 30} {
+        \node[left=3pt, font=\scriptsize] at (0, \V) {\V};
+    }
+    \node[below=14pt, font=\footnotesize] at (40, 8) {电流 / \unit{A}};
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-8.5, 20) {磁控管电压 / \unit{kV}};
+
+    % =========================================================
+    % 1. 等磁感应强度曲线 (0.13 T -- 0.29 T，原书 1300--2900 gauss)
+    % =========================================================
+    \begin{scope}
+        \clip (0, 8) rectangle (80, 32);
+        % 0.13 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 8.95) (10, 9.45) (20, 10.15) (30, 10.70) (40, 11.25)
+            (50, 11.80) (60, 12.30) (70, 12.80) (80, 13.30)
+        };
+        % 0.15 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 10.25) (10, 11.00) (20, 11.75) (30, 12.40) (40, 13.05)
+            (50, 13.70) (60, 14.30) (70, 14.90) (80, 15.45)
+        };
+        % 0.17 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 12.05) (10, 12.90) (20, 13.80) (30, 14.55) (40, 15.25)
+            (50, 15.95) (60, 16.65) (70, 17.35) (80, 18.00)
+        };
+        % 0.19 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 13.80) (10, 14.80) (20, 15.80) (30, 16.65) (40, 17.40)
+            (50, 18.10) (60, 18.80) (70, 19.45) (80, 20.10)
+        };
+        % 0.21 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 15.95) (10, 16.95) (20, 17.85) (30, 18.70) (40, 19.45)
+            (50, 20.15) (60, 20.85) (70, 21.55) (80, 22.25)
+        };
+        % 0.23 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 17.65) (10, 18.90) (20, 20.05) (30, 20.95) (40, 21.75)
+            (50, 22.55) (60, 23.35) (70, 24.05) (80, 24.75)
+        };
+        % 0.25 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 19.80) (10, 21.05) (20, 22.25) (30, 23.25) (40, 24.15)
+            (50, 24.95) (60, 25.65) (70, 26.25) (80, 26.85)
+        };
+        % 0.27 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 21.95) (10, 23.25) (20, 24.45) (30, 25.35) (40, 26.15)
+            (50, 26.85) (60, 27.50) (70, 28.10) (80, 28.70)
+        };
+        % 0.29 T
+        \draw[field] plot[smooth, tension=0.6] coordinates {
+            (5, 24.15) (10, 25.30) (20, 26.40) (30, 27.30) (40, 28.10)
+            (50, 28.80) (60, 29.50) (70, 30.15) (80, 30.75)
+        };
+
+        % =========================================================
+        % 2. 等输出功率曲线 (100 kW -- 1000 kW)
+        % =========================================================
+        % 100 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (5.5, 23.50) (7.5, 20.00) (10, 17.00) (13, 14.40) (16, 12.80)
+            (20, 11.35) (25, 10.60) (30, 10.35) (35, 10.25) (40, 10.30) (46.5, 10.40)
+        };
+        % 200 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (11.0, 26.20) (14, 22.80) (17.5, 19.60) (20, 17.70) (25, 15.40)
+            (30, 14.00) (35, 13.30) (40, 13.00) (48, 12.85) (55, 13.00)
+            (65, 13.45) (75, 14.00) (79.5, 14.25)
+        };
+        % 300 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (17.5, 27.00) (20, 24.40) (23.5, 21.50) (27.5, 19.20) (32.5, 17.40)
+            (38, 16.20) (45, 15.55) (55, 15.25) (65, 15.30) (75, 15.45) (79.5, 15.55)
+        };
+        % 400 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (23.3, 27.30) (26, 24.80) (30, 22.30) (35, 20.30) (40, 19.00)
+            (47, 18.00) (55, 17.40) (65, 17.20) (75, 17.25) (79.5, 17.30)
+        };
+        % 500 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (27.5, 28.00) (31, 25.40) (36, 23.00) (42, 21.10) (50, 19.70)
+            (60, 18.90) (70, 18.55) (79.5, 18.50)
+        };
+        % 600 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (32.3, 28.30) (36, 25.90) (42, 23.50) (50, 21.80) (60, 20.60)
+            (70, 20.00) (79.5, 19.85)
+        };
+        % 700 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (39.2, 28.40) (44, 26.20) (50, 24.40) (58, 23.00) (67, 22.00)
+            (75, 21.55) (79.5, 21.45)
+        };
+        % 800 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (46.2, 28.90) (51, 27.10) (58, 25.30) (65, 24.20) (72, 23.40) (79.5, 22.90)
+        };
+        % 900 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (55.0, 29.40) (60, 27.90) (66, 26.80) (72, 26.00) (79.5, 25.40)
+        };
+        % 1000 kW
+        \draw[power] plot[smooth, tension=0.6] coordinates {
+            (62.0, 30.00) (66, 29.10) (72, 28.35) (79.5, 27.90)
+        };
+
+        % =========================================================
+        % 3. 等效率曲线 (65%, 60%, 55%, 50%, 45%, 35%, 25%)
+        % =========================================================
+        % 65%
+        \draw[eff] plot[smooth, tension=0.6] coordinates {
+            (5, 23.25) (10, 23.60) (17, 24.40) (25, 25.40) (30, 26.00) (35, 27.20) (37.5, 28.30)
+        };
+        % 60%
+        \draw[eff] plot[smooth, tension=0.6] coordinates {
+            (5, 20.10) (10, 20.60) (18, 21.50) (27, 22.80) (35, 24.20) (42, 25.80) (46.5, 27.40) (49, 29.50)
+        };
+        % 55%
+        \draw[eff] plot[smooth, tension=0.6] coordinates {
+            (5, 16.00) (12, 16.50) (20, 17.60) (28, 19.00) (35, 20.40) (43, 22.20) (50, 24.20)
+            (56, 26.60) (60, 29.20) (61.5, 30.20)
+        };
+        % 50%
+        \draw[eff] plot[smooth, tension=0.6] coordinates {
+            (5, 12.90) (8, 12.60) (15, 13.20) (23, 14.30) (30, 15.50) (38, 17.20) (46, 19.10)
+            (54, 21.40) (62, 24.30) (68, 27.00) (71.5, 29.20) (72.5, 30.10)
+        };
+        % 45%
+        \draw[eff] plot[smooth, tension=0.6] coordinates {
+            (5, 9.90) (8, 9.90) (14, 10.30) (22, 11.30) (30, 12.50) (38, 13.90) (47, 15.80)
+            (56, 18.00) (65, 20.60) (73, 23.10) (79.5, 24.65)
+        };
+        % 35%
+        \draw[eff] plot[smooth, tension=0.6] coordinates {
+            (28, 10.40) (35, 11.40) (45, 13.00) (55, 14.80) (65, 16.80) (74, 18.70) (79.5, 19.85)
+        };
+        % 25%
+        \draw[eff] plot[smooth, tension=0.6] coordinates {
+            (36, 10.00) (45, 10.90) (55, 12.20) (65, 13.60) (75, 15.00) (80, 15.70)
+        };
+
+        % =========================================================
+        % 4. 等频率曲线 (8 MHz, 5 MHz, 0 MHz) 及实测数据空心圆点
+        % =========================================================
+        % 8 MHz
+        \draw[freq] plot[smooth, tension=0.55] coordinates {
+            (45.5, 30.00) (42.5, 27.50) (39.8, 25.00) (37.7, 22.40) (40.0, 20.50)
+            (44.5, 20.50) (52.0, 21.40) (60.0, 22.50) (68.0, 23.60) (75.5, 24.60)
+        };
+        % 5 MHz
+        \draw[freq] plot[smooth, tension=0.55] coordinates {
+            (36.5, 27.70) (32.0, 25.00) (28.5, 22.50) (27.8, 20.10) (31.5, 18.80)
+            (40.0, 18.20) (48.0, 18.80) (60.0, 20.40) (70.0, 21.50)
+        };
+        % 0 MHz
+        \draw[freq] plot[smooth, tension=0.55] coordinates {
+            (25.0, 16.00) (30.0, 15.65) (35.0, 15.55) (40.0, 15.65) (50.0, 16.50)
+            (60.0, 17.60) (70.0, 18.80) (78.0, 19.80)
+        };
+
+        % 实测空心圆点
+        \foreach \pt in {(45.5, 30.0), (39.8, 25.0), (40.0, 20.5), (60.0, 22.5),
+            (32.0, 25.0), (27.8, 20.1), (40.0, 18.2), (60.0, 20.4),
+            (25.0, 16.0), (40.0, 15.65), (60.0, 17.6)} {
+            \node[pt] at \pt {};
+        }
+    \end{scope}
+
+    % =========================================================
+    % 5. 各类曲线标注（严格避开交叉与重合）
+    % =========================================================
+    % 磁感应强度标注（左侧沿曲线斜置）
+    \node[lbl, rotate=26] at (6.6, 25.5) {\qty{0.29}{T}};
+    \node[lbl, rotate=28] at (3.6, 22.1) {0.27};
+    \node[lbl, rotate=28] at (4.0, 20.0) {0.25};
+    \node[lbl, rotate=28] at (4.3, 18.0) {0.23};
+    \node[lbl, rotate=28] at (4.5, 16.1) {0.21};
+    \node[lbl, rotate=28] at (4.5, 14.0) {0.19};
+    \node[lbl, rotate=28] at (4.5, 12.1) {0.17};
+    \node[lbl, rotate=28] at (5.0, 10.7) {0.15};
+    \node[lbl, rotate=26] at (4.5, 9.0) {0.13};
+
+    % 输出功率标注（右框外侧 + 100 kW 框内）
+    \node[right=2pt, font=\scriptsize] at (80, 29.3) {\unit{kW}};
+    \node[right=2pt, font=\scriptsize] at (80, 27.9) {1000};
+    \node[right=2pt, font=\scriptsize] at (80, 25.4) {900};
+    \node[right=2pt, font=\scriptsize] at (80, 22.9) {800};
+    \node[right=2pt, font=\scriptsize] at (80, 21.45) {700};
+    \node[right=2pt, font=\scriptsize] at (80, 19.85) {600};
+    \node[right=2pt, font=\scriptsize] at (80, 18.50) {500};
+    \node[right=2pt, font=\scriptsize] at (80, 17.30) {400};
+    \node[right=2pt, font=\scriptsize] at (80, 15.55) {300};
+    \node[right=2pt, font=\scriptsize] at (80, 14.25) {200};
+    \node[lbl, right=1pt] at (46.8, 10.4) {100};
+
+    % 效率标注
+    \node[lbl, rotate=68] at (38.0, 29.0) {\qty{65}{\percent}};
+    \node[lbl, rotate=78] at (48.8, 30.6) {\qty{60}{\percent}};
+    \node[lbl, rotate=78] at (61.8, 31.0) {\qty{55}{\percent}};
+    \node[lbl, rotate=78] at (72.6, 31.0) {\qty{50}{\percent}};
+    \node[lbl, rotate=32] at (75.5, 23.6) {\qty{45}{\percent}};
+    \node[lbl, rotate=30] at (75.5, 19.1) {\qty{35}{\percent}};
+    \node[lbl, rotate=24] at (75.5, 15.1) {\qty{25}{\percent}};
+
+    % 频率差标注
+    \node[lbl, rotate=26] at (51.5, 21.6) {\qty{8}{MHz}};
+    \node[lbl, rotate=26] at (52.5, 19.5) {\qty{5}{MHz}};
+    \node[lbl, rotate=26] at (55.5, 17.1) {\qty{0}{MHz}};
+
+    % =========================================================
+    % 6. 左上角图例框（白底遮罩网格，清晰无干扰）
+    % =========================================================
+    \fill[white] (1.2, 27.6) rectangle (30.2, 31.65);
+    \draw[eff] (2.5, 31.15) -- (18.5, 31.15);
+    \node[right=2pt, font=\scriptsize] at (18.8, 31.15) {效率};
+    \draw[power] (2.5, 30.15) -- (18.5, 30.15);
+    \node[right=2pt, font=\scriptsize] at (18.8, 30.15) {功率};
+    \draw[field] (2.5, 29.15) -- (18.5, 29.15);
+    \node[right=2pt, font=\scriptsize] at (18.8, 29.15) {磁场};
+    \draw[freq] (2.5, 28.15) -- (18.5, 28.15);
+    \node[right=2pt, font=\scriptsize] at (18.8, 28.15) {频率};
+\end{tikzpicture}

@@ -1,0 +1,93 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            text=black,
+            inner sep=1.2pt
+        },
+        wlbl/.style={
+            font=\scriptsize,
+            text=white,
+            inner sep=1.2pt
+        },
+        hlbl/.style={
+            font=\scriptsize,
+            text=black,
+            fill=white,
+            fill opacity=0.80,
+            text opacity=1,
+            inner sep=1.2pt
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1258 x 947，已无损清洁顶部白带、反射器面与暗底英文标注）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.90\textwidth]{figures/fig09-08.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部浅灰带 4 处黑色标注
+        \node[lbl] (rf) at (0.135, 0.968) {射频组件};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.182, 0.964) -- (0.208, 0.920);
+
+        \node[lbl] (rg) at (0.365, 0.968) {齿圈};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.396, 0.964) -- (0.435, 0.920);
+
+        \node[lbl] (ws) at (0.590, 0.968) {机翼大梁支座};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.656, 0.954) -- (0.664, 0.922);
+
+        \node[lbl] (em) at (0.868, 0.968) {俯仰电动机};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.832, 0.950) -- (0.818, 0.918);
+
+        % 左侧纯黑背景 4 处白色清晰标注（替代原版扫描严重断墨的左侧白字）
+        \node[wlbl, anchor=west] at (0.025, 0.665) {方位同步机};
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.165, 0.665) -- (0.440, 0.665);
+
+        \node[wlbl, anchor=west] at (0.025, 0.600) {扫描电动机};
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.165, 0.600) -- (0.472, 0.600);
+
+        \node[wlbl, anchor=west] at (0.025, 0.550) {天线支座};
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.145, 0.550) -- (0.618, 0.550);
+
+        \node[wlbl, anchor=west] at (0.025, 0.495) {倾斜轴};
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.120, 0.495) -- (0.585, 0.495);
+
+        % 反射器金属面 2 处标注（淡白衬底保证反差清晰且不遮挡构件）
+        \node[hlbl] at (0.612, 0.298) {药盒式馈源};
+        \draw[line width=0.65pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.562, 0.320) -- (0.476, 0.412);
+
+        \node[hlbl] at (0.508, 0.252) {反射器};
+        \draw[line width=0.65pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.464, 0.244) -- (0.408, 0.210);
+
+        % 右下纯黑背景 3 处白色标注
+        \node[wlbl, anchor=west] at (0.798, 0.190) {托板};
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.792, 0.190) -- (0.668, 0.198);
+
+        \node[wlbl, anchor=west] at (0.758, 0.132) {排水孔};
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.752, 0.132) -- (0.665, 0.134);
+
+        \node[wlbl, anchor=west] at (0.658, 0.072) {雷达罩};
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.652, 0.075) -- (0.565, 0.114);
+    \end{scope}
+\end{tikzpicture}

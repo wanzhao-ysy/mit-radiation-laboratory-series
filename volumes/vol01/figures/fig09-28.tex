@@ -1,0 +1,49 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.72,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black,
+            align=left
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1253 x 1534，已连通域无损清洁左上天空区英文与引线）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.72\textwidth]{figures/fig09-28.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 左上天空区 5 处中文/SI 标注（5 ft by 15 ft 精确换算为 1.5 m x 4.6 m）
+        \node[lbl, anchor=west] (hf) at (0.048, 0.905) {\qty{1.5}{m} $\times$ \qty{4.6}{m} 测高反射器};
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (hf.east) -- (0.715, 0.888);
+
+        \node[lbl, anchor=west] (igloo) at (0.048, 0.855) {电子设备圆顶室};
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (igloo.east) -- (0.592, 0.770);
+
+        \node[lbl, anchor=west] (rob) at (0.048, 0.800) {罗宾逊电扫描馈源};
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (rob.east) -- (0.446, 0.758);
+
+        \node[lbl, anchor=west] (ls) at (0.048, 0.742) {线辐射源与塑料封口};
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (ls.east) -- (0.398, 0.678);
+
+        \node[lbl, anchor=west] (az) at (0.048, 0.668) {方位搜索反射器};
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (az.south east) -- (0.238, 0.624);
+    \end{scope}
+\end{tikzpicture}

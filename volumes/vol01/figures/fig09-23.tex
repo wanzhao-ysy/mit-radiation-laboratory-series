@@ -1,0 +1,198 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        dim/.style={line width=0.5pt, <->, shorten <=0.3pt, shorten >=0.3pt},
+        darr/.style={line width=0.5pt, -{Stealth[length=3.6pt, width=2.1pt]}},
+        ext/.style={line width=0.45pt},
+        lbl/.style={font=\scriptsize, text=black},
+        sublbl/.style={font=\footnotesize, text=black}
+    ]
+    % 刚性波导至可变宽波导的阶跃过渡剖面图（全部英制尺寸精确换算为 SI mm）
+    % 1 in = 25.4 mm; 比例尺：1.000" -> 1.80 cm（保证细节与文字宽裕清晰）
+    % 关键值：0.050"=1.27 mm, 0.100"=2.54 mm, 0.440"=11.18 mm,
+    % 0.660"=16.76 mm, 1.200"=30.48 mm, 1 1/8"=28.58 mm
+
+    % =========================================================
+    % (a) 窄态（a = 16.76 mm）
+    % =========================================================
+    \begin{scope}[shift={(0, 0)}]
+        % 固定块（Fixed）：右面 x=0，内壁 y=0，阶跃凹台 x in [-0.79, 0], y=0.18
+        \draw[line width=0.8pt]
+        (-2.85, 0.00) -- (-0.79, 0.00) -- (-0.79, 0.18) -- (0.00, 0.18) -- (0.00, 1.85);
+        \begin{scope}
+            \clip (-2.85, 0.00) -- (-0.79, 0.00) -- (-0.79, 0.18) -- (0.00, 0.18)
+            -- (0.00, 1.85) -- (-2.85, 1.85) -- cycle;
+            \foreach \k in {-3.0,-2.65,...,3.0} {
+                \draw[line width=0.38pt] (\k, -0.2) -- ({\k+2.2}, 2.0);
+            }
+        \end{scope}
+        \node[lbl, fill=white, inner sep=1.8pt] at (-1.55, 0.96) {固定};
+
+        % 活动块（Movable）：窄态间距 0.660" -> 1.19 cm，故顶面 y=-1.19
+        \draw[line width=0.8pt]
+        (-2.85, -1.19) -- (0.00, -1.19) -- (0.00, -2.95);
+        \begin{scope}
+            \clip (-2.85, -1.19) -- (0.00, -1.19) -- (0.00, -2.95) -- (-2.85, -2.95) -- cycle;
+            \foreach \k in {-3.0,-2.65,...,3.0} {
+                \draw[line width=0.38pt] (\k, -3.1) -- ({\k+2.2}, -0.9);
+            }
+        \end{scope}
+        \node[lbl, fill=white, inner sep=1.8pt] at (-1.55, -2.10) {活动};
+
+        % 右侧刚性波导与上下扼流法兰：
+        % 左端与 A-A 平面水平间隙 0.050" -> 0.14 cm（略作工程可视展开便于标注）
+        % 刚性波导上内壁高于阶跃面 0.050" -> y = 0.18 + 0.14 = 0.32
+        % 刚性波导内高 1 1/8" -> 2.025 cm，故下内壁 y = 0.32 - 2.025 = -1.705
+        \def\xg{0.15}
+        \def\ytop{0.32}
+        \def\ybot{-1.705}
+        \def\tw{0.11}
+
+        % 上扼流法兰与刚性波导上壁
+        \draw[line width=0.8pt, fill=white]
+        (\xg, \ytop) -- (3.85, \ytop) -- (3.85, {\ytop+\tw}) -- (\xg+0.20, {\ytop+\tw})
+        -- (\xg+0.20, {\ytop+0.20}) -- (\xg+0.42, {\ytop+0.20})
+        -- (\xg+0.42, {\ytop+0.68}) -- (\xg+0.22, {\ytop+0.82})
+        -- (\xg+0.08, {\ytop+1.06}) -- (\xg, {\ytop+1.06})
+        -- (\xg, {\ytop+0.54}) -- (\xg+0.19, {\ytop+0.54})
+        -- (\xg+0.19, {\ytop+0.44}) -- (\xg, {\ytop+0.44}) -- cycle;
+
+        % 下扼流法兰与刚性波导下壁
+        \draw[line width=0.8pt, fill=white]
+        (\xg, \ybot) -- (3.85, \ybot) -- (3.85, {\ybot-\tw}) -- (\xg+0.20, {\ybot-\tw})
+        -- (\xg+0.20, {\ybot-0.20}) -- (\xg+0.42, {\ybot-0.20})
+        -- (\xg+0.42, {\ybot-0.68}) -- (\xg+0.22, {\ybot-0.82})
+        -- (\xg+0.08, {\ybot-1.06}) -- (\xg, {\ybot-1.06})
+        -- (\xg, {\ybot-0.54}) -- (\xg+0.19, {\ybot-0.54})
+        -- (\xg+0.19, {\ybot-0.44}) -- (\xg, {\ybot-0.44}) -- cycle;
+
+        % 剖切面符号 A-A
+        \draw[line width=0.75pt] (0.00, 1.98) -- (0.00, 2.42);
+        \draw[line width=0.75pt, -{Stealth[length=4.5pt, width=2.6pt]}] (0.00, 2.42) -- (-0.56, 2.42);
+        \node[lbl, anchor=east] at (-0.60, 2.42) {$A$};
+        \draw[line width=0.75pt] (0.00, -3.08) -- (0.00, -3.52);
+        \draw[line width=0.75pt, -{Stealth[length=4.5pt, width=2.6pt]}] (0.00, -3.52) -- (-0.56, -3.52);
+        \node[lbl, anchor=east] at (-0.60, -3.52) {$A$};
+
+        % (a) 内部能量流向说明
+        \node[lbl] at (1.75, -0.35) {往磁控管};
+        \draw[line width=0.6pt, -{Stealth[length=4pt, width=2.2pt]}] (1.42, -0.60) -- (2.08, -0.60);
+        \draw[line width=0.6pt, -{Stealth[length=4pt, width=2.2pt]}] (2.08, -0.82) -- (1.42, -0.82);
+        \node[lbl] at (1.75, -1.07) {往偶极子};
+
+        % (a) 尺寸标注（全 SI mm）
+        % 1. 窄态间距 16.76 mm (0.660")
+        \draw[dim] (-2.48, 0.00) -- (-2.48, -1.19);
+        \node[lbl, fill=white, inner sep=1pt, anchor=east] at (-2.54, -0.60) {\qty{16.76}{mm}};
+
+        % 2. 台阶深度 2.54 mm (0.100")
+        \draw[ext] (-0.79, 0.00) -- (-0.20, 0.00);
+        \draw[darr] (-0.42, 0.56) -- (-0.42, 0.18);
+        \draw[darr] (-0.42, -0.35) -- (-0.42, 0.00);
+        \draw[ext] (-0.42, -0.35) -- (-1.12, -0.35);
+        \node[lbl, anchor=east] at (-1.14, -0.35) {\qty{2.54}{mm}};
+
+        % 3. 台阶长度 11.18 mm (0.440")
+        \draw[ext] (-0.79, -0.04) -- (-0.79, -0.82);
+        \draw[darr] (-1.22, -0.68) -- (-0.79, -0.68);
+        \draw[darr] (0.44, -0.68) -- (0.00, -0.68);
+        \node[lbl, fill=white, inner sep=1pt] at (-0.54, -0.94) {\qty{11.18}{mm}};
+
+        % 4. 水平间隙 1.27 mm (0.050")
+        \draw[ext] (\xg, {\ytop+1.14}) -- (\xg, 1.92);
+        \draw[darr] (-0.46, 1.72) -- (0.00, 1.72);
+        \draw[darr] (0.85, 1.72) -- (\xg, 1.72);
+        \node[lbl, anchor=west] at (0.88, 1.72) {\qty{1.27}{mm}};
+
+        % 5. 竖向偏移 1.27 mm (0.050")
+        \draw[ext] (0.12, 0.18) -- (1.18, 0.18);
+        \draw[darr] (1.02, -0.22) -- (1.02, 0.18);
+        \draw[darr] (1.02, 1.06) -- (1.02, \ytop);
+        \draw[ext] (1.02, 1.06) -- (1.28, 1.06);
+        \node[lbl, anchor=west] at (1.30, 1.06) {\qty{1.27}{mm}};
+
+        % 6. 刚性波导宽度 28.58 mm (1 1/8")
+        \draw[dim] (3.48, \ytop) -- (3.48, \ybot);
+        \node[lbl, fill=white, inner sep=1pt, anchor=west] at (3.54, -0.69) {\qty{28.58}{mm}};
+
+        \node[sublbl] at (2.25, -2.62) {(a)};
+
+        % 共享“扼流槽”标注引线起点坐标
+        \coordinate (chkA) at ({\xg+0.42}, {\ybot-0.90});
+    \end{scope}
+
+    % =========================================================
+    % (b) 宽态（a = 30.48 mm）
+    % =========================================================
+    \begin{scope}[shift={(0, -6.55)}]
+        % 固定块（Fixed）
+        \draw[line width=0.8pt]
+        (-2.85, 0.00) -- (-0.79, 0.00) -- (-0.79, 0.18) -- (0.00, 0.18) -- (0.00, 1.85);
+        \begin{scope}
+            \clip (-2.85, 0.00) -- (-0.79, 0.00) -- (-0.79, 0.18) -- (0.00, 0.18)
+            -- (0.00, 1.85) -- (-2.85, 1.85) -- cycle;
+            \foreach \k in {-3.0,-2.65,...,3.0} {
+                \draw[line width=0.38pt] (\k, -0.2) -- ({\k+2.2}, 2.0);
+            }
+        \end{scope}
+        \node[lbl, fill=white, inner sep=1.8pt] at (-1.55, 0.96) {固定};
+
+        % 活动块（Movable）：宽态间距 1.200" -> 2.16 cm，故顶面 y=-2.16
+        \draw[line width=0.8pt]
+        (-2.85, -2.16) -- (0.00, -2.16) -- (0.00, -3.85);
+        \begin{scope}
+            \clip (-2.85, -2.16) -- (0.00, -2.16) -- (0.00, -3.85) -- (-2.85, -3.85) -- cycle;
+            \foreach \k in {-3.0,-2.65,...,3.0} {
+                \draw[line width=0.38pt] (\k, -4.0) -- ({\k+2.2}, -1.8);
+            }
+        \end{scope}
+
+        % 刚性波导（保持同一相对固定块的位置！）
+        \def\xg{0.15}
+        \def\ytop{0.32}
+        \def\ybot{-1.705}
+        \def\tw{0.11}
+
+        \draw[line width=0.8pt, fill=white]
+        (\xg, \ytop) -- (3.85, \ytop) -- (3.85, {\ytop+\tw}) -- (\xg+0.20, {\ytop+\tw})
+        -- (\xg+0.20, {\ytop+0.20}) -- (\xg+0.42, {\ytop+0.20})
+        -- (\xg+0.42, {\ytop+0.68}) -- (\xg+0.22, {\ytop+0.82})
+        -- (\xg+0.08, {\ytop+1.06}) -- (\xg, {\ytop+1.06})
+        -- (\xg, {\ytop+0.54}) -- (\xg+0.19, {\ytop+0.54})
+        -- (\xg+0.19, {\ytop+0.44}) -- (\xg, {\ytop+0.44}) -- cycle;
+
+        \draw[line width=0.8pt, fill=white]
+        (\xg, \ybot) -- (3.85, \ybot) -- (3.85, {\ybot-\tw}) -- (\xg+0.20, {\ybot-\tw})
+        -- (\xg+0.20, {\ybot-0.20}) -- (\xg+0.42, {\ybot-0.20})
+        -- (\xg+0.42, {\ybot-0.68}) -- (\xg+0.22, {\ybot-0.82})
+        -- (\xg+0.08, {\ybot-1.06}) -- (\xg, {\ybot-1.06})
+        -- (\xg, {\ybot-0.54}) -- (\xg+0.19, {\ybot-0.54})
+        -- (\xg+0.19, {\ybot-0.44}) -- (\xg, {\ybot-0.44}) -- cycle;
+
+        % (b) 内部能量流向说明
+        \node[lbl] at (1.75, -0.35) {往磁控管};
+        \draw[line width=0.6pt, -{Stealth[length=4pt, width=2.2pt]}] (1.42, -0.60) -- (2.08, -0.60);
+        \draw[line width=0.6pt, -{Stealth[length=4pt, width=2.2pt]}] (2.08, -0.82) -- (1.42, -0.82);
+        \node[lbl] at (1.75, -1.07) {往偶极子};
+
+        % (b) 尺寸标注（全 SI mm）
+        \draw[dim] (-2.48, 0.00) -- (-2.48, -2.16);
+        \node[lbl, fill=white, inner sep=1pt, anchor=east] at (-2.54, -1.08) {\qty{30.48}{mm}};
+
+        \draw[dim] (3.48, \ytop) -- (3.48, \ybot);
+        \node[lbl, fill=white, inner sep=1pt, anchor=west] at (3.54, -0.69) {\qty{28.58}{mm}};
+
+        \node[sublbl] at (2.25, -3.15) {(b)};
+
+        \coordinate (chkB) at ({\xg+0.42}, {\ytop+0.90});
+    \end{scope}
+
+    % 中间共享“扼流槽”双箭头引线
+    \node[lbl, anchor=west] (chklbl) at (1.72, -3.86) {扼流槽};
+    \draw[darr] (chklbl.west) -- (chkA);
+    \draw[darr] (chklbl.west) -- (chkB);
+\end{tikzpicture}

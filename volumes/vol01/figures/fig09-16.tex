@@ -1,0 +1,65 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.72,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black,
+            align=center
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1245 x 1455，已柔和逐笔画清洁浅灰棚拍背景英文与 18 in.）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.68\textwidth]{figures/fig09-16.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 左侧 4 处标注
+        \node[lbl] (syn) at (0.125, 0.928) {同步机};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (syn.east) -- (0.238, 0.905);
+
+        \node[lbl] (trun) at (0.132, 0.798) {俯仰调整\\耳轴};
+        \draw[line width=0.62pt] (0.222, 0.802) -- (0.342, 0.796);
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+        (0.342, 0.796) -- (0.492, 0.788);
+
+        \node[lbl] (cab) at (0.132, 0.662) {倾斜操纵\\钢索};
+        \draw[line width=0.62pt] (0.222, 0.656) -- (0.300, 0.644);
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+        (0.300, 0.644) -- (0.572, 0.606);
+
+        \node[lbl] (parab) at (0.095, 0.258) {\qty{46}{cm}\\抛物面反射器};
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (0.168, 0.278) -- (0.335, 0.312);
+
+        % 右侧 4 处标注
+        \node[lbl] (mot) at (0.892, 0.918) {电动机};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (mot.west) -- (0.745, 0.912);
+
+        \node[lbl] (frm) at (0.878, 0.798) {机身连接\\框架};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (frm.west) -- (0.730, 0.796);
+
+        \node[lbl] (wg) at (0.828, 0.688) {波导};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (wg.west) -- (0.665, 0.635);
+
+        \node[lbl] (tj) at (0.870, 0.188) {倾斜关节};
+        \draw[line width=0.62pt] (0.816, 0.198) -- (0.752, 0.240);
+        \draw[white, line width=0.55pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+        (0.752, 0.240) -- (0.585, 0.352);
+    \end{scope}
+\end{tikzpicture}

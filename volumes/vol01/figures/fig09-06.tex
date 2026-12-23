@@ -1,0 +1,128 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth
+    ]
+    % 机载雷达扇形波束扫掠地球表面示意图（纯黑白现代工程矢量重绘，对应原书 Fig. 9.6）
+    \def\W{11.4}
+    \def\H{5.8}
+
+    % 裁剪至图框内部绘制地球、地形与波束
+    \begin{scope}
+        \clip (0, 0) rectangle (\W, \H);
+
+        % --- 1. 地球曲面与淡灰地貌底色 ---
+        \fill[black!5]
+        (-0.2, 2.75)
+        .. controls (2.5, 3.62) and (7.2, 3.68) .. (11.6, 2.72)
+        -- (11.6, -0.2) -- (-0.2, -0.2) -- cycle;
+
+        % 地平线弧（清晰粗线）
+        \draw[line width=0.95pt]
+        (-0.2, 2.75)
+        .. controls (2.5, 3.62) and (7.2, 3.68) .. (11.6, 2.72);
+
+        % 极简大气云层细线（上方背景，清爽克制）
+        \draw[line width=0.3pt, black!35]
+        (0.6, 4.95) .. controls (1.4, 5.02) and (2.2, 4.92) .. (2.9, 4.96)
+        (7.6, 4.85) .. controls (8.5, 5.15) and (9.6, 5.12) .. (10.8, 4.78)
+        (8.2, 4.45) .. controls (9.1, 4.55) and (10.1, 4.50) .. (11.0, 4.42);
+
+        % --- 2. 360 度方位扫描地面覆盖区外边界（透视大椭圆，中心约在机下点 (3.15, 1.75)）---
+        \fill[black!8] (3.55, 1.55) ellipse [x radius=6.40, y radius=1.95];
+        \draw[line width=0.7pt, black!75]
+        (3.55, 1.55) ellipse [x radius=6.40, y radius=1.95];
+
+        % 极简海岸线/地形等高线示意（仅寥寥数笔，保持清爽现代感）
+        \draw[line width=0.4pt, black!45]
+        (0.4, 1.35) .. controls (1.5, 1.65) and (2.2, 1.25) .. (3.2, 1.15)
+        .. controls (4.5, 1.02) and (5.6, 1.48) .. (6.9, 1.72)
+        .. controls (8.0, 1.92) and (9.1, 1.60) .. (10.6, 1.08);
+        \draw[line width=0.35pt, black!35]
+        (4.8, 2.35) .. controls (5.8, 2.52) and (7.0, 2.40) .. (8.2, 2.15)
+        (1.2, 0.72) .. controls (2.6, 0.88) and (4.2, 0.55) .. (5.8, 0.78)
+        (7.0, 2.75) .. controls (7.8, 2.86) and (8.6, 2.78) .. (9.3, 2.68);
+
+        % 机下圆形盲区（距天底 20° 以内，纯白填充突出盲区边界）
+        \fill[white] (3.15, 1.80) ellipse [x radius=0.68, y radius=0.22];
+        \draw[line width=0.65pt] (3.15, 1.80) ellipse [x radius=0.68, y radius=0.22];
+
+        % --- 3. 关键坐标定义 ---
+        \coordinate (A) at (3.15, 4.78);
+        \coordinate (B) at (9.80, 3.05);
+        \coordinate (C) at (3.76, 1.86);
+        \coordinate (Nadir) at (3.15, 1.80);
+
+        % --- 4. 扇形波束楔体（半透明灰阶渐变感，自 A 射向地面弧 BC）---
+        % 由多条放射明暗带模拟扇形波束空间立体感（纯灰度）
+        \fill[black!22, fill opacity=0.72]
+        (A) -- (B)
+        .. controls (8.10, 2.65) and (5.65, 2.15) .. (C)
+        -- cycle;
+        \fill[black!30, fill opacity=0.45]
+        (A) -- (B)
+        .. controls (8.15, 2.88) and (6.10, 2.78) .. (4.40, 2.95)
+        -- cycle;
+        \draw[line width=0.9pt] (A) -- (B);
+        \draw[line width=0.9pt] (A) -- (C);
+        \draw[line width=0.75pt]
+        (B) .. controls (8.10, 2.65) and (5.65, 2.15) .. (C);
+
+        % --- 5. 飞行航线（水平虚线）与铅垂线（竖直虚线）---
+        \draw[line width=0.65pt, dashed] (A) -- (7.10, 4.78);
+        \draw[line width=0.65pt, dashed] (A) -- (Nadir);
+
+        % --- 6. 极简飞机轮廓（位于 A 点上方左缘）---
+        \begin{scope}[shift={(3.05, 4.86)}]
+            \fill[black]
+            (-0.34, 0.00) -- (0.18, 0.02) -- (0.28, 0.00) -- (0.18, -0.04)
+            -- (-0.34, -0.03) -- (-0.42, 0.09) -- (-0.32, 0.09) -- cycle;
+            \fill[black] (-0.08, 0.01) -- (0.04, 0.14) -- (0.10, 0.13) -- (0.04, 0.01) -- cycle;
+            \fill[black] (-0.06, -0.02) -- (-0.16, -0.10) -- (-0.08, -0.10) -- (0.03, -0.02) -- cycle;
+        \end{scope}
+
+        % --- 7. 角度弧与图内中文标注 ---
+        % 5° 俯角弧（水平航线与 AB 之间）
+        \draw[line width=0.5pt] (4.35, 4.78) arc [start angle=0, end angle=-14.6, radius=1.20];
+        % 20° 天底角弧（铅垂线与 AC 之间）
+        \draw[line width=0.5pt] (3.15, 3.72) arc [start angle=-90, end angle=-78.2, radius=1.06];
+
+        % 波束内说明文字（白底框保证在灰度扇形上清晰可读）
+        \node[font=\footnotesize, align=center, fill=white, fill opacity=0.86, text opacity=1, inner sep=2pt]
+        at (5.38, 3.45) {波束在方位上\\扫描 \qty{360}{\degree}};
+
+        % 顶点 A, B, C 字母标注
+        \node[font=\footnotesize, anchor=east, inner sep=1.5pt] at (3.04, 4.62) {$A$};
+        \node[font=\footnotesize, anchor=south, inner sep=1.2pt, fill=white, fill opacity=0.82, text opacity=1]
+        at (9.58, 3.16) {$B$};
+        \node[font=\footnotesize, anchor=north east, inner sep=1.2pt, fill=white, fill opacity=0.85, text opacity=1]
+        at (3.72, 1.78) {$C$};
+
+        % 20° 指向标（左侧）
+        \node[font=\scriptsize, anchor=east, inner sep=1.5pt, fill=white, fill opacity=0.85, text opacity=1]
+        at (2.28, 3.88) {\qty{20}{\degree}};
+        \draw[line width=0.55pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (2.30, 3.88) -- (3.24, 3.88);
+
+        % 地平线指向标（右侧，避开 B 点）
+        \node[font=\scriptsize, anchor=west, inner sep=1.5pt, fill=white, fill opacity=0.88, text opacity=1]
+        at (10.18, 3.30) {地平线};
+        \draw[line width=0.55pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (10.16, 3.26) -- (9.92, 3.04);
+    \end{scope}
+
+    % 洁净外框
+    \draw[line width=0.7pt] (0, 0) rectangle (\W, \H);
+
+    % 框顶外部标注：5° 与 飞行航线（精确仿原书顶缘引线布局）
+    \node[font=\scriptsize, anchor=east, inner sep=1.5pt] at (3.92, 6.08) {\qty{5}{\degree}};
+    \draw[line width=0.55pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+    (3.94, 6.08) -- (4.16, 6.08) -- (4.30, 4.65);
+
+    \node[font=\scriptsize, anchor=east, inner sep=1.5pt] at (6.08, 6.08) {飞行航线};
+    \draw[line width=0.55pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+    (6.10, 6.08) -- (6.30, 6.08) -- (5.85, 4.80);
+\end{tikzpicture}

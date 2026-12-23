@@ -1,0 +1,61 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth
+    ]
+    % 蒙皮线（左侧与右侧水平延伸）
+    \draw[line width=0.7pt] (1.85, 1.92) -- (3.80, 1.92);
+    \draw[line width=0.7pt] (10.05, 1.92) -- (11.75, 1.92);
+
+    % 流线型雷达罩壳轮廓（前后唇缘略高于蒙皮线，中部下凸）
+    \draw[line width=0.9pt]
+    (3.74, 2.15)
+    .. controls (3.76, 1.80) and (4.20, 1.48) .. (5.10, 1.37)
+    .. controls (5.90, 1.28) and (6.85, 1.27) .. (7.65, 1.31)
+    .. controls (8.70, 1.36) and (9.65, 1.62) .. (10.38, 2.14);
+
+    % 成型反射器（下部贴近罩壳底面，上部伸入蒙皮线以上的机身内腔）
+    \draw[line width=1.15pt]
+    (6.85, 1.28)
+    .. controls (7.02, 1.56) and (7.12, 1.82) .. (7.11, 2.04)
+    .. controls (7.10, 2.22) and (7.02, 2.34) .. (6.89, 2.41);
+
+    % 药盒式馈源（双平行板波导及微张口面，位于蒙皮线以上）
+    \draw[line width=0.8pt]
+    (6.74, 2.19) .. controls (6.65, 2.16) and (6.60, 2.17) .. (6.52, 2.20)
+    -- (5.96, 2.42) -- (5.92, 2.34)
+    -- (6.48, 2.12) .. controls (6.58, 2.08) and (6.63, 2.04) .. (6.67, 1.96);
+
+    % 7 条由反射器不同高度处反射向机腹前方及下方的扇形波束光线
+    % 下部反射出的 4 条近水平光线（紧贴蒙皮前缘下方穿出罩壳）
+    \draw[line width=0.55pt] (7.11, 2.00) -- (1.02, 1.24);
+    \draw[line width=0.55pt] (7.09, 1.82) -- (1.16, 1.10);
+    \draw[line width=0.55pt] (7.03, 1.64) -- (1.78, 1.00);
+    \draw[line width=0.55pt] (6.93, 1.44) -- (0.98, 0.64);
+    % 上部变形区反射出的 3 条较陡下倾光线（避开机身蒙皮向下形成余割平方扇形覆盖）
+    \draw[line width=0.55pt] (7.08, 2.16) -- (2.14, 0.34);
+    \draw[line width=0.55pt] (7.01, 2.28) -- (4.38, 0.02);
+    \draw[line width=0.55pt] (6.93, 2.37) -- (5.68, 0.14);
+
+    % 中文标注与曲线引导箭头
+    \node[font=\footnotesize, anchor=south] at (2.75, 1.97) {蒙皮线};
+
+    \node[font=\footnotesize, anchor=east] (pill) at (5.68, 2.68) {药盒式馈源};
+    \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+    (pill.east) to[bend left=18] (6.16, 2.37);
+
+    \node[font=\footnotesize, anchor=west] (refl) at (7.95, 2.40) {反射器};
+    \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+    (refl.west) to[bend right=15] (7.18, 2.14);
+
+    \node[font=\footnotesize, anchor=east] (hous) at (8.72, 1.72) {罩壳};
+    \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+    (hous.east) to[bend left=16] (9.32, 1.56);
+
+    \node[font=\footnotesize, anchor=west] (fwd) at (7.68, 0.64) {前方};
+    \draw[line width=0.65pt, -{Stealth[length=4.2pt, width=2.4pt]}]
+    (7.60, 0.64) -- (6.88, 0.64);
+\end{tikzpicture}

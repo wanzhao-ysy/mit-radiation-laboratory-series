@@ -1,0 +1,69 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.85,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1232 x 1024，已无损清洁纯白背景上的英文标注与外围引线）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.84\textwidth]{figures/fig09-14.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 左侧 5 处标注
+        \node[lbl, anchor=west] (refl) at (0.035, 0.858) {反射器};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (refl.east) -- (0.408, 0.858);
+
+        \node[lbl, anchor=west] (elax) at (0.035, 0.806) {俯仰轴};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (elax.east) -- (0.415, 0.612);
+
+        \node[lbl, anchor=west] (horn) at (0.035, 0.756) {喇叭馈源};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (horn.east) -- (0.326, 0.642);
+
+        \node[lbl, anchor=west] (wg) at (0.035, 0.708) {波导};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (wg.east) -- (0.348, 0.594);
+
+        \node[lbl, anchor=west] (mod) at (0.035, 0.658) {调制器};
+        \draw[line width=0.6pt] (mod.east) -- (0.352, 0.378);
+        \draw[white, line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.352, 0.378) -- (0.388, 0.335);
+
+        % 右侧 4 处标注
+        \node[lbl, anchor=west] (rf) at (0.712, 0.850) {射频组件};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (rf.west) -- (0.575, 0.665);
+
+        \node[lbl, anchor=west, align=left] (crank) at (0.712, 0.785) {俯仰驱动曲柄\\与飞轮};
+        \draw[line width=0.6pt] (0.710, 0.790) -- (0.585, 0.495);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.585, 0.495) -- (0.526, 0.352);
+
+        \node[lbl, anchor=west] (roller) at (0.712, 0.715) {滚轮轨道轴承};
+        \draw[line width=0.6pt] (roller.west) -- (0.618, 0.495);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.618, 0.495) -- (0.508, 0.222);
+
+        \node[lbl, anchor=west] (slip) at (0.712, 0.662) {滑环壳体};
+        \draw[line width=0.6pt] (slip.west) -- (0.600, 0.405);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.600, 0.405) -- (0.526, 0.218);
+    \end{scope}
+\end{tikzpicture}

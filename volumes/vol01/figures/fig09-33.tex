@@ -1,0 +1,177 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={font=\footnotesize, text=black},
+        arr/.style={line width=0.58pt, -{Stealth[length=4pt, width=2.4pt]}}
+    ]
+    % 偏心线扫描器三维剖视图（LRASV 波纹同轴线阵：斜置外管、矩形辐射缝隙、偏心内轴与一排等间距偏心圆盘、轴承与短截线支承）
+    \def\ang{18.5}
+
+    \begin{scope}[rotate=\ang]
+        % --- 1. 背面伸出的短截线支承（Stub support，斜后方圆柱短管含封闭椭圆端面） ---
+        \fill[black!7]
+        (2.85, 0.54) -- (2.52, 1.18)
+        .. controls (2.78, 1.44) and (3.36, 1.38) .. (3.58, 1.14)
+        -- (3.92, 0.54) -- cycle;
+        \draw[line width=0.8pt] (2.85, 0.54) -- (2.52, 1.18);
+        \draw[line width=0.8pt] (3.92, 0.54) -- (3.58, 1.14);
+        % 封闭顶口椭圆端面
+        \fill[white] (3.05, 1.16) ellipse[x radius=0.53, y radius=0.19, rotate=-3];
+        \draw[line width=0.8pt] (3.05, 1.16) ellipse[x radius=0.53, y radius=0.19, rotate=-3];
+        \draw[line width=0.45pt, black!55] (2.68, 1.00) -- (3.00, 0.56);
+        \draw[line width=0.45pt, black!55] (2.94, 0.98) -- (3.24, 0.56);
+        \draw[line width=0.45pt, black!55] (3.26, 0.99) -- (3.56, 0.56);
+
+        % --- 2. 同轴外导体圆管主体（左至右斜置长管，x in [-0.2, 10.6]） ---
+        % 外管浅灰曲面底色（表现圆柱上下明暗）
+        \fill[black!5] (-0.15, -0.58) rectangle (10.55, 0.58);
+        \fill[black!12] (-0.15, -0.58) rectangle (10.55, -0.32);
+        \fill[white] (-0.15, 0.14) rectangle (10.55, 0.36);
+
+        % 外管上下边界线与极简圆柱纵向光影线
+        \draw[line width=0.9pt] (-0.15, 0.58) -- (10.55, 0.58);
+        \draw[line width=0.9pt] (-0.15, -0.58) -- (10.55, -0.58);
+        \draw[line width=0.4pt, black!50] (-0.15, 0.44) -- (10.55, 0.44);
+        \draw[line width=0.35pt, black!40] (-0.15, 0.34) -- (10.55, 0.34);
+        \draw[line width=0.4pt, black!55] (-0.15, -0.44) -- (10.55, -0.44);
+        \draw[line width=0.35pt, black!45] (-0.15, -0.32) -- (10.55, -0.32);
+
+        % --- 3. 右侧外管壁上的周期性矩形辐射缝隙（Radiating slots） ---
+        \foreach \sx in {7.55, 9.55} {
+            % 沿圆管周向弧形弯曲的窄矩形槽（带左/右槽壁厚度立体感）
+            \fill[white]
+            (\sx, 0.42) .. controls ({\sx+0.26}, 0.18) and ({\sx+0.26}, -0.22) .. (\sx, -0.46)
+            -- ({\sx+0.20}, -0.46)
+            .. controls ({\sx+0.46}, -0.22) and ({\sx+0.46}, 0.18) .. ({\sx+0.20}, 0.42) -- cycle;
+            % 缝隙内暗阴影边
+            \fill[black!35]
+            (\sx, 0.42) .. controls ({\sx+0.26}, 0.18) and ({\sx+0.26}, -0.22) .. (\sx, -0.46)
+            -- ({\sx+0.08}, -0.46)
+            .. controls ({\sx+0.34}, -0.22) and ({\sx+0.34}, 0.18) .. ({\sx+0.08}, 0.42) -- cycle;
+            \draw[line width=0.78pt]
+            (\sx, 0.42) .. controls ({\sx+0.26}, 0.18) and ({\sx+0.26}, -0.22) .. (\sx, -0.46)
+            -- ({\sx+0.20}, -0.46)
+            .. controls ({\sx+0.46}, -0.22) and ({\sx+0.46}, 0.18) .. ({\sx+0.20}, 0.42) -- cycle;
+            \draw[line width=0.45pt]
+            ({\sx+0.08}, 0.40) .. controls ({\sx+0.33}, 0.17) and ({\sx+0.33}, -0.21) .. ({\sx+0.08}, -0.44);
+        }
+
+        % --- 4. 局部大剖视窗（x in [1.15, 6.95]）与内部偏心波纹转子 ---
+        % 先铺深灰内腔背景，突出亮白金属偏心圆盘
+        \fill[black!22]
+        (1.18, 0.24) .. controls (1.42, 0.42) and (2.60, 0.42) .. (3.85, 0.40)
+        .. controls (5.10, 0.38) and (6.30, 0.44) .. (6.72, 0.32)
+        .. controls (6.92, 0.10) and (6.90, -0.22) .. (6.65, -0.34)
+        .. controls (5.75, -0.44) and (4.45, -0.38) .. (3.45, -0.40)
+        .. controls (2.25, -0.42) and (1.50, -0.42) .. (1.26, -0.32)
+        .. controls (1.06, -0.14) and (1.04, 0.12) .. (1.18, 0.24) -- cycle;
+
+        % 用剖口内壁裁切内部转子组件
+        \begin{scope}
+            \clip
+            (1.18, 0.24) .. controls (1.42, 0.42) and (2.60, 0.42) .. (3.85, 0.40)
+            .. controls (5.10, 0.38) and (6.30, 0.44) .. (6.72, 0.32)
+            .. controls (6.92, 0.10) and (6.90, -0.22) .. (6.65, -0.34)
+            .. controls (5.75, -0.44) and (4.45, -0.38) .. (3.45, -0.40)
+            .. controls (2.25, -0.42) and (1.50, -0.42) .. (1.26, -0.32)
+            .. controls (1.06, -0.14) and (1.04, 0.12) .. (1.18, 0.24) -- cycle;
+
+            % 偏心内轴中心线略低于外管轴线（y_shaft = -0.08），圆盘中心上偏（y_disk = +0.02）
+            % 右半排偏心圆盘（从右向左叠加绘制以实现正确的前后透视遮挡！）
+            \foreach \i in {0,...,6} {
+                \pgfmathsetmacro{\dx}{6.55 - \i * 0.31}
+                % 轴段连接（位于两圆盘之间）
+                \fill[black!15] ({\dx-0.31}, -0.22) rectangle (\dx, 0.06);
+                \draw[line width=0.55pt] ({\dx-0.31}, 0.06) -- (\dx, 0.06);
+                \draw[line width=0.55pt] ({\dx-0.31}, -0.22) -- (\dx, -0.22);
+                % 偏心圆盘圆柱外沿（厚 0.14，椭圆长短半轴 0.14 x 0.31）
+                \fill[black!10]
+                (\dx, 0.31) -- ({\dx+0.13}, 0.31)
+                arc[start angle=90, end angle=-90, x radius=0.14, y radius=0.31]
+                -- (\dx, -0.31) -- cycle;
+                \draw[line width=0.72pt]
+                (\dx, 0.31) -- ({\dx+0.13}, 0.31)
+                arc[start angle=90, end angle=-90, x radius=0.14, y radius=0.31]
+                -- (\dx, -0.31);
+                % 偏心圆盘左侧面（亮白金属端面）
+                \fill[white] (\dx, 0.00) ellipse[x radius=0.14, y radius=0.31];
+                \draw[line width=0.72pt] (\dx, 0.00) ellipse[x radius=0.14, y radius=0.31];
+                % 内轴与盘面相交小椭圆（清晰展现偏心安装！）
+                \draw[line width=0.45pt, black!70] ({\dx-0.02}, -0.08) ellipse[x radius=0.05, y radius=0.12];
+            }
+
+            % 中间支撑轴承（Bearing，x in [3.78, 4.56]）
+            \fill[black!8]
+            (3.84, 0.24) -- (4.56, 0.24)
+            arc[start angle=90, end angle=-90, x radius=0.11, y radius=0.26]
+            -- (3.84, -0.28) -- cycle;
+            \draw[line width=0.8pt]
+            (3.84, 0.24) -- (4.56, 0.24)
+            arc[start angle=90, end angle=-90, x radius=0.11, y radius=0.26]
+            -- (3.84, -0.28);
+            \draw[line width=0.45pt, black!55] (3.92, 0.12) -- (4.62, 0.12);
+            \draw[line width=0.45pt, black!55] (3.92, -0.14) -- (4.62, -0.14);
+            \fill[white] (3.84, -0.02) ellipse[x radius=0.10, y radius=0.26];
+            \draw[line width=0.78pt] (3.84, -0.02) ellipse[x radius=0.10, y radius=0.26];
+            % 轴承与左排圆盘之间的轴段
+            \fill[black!15] (3.56, -0.22) rectangle (3.84, 0.06);
+            \draw[line width=0.58pt] (3.56, 0.06) -- (3.84, 0.06);
+            \draw[line width=0.58pt] (3.56, -0.22) -- (3.84, -0.22);
+
+            % 左半排偏心圆盘（8 片，从右向左依次叠加绘制）
+            \foreach \i in {0,...,7} {
+                \pgfmathsetmacro{\dx}{3.48 - \i * 0.31}
+                \fill[black!15] ({\dx-0.31}, -0.22) rectangle (\dx, 0.06);
+                \draw[line width=0.55pt] ({\dx-0.31}, 0.06) -- (\dx, 0.06);
+                \draw[line width=0.55pt] ({\dx-0.31}, -0.22) -- (\dx, -0.22);
+                \fill[black!10]
+                (\dx, 0.31) -- ({\dx+0.13}, 0.31)
+                arc[start angle=90, end angle=-90, x radius=0.14, y radius=0.31]
+                -- (\dx, -0.31) -- cycle;
+                \draw[line width=0.72pt]
+                (\dx, 0.31) -- ({\dx+0.13}, 0.31)
+                arc[start angle=90, end angle=-90, x radius=0.14, y radius=0.31]
+                -- (\dx, -0.31);
+                \fill[white] (\dx, 0.00) ellipse[x radius=0.14, y radius=0.31];
+                \draw[line width=0.72pt] (\dx, 0.00) ellipse[x radius=0.14, y radius=0.31];
+                \draw[line width=0.45pt, black!70] ({\dx-0.02}, -0.08) ellipse[x radius=0.05, y radius=0.12];
+            }
+        \end{scope}
+
+        % 剖视窗波浪形金属管壁双层断面边缘（表现管壁厚度）
+        \draw[line width=0.88pt]
+        (1.18, 0.24) .. controls (1.42, 0.42) and (2.60, 0.42) .. (3.85, 0.40)
+        .. controls (5.10, 0.38) and (6.30, 0.44) .. (6.72, 0.32)
+        .. controls (6.92, 0.10) and (6.90, -0.22) .. (6.65, -0.34)
+        .. controls (5.75, -0.44) and (4.45, -0.38) .. (3.45, -0.40)
+        .. controls (2.25, -0.42) and (1.50, -0.42) .. (1.26, -0.32)
+        .. controls (1.06, -0.14) and (1.04, 0.12) .. (1.18, 0.24);
+        \draw[line width=0.52pt]
+        (1.24, 0.32) .. controls (1.52, 0.48) and (2.68, 0.48) .. (3.92, 0.46)
+        .. controls (5.18, 0.44) and (6.38, 0.50) .. (6.80, 0.36);
+        \draw[line width=0.52pt]
+        (6.70, -0.40) .. controls (5.80, -0.50) and (4.48, -0.44) .. (3.48, -0.46)
+        .. controls (2.25, -0.48) and (1.45, -0.48) .. (1.20, -0.38);
+
+        % 标记引线锚点（旋转坐标系内定位精准）
+        \coordinate (pStub) at (3.15, 1.24);
+        \coordinate (pBrg) at (4.20, -0.24);
+        \coordinate (pSlot1) at (7.74, -0.42);
+        \coordinate (pSlot2) at (9.68, -0.42);
+    \end{scope}
+
+    % --- 5. 三处全中文化引线标注（水平正向排版） ---
+    \node[lbl, anchor=west] (stub) at (3.20, 3.40) {短截线支承};
+    \draw[arr] (stub.south) -- (pStub);
+
+    \node[lbl, anchor=north] (brg) at (4.58, 0.08) {轴承};
+    \draw[arr] (brg.north) -- (pBrg);
+
+    \node[lbl, anchor=north] (slots) at (7.92, 0.72) {辐射缝隙};
+    \draw[arr] (slots.north) -- (pSlot1);
+    \draw[arr] (slots.north east) -- (pSlot2);
+\end{tikzpicture}

@@ -1,0 +1,110 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={font=\footnotesize, text=black},
+        arr/.style={line width=0.58pt, -{Stealth[length=4pt, width=2.4pt]}}
+    ]
+    % 简化 SCI 测高仪侧视光路图（全中文化）
+
+    % --- 1. 左侧像散反射器截面（带微厚弧形背板与顶点小圆） ---
+    \fill[black!5]
+    (0.95, 5.18) .. controls (0.12, 3.85) and (0.25, 1.50) .. (1.42, 0.34)
+    .. controls (1.58, 0.20) and (1.72, 0.34) .. (1.66, 0.62)
+    .. controls (1.12, 1.85) and (0.98, 3.40) .. (1.18, 4.92)
+    .. controls (1.20, 5.16) and (1.08, 5.28) .. (0.95, 5.18) -- cycle;
+    \draw[line width=0.85pt]
+    (0.95, 5.18) .. controls (0.12, 3.85) and (0.25, 1.50) .. (1.42, 0.34)
+    .. controls (1.58, 0.20) and (1.72, 0.34) .. (1.66, 0.62)
+    .. controls (1.12, 1.85) and (0.98, 3.40) .. (1.18, 4.92)
+    .. controls (1.20, 5.16) and (1.08, 5.28) .. (0.95, 5.18);
+    % 反射器顶点小圆圈
+    \fill[white] (0.43, 2.66) circle (0.075);
+    \draw[line width=0.7pt] (0.43, 2.66) circle (0.075);
+
+    % --- 2. 中部梯形平行板（Trapezoidal parallel plates） ---
+    % 前侧张开底边（双平行板间距示意）
+    \draw[line width=0.8pt] (2.42, 4.46) -- (2.82, 1.18);
+    \draw[line width=0.8pt] (2.56, 4.46) -- (2.96, 1.18);
+    \draw[line width=0.6pt] (2.42, 4.46) -- (2.56, 4.46);
+    \draw[line width=0.6pt] (2.82, 1.18) -- (2.96, 1.18);
+    % 梯形上下斜边与右侧馈电底边
+    \draw[line width=0.8pt] (2.56, 4.46) -- (4.72, 3.30) -- (4.80, 2.64) -- (2.96, 1.18);
+
+    % --- 3. 移动馈源喇叭（实线示上位，虚线示下位，双箭头示往复移动） ---
+    % 上位（实线）
+    \draw[line width=0.75pt]
+    (4.73, 3.24) -- (5.16, 3.28) -- (5.16, 3.14) -- (4.75, 3.10);
+    % 下位（虚线）
+    \draw[line width=0.65pt, dashed]
+    (4.78, 2.78) -- (5.22, 2.82) -- (5.22, 2.68) -- (4.80, 2.64);
+    % 上下往复箭头
+    \draw[line width=0.55pt, {Stealth[length=3.5pt, width=2pt]}-{Stealth[length=3.5pt, width=2pt]}]
+    (5.00, 3.11) -- (5.03, 2.81);
+
+    % --- 4. 右侧水平波束与上扫 10.5° 波束示意图 ---
+    % 水平基准线（Horizon）
+    \draw[line width=0.68pt, -{Stealth[length=5pt, width=2.6pt]}]
+    (5.65, 2.66) -- (10.18, 2.66);
+
+    % 水平位置波束瓣（实线，1.2° 波束宽度）
+    \draw[line width=0.85pt]
+    (5.65, 2.86) .. controls (6.80, 2.94) and (8.18, 2.86) .. (8.24, 2.66)
+    .. controls (8.18, 2.46) and (6.80, 2.38) .. (5.65, 2.46);
+
+    % 仰角最高位置波束瓣（虚线，上倾 10.5°）
+    \begin{scope}[shift={(5.45, 3.45)}, rotate=10.5]
+        \draw[line width=0.72pt, dashed]
+        (0.05, 0.20) .. controls (1.20, 0.28) and (2.55, 0.20) .. (2.62, 0.00)
+        .. controls (2.55, -0.20) and (1.20, -0.28) .. (0.05, -0.20);
+        \draw[line width=0.68pt, -{Stealth[length=5pt, width=2.6pt]}]
+        (1.40, 0.00) -- (3.85, 0.00);
+    \end{scope}
+
+    % 波束扫描弧度双箭头（10.5° 扫描）
+    \draw[line width=0.6pt, {Stealth[length=4pt, width=2.2pt]}-{Stealth[length=4pt, width=2.2pt]}]
+    (8.56, 2.66) arc[start angle=0, end angle=10.5, radius=5.40];
+    % 波束瓣间短垂直上下扫描箭头
+    \draw[line width=0.58pt, {Stealth[length=3.8pt, width=2.1pt]}-{Stealth[length=3.8pt, width=2.1pt]}]
+    (7.32, 3.36) -- (7.36, 2.95);
+    \draw[line width=0.58pt, -{Stealth[length=3.8pt, width=2.1pt]}]
+    (7.72, 3.24) -- (7.76, 2.86);
+
+    % --- 5. 全中文化引线标注 ---
+    % 梯形平行板
+    \node[lbl, anchor=west] (plates) at (4.18, 4.62) {梯形平行板};
+    \draw[arr] (plates.west) -- (3.62, 3.92);
+
+    % 移动馈源喇叭
+    \node[lbl, anchor=west] (horn) at (4.80, 4.08) {移动馈源喇叭};
+    \draw[arr] (horn.west) -- (4.54, 4.08) -- (4.94, 3.28);
+
+    % 10.5° 扫描
+    \node[lbl, anchor=west] at (8.68, 3.44) {\qty{10.5}{\degree} 扫描};
+
+    % 水平方向
+    \node[lbl, anchor=south] at (9.48, 2.70) {水平方向};
+
+    % 1.2° 波束宽度
+    \node[lbl, anchor=north] (bw) at (7.68, 1.72) {\qty{1.2}{\degree} 波束宽度};
+    \draw[arr] (bw.north) -- (7.74, 2.50);
+
+    % 馈电底边
+    \node[lbl, anchor=west] (fb) at (4.90, 1.72) {馈电底边};
+    \draw[arr] (fb.west) .. controls (4.35, 1.98) and (4.22, 2.75) .. (4.74, 2.92);
+
+    % 张开底边
+    \node[lbl, anchor=west] (flb) at (3.95, 1.00) {张开底边};
+    \draw[arr] (flb.west) .. controls (3.32, 1.18) and (3.15, 1.48) .. (2.94, 1.82);
+
+    % 反射器
+    \node[lbl, anchor=west] (refl) at (2.42, 0.56) {反射器};
+    \draw[arr] (refl.west) .. controls (1.68, 0.62) and (1.36, 0.90) .. (1.18, 1.25);
+
+    % 顶点
+    \node[lbl, anchor=north] (vtx) at (0.18, 0.68) {顶点};
+    \draw[arr] (vtx.north) .. controls (-0.28, 1.45) and (-0.22, 2.28) .. (0.34, 2.62);
+\end{tikzpicture}

@@ -1,0 +1,94 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round
+    ]
+    % 球面半径 R = 3.0 cm，右舷横摇角 alpha = 39 deg，未稳定甲板方位角 psi = 30 deg
+    \def\R{3.0}
+    \def\roll{39}
+    \def\psiang{30}
+
+    % 关键球面点（正交投影，航向 H 朝向读者位于圆心）
+    \coordinate (H) at (0, 0);
+    \coordinate (Z) at (0, \R);
+    \coordinate (M) at ({-\R*sin(\roll)}, {\R*cos(\roll)});
+    \coordinate (DeckR) at ({\R*cos(\roll)}, {\R*sin(\roll)});
+    \coordinate (DeckL) at ({-\R*cos(\roll)}, {-\R*sin(\roll)});
+    \coordinate (HorR) at (\R, 0);
+    \coordinate (HorL) at (-\R, 0);
+
+    % 未稳定波束点 A（位于甲板平面上、地平面以下）
+    \pgfmathsetmacro{\xA}{-\R*sin(\psiang)*cos(\roll)}
+    \pgfmathsetmacro{\yA}{-\R*sin(\psiang)*sin(\roll)}
+    \coordinate (A) at (\xA, \yA);
+
+    % 桅杆方向点 M 坐标分量
+    \pgfmathsetmacro{\xM}{-\R*sin(\roll)}
+    \pgfmathsetmacro{\yM}{\R*cos(\roll)}
+
+    % 双轴稳定交点 B：大圆 MBA 与地平面 y = 0 的交点
+    \pgfmathsetmacro{\thetaB}{atan(sin(\psiang)*tan(\roll))}
+    \pgfmathsetmacro{\xB}{cos(\thetaB)*\xA + sin(\thetaB)*\xM}
+    \coordinate (B) at (\xB, 0);
+
+    % 三轴稳定交点 C：竖直大圆 ZCA 与地平面 y = 0 的交点
+    \pgfmathsetmacro{\arcHC}{atan(tan(\psiang)*cos(\roll))}
+    \pgfmathsetmacro{\xC}{-\R*sin(\arcHC)}
+    \pgfmathsetmacro{\phiA}{asin(-\R*sin(\psiang)*sin(\roll)/\R)}
+    \coordinate (C) at (\xC, 0);
+
+    % 外球圆周
+    \draw[line width=0.8pt] (H) circle[radius=\R];
+
+    % 地平面水平直径与甲板平面倾斜直径
+    \draw[line width=0.7pt] (HorL) -- (HorR);
+    \draw[line width=0.7pt] (DeckL) -- (DeckR);
+
+    % 球面经线 MBA（大圆弧，参数 theta ∈ [0, 90]）
+    \draw[line width=0.72pt]
+    plot[domain=0:90, samples=70, smooth]
+    ({cos(\x)*\xA + sin(\x)*\xM}, {cos(\x)*\yA + sin(\x)*\yM});
+
+    % 竖直大圆弧 ZCA（参数 phi ∈ [phiA, 90]）
+    \draw[line width=0.72pt]
+    plot[domain=\phiA:90, samples=70, smooth]
+    ({\xC*cos(\x)}, {\R*sin(\x)});
+
+    % 天顶垂线（至舰船轮廓上方止）与桅杆延长线（从桅顶留微隙连至 M）
+    \draw[line width=0.7pt] (0, 0.56) -- (Z);
+    \draw[line width=0.7pt]
+    ({-0.96*sin(\roll)}, {0.96*cos(\roll)}) -- (M);
+
+    % 位于 H 处朝向读者航行并向右舷（读者左侧）横摇的舰船简图
+    \begin{scope}[rotate=\roll]
+        % 船体轮廓（底龙骨落于甲板平面原点 H）
+        \draw[line width=0.8pt, fill=white]
+        (0, 0) .. controls (0.24, 0.04) and (0.35, 0.16) .. (0.37, 0.34)
+        -- (-0.37, 0.34)
+        .. controls (-0.35, 0.16) and (-0.24, 0.04) .. (0, 0) -- cycle;
+        % 上层建筑与烟囱/桅杆
+        \draw[line width=0.75pt, fill=white]
+        (-0.22, 0.34) rectangle (0.22, 0.48);
+        \draw[line width=0.75pt, fill=white]
+        (-0.06, 0.48) rectangle (0.06, 0.78);
+    \end{scope}
+
+    % 关键点实心圆点
+    \foreach \pt in {Z, M, H, A, B, C} {
+        \fill (\pt) circle[radius=1.5pt];
+    }
+
+    % 数学字母标注
+    \node[font=\footnotesize, above=2pt] at (Z) {$Z$};
+    \node[font=\footnotesize, above left=1pt and 1pt] at (M) {$M$};
+    \node[font=\footnotesize, below right=1pt and 1pt] at (H) {$H$};
+    \node[font=\footnotesize, below=2pt] at (A) {$A$};
+    \node[font=\footnotesize, above left=1pt and 1pt] at (B) {$B$};
+    \node[font=\footnotesize, above left=1pt and 1pt] at (C) {$C$};
+
+    % 中文平面标注
+    \node[font=\footnotesize, anchor=west] at ($(DeckR) + (0.12, 0.10)$) {甲板平面};
+    \node[font=\footnotesize, anchor=west] at ($(HorR) + (0.12, 0.00)$) {地平面};
+\end{tikzpicture}

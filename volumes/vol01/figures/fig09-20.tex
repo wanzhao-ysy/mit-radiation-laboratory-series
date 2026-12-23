@@ -1,0 +1,59 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.9,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black,
+            align=center
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1257 x 339，已无损清洁顶部白底英文标注与引线）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.94\textwidth]{figures/fig09-20.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部白底区 5 处标注（黑线穿过白底，进入暗色金属区后切换白色箭头清晰指向对应部件）
+        \node[lbl] (tog) at (0.075, 0.875) {肘节};
+        \draw[line width=0.6pt] (tog.south east) -- (0.132, 0.718);
+        \draw[white, line width=0.58pt, -{Stealth[length=3.5pt, width=2.1pt]}]
+        (0.132, 0.718) -- (0.174, 0.568);
+        \draw[line width=0.6pt] (tog.south) -- (0.105, 0.718);
+        \draw[white, line width=0.58pt, -{Stealth[length=3.5pt, width=2.1pt]}]
+        (0.105, 0.718) -- (0.174, 0.255);
+
+        \node[lbl] (adj) at (0.235, 0.875) {波导宽度微调装置};
+        \draw[line width=0.6pt] (0.215, 0.815) -- (0.203, 0.718);
+        \draw[white, line width=0.58pt, -{Stealth[length=3.5pt, width=2.1pt]}]
+        (0.203, 0.718) -- (0.194, 0.618);
+
+        \node[lbl] (tie) at (0.415, 0.875) {拉杆};
+        \draw[line width=0.6pt] (tie.south) -- (0.415, 0.718);
+        \draw[white, line width=0.58pt, -{Stealth[length=3.5pt, width=2.1pt]}]
+        (0.415, 0.718) -- (0.415, 0.430);
+
+        \node[lbl] (ch) at (0.565, 0.875) {固定槽形体};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (ch.south) -- (0.555, 0.712);
+
+        \node[lbl] (mp) at (0.745, 0.875) {活动板};
+        \draw[line width=0.6pt] (0.720, 0.815) -- (0.692, 0.718);
+        \draw[white, line width=0.58pt, -{Stealth[length=3.5pt, width=2.1pt]}]
+        (0.692, 0.718) -- (0.665, 0.595);
+        \draw[line width=0.6pt] (0.740, 0.815) -- (0.726, 0.718);
+        \draw[white, line width=0.58pt, -{Stealth[length=3.5pt, width=2.1pt]}]
+        (0.726, 0.718) -- (0.688, 0.258);
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,92 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.76,
+            text opacity=1,
+            inner sep=1.1pt,
+            text=black,
+            align=center
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1262 x 799，已柔和逐笔画清洁棚拍背景英文与 18 in.）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.90\textwidth]{figures/fig09-17.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部 2 处标注（各带两条指向引线）
+        \node[lbl] (pump) at (0.212, 0.914) {波导泵};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.205, 0.888) -- (0.175, 0.785);
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.205, 0.888) -- (0.258, 0.800);
+
+        \node[lbl] (bal) at (0.500, 0.848) {配重块};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.456, 0.824) -- (0.432, 0.738);
+        \draw[line width=0.6pt] (0.458, 0.824) -- (0.488, 0.682);
+        \draw[white, line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.488, 0.682) -- (0.520, 0.580);
+
+        % 左侧 7 处标注
+        \node[lbl] (base) at (0.068, 0.830) {底座};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.095, 0.812) -- (0.150, 0.748);
+
+        \node[lbl] (rear) at (0.056, 0.742) {后支座};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.095, 0.746) -- (0.112, 0.746) -- (0.108, 0.684);
+
+        \node[lbl] (gen) at (0.058, 0.614) {发电机};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.102, 0.614) -- (0.144, 0.614);
+
+        \node[lbl] (emode) at (0.068, 0.520) {E 模波导};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.124, 0.520) -- (0.158, 0.520);
+
+        \node[lbl] (wgc) at (0.068, 0.312) {波导接口\\（已加盖）};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.098, 0.376) -- (0.138, 0.430);
+
+        \node[lbl] (mot) at (0.096, 0.202) {电动机};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.128, 0.220) -- (0.174, 0.278);
+
+        \node[lbl] (rt) at (0.132, 0.106) {右侧支承耳轴};
+        \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
+        (0.242, 0.122) -- (0.274, 0.252);
+
+        % 底部 2 处运动说明标注
+        \node[lbl] (spin) at (0.388, 0.156) {此构件自转\\但不俯仰摆动};
+        \draw[line width=0.6pt] (0.438, 0.200) -- (0.482, 0.285);
+        \draw[white, line width=0.55pt, -{Stealth[length=3.4pt, width=2.0pt]}]
+        (0.482, 0.285) -- (0.525, 0.380);
+
+        \node[lbl] (nod) at (0.472, 0.064) {此构件既自转又俯仰摆动};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.536, 0.092) -- (0.602, 0.252);
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.536, 0.092) -- (0.650, 0.188);
+
+        % 右侧 2 处标注（SI 46 cm）
+        \node[lbl] (refl) at (0.908, 0.682) {\qty{46}{cm}\\反射器};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.860, 0.690) -- (0.822, 0.690);
+
+        \node[lbl] (feed) at (0.916, 0.382) {天线馈源\\与配重};
+        \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.892, 0.435) -- (0.870, 0.495);
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,215 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={font=\scriptsize, text=black},
+        mlbl/.style={font=\scriptsize, text=black},
+        arr/.style={line width=0.52pt, -{Stealth[length=3.6pt, width=2.1pt]}}
+    ]
+    % 梯形平行板卷绕前、卷绕中及卷绕后四个阶段几何示意图（(a)-(d)）
+
+    % =========================================================
+    % (a) 展平状态（左上）
+    % =========================================================
+    \begin{scope}[shift={(0, 5.20)}]
+        % 梯形外框：D1(0,2.20) -- D2(4.78,1.58) -- C2(2.40,0.82) -- C1(0.56,1.12) -- cycle
+        \coordinate (D1) at (0.00, 2.20);
+        \coordinate (D2) at (4.78, 1.58);
+        \coordinate (A) at (2.42, 1.89);
+        \coordinate (E) at (1.92, 1.46);
+        \coordinate (B) at (1.50, 0.97);
+        \coordinate (C1) at (0.58, 1.12);
+        \coordinate (C2) at (2.42, 0.82);
+
+        \draw[line width=0.78pt] (D1) -- (D2) -- (C2) -- (C1) -- cycle;
+        % 折线 A-E-B（虚线）与 D1-E / D2-E 三角形边界
+        \draw[line width=0.58pt, dashed] (A) -- (B);
+        \draw[line width=0.55pt, dashed] (D1) -- (E) -- (D2);
+        % 左侧柱面母线（从 D1 扇形放射至 C1-B）
+        \draw[line width=0.45pt, dashed] (D1) -- (0.85, 1.08);
+        \draw[line width=0.45pt, dashed] (D1) -- (1.16, 1.03);
+        \draw[line width=0.45pt, dashed] (D1) -- (1.50, 0.97);
+        % 右侧柱面母线（从 D2 放射至 B-C2 与 E-C2）
+        \draw[line width=0.45pt, dashed] (D2) -- (2.18, 1.24);
+        \draw[line width=0.45pt, dashed] (D2) -- (2.30, 1.04);
+        \draw[line width=0.45pt, dashed] (D2) -- (2.10, 0.87);
+        % 卷绕方向弯曲小箭头
+        \draw[line width=0.5pt, -{Stealth[length=3.4pt, width=2pt]}]
+        (0.96, 1.32) .. controls (1.28, 1.48) and (1.56, 1.54) .. (1.84, 1.52);
+        \draw[line width=0.5pt, -{Stealth[length=3.4pt, width=2pt]}]
+        (2.26, 0.96) .. controls (2.52, 1.18) and (2.46, 1.44) .. (2.14, 1.48);
+
+        % 顶点字母
+        \node[mlbl, anchor=south] at (D1) {$D$};
+        \node[mlbl, anchor=south] at (D2) {$D$};
+        \node[mlbl, anchor=south west] at (2.34, 1.90) {$A$};
+        \node[mlbl, anchor=north] at (2.06, 1.48) {$E$};
+        \node[mlbl, anchor=north] at (C1) {$C$};
+        \node[mlbl, anchor=north east] at (1.50, 0.96) {$B$};
+        \node[mlbl, anchor=north] at (C2) {$C$};
+
+        % (a) 中文说明标注
+        \node[lbl, align=center] (flat) at (1.18, 2.74) {此三角形区域\\保持平面};
+        \draw[arr] (flat.south) -- (1.32, 1.88);
+
+        \node[lbl, anchor=west] (fold) at (2.92, 2.66) {折线};
+        \draw[arr] (fold.west) -- (2.18, 1.67);
+
+        \node[lbl, anchor=west] (cyl1) at (3.65, 2.28) {柱面母线};
+        \draw[arr] (cyl1.west) -- (3.74, 1.444);
+        \draw[arr] (cyl1.west) -- (3.59, 1.321);
+
+        \node[lbl, align=center] (cyl2) at (1.45, 0.22) {柱面母线};
+        \draw[arr] (cyl2.north west) -- (0.870, 1.323);
+        \draw[arr] (cyl2.north east) -- (1.125, 1.278);
+
+        \node[lbl, anchor=west, align=center] (lsrc) at (5.38, 1.56) {辐射线源};
+        \draw[arr] (lsrc.west) -- (4.86, 1.60);
+
+        \node[lbl, anchor=west, align=center] (lfl) at (3.26, 0.56) {直线馈电\\轨迹};
+        \draw[arr] (lfl.west) -- (2.54, 0.80);
+
+        \node[lbl] at (4.10, 1.02) {(a)};
+    \end{scope}
+
+    % =========================================================
+    % (b) 开始卷绕（中右）
+    % =========================================================
+    \begin{scope}[shift={(5.15, 3.65)}]
+        \coordinate (D1) at (0.00, 2.08);
+        \coordinate (D2) at (4.72, 1.48);
+        \coordinate (A) at (2.36, 1.78);
+        \coordinate (E) at (1.92, 1.38);
+        \coordinate (C1) at (0.62, 1.00);
+        \coordinate (C2) at (2.48, 0.72);
+
+        \draw[line width=0.78pt] (D1) -- (D2);
+        \draw[line width=0.78pt] (D1) -- (C1);
+        \draw[line width=0.78pt] (D2) .. controls (3.55, 1.06) and (2.92, 0.74) .. (C2);
+        % 弯曲中的下馈电边 C1-B-C2
+        \draw[line width=0.78pt]
+        (C1) .. controls (1.18, 1.36) and (1.75, 1.24) .. (C2);
+        % 折线与柱面母线（虚线）
+        \draw[line width=0.55pt, dashed] (A) -- (1.58, 1.12);
+        \draw[line width=0.52pt, dashed] (D1) -- (E) -- (D2);
+        \draw[line width=0.45pt, dashed] (D1) -- (0.98, 1.14);
+        \draw[line width=0.45pt, dashed] (D1) -- (1.35, 1.18);
+        \draw[line width=0.45pt, dashed] (D2) -- (2.36, 1.16);
+        \draw[line width=0.45pt, dashed] (D2) -- (2.42, 0.94);
+        % 卷起方向弯曲箭头
+        \draw[line width=0.52pt, -{Stealth[length=3.4pt, width=2pt]}]
+        (0.84, 1.06) .. controls (0.72, 1.42) and (0.86, 1.66) .. (1.02, 1.72);
+        \draw[line width=0.52pt, -{Stealth[length=3.4pt, width=2pt]}]
+        (1.66, 1.88) .. controls (1.98, 2.26) and (2.28, 2.18) .. (2.42, 1.92);
+        \draw[line width=0.52pt, -{Stealth[length=3.4pt, width=2pt]}]
+        (2.48, 0.78) .. controls (2.68, 1.06) and (2.64, 1.36) .. (2.42, 1.54);
+
+        \node[mlbl, anchor=south] at (D1) {$D$};
+        \node[mlbl, anchor=south] at (D2) {$D$};
+        \node[mlbl, anchor=south west] at (2.38, 1.80) {$A$};
+        \node[mlbl, anchor=south] at (1.92, 1.40) {$E$};
+        \node[mlbl, anchor=north] at (C1) {$C$};
+        \node[mlbl, anchor=north] at (1.52, 1.14) {$B$};
+        \node[mlbl, anchor=north] at (C2) {$C$};
+        \node[lbl] at (-0.15, 1.16) {(b)};
+    \end{scope}
+
+    % =========================================================
+    % (c) 接近闭合（中左）
+    % =========================================================
+    \begin{scope}[shift={(0.05, 2.22)}]
+        \coordinate (D1) at (0.00, 1.86);
+        \coordinate (D2) at (4.62, 1.24);
+        \coordinate (E) at (2.06, 1.08);
+        \coordinate (C1) at (1.90, 2.12);
+        \coordinate (C2) at (2.82, 1.98);
+
+        % 背面隐藏的辐射线源 D1-D2（虚线）
+        \draw[line width=0.6pt, dashed] (D1) -- (D2);
+        % 卷起形成的前轮廓（D1-E-D2 下缘 + 左右曲面拱起）
+        \draw[line width=0.78pt] (D1) -- (E) -- (D2);
+        \draw[line width=0.78pt]
+        (D1) .. controls (0.68, 1.62) and (1.42, 1.88) .. (C1);
+        \draw[line width=0.78pt]
+        (D2) .. controls (3.85, 1.32) and (3.25, 1.68) .. (C2);
+        % 卷成近圆形的馈电轨迹 C1-B-C2
+        \draw[line width=0.78pt]
+        (C1) .. controls (2.15, 1.68) and (2.60, 1.66) .. (C2);
+        % 内部折叠虚线
+        \draw[line width=0.52pt, dashed] (E) -- (2.42, 1.76);
+        \draw[line width=0.45pt, dashed] (E) -- (2.18, 1.86);
+        \draw[line width=0.45pt, dashed] (E) -- (2.68, 1.84);
+        % 合拢箭头
+        \draw[line width=0.5pt, -{Stealth[length=3.4pt, width=2pt]}]
+        (1.42, 2.18) .. controls (1.62, 2.34) and (1.78, 2.32) .. (1.88, 2.18);
+        \draw[line width=0.5pt, -{Stealth[length=3.4pt, width=2pt]}]
+        (2.96, 2.18) .. controls (2.94, 2.26) and (2.86, 2.18) .. (2.84, 2.04);
+
+        \node[mlbl, anchor=south] at (D1) {$D$};
+        \node[mlbl, anchor=south] at (D2) {$D$};
+        \node[mlbl, anchor=north] at (E) {$E$};
+        \node[mlbl, anchor=west] at (C1) {$C$};
+        \node[mlbl, anchor=south west] at (2.82, 2.02) {$C$};
+        \node[mlbl, anchor=south] at (2.42, 1.72) {$B$};
+        \node[mlbl, anchor=north] at (2.48, 1.60) {$A$};
+        \node[lbl] at (3.24, 0.96) {(c)};
+    \end{scope}
+
+    % =========================================================
+    % (d) 卷绕闭合完成（右下，圆形馈电轨迹与交叉点）
+    % =========================================================
+    \begin{scope}[shift={(5.05, 0.62)}]
+        \coordinate (D1) at (0.00, 1.84);
+        \coordinate (D2) at (4.92, 1.18);
+        \coordinate (E) at (2.14, 1.06);
+        \coordinate (X) at (2.48, 2.08); % 交叉点 C/C
+
+        % 背面隐藏的辐射线源 D1-D2（虚线）
+        \draw[line width=0.62pt, dashed] (D1) -- (D2);
+        % 卷绕完成的双翼外轮廓
+        \draw[line width=0.8pt] (D1) -- (E) -- (D2);
+        \draw[line width=0.8pt]
+        (D1) .. controls (0.68, 2.18) and (1.62, 2.26) .. (X);
+        \draw[line width=0.8pt]
+        (X) .. controls (3.34, 2.10) and (4.22, 1.74) .. (D2);
+        % 中部闭合圆形馈电轨迹（透视椭圆环）
+        \draw[line width=0.82pt]
+        (X) .. controls (1.96, 1.88) and (1.72, 1.32) .. (E)
+        .. controls (2.46, 1.18) and (2.68, 1.66) .. (X);
+        % 后侧半环与折线（虚线）
+        \draw[line width=0.55pt, dashed] (X) -- (E);
+        \draw[line width=0.52pt, dashed] (2.46, 1.62) -- (2.72, 1.54);
+        % 轴向波束对应的馈电位置 O 小方框标记
+        \draw[line width=0.55pt, fill=white] (2.38, 1.54) rectangle (2.52, 1.66);
+
+        % 顶点字母
+        \node[mlbl, anchor=south] at (D1) {$D$};
+        \node[mlbl, anchor=west] at (D2) {$D$};
+        \node[mlbl, anchor=north] at (E) {$E$};
+        \node[mlbl, anchor=south east] at (2.28, 2.24) {$C$};
+        \node[mlbl, anchor=west] at (2.94, 2.24) {$C$};
+        \draw[line width=0.45pt, ->] (2.30, 2.28) -- (2.44, 2.13);
+        \draw[line width=0.45pt, ->] (2.92, 2.24) -- (2.55, 2.10);
+        \node[mlbl, anchor=west] at (2.92, 1.74) {$B$};
+        \node[mlbl, anchor=west] at (2.64, 1.24) {$A$};
+        \draw[line width=0.45pt, ->] (2.90, 1.74) -- (2.58, 1.66);
+
+        % (d) 4 处中文标注
+        \node[lbl, anchor=south] (xpt) at (2.78, 2.60) {交叉点};
+        \draw[arr] (xpt.south) -- (2.52, 2.12);
+
+        \node[lbl, anchor=east, align=center] (lsrc2) at (-0.18, 1.48) {辐射线源};
+        \draw[arr] (lsrc2.east) -- (0.10, 1.82);
+
+        \node[lbl, align=center] (cfl) at (0.88, 0.68) {圆形馈电\\轨迹};
+        \draw[arr] (cfl.north east) -- (1.92, 1.48);
+
+        \node[lbl, anchor=west, align=center] (fpos) at (2.52, 0.25) {轴向波束对应的\\馈电位置 $O$};
+        \draw[arr] (2.52, 0.42) -- (2.45, 1.52);
+
+        \node[lbl] at (3.72, 0.90) {(d)};
+    \end{scope}
+\end{tikzpicture}

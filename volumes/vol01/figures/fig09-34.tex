@@ -1,0 +1,148 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={font=\scriptsize, text=black},
+        mlbl/.style={font=\scriptsize, text=black},
+        arr/.style={line width=0.52pt, -{Stealth[length=3.6pt, width=2.1pt]}}
+    ]
+    % 反射器卷绕式扫描器示意图：(a) 等效平面平行板-聚苯乙烯透镜扫描器，(b) 带反射器条的卷绕式结构
+
+    % =========================================================
+    % (a) 左侧：等效平行板透镜扫描器及薄侧视图
+    % =========================================================
+    \begin{scope}[shift={(0, 0)}]
+        % 梯形平行板外框
+        \draw[line width=0.8pt]
+        (0.68, 4.18) -- (1.88, 4.18) -- (2.68, 1.48) -- (0.00, 1.48) -- cycle;
+
+        % 顶边移动波导喇叭位置 A（左）与 B（右），均虚线示出
+        \draw[line width=0.6pt, dashed]
+        (0.76, 4.18) -- (0.72, 4.44) -- (0.94, 4.44) -- (0.90, 4.18);
+        \draw[line width=0.6pt, dashed]
+        (1.66, 4.18) -- (1.62, 4.44) -- (1.84, 4.44) -- (1.80, 4.18);
+        \node[mlbl, anchor=north] at (0.83, 4.16) {$A$};
+        \node[mlbl, anchor=north] at (1.73, 4.16) {$B$};
+
+        % 底部平行板间聚苯乙烯双凸透镜（虚线示轮廓）
+        \draw[line width=0.65pt, dashed]
+        (0.05, 2.02) -- (2.62, 2.02);
+        \draw[line width=0.65pt, dashed]
+        (0.05, 2.02) .. controls (0.92, 1.56) and (1.76, 1.56) .. (2.62, 2.02);
+        \node[lbl, fill=white, inner sep=1pt] at (1.34, 1.84) {透镜};
+
+        % 下方倾斜出射波前：(A) 实线向左下方倾斜，(B) 虚线向右下方倾斜
+        \draw[line width=0.78pt] (0.04, 1.12) -- (1.58, 1.44);
+        \draw[line width=0.78pt] (0.10, 0.90) -- (2.62, 1.42);
+        \draw[line width=0.65pt, dashed] (0.18, 1.42) -- (2.66, 0.90);
+        \draw[line width=0.65pt, dashed] (1.16, 1.42) -- (2.74, 1.08);
+        \node[mlbl, fill=white, inner sep=0.8pt] at (0.45, 1.14) {$(A)$};
+        \node[mlbl, fill=white, inner sep=0.8pt] at (2.28, 1.10) {$(B)$};
+
+        % 右侧配套窄侧截面视图（平行板夹层 + 透镜剖面 + 出射弧形波前）
+        \draw[line width=0.75pt] (3.30, 4.42) -- (3.30, 1.48);
+        \draw[line width=0.75pt] (3.38, 4.42) -- (3.38, 1.48);
+        % 夹层内透镜剖面斜阴影
+        \draw[line width=0.5pt] (3.30, 2.26) -- (3.38, 2.26);
+        \draw[line width=0.5pt] (3.30, 1.62) -- (3.38, 1.62);
+        \foreach \y in {1.68, 1.78,...,2.22} {
+            \draw[line width=0.35pt] (3.30, \y) -- (3.38, {\y-0.06});
+        }
+        % 底部张开喇叭唇口与弧形出射波前
+        \draw[line width=0.75pt] (3.30, 1.48) .. controls (3.26, 1.38) and (3.20, 1.32) .. (3.16, 1.28);
+        \draw[line width=0.75pt] (3.38, 1.48) .. controls (3.42, 1.38) and (3.48, 1.32) .. (3.52, 1.28);
+        \draw[line width=0.68pt] (3.08, 1.14) .. controls (3.26, 1.06) and (3.42, 1.06) .. (3.60, 1.14);
+        \draw[line width=0.68pt] (3.04, 0.94) .. controls (3.26, 0.86) and (3.42, 0.86) .. (3.64, 0.94);
+
+        % (a) 中文标注
+        \node[lbl, anchor=west] (mwh) at (0.68, 4.82) {移动波导喇叭};
+        \draw[arr] (mwh.west) .. controls (0.42, 4.74) and (0.48, 4.38) .. (0.72, 4.32);
+
+        \node[lbl] (wf) at (1.36, 0.34) {波前};
+        \draw[arr] (wf.north west) -- (0.46, 1.00);
+        \draw[arr] (wf.north east) -- (2.28, 1.00);
+
+        \node[lbl] at (1.34, -0.06) {(a)};
+    \end{scope}
+
+    % =========================================================
+    % (b) 右侧：带反射器条的卷绕式扫描器及卷筒截面图
+    % =========================================================
+    \begin{scope}[shift={(5.30, 0)}]
+        % 梯形主体外框（右上角沿 45° 反射器条折转）
+        \draw[line width=0.8pt]
+        (0.00, 1.48) -- (0.76, 4.62) -- (1.16, 4.52) -- (2.46, 3.22)
+        -- (3.10, 1.48) -- cycle;
+        % 虚线示出未折叠时的等效原顶边与 B 位置
+        \draw[line width=0.6pt, dashed]
+        (1.16, 4.52) -- (2.22, 4.52) -- (2.46, 3.22);
+        \draw[line width=0.58pt, dashed]
+        (2.22, 4.52) -- (3.10, 2.02);
+        % 实际反射器条（沿斜边放置的加粗双线反射带）
+        \draw[line width=0.95pt] (1.16, 4.52) -- (2.46, 3.22);
+        \draw[line width=0.55pt] (1.10, 4.46) -- (2.40, 3.16);
+        \node[lbl, rotate=-45, anchor=south, fill=white, inner sep=1pt] at (1.80, 3.92) {反射器};
+
+        % 左斜边上实际移动馈电口 B' 与上端 A 位置（虚线波导喇叭）
+        \draw[line width=0.6pt, dashed]
+        (0.68, 4.50) -- (0.34, 4.58) -- (0.28, 4.40) -- (0.62, 4.32);
+        \draw[line width=0.6pt, dashed]
+        (0.38, 3.60) -- (0.02, 3.68) -- (-0.04, 3.50) -- (0.32, 3.42);
+        \node[mlbl, anchor=west] at (0.44, 3.48) {$B'$};
+        \node[mlbl, anchor=south] at (2.18, 4.54) {$B$};
+
+        % 卷绕柱面母线（精确起于左斜边、垂直于左斜边并严格终止于内侧反射器带 x+y=5.56）
+        \draw[line width=0.5pt] (0.730, 4.494) -- (1.173, 4.387);
+        \draw[line width=0.5pt] (0.669, 4.243) -- (1.524, 4.036);
+        \draw[line width=0.5pt] (0.600, 3.961) -- (1.918, 3.642);
+        \draw[line width=0.5pt] (0.532, 3.678) -- (2.313, 3.247);
+
+        % 底部聚苯乙烯透镜（虚线轮廓）与倾斜波前 (A), (B)
+        \draw[line width=0.65pt, dashed] (0.06, 2.02) -- (3.04, 2.02);
+        \draw[line width=0.65pt, dashed]
+        (0.06, 2.02) .. controls (1.06, 1.56) and (2.04, 1.56) .. (3.04, 2.02);
+        \draw[line width=0.78pt] (0.04, 1.12) -- (1.76, 1.44);
+        \draw[line width=0.78pt] (0.12, 0.88) -- (2.94, 1.42);
+        \draw[line width=0.65pt, dashed] (0.24, 1.42) -- (3.06, 0.86);
+        \draw[line width=0.65pt, dashed] (1.36, 1.42) -- (3.12, 1.06);
+        \node[mlbl, fill=white, inner sep=0.8pt] at (0.48, 1.12) {$(A)$};
+        \node[mlbl, fill=white, inner sep=0.8pt] at (2.74, 1.04) {$(B)$};
+
+        % 右侧卷绕后截面视图（Roll：上部环形卷筒 + 斜下延展平行板与透镜）
+        \begin{scope}[shift={(3.92, 2.96)}]
+            % 顶部同心环状卷筒
+            \draw[line width=0.8pt] (0.00, 0.00) circle (0.30);
+            \draw[line width=0.68pt] (0.00, 0.00) circle (0.21);
+            % 卷绕弧形指示箭头与虚线波导馈源位置
+            \draw[line width=0.52pt, -{Stealth[length=3.6pt, width=2pt]}]
+            (0.28, 0.72) .. controls (0.86, 0.56) and (0.90, -0.26) .. (0.36, -0.32);
+            \draw[line width=0.55pt, dashed] (0.04, 0.24) -- (0.26, 0.96);
+            \draw[line width=0.55pt, dashed] (0.14, 0.20) -- (0.36, 0.92);
+            % 从圆环切向斜向左下延伸的平行板夹层与透镜
+            \draw[line width=0.8pt] (-0.22, -0.18) -- (-0.72, -2.14);
+            \draw[line width=0.8pt] (-0.12, -0.24) -- (-0.62, -2.20);
+            % 透镜剖面斜线
+            \foreach \t in {0.55, 0.62,...,0.92} {
+                \pgfmathsetmacro{\xa}{-0.22 + \t*(-0.50)}
+                \pgfmathsetmacro{\ya}{-0.18 + \t*(-1.96)}
+                \draw[line width=0.35pt] (\xa, \ya) -- ({\xa+0.10}, {\ya-0.06});
+            }
+            % 底部出射喇叭口
+            \draw[line width=0.72pt] (-0.72, -2.14) -- (-0.82, -2.28);
+            \draw[line width=0.72pt] (-0.62, -2.20) -- (-0.54, -2.36);
+        \end{scope}
+
+        % (b) 中文标注
+        \node[lbl, anchor=east, align=right] (cylr) at (-0.08, 4.18) {卷绕柱面\\母线};
+        \draw[arr] (cylr.east) -- (0.98, 4.14);
+        \draw[arr] (cylr.east) -- (1.02, 3.84);
+
+        \node[lbl, anchor=east] (roll) at (3.44, 3.04) {卷绕};
+        \draw[arr] (roll.east) -- (3.62, 3.04);
+
+        \node[lbl] at (1.58, -0.06) {(b)};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,146 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={font=\footnotesize, text=black},
+        mlbl/.style={font=\scriptsize, text=black},
+        arr/.style={line width=0.58pt, -{Stealth[length=4pt, width=2.4pt]}}
+    ]
+    % AN/MPG-1 四路射频扇区开关工程平面图
+    % 构成：中心旋转关节、4 根内臂 F1..F4、4 根外臂 H1..H4、静止环（带 105° 窗口与屏蔽叶片）、
+    % 8 对扼流法兰剖面块、外臂支架轮盘与逆时针旋转方向箭头
+    \def\rc{0.68} % 中心旋转关节半径
+    \def\hw{0.56} % 径向波导内半宽
+    \def\wt{0.08} % 波导壁厚
+    \def\rIn{2.58} % 静止环内半径
+    \def\rMid{2.70} % 屏蔽叶片半径
+    \def\rOut{2.82} % 静止环外半径
+    \def\rSup{4.35} % 外臂支架外边界半径
+    \def\rArm{4.80}  % 外臂延伸长度
+
+    % --- 1. 外臂支架（Support for outer arm，四个垂直于波导的耳板，以 45° 内圆角相连） ---
+    \foreach \ang in {0, 90, 180, 270} {
+        \begin{scope}[rotate=\ang]
+            \draw[line width=0.72pt]
+            (\hw+\wt, 4.42) .. controls (1.15, 4.52) and (1.75, 4.35) .. (2.34, 4.48)
+            -- (2.34, 3.25)
+            .. controls (2.44, 2.66) and (2.66, 2.44) .. (3.25, 2.34)
+            -- (4.48, 2.34)
+            .. controls (4.38, 1.75) and (4.54, 1.15) .. (4.42, \hw+\wt);
+            % 外臂支架上 4 枚逆时针旋转指示箭头
+            \draw[line width=0.62pt, -{Stealth[length=4.5pt, width=2.2pt]}]
+            (14:3.96) arc[start angle=14, end angle=26, radius=3.96];
+        \end{scope}
+    }
+
+    % --- 2. 四根内臂 F1..F4 与四根外臂 H1..H4 ---
+    % 波导通道白底填充，确保与圆环层次清晰
+    \foreach \ang in {0, 90, 180, 270} {
+        \begin{scope}[rotate=\ang]
+            % 波导臂实体壁（在静止环处被 0.24 间隙截断）
+            % 内臂 F：从中心圆外延伸至 rIn
+            \draw[line width=0.8pt] (\hw, \rc) -- (\hw, \rIn);
+            \draw[line width=0.8pt] (-\hw, \rc) -- (-\hw, \rIn);
+            \draw[line width=0.55pt] ({\hw+\wt}, 0.72) -- ({\hw+\wt}, \rIn);
+            \draw[line width=0.55pt] ({-\hw-\wt}, 0.72) -- ({-\hw-\wt}, \rIn);
+
+            % 外臂 H：从 rOut 延伸至 rArm，端面波浪截断
+            \draw[line width=0.8pt] (\hw, \rOut) -- (\hw, \rArm);
+            \draw[line width=0.8pt] (-\hw, \rOut) -- (-\hw, \rArm);
+            \draw[line width=0.55pt] ({\hw+\wt}, \rOut) -- ({\hw+\wt}, \rArm);
+            \draw[line width=0.55pt] ({-\hw-\wt}, \rOut) -- ({-\hw-\wt}, \rArm);
+            % 外臂截断波浪端线
+            \draw[line width=0.72pt]
+            ({-\hw-\wt}, \rArm) .. controls (-0.25, {\rArm+0.12}) and (0.25, {\rArm-0.12}) .. ({\hw+\wt}, \rArm);
+
+            % 内臂入口扼流短凸耳（靠近中心旋转关节处）
+            \draw[line width=0.7pt] (\hw, 0.88) -- ({\hw-0.16}, 0.88) -- ({\hw-0.16}, 0.80);
+            \draw[line width=0.7pt] (-\hw, 0.88) -- ({-\hw+0.16}, 0.88) -- ({-\hw+0.16}, 0.80);
+
+            % 内侧一对扼流法兰剖面块（位于 F 臂末端两侧）
+            \foreach \sx in {-1, 1} {
+                \begin{scope}[xscale=\sx]
+                    \draw[line width=0.72pt, fill=white]
+                    ({\hw+\wt}, 1.76) -- ({\hw+\wt+0.44}, 1.76)
+                    -- ({\hw+\wt+0.44}, 2.40) -- ({\hw+\wt}, 2.48) -- cycle;
+                    \begin{scope}
+                        \clip ({\hw+\wt}, 1.76) -- ({\hw+\wt+0.44}, 1.76)
+                        -- ({\hw+\wt+0.44}, 2.40) -- ({\hw+\wt}, 2.48) -- cycle;
+                        \foreach \k in {1.0, 1.18,...,3.0} {
+                            \draw[line width=0.35pt] (0.5, \k) -- (1.3, {\k+0.8});
+                        }
+                    \end{scope}
+                    % 外侧一对扼流法兰剖面块（位于 H 臂始端两侧）
+                    \draw[line width=0.72pt, fill=white]
+                    ({\hw+\wt}, 2.90) -- ({\hw+\wt+0.44}, 2.82)
+                    -- ({\hw+\wt+0.44}, 3.44) -- ({\hw+\wt}, 3.44) -- cycle;
+                    \begin{scope}
+                        \clip ({\hw+\wt}, 2.90) -- ({\hw+\wt+0.44}, 2.82)
+                        -- ({\hw+\wt+0.44}, 3.44) -- ({\hw+\wt}, 3.44) -- cycle;
+                        \foreach \k in {2.2, 2.38,...,4.0} {
+                            \draw[line width=0.35pt] (0.5, \k) -- (1.3, {\k+0.8});
+                        }
+                    \end{scope}
+                \end{scope}
+            }
+        \end{scope}
+    }
+
+    % --- 3. 静止圆环、105° 窗口（Window）与屏蔽叶片（Vane） ---
+    % 同心边界细圆环（全周 360° 导槽壁）
+    \draw[line width=0.75pt] (0, 0) circle (\rIn);
+    \draw[line width=0.75pt] (0, 0) circle (\rOut);
+    % 屏蔽金属叶片（覆盖约 255°：从 130° 逆时针绕过左、下、右至 25°，留出 25°..130° 的 105° 窗口！）
+    \fill[black!35]
+    (130:\rMid-0.05) arc[start angle=130, end angle=385, radius=\rMid-0.05]
+    -- (385:\rMid+0.05) arc[start angle=385, end angle=130, radius=\rMid+0.05] -- cycle;
+    \draw[line width=0.75pt]
+    (130:\rMid-0.05) arc[start angle=130, end angle=385, radius=\rMid-0.05]
+    -- (385:\rMid+0.05) arc[start angle=385, end angle=130, radius=\rMid+0.05] -- cycle;
+    % 叶片段内部斜剖细线（突出金属实体感）
+    \foreach \a in {134, 138,...,382} {
+        \draw[line width=0.35pt] (\a:\rMid-0.05) -- ({\a+2}:\rMid+0.05);
+    }
+
+    % 窗口弧段（25°..130°）清晰通透，仅保留内外导槽壁
+
+    % --- 4. 中心旋转关节圆 ---
+    \fill[white] (0, 0) circle (\rc);
+    \draw[line width=0.85pt] (0, 0) circle (\rc);
+    % 中心逆时针旋转箭头
+    \draw[line width=0.6pt, -{Stealth[length=4pt, width=2.2pt]}]
+    (-118:0.50) arc[start angle=-118, end angle=-25, radius=0.50];
+
+    % --- 5. 内臂与外臂代号（F1..F4, H1..H4，忠实按原图方位） ---
+    \node[mlbl] at (0.00, 2.08) {$F_1$};
+    \node[mlbl] at (0.00, 3.24) {$H_1$};
+
+    \node[mlbl] at (2.10, 0.00) {$F_2$};
+    \node[mlbl] at (3.24, 0.00) {$H_2$};
+
+    \node[mlbl] at (0.00, -2.08) {$F_3$};
+    \node[mlbl] at (0.00, -3.24) {$H_3$};
+
+    \node[mlbl] at (-2.10, 0.00) {$F_4$};
+    \node[mlbl] at (-3.24, 0.00) {$H_4$};
+
+    % --- 6. 四处全中文化引线标注 ---
+    % (1) 叶片（左上）
+    \node[lbl, anchor=west] (vane) at (-4.35, 3.62) {叶片};
+    \draw[arr] (-4.38, 3.62) -- (-4.65, 3.62) -- (146:\rMid);
+
+    % (2) 窗口（右上）
+    \node[lbl, anchor=west] (win) at (3.18, 4.10) {窗口};
+    \draw[arr] (win.west) -- (2.92, 4.10) -- (52:\rMid);
+
+    % (3) 外臂支架（左下）
+    \node[lbl, anchor=west] (sup) at (-4.55, -3.72) {外臂支架};
+    \draw[arr] (sup.west) -- (-4.82, -3.72) -- (-4.28, -2.34);
+
+    % (4) 扼流法兰（右下）
+    \node[lbl, anchor=east] (chk) at (4.18, -3.72) {扼流法兰};
+    \draw[arr] (chk.east) -- (4.42, -3.72) -- (2.15, -0.82);
+\end{tikzpicture}

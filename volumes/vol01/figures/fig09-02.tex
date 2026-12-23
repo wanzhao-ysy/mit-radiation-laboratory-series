@@ -1,0 +1,27 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round
+    ]
+    % 抛物面反射器方程 x = y^2 / (4 f)，焦距 f = 1.50 cm，焦点 F = (1.50, 0)
+    % 反射面轮廓（粗实线，y ∈ [-2.75, 2.75]）
+    \draw[line width=1.6pt]
+    plot[domain=-2.75:2.75, samples=80, smooth] ({\x * \x / 6.0}, {\x});
+
+    % 11 条等纵距光线：从焦点发出照射到抛物面，经反射后水平平行向右出射
+    \foreach \y in {-2.35, -1.88, -1.41, -0.94, -0.47, 0.00, 0.47, 0.94, 1.41, 1.88, 2.35} {
+        \pgfmathsetmacro{\xp}{(\y * \y) / 6.0}
+        \pgfmathsetmacro{\xm}{1.50 + 0.54 * (\xp - 1.50)}
+        \pgfmathsetmacro{\ym}{0.54 * \y}
+        % 入射光线（从焦点至抛物面，带中途指向反射面的箭头）
+        \draw[line width=0.65pt] (1.50, 0.00) -- (\xp, \y);
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (1.50, 0.00) -- (\xm, \ym);
+        % 反射平行光线（水平向右，在 x = 2.60 处对齐向右箭头）
+        \draw[line width=0.65pt] (\xp, \y) -- (5.25, \y);
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (\xp, \y) -- (2.60, \y);
+    }
+\end{tikzpicture}

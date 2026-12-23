@@ -1,0 +1,55 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.88,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black,
+            align=left
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（632 x 816，已无损匹配棚拍网点底纹清洁外围英文）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.50\textwidth]{figures/fig09-21.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 右侧 5 处标注（置于图外空白侧以保持清晰整洁）
+        \node[lbl, anchor=west] (rol) at (1.03, 0.700) {滚轮};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (rol.west) -- (0.848, 0.700);
+
+        \node[lbl, anchor=west] (tie) at (1.03, 0.595) {拉杆};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (tie.west) -- (0.866, 0.595);
+
+        \node[lbl, anchor=west] (tog) at (1.03, 0.485) {肘节};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (tog.west) -- (0.840, 0.485);
+
+        \node[lbl, anchor=west] (chk) at (1.03, 0.355) {波导扼流槽};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (chk.west) -- (0.808, 0.355);
+
+        \node[lbl, anchor=west] (spr) at (1.03, 0.258) {弹簧};
+        \draw[line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (spr.west) -- (0.818, 0.258);
+
+        % 左下方 1 处标注（外段黑线，入暗色金属区切白段带白箭尖）
+        \node[lbl, anchor=east, align=right] (jog) at (-0.03, 0.165) {阶跃过渡\\变换器};
+        \draw[line width=0.62pt] (jog.east) -- (0.105, 0.193);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.105, 0.193) -- (0.244, 0.222);
+    \end{scope}
+\end{tikzpicture}

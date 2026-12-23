@@ -1,0 +1,122 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        lbl/.style={font=\footnotesize, text=black}
+    ]
+    % 史瓦西喇叭三次折叠几何示意图：(a) 展开半形，(b) 直线三次折叠，(c) 双曲弯折（校正彗差）
+
+    % =========================================================
+    % (a) 左侧：展开的喇叭半形（关于中心点划线对称）
+    % =========================================================
+    \begin{scope}[shift={(0, 0)}]
+        % 对称中心点划线
+        \draw[line width=0.55pt, dash pattern=on 10pt off 3pt on 2pt off 3pt]
+        (0.00, 0.25) -- (0.00, 5.40);
+        % 左侧不规则折断波浪边（仅示出对称的一半）
+        \draw[line width=0.7pt]
+        (-0.66, 0.72) .. controls (-0.42, 1.10) and (-0.46, 1.75) .. (-0.64, 2.25)
+        .. controls (-0.78, 2.65) and (-0.44, 3.20) .. (-0.52, 3.72)
+        .. controls (-0.60, 4.18) and (-0.82, 4.55) .. (-0.60, 5.10);
+        % 底部馈电弧边 A
+        \draw[line width=0.8pt]
+        (-0.66, 0.72) .. controls (-0.28, 0.45) and (0.28, 0.45) .. (0.66, 0.72);
+        \fill (0.66, 0.72) circle (0.04);
+        \fill (-0.66, 0.72) circle (0.04);
+        % 右侧斜边 A-D-C-E-B
+        \draw[line width=0.8pt] (0.66, 0.72) -- (3.48, 5.10);
+        % 顶部辐射口边 B
+        \draw[line width=0.8pt] (-0.60, 5.10) -- (3.48, 5.10);
+        % 三条水平折线 E, C, D（虚线）
+        \draw[line width=0.6pt, dashed] (-0.62, 4.94) -- (3.38, 4.94); % E
+        \draw[line width=0.6pt, dashed] (-0.58, 4.02) -- (2.78, 4.02); % C
+        \draw[line width=0.6pt, dashed] (-0.62, 2.12) -- (1.56, 2.12); % D
+
+        % 字母标签
+        \node[lbl, anchor=west] at (3.52, 5.16) {$B$};
+        \node[lbl, anchor=west] at (3.44, 4.90) {$E$};
+        \node[lbl, anchor=west] at (2.84, 4.02) {$C$};
+        \node[lbl, anchor=west] at (1.62, 2.12) {$D$};
+        \node[lbl, anchor=west] at (0.72, 0.68) {$A$};
+        \node[lbl] at (0.00, -0.05) {(a)};
+    \end{scope}
+
+    % =========================================================
+    % (b) 右上：直线三次折叠形态
+    % =========================================================
+    \begin{scope}[shift={(7.15, 2.78)}]
+        % 上折边 C-C 与下折边 D-D
+        \draw[line width=0.8pt] (-2.62, 1.78) -- (2.62, 1.78); % C-C
+        \draw[line width=0.8pt] (-1.52, -0.08) -- (1.52, -0.08); % D-D
+        % 外斜侧边 C-D 与 C-B
+        \draw[line width=0.8pt] (-2.62, 1.78) -- (-1.52, -0.08);
+        \draw[line width=0.8pt] (2.62, 1.78) -- (1.52, -0.08);
+        \draw[line width=0.8pt] (-2.62, 1.78) -- (-3.32, 0.78);
+        \draw[line width=0.8pt] (2.62, 1.78) -- (3.32, 0.78);
+        % 前折口水平窄带 B-B 与 E-E（遮挡后方，白底覆绘）
+        \fill[white] (-3.40, 0.88) -- (3.40, 0.88) -- (3.30, 0.74) -- (-3.30, 0.74) -- cycle;
+        \draw[line width=0.8pt] (-3.40, 0.88) -- (3.40, 0.88) -- (3.30, 0.74) -- (-3.30, 0.74) -- cycle;
+        % 隐藏于后层的馈电弧 A-A 与两侧斜边（虚线）
+        \draw[line width=0.6pt, dashed]
+        (-1.52, -0.08) -- (-0.64, 1.32)
+        .. controls (-0.26, 1.56) and (0.26, 1.56) .. (0.64, 1.32)
+        -- (1.52, -0.08);
+        \fill (-0.64, 1.32) circle (0.035);
+        \fill (0.64, 1.32) circle (0.035);
+
+        % 字母标签
+        \node[lbl, anchor=south] at (-2.62, 1.82) {$C$};
+        \node[lbl, anchor=south] at (2.62, 1.82) {$C$};
+        \node[lbl, anchor=east] at (-0.66, 1.44) {$A$};
+        \node[lbl, anchor=west] at (0.66, 1.44) {$A$};
+        \node[lbl, anchor=east] at (-3.42, 0.94) {$B$};
+        \node[lbl, anchor=west] at (3.42, 0.94) {$B$};
+        \node[lbl, anchor=north] at (-3.30, 0.70) {$E$};
+        \node[lbl, anchor=north] at (3.30, 0.70) {$E$};
+        \node[lbl, anchor=north] at (-1.52, -0.10) {$D$};
+        \node[lbl, anchor=north] at (1.52, -0.10) {$D$};
+        \node[lbl] at (0.00, -0.45) {(b)};
+    \end{scope}
+
+    % =========================================================
+    % (c) 右下：双曲弯折 CC 与 DD（校正轴外彗差）
+    % =========================================================
+    \begin{scope}[shift={(7.15, -0.82)}]
+        % 双曲上折边 C-C（向外拱凸的平滑曲线）
+        \draw[line width=0.8pt]
+        (-3.16, 1.24) .. controls (-1.42, 2.26) and (1.42, 2.26) .. (3.16, 1.24);
+        % 双曲下折边 D-D（向内微拱的平滑曲线）
+        \draw[line width=0.8pt]
+        (-1.52, -0.18) .. controls (-0.60, 0.14) and (0.60, 0.14) .. (1.52, -0.18);
+        % 外斜侧边 C-D 与短边 C-B
+        \draw[line width=0.8pt] (-3.16, 1.24) -- (-1.52, -0.18);
+        \draw[line width=0.8pt] (3.16, 1.24) -- (1.52, -0.18);
+        \draw[line width=0.8pt] (-3.16, 1.24) -- (-3.34, 1.00);
+        \draw[line width=0.8pt] (3.16, 1.24) -- (3.34, 1.00);
+        % 保持平直的前辐射口窄带 B-B / E-E
+        \fill[white] (-3.40, 1.12) -- (3.40, 1.12) -- (3.30, 0.98) -- (-3.30, 0.98) -- cycle;
+        \draw[line width=0.8pt] (-3.40, 1.12) -- (3.40, 1.12) -- (3.30, 0.98) -- (-3.30, 0.98) -- cycle;
+        % 隐藏于后层的馈电弧 A-A（虚线）
+        \draw[line width=0.6pt, dashed]
+        (-1.52, -0.18) -- (-0.64, 1.54)
+        .. controls (-0.26, 1.78) and (0.26, 1.78) .. (0.64, 1.54)
+        -- (1.52, -0.18);
+        \fill (-0.64, 1.54) circle (0.035);
+        \fill (0.64, 1.54) circle (0.035);
+
+        % 字母标签
+        \node[lbl, anchor=south] at (-3.14, 1.28) {$C$};
+        \node[lbl, anchor=south] at (3.14, 1.28) {$C$};
+        \node[lbl, anchor=east] at (-0.68, 1.62) {$A$};
+        \node[lbl, anchor=west] at (0.68, 1.62) {$A$};
+        \node[lbl, anchor=east] at (-3.42, 1.14) {$B$};
+        \node[lbl, anchor=west] at (3.42, 1.14) {$B$};
+        \node[lbl, anchor=north] at (-3.30, 0.94) {$E$};
+        \node[lbl, anchor=north] at (3.30, 0.94) {$E$};
+        \node[lbl, anchor=north] at (-1.52, -0.22) {$D$};
+        \node[lbl, anchor=north] at (1.52, -0.22) {$D$};
+        \node[lbl] at (0.00, -0.52) {(c)};
+    \end{scope}
+\end{tikzpicture}

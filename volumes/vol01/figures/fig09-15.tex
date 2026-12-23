@@ -1,0 +1,51 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.88,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1256 x 993，已无损清洁右侧白底英文及引线）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.88\textwidth]{figures/fig09-15.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 右侧 5 处中文部件标注及精准指向箭头
+        \node[lbl, anchor=west] (hi) at (0.668, 0.886) {高仰角反射器};
+        \draw[line width=0.62pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (hi.west) -- (0.214, 0.862);
+
+        \node[lbl, anchor=west] (lo) at (0.668, 0.828) {低仰角反射器};
+        \draw[line width=0.62pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (lo.west) -- (0.415, 0.810);
+
+        \node[lbl, anchor=west] (tl) at (0.668, 0.772) {传输线};
+        \draw[line width=0.62pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (tl.west) -- (0.405, 0.692);
+
+        \node[lbl, anchor=west] (la) at (0.668, 0.716) {线阵};
+        \draw[line width=0.62pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (la.west) -- (0.576, 0.680);
+        \draw[line width=0.62pt, -{Stealth[length=4pt, width=2.4pt]}]
+        (la.west) -- (0.595, 0.592);
+
+        \node[lbl, anchor=west] (hs) at (0.668, 0.658) {电子组件壳体};
+        \draw[line width=0.62pt] (hs.west) -- (0.422, 0.435);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.422, 0.435) -- (0.376, 0.394);
+    \end{scope}
+\end{tikzpicture}

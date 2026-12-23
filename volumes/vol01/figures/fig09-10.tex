@@ -1,0 +1,131 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round
+    ]
+    % 变形抛物面反射器产生扇形波束的光路图：(a) 上半部弯折为以焦点为圆心的圆弧；
+    % (b) 下缘向外弯折使下部反射光线向下偏转（对应原书 Fig. 9.10，p. 278）
+
+    % ==================== 子图 (a) ====================
+    \begin{scope}[shift={(0, 0)}]
+        \def\fa{1.35}
+        % 标准抛物面下半部（实线）与上半部（粗虚线，标示原始未变形轮廓）
+        \draw[line width=1.5pt]
+        plot[domain=-2.50:0.00, samples=50, smooth] ({\x * \x / (4 * \fa)}, {\x});
+        \draw[line width=1.4pt, dash pattern=on 4.5pt off 3pt]
+        plot[domain=0.00:2.45, samples=50, smooth] ({\x * \x / (4 * \fa)}, {\x});
+
+        % 变形后的上半部：以焦点 (\fa, 0) 为圆心、半径 \fa 的圆弧（在顶点 (0,0) 处与抛物面相切）
+        \draw[line width=1.5pt]
+        (0, 0) arc [start angle=180, end angle=96, radius=\fa];
+
+        % 下半部光线（含轴线）：经标准抛物面反射后水平向右平行出射
+        \foreach \y in {0.00, -0.44, -0.88, -1.32, -1.76, -2.20} {
+            \pgfmathsetmacro{\xp}{(\y * \y) / (4 * \fa)}
+            \pgfmathsetmacro{\xm}{\fa + 0.56 * (\xp - \fa)}
+            \pgfmathsetmacro{\ym}{0.56 * \y}
+            \draw[line width=0.6pt] (\fa, 0) -- (\xp, \y);
+            \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+            (\fa, 0) -- (\xm, \ym);
+            \draw[line width=0.6pt] (\xp, \y) -- (3.95, \y);
+            \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+            (\xp, \y) -- (2.30, \y);
+        }
+
+        % 上半部光线：从焦点射向圆弧（法向入射），按原路折返穿过焦点并向下右方展开成扇形波束
+        \foreach \ang/\len in {162/2.75, 144/3.15, 126/3.25, 108/3.25} {
+            \pgfmathsetmacro{\xp}{\fa + \fa * cos(\ang)}
+            \pgfmathsetmacro{\yp}{\fa * sin(\ang)}
+            % 反射光线越过焦点向下右方延伸
+            \pgfmathsetmacro{\xr}{\fa - \len * cos(\ang)}
+            \pgfmathsetmacro{\yr}{-\len * sin(\ang)}
+            % 裁剪至右边界 x = 3.95 或底边界 y = -3.05
+            \pgfmathsetmacro{\tx}{(\xr > 3.95) ? ((3.95 - \fa) / (\xr - \fa)) : 1.0}
+            \pgfmathsetmacro{\ty}{(\yr < -3.05) ? ((-3.05) / \yr) : 1.0}
+            \pgfmathsetmacro{\tmin}{min(\tx, \ty)}
+            \pgfmathsetmacro{\xe}{\fa + \tmin * (\xr - \fa)}
+            \pgfmathsetmacro{\ye}{\tmin * \yr}
+
+            \draw[line width=0.6pt] (\xp, \yp) -- (\xe, \ye);
+            % 指向圆弧的入射箭头与返回指向焦点的反射箭头
+            \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+            (\fa, 0) -- ({\fa + 0.55 * (\xp - \fa)}, {0.55 * \yp});
+            \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+            (\xp, \yp) -- ({\fa + 0.72 * (\xp - \fa)}, {0.72 * \yp});
+            % 穿过焦点后的出射箭头
+            \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+            (\fa, 0) -- ({\fa + 0.42 * (\xe - \fa)}, {0.42 * \ye});
+        }
+
+        \node[font=\footnotesize] at (2.10, -3.42) {(a)};
+    \end{scope}
+
+    % ==================== 子图 (b) ====================
+    \begin{scope}[shift={(4.95, 0)}]
+        \def\fb{1.35}
+        % 标准抛物面主体（y ∈ [-1.25, 2.55] 实线）及下部原始抛物面参考（虚线，y ∈ [-2.55, -1.25]）
+        \draw[line width=1.5pt]
+        plot[domain=-1.25:2.55, samples=60, smooth] ({\x * \x / (4 * \fb)}, {\x});
+        \draw[line width=1.4pt, dash pattern=on 4.5pt off 3pt]
+        plot[domain=-2.55:-1.25, samples=30, smooth] ({\x * \x / (4 * \fb)}, {\x});
+
+        % 下裙向外微弯折的变形面（自 y = -1.25 向下以减小斜率向外偏离原抛物面）：
+        % x_d(y) = y^2/(4f) - 0.16 * (y + 1.25)^2，在 y = -1.25 处位置与切线连续
+        \draw[line width=1.5pt]
+        plot[domain=-2.65:-1.25, samples=30, smooth]
+        ({\x * \x / (4 * \fb) - 0.16 * (\x + 1.25) * (\x + 1.25)}, {\x});
+
+        % 上部与中部未变形区域 9 条水平出射光线
+        \foreach \y in {2.20, 1.76, 1.32, 0.88, 0.44, 0.00, -0.44, -0.88, -1.25} {
+            \pgfmathsetmacro{\xp}{(\y * \y) / (4 * \fb)}
+            \pgfmathsetmacro{\xm}{\fb + 0.56 * (\xp - \fb)}
+            \pgfmathsetmacro{\ym}{0.56 * \y}
+            \draw[line width=0.6pt] (\fb, 0) -- (\xp, \y);
+            \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+            (\fb, 0) -- (\xm, \ym);
+            \draw[line width=0.6pt] (\xp, \y) -- (4.05, \y);
+            \draw[line width=0.6pt, -{Stealth[length=3.8pt, width=2.2pt]}]
+            (\xp, \y) -- (2.35, \y);
+        }
+
+        % 下部变形裙面 3 条光线：严格按反射定律（曲面法向反射）向下偏转
+        \foreach \y in {-1.68, -2.08, -2.46} {
+            \pgfmathsetmacro{\xp}{(\y * \y) / (4 * \fb) - 0.16 * (\y + 1.25) * (\y + 1.25)}
+            % 切向量 T = (dx/dy, 1)，dx/dy = y/(2f) - 0.32*(y + 1.25)
+            \pgfmathsetmacro{\dxdy}{\y / (2 * \fb) - 0.32 * (\y + 1.25)}
+            % 单位内法向 N 指向右侧：(1, -dx/dy) / sqrt(1 + dxdy^2)
+            \pgfmathsetmacro{\nlen}{sqrt(1 + \dxdy * \dxdy)}
+            \pgfmathsetmacro{\nx}{1.0 / \nlen}
+            \pgfmathsetmacro{\ny}{-\dxdy / \nlen}
+            % 入射单位向量 I = (P - F) / |P - F|
+            \pgfmathsetmacro{\idx}{\xp - \fb}
+            \pgfmathsetmacro{\idy}{\y}
+            \pgfmathsetmacro{\ilen}{sqrt(\idx * \idx + \idy * \idy)}
+            \pgfmathsetmacro{\ix}{\idx / \ilen}
+            \pgfmathsetmacro{\iy}{\idy / \ilen}
+            % 反射单位向量 R = I - 2 (I·N) N
+            \pgfmathsetmacro{\idn}{\ix * \nx + \iy * \ny}
+            \pgfmathsetmacro{\rx}{\ix - 2 * \idn * \nx}
+            \pgfmathsetmacro{\ry}{\iy - 2 * \idn * \ny}
+            % 延伸至右边界 x = 4.05 或底边界 y = -3.05
+            \pgfmathsetmacro{\tx}{(4.05 - \xp) / \rx}
+            \pgfmathsetmacro{\ty}{(\ry < -0.001) ? ((-3.05 - \y) / \ry) : 100.0}
+            \pgfmathsetmacro{\tmax}{min(\tx, \ty)}
+            \pgfmathsetmacro{\xe}{\xp + \tmax * \rx}
+            \pgfmathsetmacro{\ye}{\y + \tmax * \ry}
+
+            % 入射光线与箭头
+            \draw[line width=0.6pt] (\fb, 0) -- (\xp, \y);
+            \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+            (\fb, 0) -- ({\fb + 0.56 * (\xp - \fb)}, {0.56 * \y});
+            % 反射光线与箭头
+            \draw[line width=0.6pt] (\xp, \y) -- (\xe, \ye);
+            \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.1pt]}]
+            (\xp, \y) -- ({\xp + 0.45 * (\xe - \xp)}, {\y + 0.45 * (\ye - \y)});
+        }
+
+        \node[font=\footnotesize] at (2.10, -3.42) {(b)};
+    \end{scope}
+\end{tikzpicture}

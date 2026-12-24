@@ -1,0 +1,91 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        hatch/.style={line width=0.28pt, black!75}
+    ]
+    % 宽带短截线支承（主线内导体在 T 接头两侧各有 1/4 波长加粗阶跃匹配段）
+    \def\Lx{-3.40}
+    \def\Rx{3.35}
+    \def\Ro{0.68}
+    \def\Ri{0.54}
+    \def\rc{0.18}
+    \def\rthick{0.31}
+    \def\rx{0.26}
+
+    % 主外管上壁剖面
+    \begin{scope}
+        \clip (\Lx, \Ri) rectangle (\Rx, \Ro);
+        \foreach \i in {-3.8, -3.62, ..., 3.6} {
+            \draw[hatch] (\i, \Ri - 0.04) -- (\i + 0.22, \Ro + 0.04);
+        }
+    \end{scope}
+    % 下壁左侧与短截线左壁剖面
+    \begin{scope}
+        \clip (\Lx, -0.68) -- (-0.98, -0.68) -- (-0.98, -1.98) -- (-0.84, -1.98) -- (-0.84, -0.54) -- (\Lx, -0.54) -- cycle;
+        \foreach \i in {-4.2, -4.02, ..., 0.2} {
+            \draw[hatch] (\i, -2.10) -- (\i + 1.70, -0.40);
+        }
+    \end{scope}
+    % 下壁右侧与短截线右壁剖面
+    \begin{scope}
+        \clip (0.38, -0.68) -- (\Rx, -0.68) -- (\Rx, -0.54) -- (0.24, -0.54) -- (0.24, -1.98) -- (0.38, -1.98) -- cycle;
+        \foreach \i in {-1.2, -1.02, ..., 3.8} {
+            \draw[hatch] (\i, -2.10) -- (\i + 1.70, -0.40);
+        }
+    \end{scope}
+    % 短截线底部短路盖
+    \begin{scope}
+        \clip (-0.98, -1.98) arc (180:360:0.68 and 0.20) -- (0.38, -1.86) arc (360:180:0.68 and 0.16) -- cycle;
+        \foreach \i in {-1.3, -1.14, ..., 0.7} {
+            \draw[hatch] (\i, -2.25) -- (\i + 0.50, -1.75);
+        }
+    \end{scope}
+
+    % 外管内部辅助纵深线
+    \draw[line width=0.35pt, black!45] (\Lx, 0.40) -- (\Rx - 0.12, 0.40);
+    \draw[line width=0.35pt, black!45] (\Lx, -0.40) -- (-0.84, -0.40) (0.24, -0.40) -- (\Rx - 0.12, -0.40);
+
+    % 右端透视椭圆与左端线
+    \draw[line width=0.82pt] (\Rx, \Ro) arc (90:-90:{\rx} and \Ro);
+    \draw[line width=0.65pt] (\Rx, \Ri) arc (90:-90:{0.78*\rx} and \Ri);
+    \draw[line width=0.72pt] (\Lx, \Ro) -- (\Lx, \Ri) (\Lx, -\Ri) -- (\Lx, -\Ro);
+
+    % 外管轮廓主描边
+    \draw[line width=0.82pt] (\Lx, \Ro) -- (\Rx, \Ro);
+    \draw[line width=0.72pt] (\Lx, \Ri) -- (\Rx, \Ri);
+    \draw[line width=0.82pt] (\Lx, -\Ro) -- (-0.98, -\Ro) -- (-0.98, -1.98)
+    arc (180:360:0.68 and 0.20) -- (0.38, -\Ro) -- (\Rx, -\Ro);
+    \draw[line width=0.72pt] (\Lx, -\Ri) -- (-0.84, -\Ri) -- (-0.84, -1.88)
+    arc (180:360:0.54 and 0.14) -- (0.24, -\Ri) -- (\Rx, -\Ri);
+
+    % 左侧正常直径内导体（x = -3.40 .. -2.05）
+    \fill[white] (\Lx, -\rc) rectangle (-2.05, \rc);
+    \draw[line width=0.78pt] (\Lx, \rc) -- (-2.05, \rc) (\Lx, -\rc) -- (-2.05, -\rc);
+    \draw[line width=0.70pt] (\Lx, \rc) arc (90:270:0.07 and \rc);
+
+    % 中央加粗四分之一波长阻抗变换段（x = -2.05 .. 1.45，半高 rthick = 0.31）与垂向短截线内柱
+    \fill[white] (-2.05, -\rthick) -- (-0.54, -\rthick) -- (-0.54, -1.95)
+    arc (180:360:0.24 and 0.08) -- (-0.06, -\rthick) -- (1.45, -\rthick)
+    arc (-90:90:0.12 and \rthick) -- (-2.05, \rthick) arc (90:270:0.12 and \rthick) -- cycle;
+
+    \draw[line width=0.80pt] (-2.05, \rthick) -- (1.45, \rthick);
+    \draw[line width=0.80pt] (-2.05, -\rthick) -- (-0.54, -\rthick) -- (-0.54, -1.95)
+    arc (180:360:0.24 and 0.08) -- (-0.06, -\rthick) -- (1.45, -\rthick);
+    % 左阶跃圆弧边与右阶跃端面椭圆
+    \draw[line width=0.72pt] (-2.05, \rthick) arc (90:270:0.11 and \rthick);
+    \draw[line width=0.75pt] (1.45, 0) ellipse (0.11 and \rthick);
+    % T 接头交线与圆柱高光线
+    \draw[line width=0.45pt, black!65] (-0.54, -\rthick) .. controls (-0.42, -0.14) and (-0.18, -0.14) .. (-0.06, -\rthick);
+    \draw[line width=0.35pt, black!45] (-1.95, 0.14) -- (1.35, 0.14);
+    \draw[line width=0.35pt, black!45] (-0.40, -0.34) -- (-0.40, -1.96);
+
+    % 右侧正常直径内导体（x = 1.45 .. 3.35）
+    \fill[white] (1.45, -\rc) rectangle (\Rx, \rc);
+    \draw[line width=0.78pt] (1.45, \rc) -- (\Rx, \rc) (1.45, -\rc) -- (\Rx, -\rc);
+    \draw[line width=0.58pt] (1.45, \rc) arc (90:270:0.06 and \rc);
+    \fill[white] (\Rx, 0) ellipse (0.08 and \rc);
+    \draw[line width=0.75pt] (\Rx, 0) ellipse (0.08 and \rc);
+    \draw[line width=0.52pt] (\Rx, 0) ellipse (0.04 and 0.10);
+    \draw[line width=0.35pt, black!45] (1.52, 0.08) -- (\Rx - 0.08, 0.08);
+\end{tikzpicture}

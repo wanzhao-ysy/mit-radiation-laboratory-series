@@ -1,0 +1,629 @@
+% !TeX root = ../main.tex
+\chapter{射频元件}\label{ch:rf-components}
+\chapterauthor{A.~E.~惠特福德（A. E. Whitford）}
+\origpage{391}
+
+\section{射频传输问题}\label{sec:rf-transmission-problem}
+
+在 \zcref{fig:simple-radar-block} 所示的基本雷达系统框图中，用粗双线画出的部分负责将射频（r-f）能量从\gls{magnetron}输送至天线，并将微弱的\gls{echo}信号导入接收装置所在的 T 形支路中．对于本书所讨论的各类雷达，这一功能由\gls{coaxial-line}与\gls{waveguide}承担．围绕此类传输电路，已经发展出一套相当庞大的理论体系和一系列全新技术．其中本质的新特征自然在于，波长与电路元件的物理尺寸处于同一量级；传输线的长度可能达许多波长．尽管此处篇幅所限只能作简略讨论，\footnote{更详尽的论述可见本丛书其他分册，尤其是：（1）第 9 卷《微波传输电路》（\textit{Microwave Transmission Circuits}）；（2）第 14 卷《微波双工器》（\textit{Microwave Duplexers}）；（3）第 10 卷《波导手册》（\textit{Waveguide Handbook}）；（4）第 8 卷《微波电路原理》（\textit{Principles of Microwave Circuits}）．}但仍将给出足够的基础介绍，以阐明总体思路，并使读者理解当前微波雷达工程实践背后的若干缘由．
+
+\emph{驻波}——当在一条长而均匀的传输线输入端突然施加电压时，在远端反射波返回并使情况复杂化之前的初始时间间隔内，流过传输线的电流取决于传输线的一项称为“\gls{characteristic-impedance}”的性质．特性阻抗 $Z_0$ 是传输线导体与绝缘体几何形状的函数，对于良导体和低损耗介质而言，它几乎是纯电阻性的．对于同心线，忽略损耗时有
+\[
+    Z_0 = \frac{138}{\sqrt{\varepsilon_{\symup{r}}}} \log_{10} \frac{r_2}{r_1}\,\unit{\ohm},
+\]
+式中 $\varepsilon_{\symup{r}}$ 为两导体之间环形空间内材料的相对\gls{dielectric-constant}，$r_2$ 为外导体的内半径，$r_1$ 为内导体的外半径．
+
+均匀传输线在任意一点端接其特性阻抗时，其行为就如同无限长传输线一般，不会产生反射．从输入端馈入的功率除传输线上的微小损耗外，全部吸收于终端之中．然而，沿\origpage{392}传输线的任何不连续变化——例如某一导体尺寸的变化，或由急弯、凹陷以及线内障碍物引入的任何几何形状变化——都将产生反射．反射能量沿反方向传回信号源，结果在线上形成\gls{standing-wave}．在同心线上，可以按照 \zcref{fig:slotted-coax-line} 所示的方法，让一支小探针沿传输线上的纵槽滑动来观测驻波．探针仅吸取微不足道的一小部分功率，但送入适当的指示仪表后，已足以记录沿线的电压变化．一般而言，沿线每隔半个波长就会出现一个电压极大值，而电压极小值则恰好位于两极大值的正中间．只有当传输线完全匹配时，随着探针移动，电压读数才会保持恒定．最大电压与最小电压之比称为“\gls{swvr}”（VSWR），它是衡量传输线匹配优劣的常用判据．传输线末端的全反射——例如开路或短路所产生的情形——会导致每隔半个波长出现一次零电压，且电压驻波比为无穷大．失配程度也可以表示为功率比，即\gls{pswr}，或者以分贝表示．这三种度量之间的关系为
+\begin{align*}
+    \text{PSWR}             & = (\text{VSWR})^2,           \\
+    \text{SWR}\,(\unit{dB}) & = 10 \log_{10}(\text{PSWR}).
+\end{align*}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.76\textwidth}{!}{\input{figures/fig11-01}}
+    \caption{用于观测驻波的开槽\glstext{coaxial-line}与探针（剖视图）．}
+    \label{fig:slotted-coax-line}
+\end{figure}
+
+\emph{四分之一波长线与半波长线}——可以证明，当一段长为\emph{四分之一波长}、特性阻抗为 $Z_0$ 的无损耗传输线端接阻抗 $Z_{\symup{l}}$ 时，其输入阻抗为
+\begin{equation}
+    \label{eq:quarter-wave-impedance}
+    Z_{\symup{i}} = Z_0^2 / Z_{\symup{l}}.
+\end{equation}
+
+这一性质得到了广泛应用．例如，两条特性阻抗不同的传输线可以通过一段四分之一波长线连接起来以实现相互匹配，只要该段线的特性阻抗等于两条传输线特性阻抗的几何平均值即可．这种装置称为\gls{matching-transformer}．又如，若四分之一波长线末端短路，则其输入阻抗为无穷大，即等效于开路．反之，末端开路的四分之一波长线在输入端看来则呈短路状态．对于长为\emph{半个波长}的无损耗传输线，有
+\begin{equation}
+    \label{eq:half-wave-impedance}
+    Z_{\symup{i}} = Z_{\symup{l}},
+\end{equation}
+且与该段线的特性阻抗无关．这一原理同样用途广泛，尤其是在\gls{duplexer}（\zcref{sec:duplexing-tr-switches}）与\gls{mixer}（\zcref{sec:mixer}）中．
+
+\origpage{393}\emph{为何需要匹配传输线？}——对于给定电压驻波比的一段传输线，反射回信号源的入射功率份额\glsidx{power-reflection-coefficient}为
+\begin{equation}
+    \label{eq:power-reflection-coeff}
+    \text{功率反射系数} = \frac{[(\text{VSWR}) - 1]^2}{[(\text{VSWR}) + 1]^2}.
+\end{equation}
+
+对于通常的设计上限 $\text{VSWR} = 1.5$，由上式可见，功率反射损耗仅为 \qty{4}{\percent}，即 \qty{0.3}{dB}，\transnote{按 \qty{4}{\percent} 的反射功率计算，单程失配透射损耗实为 $-10\log_{10}(0.96) \approx \qty{0.18}{dB}$，原书此处作 \qty{0.3}{dB}．}这显然并不严重．在可能发生传输线击穿的大功率系统或未增压的机载系统中，高电压驻波比下的绝缘负担自然更大．驻波比为 \num{1.5} 意味着，在给定的击穿电场梯度下，能够输送至负载的功率比匹配负载所能输送的功率低 \qty{33}{\percent}．这可能构成一项限制．
+
+对良好匹配传输线的最严格要求源自磁控管的特性．如同所有自激振荡器一样，磁控管的输出频率与稳定度均取决于其所接入的负载．失配传输线在电压极小值处表现为小于 $Z_0$ 的电阻，在电压极大值处则表现为大于 $Z_0$ 的电阻；而在其他相位上，它还会呈现可正可负的电抗分量．正如 \zcref{ch:magnetron-pulser} 中所述，磁控管通常设计为在任意相位下对 \num{1.5} 的电压驻波比均能保持稳定．这便是失配上限通常定为该数值的由来．
+
+如果失配发生在长传输线的末端——例如距磁控管 \num{50} 至 \num{100} 个波长处——还会带来进一步的限制．此时随着频率变化，传输线内所包含的波长数随之改变，驻波的相位也相应变化．因此，从磁控管端看进去的传输线阻抗成为频率的快变函数．如果在某一频率处，相位恰好使传输线电抗随频率的变化率大于磁控管自身的变化率且符号相反，便会出现磁控管不存在稳定工作频率的状态．而在另一有利相位下，磁控管反而会得到稳定．这种现象称为“\gls{long-line-effect}”．\footnote{见本丛书第 6 卷《微波磁控管》（\textit{Microwave Magnetrons}）．}其结果是，对于长传输线，要么（1）必须采用低于 \num{1.5} 的电压驻波比以保证磁控管稳定工作，要么（2）必须在天线传输线中引入一种改变有效线长、从而改变驻波相位的方法．后者在同轴线中可通过外形颇似长号的“\gls{line-stretcher}”来实现，而在波导中则可通过\gls{squeeze-section}或介质\gls{phase-shifter}来实现．\footnote{见本丛书第 9 卷《微波传输电路》（\textit{Microwave Transmission Circuits}）．}这些器件都会增加一项令人不快的调节步骤．
+
+\section{同轴线}\label{sec:coaxial-lines}
+
+由同心内、外导体构成的同轴线并非新生事物．在较低频率下，它们通常由带有固体介质与编织外\origpage{394}导体的电缆构成．这类电缆也用于微波频段，特别是用于 \qty{10}{cm} 波段的短距离、低功率互连电缆．然而，正如 \zcref{tab:standard-transmission-lines} 所示，即便采用最好的介质，介质衰减在 \qty{10}{cm} 处也已开始变得严重，并在更短波长下进一步恶化．以空气取代固体介质即可消除介质损耗，从而仅余小得多的导体损耗．但中心导体仍必须以某种方式获得机械支承．薄介质珠曾被用作支承件，但沿介质珠表面发生介质击穿所造成的破坏作用却难以避免．由介质珠引起的反射可以通过适当选取间距而在很大程度上加以抵消．\footnote{见本丛书第 9 卷《微波传输电路》（\textit{Microwave Transmission Circuits}）．}尽管如此，在 \qty{10}{cm} 波段，介质珠支承的\origpage{395}传输线几乎已完全被\gls{stub-support}传输线所取代．
+
+\begin{table}[htbp]
+    \centering
+    \caption{标准微波传输线}
+    \label{tab:standard-transmission-lines}
+    \small
+    \setlength{\tabcolsep}{7.2pt}
+    \begin{tabular}{
+            @{}
+            l
+            S[table-format=1.2]
+            S[table-format=2.2]
+            S[table-format=2.2, table-space-text-post={$^{\S}$}, table-align-text-post=false]
+            S[table-format=1.3, table-space-text-post={$^{\ddagger}$}, table-align-text-post=false]
+            c
+            @{}
+        }
+        \toprule
+        外部尺寸 / \unit{mm}                & {\shortstack{壁厚\vphantom{$^{\dagger}$} /\\ \unit{mm}}} & {\shortstack{波长\vphantom{$^{\dagger}$} /\\ \unit{cm}}} & {\shortstack{最大功率$^{*}$ /\\ \unit{MW}}} & {\shortstack{衰减$^{\dagger}$ /\\ (\unit{dB/m})}} & {\shortstack{波长范围\vphantom{$^{\dagger}$} /\\ \unit{cm}}} \\
+        \midrule
+        A.~波导                           &                                                        &                                                        &                                         &                                                 &                                                          \\
+        \quad $38.1 \times 76.2$        & 2.03                                                   & 10.0                                                   & 10.5                                    & 0.039                                           & $7.6\text{--}11.8$                                       \\
+        \quad $15.9 \times 31.8$        & 1.63                                                   & 3.2                                                    & 1.77                                    & 0.15                                            & $3.0\text{--}4.7$                                        \\
+        \quad $12.7 \times 25.4$        & 1.27                                                   & 3.2                                                    & 0.99                                    & 0.24                                            & $2.4\text{--}3.7$                                        \\
+        \quad $6.35 \times 12.7$        & 1.02                                                   & 1.25                                                   & 0.22                                    & 0.5{$^{\ddagger}$}                              & $1.1\text{--}1.7$                                        \\
+        \addlinespace[4pt]
+        B.~刚性同轴线（短截线支承）                 &                                                        &                                                        &                                         &                                                 &                                                          \\
+        \quad 外导体 $41.3$                & 1.24                                                   & 10.0                                                   & 4.2                                     & 0.08                                            & $9.3\text{--}11.7$                                       \\
+        \quad 内导体 $15.9$                & 0.89                                                   &                                                        &                                         &                                                 &                                                          \\
+        \addlinespace[3pt]
+        \quad 外导体 $22.2$                & 0.81                                                   & 10.0                                                   & 1.3                                     & 0.15                                            & $9.1\text{--}11.7$                                       \\
+        \quad 内导体 $9.53$                & 0.81                                                   &                                                        &                                         &                                                 &                                                          \\
+        \addlinespace[3pt]
+        \quad 外导体 $12.7$                & 0.81                                                   & 3.2                                                    & 0.36                                    & 0.49                                            & $3.1\text{--}3.5$                                        \\
+        \quad 内导体 $4.76$                & 0.81                                                   &                                                        &                                         &                                                 &                                                          \\
+        \addlinespace[4pt]
+        C.~柔性同轴电缆 RG-9/U，聚乙烯介质          &                                                        &                                                        &                                         &                                                 &                                                          \\
+        \quad 介质外径 \qty{7.11}{mm}；      &                                                        & 10.0                                                   & 0.31{$^{\S}$}                           & 0.56                                            & \raisebox{-1.2ex}[0pt][0pt]{$3.0\text{--}\infty$}        \\
+        \quad 内导体 7 股 \#21 AWG，外导体双层编织网 &                                                        & 3.2                                                    & 0.31{$^{\S}$}                           & 1.12                                            &                                                          \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{4pt}
+    {\footnotesize
+        \begin{minipage}{15.1cm}
+            \hangindent=0.8em\noindent$^{*}$ 按最大电场梯度 \qty{3.0}{MV/m} 计算．对同轴线未计及短截线支承附近的场强增大．实际工作点取表中数值的 $\tfrac{1}{3}$ 至 $\tfrac{1}{5}$．\par
+            \hangindent=0.8em\noindent$^{\dagger}$ 适用于黄铜管壁．对于铜壁或银壁，衰减约为表中所列值的一半；对于镀银管壁，衰减介于二者之间，视表面光洁度而定．\par
+            \hangindent=0.8em\noindent$^{\ddagger}$ 为该波长下通常采用的币银（coin-silver）管的实测值．表面光洁度会影响该数值．\par
+            \hangindent=0.8em\noindent$^{\S}$ 仅针对电缆本身的规格限值．连接器会将安全功率限制在数千瓦以内．
+        \end{minipage}
+    }
+\end{table}
+
+短截线支承的原理示于 \zcref{fig:simple-stub-support}．如 \zcref{sec:rf-transmission-problem} 所述，远端短路的四分之一波长传输线，其输入阻抗等同于开路．将这样的支路并联在主传输线上时，对主线阻抗完全没有影响，也不会引起任何反射．以实心金属件同时兼作机械支承与电绝缘体的机械和电气优越性显而易见；在 \qty{10}{cm} 波段，短截线的长度仅约 \qty{2.5}{cm}，因此该伸出部分短小紧凑、并不碍事．
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{\input{figures/fig11-02}}
+        \caption{简单的四分之一波长\glstext{stub-support}．}
+        \label{fig:simple-stub-support}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{\input{figures/fig11-03}}
+        \caption{宽带\glstext{stub-support}．}
+        \label{fig:broadband-stub-support}
+    \end{minipage}
+\end{figure}
+
+显然，普通的四分之一波长短截线只能在一个频率上具备所需的开路特性．频率只要偏离 \qty{1}{\percent} 至 \qty{2}{\percent}，短截线就会呈现电抗，从而造成显著失配．\zcref{fig:broadband-stub-support} 示出了一种宽带短截线支承，其频率敏感性在 $\pm\qty{15}{\percent}$ 的带宽内得到了补偿．在频带中心处，短截线的有效长度恰好等于四分之一波长，而主线上的两段四分之一波长变换段先将阻抗变换至低于正常值，再变换回正常值，从而满足无反射条件．例如，在低于中心频率的频率上，短截线短于四分之一波长，但它由此在 T 形接头处呈现的感抗恰好足以补偿主线中两段四分之一波长变换器同样短于四分之一波长（在无短截线时会造成失配）的影响．在高于频带中心的频率上，情况类似但性质相反．\zcref{fig:stub-supported-elbow} 示出了如何利用宽带短截线制成弯头．此时会增加一项复杂因素，即直角急弯会引入附加电抗，必须在短截线的结构设计中予以补偿．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.56\textwidth}{!}{\input{figures/fig11-04}}
+    \caption{\glstext{stub-support}弯头．}
+    \label{fig:stub-supported-elbow}
+\end{figure}
+
+这类支承件在 \qty{10}{cm} 波段同轴线中已成标准配置，在偏离中心频率 $\pm\qty{15}{\percent}$ 的频带内，其电压驻波比通常小于 \num{1.03}．
+
+\origpage{396}连接同轴线的标准接头示于 \zcref{fig:coax-line-coupling}．由于内、外导体上均有纵向电流穿过接合面，因此必须确保良好的电接触．对于外导体，这是通过坚固的外夹紧环将两个斜度不同的配对锥面拉紧贴合来实现的．焊接在外管上的接头件还开有一道垫片槽，用以保持传输线的气密性．内导体本身也是一根空心管．两段内导体借助一颗铍铜“弹头”（bullet）相接，该弹头一端焊入其中一根内导体管内，另一端呈圆头并带有弹性胀瓣，用以与另一根内导体管的内壁紧密接触．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig11-05}}
+    \caption{\glstext{coaxial-line}接头．}
+    \label{fig:coax-line-coupling}
+\end{figure}
+
+为了把射频功率传送至旋转的\gls{scanner}，必须使用同轴线\gls{rotary-joint}．早期在内、外导体上均采用滑动触点的设计，因接触不良、打火和磨损而带来了诸多困难．采用\gls{choke-joint}的非接触式旋转关节所具有的优越性，已使其获得普遍采用．其最简单形式的原理示于 \zcref{fig:choke-rotary-joints}a．两导体静止部分与旋转部分之间的间隙，均位于一段末端开路的四分之一波长同轴线的端部．正如 \zcref{sec:rf-transmission-problem} 中所述，开路四分之一波长线段输入端（此处即传输线间隙处）的阻抗为零．能量得以无损耗、无打火地越过间隙传输．更细致的分析表明，外导体上四分之一波长线段的开路端并非真正具有无穷大阻抗，因为存在一定程度的辐射，从而产生有限的\gls{radiation-resistance}．这一效应可以通过在外间隙处串联一段末端短路的四分之一波长线加以削弱，同时改善匹配，如 \zcref{fig:choke-rotary-joints}b 所示．此时最外层的间隙可以做得很小，甚至可以做成滑动接触，\origpage{397}因为没有电流流过该处．中心导体上也作出了类似改进．利用第一与第二四分之一波长段交界处电流微乎其微这一特点，可在最内层导体之间设置接触轴承，这对于保持紧密套合的各层圆管彼此同心大有裨益．以此方式用于阻止微波能量泄入旁路的四分之一波长线段，称为“\gls{choke}”．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.64\textwidth}{!}{\input{figures/fig11-06}}
+    \caption{扼流式\glstext{rotary-joint}．}
+    \label{fig:choke-rotary-joints}
+\end{figure}
+
+日常使用的标准刚性同轴线，其标称特性阻抗为 \qty{50}{\ohm}，对应的外、内导体半径之比为 \num{2.30}．这是在两种最优比值之间作出的折中：对于给定的外径，半径比为 \num{3.60}（\qty{77}{\ohm}）时由导体损耗引起的衰减最小；而半径比为 \num{1.65}（\qty{30}{\ohm}）时，在给定击穿电压梯度下所能传输的功率最大．由于 \qty{50}{\ohm} 线的衰减仅比 \qty{77}{\ohm} 线高出 \qty{10}{\percent}，这一折中的代价并不大．通过同时增大内外导体尺寸来加宽空气间隙、进而提高功率容量，并不能无止境地进行下去，因为一旦环形介质空间的平均周长超过一个波长，就可能激发出一种具有对径对称性而非轴向对称性的高次传播模式．同一条传输线内可能同时存在两种传播模式，这将导致严重的复杂问题．最高功率的传输最好采用波导来实现．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.58\textwidth}{!}{\input{figures/fig11-07}}
+    \caption{同轴电缆与匹配 N 型接头．}
+    \label{fig:coax-cable-type-n}
+\end{figure}
+
+刚性同轴线通常不用于波长短于 \qty{8}{cm} 的频段，因为上述对总体尺寸的限制使允许的最大功率容量过低．不过，针对 \qty{3}{cm} 波段也已研制出外径 \qty{12.7}{mm} 的标准短截线支承同轴线及其配套接头．尺寸最大的标准短截线支承同轴线采用外径 \qty{41.3}{mm} 的管材，短截线按 \num{9} 至 \qty{11}{cm} 波段设计；高次模极限禁止在此波段使用更大尺寸的同轴线．对于中等功率，采用外径 \qty{22.2}{mm}、短截线按 \num{9} 至 \qty{11}{cm} 波段设计的同轴线作为标准件．假定处于海平面气压且最大场强为 \qty{3.0}{MV/m}，外径 \qty{22.2}{mm} 同轴线的理论击穿功率为 \qty{1.3}{MW}．然而，短截线周围的非均匀电场以及旋转关节内导体扼流槽中增大的电场梯度，使得工程设计的安全限值约为 \qty{0.3}{MW}．
+
+微波频段最常用的柔性同轴电缆（美国陆海军军标型号为 RG-9/U）采用聚乙烯\origpage{398}介质，其标称外径为 \qty{7.11}{mm}．\zcref{fig:coax-cable-type-n} 示出了一段该型电缆及标准 \gls{type-n-connector}．这种连接器在 \qty{10}{cm} 及更长波长下能够匹配电缆的 \qty{50}{\ohm} 阻抗，在 \qty{3}{cm} 处的失配也不算大．连接器内部的击穿将峰值功率限制在数千瓦以内；此类电缆最常见的用途是在测试设备中．其衰减数据列于 \zcref{tab:standard-transmission-lines}．
+
+\section{波导}\label{sec:waveguide}
+
+只要电磁波在空气中的波长足够短，几乎任意形状的金属管都能传输或导引电磁波，但在单纯传输微波能量的场合，人们几乎普遍采用内部长宽比介于 \num{2.0} 至 \num{2.5} 之间的矩形金属管．（在需要轴向对称性的特殊情况下使用圆波导，将在后文段落中讨论．）要深入理解电磁波在导电壁所围区域内的传播规律，唯有通过求解麦克斯韦方程组方能获得．但在实际工程中，数学分析所得的结果\footnote{见本丛书第 10 卷《波导手册》（\textit{Waveguide Handbook}）；第 9 卷《微波传输电路》（\textit{Microwave Transmission Circuits}）．}已被纳入一套保留了绝大部分传输线理论概念的处理方法之中，并在适当位置接上等效集总电抗以计及不连续性的影响．
+
+矩形波导与双线传输线之间的相似性示于 \zcref{fig:waveguide-from-two-wire}a 至 d．\zcref{fig:waveguide-from-two-wire}a 示出了单个四分之一波长短截线支承，类似于 \zcref{sec:coaxial-lines} 所述的同轴短截线支承．在适当频率下，该短路短截线的输入阻抗极高，对波沿双线的传播毫无影响．在 \zcref{fig:waveguide-from-two-wire}b 中，在双线两侧增添了大量短截线，同样不影响该频率下电磁波的传播．到了 \zcref{fig:waveguide-from-two-wire}c，这些短截线融合成一根矩形金属管，外观已然是一根波导．对于单个短截线，必须对其长度略作修正以计入底部横杆的电感，但当短截线连成实心管壁时，便不再有磁力线交链窄边，四分之一波长距离也就变得精确成立．这也意味着矩形管窄边的长度并不苛刻．
+
+双线传输线模型还可以解释，为何波导能够传输频率高于四分之一波长短截线设计频率的所有电磁波（即波长更短的波）．在此情形下，如 \zcref{fig:waveguide-from-two-wire}d 所示，两根导线演变为两条宽汇流排，波导宽边中只需留出与缩短后的波长相对应的部分作为短截线即可．然而，波长大于波导宽边尺寸两倍的电磁波则无法传播，因为此时短截线变得短\origpage{399}于四分之一波长，会以相当低的感性阻抗并联在传输线上，从而阻断传播．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig11-08}}
+    \caption{由短截线支承双线传输线演变为\glstext{waveguide}的示意图．}
+    \label{fig:waveguide-from-two-wire}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig11-09}}
+    \caption{矩形\glstext{waveguide}中的基模波传播．(a) 与 (b) 分别示出横截面与纵截面中的电场；(c) 用长虚线示出波导顶壁与侧壁上的电流线，点线表示壁面处的切向磁场．}
+    \label{fig:waveguide-fundamental-mode}
+\end{figure}
+
+\zcref{fig:waveguide-fundamental-mode} 示出了宽边尺寸略大于半个自由空间波长的矩形波导中电场与磁场的瞬时图景，管\origpage{400}壁中的电流流线亦已示出．在所有微波频率下，\gls{skin-effect}均将电流约束在管壁内表面一层微观极薄的表层之内．当频率保持不变而增大波导尺寸时，除 \zcref{fig:waveguide-fundamental-mode} 所示的\gls{fundamental-mode}之外，电磁波还能以其他\emph{模式}——即电磁场中特定类型的“振动”形态——进行传播．每一种高次模都具有自身特有的电磁场分布．通常宜避免同时存在多种模式的传播，而实现这一点的最简便方法，就是合理选取波导尺寸，使得仅有最低次模（且仅此一种模式）能够传播．不过，在某些特定应用中，部分高次模颇具实用价值．后文将再次论及的一个著名实例，便是圆截面波导中的第二模式；它具有轴向对称性，因而适用于波导旋转关节．
+
+对于每一种波导，最低次模的传播均存在一个临界频率，即\gls{cutoff-frequency}．高于临界频率的电磁波得以传输，低于临界频率的波则迅速衰减．\footnote{在截止频率以下的波导中，电压或电流随距离呈指数衰减，其衰减常数可根据波导尺寸与频率精确计算．有一种标准衰减器即利用了这一特性．}与截止频率 $f_{\symup{c}}$ 相对应的是\gls{cutoff-wavelength} $\lambda_{\symup{c}}$，二者满足关系 $\lambda_{\symup{c}} = c / f_{\symup{c}}$，式中 $c$ 为光速．也就是说，$\lambda_{\symup{c}}$ 指的是自由空间中的波长．对于矩形波导，由短截线支承双线模型可知，截止波长等于宽边尺寸的两倍．换言之，能够传输电磁波的波导，其宽边尺寸必须大于半个自由空间波长．如果宽度超过一个\emph{完整的}自由空间波长，就有可能产生一种在中心线上具有电场波节的高次传播模式，从而带来极不希望出现的复杂问题．因此，宽边尺寸必须介于半个到一个自由空间波长之间．波导内部的波长长于自由空间波长，由下式给出：
+\begin{equation}
+    \label{eq:guide-wavelength}
+    \text{波导波长} = \lambda_{\symup{g}} = \frac{\lambda}{\sqrt{1 - \left( \dfrac{\lambda}{\lambda_{\symup{c}}} \right)^2}},
+\end{equation}
+式中 $\lambda$ 为自由空间波长，$\lambda_{\symup{c}}$ 为截止波长（此处等于宽边尺寸的两倍），$\lambda_{\symup{g}}$ 即\gls{guide-wavelength}．当 $\lambda_{\symup{c}}$ 仅略大于 $\lambda$ 时，波导波长变得非常长，并随 $\lambda$ 的变化而急剧改变．这会大幅增加双工器与混频器（\zcref{sec:duplexing-tr-switches,sec:mixer}）中所用四分之一波长波导段的频率敏感性，不利于宽带设计．另一极端则是过于逼近高次模的边界——即宽边尺寸接近整个自由空间波长——此时会因在 T 形接头、膜片等不连续处不可避免激发的高次模衰减\origpage{401}过于缓慢而遇到困难．基于上述原因，波导通常仅用于宽边尺寸介于自由空间波长的 \num{0.60} 至 \num{0.95} 倍之间的频率范围．
+
+由于最大电场横跨波导的窄边方向，因此不宜将窄边尺寸选得过小．事实上，在给定击穿场强下所能传输的功率，正比于波导沿电场方向的尺寸．波导高度的上限则受制于窄边尺寸必须小于半个自由空间波长这一要求，以免极化方向与 \zcref{fig:waveguide-fundamental-mode} 所示模式相互垂直的最简单高次模得以传播．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.62\textwidth}{!}{\input{figures/fig11-10}}
+    \caption{\qty{3}{cm} 波段\glstext{waveguide}扼流接头．}
+    \label{fig:waveguide-choke-coupling}
+\end{figure}
+
+波导的阻抗并不存在唯一或普遍公认的定义．鉴于波导缺乏至少在原则上可供测量电压和电流的明确局域端子，这一事实也在意料之中．不过，常规的阻抗匹配方法仍从传输线理论沿用而来，计算则建立在\emph{\gls{normalized-impedance}}的基础之上．标准波导的阻抗定义为 \num{1}，插入波导中的电阻性或电抗性元件均相对于该标准值而非以欧姆为单位进行计算．
+
+两段波导之间典型的扼流接头示于 \zcref{fig:waveguide-choke-coupling}．其原理与 \zcref{sec:coaxial-lines} 中讨论的同轴旋转关节外导体扼流结构完全相同．垂直于矩形管向外展宽的径向节段，其直径经过精心选取，使得从波导内表面到槽口的平均或有效距离等于四分之一波长．一道深同样为四分之一波长的环形沟槽构成短路终端段．外侧沟槽内的橡胶垫片用于保持波导的气密性．通过恰当选取尺寸，此类接头可以在宽达 \qty{12}{\percent} 至 \qty{15}{\percent} 的频带内实现良好匹配．由于没有电流流过\gls{choke-flange}与其配合法兰之间的间隙，物理接触并非必要；功率仅伴随微不足道的损耗即可越过小间隙传输．但在这种情况下，辐射泄漏虽然与传输功率相比微乎其微，仍可能压倒附近灵敏的能量检波器．在必须尽量减小电泄漏且外侧垫片槽无需用于充气加压的场合，可改用\gls{electrical-gasket}．这种垫片是将编织金属丝网压制成适当形状的圆环而制成的．
+
+\origpage{402}接触式接头同样已获得成功应用．此类法兰经过局部避空（relieved）加工，使螺栓将最大局部压力集中在波导壁接合处附近．在此类接头中，配合表面的磨损远比扼流式接头更为严重．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig11-11}}
+    \caption{\glstext{waveguide}元件．(a) 长半径波导弯头；(b) \glstext{miter-elbow}；(c) 短半径电铸弯头；(d) 波纹壁\glstext{flexible-waveguide}．}
+    \label{fig:waveguide-elements}
+\end{figure}
+
+\zcref{fig:waveguide-elements}a 所示的波导弯头，只要内弯半径大于自由空间波长的两倍，引起的失配便微不足道．短半径弯头只要沿波导中心线的弧长等于半个波导波长，即可获得良好匹配．如 \zcref{fig:waveguide-elements}c 所示的此类弯头采用\gls{electroforming}工艺制造——即在软金属芯模上电镀铜或其他金属，随后再将芯模熔化除去．如 \zcref{fig:waveguide-elements}b 所示的双切口\gls{miter-elbow}，只要沿波导中心线量得的两次斜切之间的距离为四分之一波导波长，也能获得良好匹配．\gls{flexible-waveguide}可以像制造某些\origpage{403}金属软管或导管那样，由金属带缠绕成形；模压橡胶护套既对构件起到充气密封和保护作用，又将相邻各匝紧紧箍紧以保持良好接触．对于较短的管段，可通过液压成形在连续金属管上加工出相对波长而言十分细小的波纹，从而赋予其柔性．\zcref{fig:waveguide-elements}d 给出了一个实例．
+
+波导与同轴线之间的\emph{过渡段}通常采用同轴线上的四分之一波长短截线天线形式，使其伸入距端板四分之一波导波长处的波导内部，如 \zcref{fig:coax-to-waveguide-transitions}a 所示．端板将朝该方向传播的能量反射回来，使其与沿波导前向传播的能量同相叠加．用阻抗语言来说，这段短路四分之一波长波导在探针处呈现开路状态，于是探针所见的负载仅为单一单位的波导阻抗，而不是串联的两倍波导阻抗．\transnote{按宽边 E 面探针的等效电路，无端板时两侧半无限长波导在探针处实为并联，将其中一侧开路方余单一单位波导阻抗；原书此处误作串联（in series）．}这类探针会降低波导的击穿电压．\zcref{fig:coax-to-waveguide-transitions}b 所示的“\gls{doorknob-transition}”正是为最大限度防止击穿而设计的．它可以看作一种为探针顶端配备特殊形式短截线支承的四分之一波长探针，其中电容效应与电感效应彼此平衡，使得该支承本身不对波导施加任何负载．圆润平滑的轮廓则尽可能降低了电场梯度．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig11-12}}
+    \caption{\glstext{coaxial-line}至\glstext{waveguide}过渡段．(a) 同轴线至波导的探针过渡段；(b) \glstext{doorknob-transition}．}
+    \label{fig:coax-to-waveguide-transitions}
+\end{figure}
+
+两段波导之间的\emph{旋转关节}，可以由 \zcref{sec:coaxial-lines} 所述类型的同轴旋转关节在其两端各接一个波导过渡段构成．这种形式在 \qty{10}{cm} 波段十分常见．当需要处理兆瓦量级的功率时，\origpage{404}常采用前述大型外径 \qty{41.3}{mm} 同轴线配门把手式过渡段．在 \qty{3}{cm} 波段，则过渡至圆波导，因为圆波导的次低次模具有轴向对称性．电流跨越圆管旋转部分与静止部分接合面的方式，与 \zcref{sec:coaxial-lines} 所述同轴旋转关节外导体所采用的折叠扼流结构完全相同．\zcref{fig:waveguide-rotary-joint} 示出了一只典型的旋转关节．圆波导的最低次模具有对径对称性而非轴向对称性，如果该模式以可观幅度存在，就会导致电压驻波比随转角发生严重起伏．因此，矩形波导至圆波导的过渡段设计力求尽可能避免激发这种无用模式．有用模式与无用模式的波导波长相差足够大，因而恰当选取圆波导段的长度即可把无用模式从一段矩形波导耦合至另一段的程度降至最低．有时也会采用各种针对无用模式的吸收器．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.62\textwidth}{!}{\input{figures/fig11-13}}
+    \caption{采用圆波导与轴对称模式的\glstext{waveguide}\glstext{rotary-joint}．}
+    \label{fig:waveguide-rotary-joint}
+\end{figure}
+
+按所涉及的电场计算，波导的\emph{功率容量}约为可用于传输该波导所载波长的\origpage{405}最大同轴线的两倍．然而，由于同轴线中短截线支承对正常电场的畸变使得这一计算极限无法实现，仅这两倍之比尚未充分体现出波导的全部优势．无论是波导还是同轴线，微小的磕痕、毛刺或焊锡瘤都很容易在最大计算功率的五分之一处就引发击穿．\zcref{tab:standard-transmission-lines} 汇总了微波雷达中广泛使用的各种波导的特性，并列出若干标准同轴线与电缆以资对比．由表可见，波导中的\emph{衰减}约为给定波长下适用之最大同轴线衰减的一半．对于具有给定阻抗的更细同轴线，其衰减与直径成反比．由此可得出的结论是：波导在几乎所有电气性能方面都优于同轴线．由于省去了内导体及其精密机加工的短截线支承，波导也更易于制造．基于这些原因，在波长短于 \qty{8}{cm} 的频段几乎普遍采用波导．在 \qty{10}{cm} 波段，当 $\num{38.1} \times \qty{76.2}{mm}$ 波导的体积与重量显得笨重且无需如此高的功率容量时，仍经常选用同轴线．而对于“长波”雷达（波长在 \qty{50}{cm} 及以上），由于波导尺寸相对过于庞大，因而从不采用波导．
+
+\section{谐振腔}\label{sec:resonant-cavities}
+
+如果波导的两端均以短路板封闭，并通过一支极小、以致不会明显改变封闭空间性质的探针向内馈入能量，那么当频率满足封闭腔的长度恰好等于半个波导波长的整数倍时，波导内驻波图样的振幅就会呈现出尖锐的极大值．此时各次反射波恰好处于同相叠加的相位，从而引起谐振增强．（这正是\gls{wavemeter}所利用的性质．）对于标准矩形波导，由 \zcref{eq:guide-wavelength} 可知，若宽边尺寸取为 $0.707\lambda$，则半个波导波长同样为 $0.707\lambda$．因此，这类波导最短的谐振段呈正方形．高度并不影响谐振波长，不过若高度大于 $\lambda/2$，就会有可能出现极化方向与所需模式相垂直的模式．将方形腔体的棱角磨圆会使谐振波长略有缩短；精确计算表明，对于圆柱形腔体，谐振发生在 $\lambda = 1.30$ 倍直径处，而对于方形腔体则发生在 $1.41$ 倍边长处．
+
+这类圆形与方形金属盒便是\emph{\gls{resonant-cavity}}的实例；在微波传输电路中，谐振腔所起的作用与传统电路理论中由集总电感与电容构成的谐振电路相同．任何空心金属封闭腔都能支持大量模式的振荡．在实际应用中，通常会合理选择几何形状，以便只激发单一模式（往往是最低次模）．对于简单的几何\origpage{406}形状，其全部特性均可由麦克斯韦方程组完全计算出来．
+
+在磁控管所用的那一类谐振腔中，电感与电容分离得相当明显，虽然二者无法独立测量，但仍可计算出近似数值．然而对于简单圆柱形谐振腔之类的结构，电感与电容融为一体，甚至无法无歧义地分别计算．真正有意义的物理量是谐振频率或谐振波长．
+
+谐振腔在微波工程中另一项至关重要的性质是其 $Q$ 值．与集总常数电路一样，$Q$ 值是衡量谐振尖锐程度的度量，并取决于加载在谐振电路上的耗散元件．若 $f_0$ 为谐振频率，$f_1$ 与 $f_2$ 为“\gls{half-power-point}”——即分别高于 $f_0$ 和低于 $f_0$、使腔内电压（或电流）为谐振时数值的 $0.707$ 倍的两个频率——则
+\begin{equation}
+    \label{eq:cavity-q-bandwidth}
+    Q = \frac{f_0}{f_1 - f_2}.
+\end{equation}
+
+另一个与之等价但更具普遍意义的 $Q$ 值公式，涉及腔内振荡场中储存的电磁能量以及能量在腔壁或其他途径中耗散的速率．若以 $W$ 表示总储能，以 $w$ 表示一个射频周期内耗散的能量，则 $Q$ 由下式给出：
+\begin{equation}
+    \label{eq:cavity-q-energy}
+    Q = \frac{2\muppi W}{w}.
+\end{equation}
+若 $w$ 仅包含谐振腔本身的耗散——即由腔壁电阻及腔内绝缘体介质损耗等引起的耗散——则上式定义的 $Q$ 称为\emph{\gls{unloaded-q}}，通常记作 $Q_0$．若 $w$ 还包括耗散在耦合至谐振腔的外部电路中的能量，则得到\emph{\gls{loaded-q}}，记作 $Q_{\symup{L}}$；显然，$Q_{\symup{L}}$ 绝不可能超过 $Q_0$．
+
+对于一只由铜制成、在最低次模下谐振于 \qty{3000}{MHz} 的简单圆柱形谐振腔，其无载 $Q$ 值约为 \num{15000}．一般而言，仅受腔壁电阻加载的谐振腔，其 $Q$ 值取决于腔体\emph{体积}与内\emph{表面积}同\emph{\gls{skin-depth}}之乘积的比值．对于形状相似的谐振腔，谐振频率 $f_0$ 与腔体的线性尺寸成反比，而趋肤深度按 $1/\sqrt{f_0}$ 规律变化．由此可得，对于形状相似的谐振腔，$Q_0$ 按 $1/\sqrt{f_0}$ 的规律变化．另一方面，上述实例所代表的微波频段可达到的 $Q$ 值，远远高于低频下线圈与电容器组合\origpage{407}所能实现的数值．其根本原因在于，这类低频电路无法提供相应巨大的储能体积．
+
+要使谐振腔发挥实际效用，必须提供某种引入和引出能量的手段，换言之，即将其耦合至外部电路．这可以通过电子注、通向同轴线的\gls{coupling-loop}，或通向波导的膜片孔（圆孔）来实现．有关这些耦合方式的实例，将在讨论\gls{klystron}（\zcref{sec:local-oscillator}）与 \gls{tr-switch}（\zcref{sec:duplexing-tr-switches}）时予以列举．
+
+\section{双工与 TR 开关}\label{sec:duplexing-tr-switches}
+
+正如 \zcref{sec:radar-components} 中所说明的，发射与接收共用同一副天线需要采用快速动作的开关，\footnote{本丛书第 14 卷《微波双工器》（\textit{Microwave Duplexers}）．}以便在发射脉冲期间将接收设备与天线断开，而在接收回波期间将磁控管断开．这两个开关分别称为 \gls{tr-switch}（transmit-receive，收发开关）和反 TR 或 \gls{atr-switch}（anti-TR）．双工器则是微波电路中靠近接收支路与磁控管-天线传输线 T 形接头、装设 TR 开关与 ATR 开关的那一部分．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.68\textwidth}{!}{\input{figures/fig11-14}}
+    \caption{双线传输线上的\glstext{duplexing-system}．}
+    \label{fig:two-wire-duplexer}
+\end{figure}
+
+发射功率与接收功率之间悬殊的差距，立刻启发人们可以将火花隙或气体放电管以适当方式接入电路，以完成所需的开关动作．这类气体放电管称为 TR 管或 ATR 管．采用双线传输线构成的简明系统示于 \zcref{fig:two-wire-duplexer}．来自磁控管的高功率脉冲将 ATR 管中的放电间隙击穿，功率随即向天线传出．接收支路中 TR 管的放电间隙同样被击穿；只要将其设计得维持放电所消耗的功率微乎其微，就能在通往接收机的线路上形成一道短路．接收机娇弱的输入电路因此得到保护．由于该短路位于距 T 形接头四分之一波长处，它在接头处并联到天线传输线上的阻抗极高，因而不会影响传向天线的电磁波．发射脉冲结束时，各间隙上的放电熄灭，系统即准备好接收回波信号．此时从 T 形接头朝磁控管方向看去的阻抗为无穷大，因为半个波长处为开路．\origpage{408}朝接收机方向看去则是一条匹配传输线．全部能量均进入接收机．
+
+在上述基本方案的一种变体中，接收机支路以串联 T 形接头而非并联 T 形接头汇入天线传输线．此时 TR 开关必须距接头半个波长而非四分之一波长．另一种变体则利用了如下事实：某些类型磁控管的冷态（即未振荡时）阻抗与传输线严重失配，以致传向磁控管的几乎全部能量都会被反射回来．只要恰当选取磁控管与 T 形接头之间的传输线长度，便可省去 ATR 开关．这种做法称为“\gls{pre-plumbing}”．不过对于许多类型的磁控管而言，这是不可行的．
+
+要使发射脉冲令人满意地传输出去，所需满足的要求相当容易达到：
+\begin{enumerate}
+    \item 各放电间隙在放电过程中的功率损耗必须仅占磁控管功率的极小一部分．
+    \item 间隙击穿后，传输线必须保持匹配．
+\end{enumerate}
+
+但从接收机的角度来看，要求则要苛刻得多：
+\begin{enumerate}
+    \item 在发射脉冲期间，越过 TR 开关进入接收机的功率必须小于 \qty{0.1}{W}，否则晶体可能会遭到损坏．这意味着最小衰减须达到 \num{60} 至 \qty{70}{dB}．
+    \item TR 管间隙必须在短于 \qty{0.01}{\micro s} 的时间内起弧，否则磁控管能量的起弧前“尖峰”就可能烧毁晶体．
+    \item 在磁控管脉冲结束后，间隙必须在数微秒内完成消电离，以免来自近处物体的回波受到过度衰减．典型指标要求脉冲结束后 \qty{6}{\micro s} 处的衰减小于 \qty{3}{dB}．
+    \item 接收信号进入接收机时必须见到相当良好的匹配，且损耗必须保持在最低限度．
+\end{enumerate}
+
+为满足上述各项要求，必须对 \zcref{fig:two-wire-duplexer} 所示的简明系统作出若干改进．击穿后的 TR 管间隙并非理想短路．若电弧两端的电压为 $V$，则泄向接收机的漏功率为 $V^2/Z$，其中 $Z$ 是从间隙两端朝接收机方向看进去的阻抗．让放电在压强仅为数百帕的气体中进行，可以降低该电压．然而，仍有必要进一步减小漏功率．这可以通过在到达间隙之前接入一只升压变换器、并在通往接收机线路一侧接入一只相同的降压变换器来实现．在未击穿状态下，TR 开关两侧均保持标准传输线阻抗；但在击穿状态下，间隙处看到的传输线阻抗显得非常高，因而耦合输出至接收机的功率也就小得多．
+
+\origpage{409}实现这种阻抗变换的实用方法是采用谐振腔．\zcref{fig:tr-1b27-assembly} 示出了一只 1B27 型 TR 管及其配套谐振腔和输入、输出耦合装置的剖视图．发生放电的间隙由位于近似圆柱形谐振腔对称轴上的两个重入式圆锥构成．这两个圆锥为谐振电路增加了电容，使得同一波长下谐振腔的尺寸比没有圆锥时更小．调谐是通过在柔性膜片上推拉其中一个圆锥进出来完成的．由于存在圆锥以及气室玻璃壳体，该谐振腔的无载 $Q$ 值低于纯圆柱形腔体，约为 \num{2000}．在正常的输入与输出负载下，有载 $Q$ 值约为 \num{350}．输入与输出同轴线均以耦合环作为终端，这些耦合环起着升压与降压变换器的作用．可以把它们看作单匝绕组，按其面积大小或多或少地铰链腔内存在的磁场．耦合环越小，升压比越高，有载 $Q$ 值也越高．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.84\textwidth}{!}{\input{figures/fig11-15}}
+    \caption{1B27 型 TR 管与谐振腔环耦合组件．}
+    \label{fig:tr-1b27-assembly}
+\end{figure}
+
+由于采用了这种阻抗变换，\gls{arc-coupling}（即由电弧放电两端电压所引起的、传入接收机的功率）远低于危险界限，且与输入功率无关．但还存在第二种耦合机制，称为\gls{direct-coupling}，它产生的漏功率与输入功率成正比．在较高的发射机功率下，直接耦合作为漏功率来源比电弧耦合更为重要．直接耦合功率是指，当谐振腔中\origpage{410}央置入一根实心金属柱、使其周围环形空间构成一段截止波导时，仍会从输入环耦合至输出环的那部分功率．
+
+为保证每个脉冲起始时迅速击穿，需在其中一个圆锥内部维持连续的辅助放电，以向间隙持续提供离子．这需要增设一支额外的电极，称为“\gls{keep-alive-electrode}”，它由 \qty{800}{V} 电源汲取约 \qty{150}{\micro A} 的电流．一只镇流电阻将电极本身的电压降至约 \qty{400}{V}．尽管采取了这项预防措施，穿过 TR 管的漏功率仍会在恒定漏功率的“平坦区”之前出现一个初始尖峰（\zcref{fig:tr-leakage-power}）．
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{\input{figures/fig11-16}}
+        \caption{\qty{1}{\micro s} 脉冲期间的 TR 漏功率．}
+        \label{fig:tr-leakage-power}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.45\textwidth}
+        \centering
+        \resizebox{0.82\linewidth}{!}{\input{figures/fig11-17}}
+        \caption{1B24 型 TR 管（\qty{3}{cm} 波段）．}
+        \label{fig:tr-1b24-tube}
+    \end{minipage}
+\end{figure}
+
+为了使间隙迅速消电离，填充气体中必须含有一种具有电子亲和力的成分．放电结束后，在没有强电场的情况下，电子会通过附着于分子而被迅速清除．分子离子的惯性极大，在所涉及的微波频率下引起的衰减微不足道．通常引入水蒸气来加速电子的清除．典型的充气配方是压强为 \qty{1.33}{kPa} 的氢气，以及压强同为 \qty{1.33}{kPa} 的水蒸气．若水蒸气被冻结析出，氢气仍能提供保护作用，但此时消电离将变得缓慢．某些管型中则采用氩气代替氢气．
+
+接收信号穿过未击穿的 TR 管时的损耗为 \num{1.0} 至 \qty{1.5}{dB}，主要发生在谐振腔的腔壁上．
+
+\origpage{411}\zcref{fig:tr-1b24-tube} 示出了另一种 TR 管——广泛应用于 \qty{3}{cm} 波段的 1B24 型管——的剖视图．它属于\gls{integral-cavity}式结构——即整个谐振腔内部都充有气体，而不仅仅是中央部分．侧面的储气室在相对狭小的 \qty{3}{cm} 腔体之外增大了总充气体积．该管夹紧在标准 \qty{3}{cm} 矩形扼流接头之间，进出谐振腔的耦合借助圆形窗口（膜片孔）实现，窗口上焊封玻璃以密封气室．这类窗口在谐振腔与波导耦合中所起的作用，与耦合环在同轴线中所起的作用完全相同．在采用波导的 \qty{10}{cm} 系统中，输入耦合可以采用膜片孔，而输出耦合则采用耦合环．
+
+将 TR 开关省去输出耦合后，即可用作 ATR 开关．然而，由于对两只开关进行双重调节并不总能准确完成，因此采用固定调谐、低 $Q$ 值的 ATR 开关更为可取．\zcref{fig:atr-1b35-mount} 示出了专为 \qty{3}{cm} 波段设计的 1B35 型管及其安装座．单只该型管即可覆盖 \qty{3}{\percent} 的频带，成对使用时则可覆盖 \qty{6}{\percent} 的频带．利用端部的一个大窗口，将谐振腔的有载 $Q$ 值做得很低（约 \num{5}）．只需以该管带有窗口的端面取代波导宽壁的一部分，即可将该谐振腔串联接入磁控管传输线中．击穿发生在细长玻璃窗口的内表面上．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.58\textwidth}{!}{\input{figures/fig11-18}}
+    \caption{1B35 型宽带 ATR 管及其安装座（\qty{3}{cm} 波段）．}
+    \label{fig:atr-1b35-mount}
+\end{figure}
+
+以波导形式体现 \zcref{fig:two-wire-duplexer} 基本方案的双工器，作为一套射频发射与接收系统的组成部分示于 \zcref{fig:airborne-rf-system}．TR 管的输入窗口紧贴波导的窄边．由 \zcref{fig:waveguide-from-two-wire} 所示波导与短截线支承双线传输线之间的相似性不难看出，位于波导窄边上的 T 形接头属于并联连接，而且窄边所在平面恰好距离波导电路等效中心四分之一波长．
+
+\chapterpart{接收机的微波元件}
+
+从 TR 开关输出的接收信号与\gls{local-oscillator}信号混合后，合并施加到晶体上，以\origpage{412}便获得频率低得多的\gls{beat-frequency}来进行放大．关于微波接收机更为全面而系统的论述留待下一章展开，但为了叙述的连贯性，此处将接收机中处理微波信号的元件与其他射频元件一并加以讨论．
+
+\section{混频晶体}\label{sec:mixer-crystal}
+
+由于目前尚无令人满意的微波放大器，向中频的变频必须在微弱的接收信号功率电平下完成．因此，非线性元件必须尽可能高效，并且引入的附加噪声必须降至最低．迄今所发现的最令人满意的器件，是金属尖端与硅晶体之间的整流接触．\footnote{本丛书第 15 卷《晶体整流器》（\textit{Crystal Rectifiers}）．}为了保护器件并提高稳定性，硅片与“猫须”（cat whisker）被密封在一个管壳之中．“晶体”一词通常指代整个封装组件，其剖视图示于 \zcref{fig:mixer-crystals}．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig11-19}}
+    \caption{微波混频晶体．}
+    \label{fig:mixer-crystals}
+\end{figure}
+
+晶体的直流特性呈 \zcref{fig:silicon-crystal-iv} 所示的形状．表征其射频特性的等效电路示于 \zcref{fig:crystal-equivalent-circuit}．整流接触的非线性电阻记为 $r_{\symup{c}}$．与之并联的是半导体边界层的电容 $C$．\origpage{413}在足够高的频率下，该电容会将 $r_{\symup{c}}$ 很高的反向电阻旁路短路，从而降低整流效率．与上述并联组合串联的是 $R$，即所谓“\gls{spreading-resistance}”，代表硅材料的体电阻．分析表明，为了实现高效整流，$RC$ 必须远小于一个射频周期的时间．通过减小接触面积可以将 $R$ 与 $C$ 的影响降至最低，从而有可能制造出变频效率几乎与低得多频率下的简单二极管一样优良的晶体．\gls{conversion-loss}定义为射频信号功率与中频信号功率之比，对于典型的微波晶体，其值在 \num{5} 至 \qty{8}{dB} 之间．
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{\input{figures/fig11-20}}
+        \caption{硅整流器典型特性曲线．}
+        \label{fig:silicon-crystal-iv}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.44\textwidth}
+        \centering
+        \resizebox{0.90\linewidth}{!}{\input{figures/fig11-21}}
+        \caption{晶体整流器等效电路．}
+        \label{fig:crystal-equivalent-circuit}
+    \end{minipage}
+\end{figure}
+
+实验发现，当本机振荡器功率流过晶体时，晶体所产生的噪声功率大于同一温度下等效电阻所产生的噪声功率．作为这一性质的度量，为晶体赋予一个“\gls{noise-temperature}”，定义为：产生所观测到的噪声功率的等效电阻所需的绝对温度与实际温度之比．典型的噪声温度介于 \num{1.1} 至 \num{3.0} 之间．晶体产生的噪声随本机振荡器输入功率的增大而增加．在 \num{0.5} 至 \qty{1.0}{mW} 的输入功率范围内存在一个相当宽广的最佳综合性能区，它是在高输入下噪声增大与低输入下变频损耗增大之间取得的折中．这一最佳输入功率对应于广泛采用的标准工作点，即 \qty{0.5}{mA} 的直流晶体电流．
+
+触须与硅片之间的接触面积约为 \qty{e-10}{m^2} 量级．因此，即使相对较小的电流也会产生极高的电流密度，并伴随局部发热和烧毁的危险．对于连续施加的功率，危险界限在 \qty{1}{W} 量级；这适用于 TR 管漏功率的平坦区．然而起弧前的初始尖峰（\zcref{fig:tr-leakage-power}）极其短暂（小于 \qty{0.01}{\micro s}），以致热量来不及从接触点传导出去；因此，决定性的物理量是尖峰总能量而非峰值功率．经验表明，烧毁远比平坦区更容易由尖峰引起．由于 TR 管的工作条件难以复现，\origpage{414}人们采用向晶体通入持续时间为 \qty{2.5e-9}{s}、总能量在 \qty{0.1}{\micro J} 量级的直流脉冲来进行测试．能够通过此项试验的晶体，在正常工作的雷达整机中即是安全的．
+
+\zcref{tab:crystal-specs} 列出三个雷达波段中最广泛使用的晶体的拒收限值规格，以供比较．这些指标对微波接收机总灵敏度极限的影响，将在 \fwdref{ch:12}{第十二章} 中讨论．
+
+为了制造出符合上述规格（相比早期微波雷达所用的晶体已有长足进步）的晶体，必须严格控制硅的原始纯度、用微量合适杂质进行“\gls{doping}”、晶体表面的制备以及触须的磨尖与调节．晶体存放于金属容器内，以免被杂散射频场烧毁．在安装过程中，若意外有静电穿过晶体放电，也很容易将其烧毁．
+
+\begin{table}[htbp]
+    \centering
+    \caption{变频型晶体的规格}
+    \label{tab:crystal-specs}
+    \small
+    \setlength{\tabcolsep}{10pt}
+    \begin{tabular}{
+            @{}
+            l
+            c
+            S[table-format=1.1]
+            S[table-format=1.1]
+            S[table-format=1.2]
+            @{}
+        }
+        \toprule
+        型号    & 波段 / \unit{cm}    & {\shortstack{变频损耗 /\\ \unit{dB}}} & {\shortstack{噪声温度\\（倍数）}} & {\shortstack{烧毁试验 /\\ \unit{\micro J}}} \\
+        \midrule
+        1N21B & $8\text{--}11$    & 6.5                               & 2.0                       & 0.20                                    \\
+        1N23B & $3.1\text{--}3.5$ & 6.5                               & 2.7                       & 0.03                                    \\
+        1N26  & $1.25$            & 8.5                               & 2.5                       & 0.01                                    \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{本机振荡器}\label{sec:local-oscillator}
+
+在微波接收机中，除极少数例外，几乎一律采用\gls{reflex-klystron}作为本机振荡器．\footnote{本丛书第 7 卷《速调管与微波三极管》（\textit{Klystrons and Microwave Triodes}）．}\zcref{fig:reflex-klystron-schematic} 示出了典型反射速调管的原理示意图．\transnote{原书 \zcref{fig:reflex-klystron-schematic} 中两组直流偏置电池的极板方向均绘反，此处已据图中电压标注与正文物理说明修正．}其谐振电路是一个中央横跨栅网的重入式环状谐振腔．配有适当聚焦极的电子枪将一束电子流射穿栅网．到达第一层栅网时，电子具有对应于 \qty{300}{V} 的速度．假定谐振腔内存在振荡，则电子将交替受到栅网间射频电场的加速与减速．恰好在栅网间电场由加速转向减速而经过零点的瞬间穿过的电子，其速度不会发生改变，可以作为参考电子．在紧邻栅网后方的空间\origpage{415}内，存在由反射极产生的强减速场，反射极相对阴极维持约 \qty{100}{V} 的负电位．参考电子在该空间中的运动轨迹与竖直抛向空中的小球相似．经过一段与其初速度成正比、与减速场强成反比的时间后，它便返回栅网．比参考电子更早离开栅网的电子曾受到腔内射频电压的加速，因速度较高，将在反射空间中滞留更长时间．只要恰当调节减速场，这段延迟便足以补偿它提早出发的时间，使其与参考电子同时回到栅网．同理，比参考电子更晚离开的电子因速度较低而在减速场中耗时较短，从而赶了上来．净效果便是电子聚集成群，即发生\gls{bunching}．\footnote{在较早期的双腔速调管中，群聚发生在无场空间内，电子群是以在电场由减速转为加速的瞬间穿过第一谐振腔的电子为中心形成的．}在特定的反射极电压下，电子群将在射频电场对电子起减速作用的相位穿过谐振腔栅网．电子于是向谐振腔交出能量，从而维持振荡．由于相差整数个射频周期的渡越时间同样能产生令人满意的群聚，因此在不止一个反射极电压值上都能观察到振荡．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.66\textwidth}{!}{\input{figures/fig11-22}}
+    \caption{\glstext{reflex-klystron}原理示意图．$H$：热丝；$K$：阴极；$F$：聚焦极；$C$：谐振腔；$R$：反射极；$O$：同轴输出线．}
+    \label{fig:reflex-klystron-schematic}
+\end{figure}
+
+电子第一次穿过谐振腔时，在一个完整周期内平均所获得的净能量微不足道，因为加速与减速恰好相互抵消．然而在返回穿过时，大多数电子集中成群并在最有利于助推振荡的相位通过．半个周期之后，当返回电子本会因被加速而吸收能量时，却几乎没有电子通过．有用功率经由与谐振腔环耦合的同轴线输送至外部负载．这类管子的效率相当低，大约在 \qty{1}{\percent} 左右．典型的输出功率为 \num{20} 至 \qty{50}{mW}．
+
+本机振荡器的调谐是通过机械改变谐振腔尺寸来实现的．通过改变反射极电压也能实现有限范围的\gls{electrical-tuning}．\zcref{fig:klystron-707a-characteristics} 示出了一只 \qty{10}{cm} 波段反射速调管的频率与输出功率随反射极电压变化的特性．当反射极电位变得更负时，电子群提前到达谐振腔，\origpage{416}促使振荡相位提前，从而使频率升高．半功率点之间 \num{30} 至 \qty{50}{MHz} 的反射极电压调谐范围属于正常水平，调谐灵敏度可在 \num{1} 至 \qty{4}{MHz/V} 之间．电调谐正是\gls{afc}系统的基础．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.64\textwidth}{!}{\input{figures/fig11-23}}
+    \caption{707A 的反射极特性．}
+    \label{fig:klystron-707a-characteristics}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.34\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig11-24a.png}
+        \caption{}
+        \label{fig:klystron-2k25-a}
+    \end{subfigure}
+    \hspace{0.06\textwidth}
+    \begin{subfigure}[b]{0.34\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig11-24b.png}
+        \caption{}
+        \label{fig:klystron-2k25-b}
+    \end{subfigure}
+    \caption{2K25 型\glstext{reflex-klystron}（\qty{3}{cm} 波段）：(\subref{fig:klystron-2k25-a}) 外观图；(\subref{fig:klystron-2k25-b}) X 射线透视图．}
+    \label{fig:klystron-2k25}
+\end{figure}
+
+\zcref{fig:klystron-2k25} 示出了 2K25 型管的外观图与 X 射线透视图，这是 \qty{3}{cm} 波段广泛使用的一种本机振荡器．其同轴输出线末端为一探针，插入波导后即构成类似 \zcref{fig:coax-to-waveguide-transitions}a 所示的匹配过渡段．
+
+\section{混频器}\label{sec:mixer}
+
+\gls{mixer}\footnote{本丛书第 16 卷《微波混频器》（\textit{Microwave Mixers}）．}内部装有晶体．它有两组输入端，一组用于接收信号，另一组用于本机振荡器信号；输出信号则送往\gls{if-amplifier}的第一级．混频器必须满足以下三项要求：（1）必须使晶体对入射信号呈现为匹配负载；（2）入射信号漏入本机振荡器输入端的\origpage{417}损耗必须最小；（3）本机振荡器必须见到相当良好的匹配，尽管这方面的要求不如磁控管那样严格．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.78\textwidth}{!}{\input{figures/fig11-25}}
+    \caption{同轴式\glstext{mixer}（\qty{10}{cm} 波段）．}
+    \label{fig:coaxial-mixer-10cm}
+\end{figure}
+
+\zcref{fig:coaxial-mixer-10cm} 示出了一种广泛用于 \num{9} 至 \qty{11}{cm} 波段的同轴式混频器．它直接用螺栓固定在 TR 管谐振腔上，输出耦合环与混频器制成一体．晶体作为一段短同轴线中心导体的一部分安装其中，无需专用变换器即可构成匹配终端．由于必须引出中频信号，射频传输线的末端不能做成直流短路．为此，采用两段同心的四分之一波长线段构成一个类似旋转关节中扼流槽的结构，在内、外导体之间不作金属接触的条件下提供有效的射频短路．拧下中频输出接头即可更换晶体．
+
+本机振荡器功率经由一条支臂引入．\qty{10}{cm} 波段的反射速调管大约能提供 \qty{50}{mW} 的功率，这比产生标准 \qty{0.5}{mA} 晶体电流所需的 \qty{0.5}{mW} 高出 \qty{20}{dB}．\origpage{418}如此充裕的功率裕量允许在本机振荡器与晶体之间采用松散的电容耦合．根据互易原理，既然功率从本机振荡器输入端向信号线的传输效率很低，那么从信号线向本机振荡器支路的功率泄漏同样很低，从而满足了前述第二项条件．\footnote{在精确计算中，必须考虑各支路在信号频率与本机振荡器频率处阻抗的差异．正如紧接下一段所述，对于高谐振的 TR 腔，这种差异相当可观．不过从定性上看，互易性论证仍然是成立的．所谓“\gls{magic-t}”提供了一种不依赖于过剩本机振荡器功率就能将信号输入与本机振荡器输入解耦的方法．见本丛书第 16 卷《微波混频器》（\textit{Microwave Mixers}）第 6 章．}位于四分之一波长短截线支承上的一颗螺钉用来调节电容探针距信号线的远近，从而提供设定晶体电流的方法．这是唯一的调节项．
+
+本机振荡器输入接头内含有一块电阻片，用于端接 \qty{50}{\ohm} 电缆．由于探针距离该电阻片为半个波长，探针处的负载将与电阻片并联（\zcref{sec:rf-transmission-problem}）；但因探针几乎相当于开路，本机振荡器所见的负载仍保持良好匹配．探针处的电压与电阻片处的电压相同．在信号线上，探针必须与耦合环的等效平面相距四分之一波长．当有载 $Q$ 值为 \num{350} 时，TR 管在通常偏离信号频率 \qty{30}{MHz} 的本机振荡器频率处已严重失谐．与所有并联谐振电路一样，TR 腔在失谐频率下呈现极低的阻抗，实际上相当于短路．如果探针距耦合环为半个波长，那么对于本机振荡器频率而言，它将实际上处于短路点上，无法传输任何功率．而在四分之一波长处，耦合环处的短路被反射为开路，该段传输线对于本机振荡器频率而言便起到短截线支承的作用．
+
+在用于 \qty{3}{cm} 波段的混频器中，晶体直接横跨于波导中央．本机振荡器波导与晶体波导之间的耦合通过波导窄壁上的可调窗口实现．在 \qty{10}{cm} 波段，由同轴电缆将本机振荡器功率分别送往独立的雷达混频器与 AFC 混频器；而在 \qty{3}{cm} 波段，则采用双混频器结构，使两只晶体分置于本机振荡器的两侧．\zcref{fig:airborne-rf-system} 示出了一套带 AFC 与信标功能的 \qty{3}{cm} 波段波导混频器及其他射频元件．
+
+\section{自动频率控制}\label{sec:rf-afc}
+
+雷达自动频率控制（AFC）是一种在\gls{discriminator}电\origpage{419}路中将磁控管与本机振荡器之间的\emph{频率差}同所采用的标准中频——例如 \qty{30}{MHz}——进行比较的方案．差频的任何误差都会产生一个电压，按使本机振荡器恢复正确调谐的极性施加于本机振荡器的反射极上．由于整个 AFC 问题与接收机设计关系密切，对这一专题的讨论推迟至 \fwdref{sec:12.7}{第 12.7 节}．
+
+\chapterpart{射频部件的安装}
+
+实践经验表明，优良的雷达性能不仅取决于一套设计精良的微波元件，还取决于这些元件彼此之间以及它们与雷达其余部分之间合理协调的安装布局．因此，在已经讨论了元件本身之后，有必要进一步探讨工程上的理由，以说明为何业内普遍将若干核心元件集中装入一个称为“\gls{rf-head}”的主要部件之中．
+
+\section{采用射频组件的理由}\label{sec:reasons-rf-package}
+
+\emph{部件的优选组合}——从便于检修与操作的角度出发，往往倾向于将雷达整机的大部分部件布置在\gls{indicator}附近，而不是靠近天线——因为天线为获得良好的视界，通常必须架设在偏远或孤立的位置．然而，\zcref{sec:rf-transmission-problem} 所讨论的\emph{\gls{long-line-effect}}使得从磁控管到天线的长传输线成为应尽可能避免的方案．除了在长线上哪怕中等偏低的驻波比也会引起磁控管不稳定这一事实外，长传输线所需的额外接头、弯曲段和弯头本身也很可能加剧失配．此外，如 \zcref{tab:standard-transmission-lines} 所示，长线上的射频衰减（尤其是在较高的微波频率下）计及双程传输时会造成数分贝的损耗．
+
+实现最短射频传输线的办法，是将磁控管直接安装在天线反射器的背面（“反射器背面安装式系统”，back-of-the-dish system）．这种理想布局在实践中往往不可行，因为有一组在功能上与磁控管紧密关联的部件，其体积和重量可能超出天线座的承载能力．\gls{pulse-transformer}必须紧邻磁控管安装，以避免过长的高压引线——此类引线不仅需要妥善支承与绝缘，还会引入有害的寄生电容．双工器 T 形接头与 TR 管当然必须装在磁控管-天线传输线上．穿过 TR 管的极微弱回波信号，在送往远端之前也必须先变频至中频并经过相当程度的放大．本机振荡器同样必须就近布置，因为 AFC 依赖于将本机振荡器的频率同磁控管的频率加以比较．
+
+因此，电气与功能上的考量决定了至少必须将下\origpage{420}列各项部件编组安装，并使该组件尽可能靠近天线：
+\begin{enumerate}
+    \item 脉冲变压器．
+    \item 磁控管．
+    \item 双工器、TR 管与 ATR 管．
+    \item 本机振荡器．
+    \item 雷达混频器与 AFC 混频器．
+    \item AFC 控制电路．
+    \item 中频放大器（通常放大至 \qty{1}{V} 视频电平）．
+\end{enumerate}
+
+这组集中安装、通常置于封闭容器内的部件，称为“射频头”（R-f Head），有时亦称“射频单元”（R-f Unit）或“收发单元”（Transmit-receive Unit）．在需要接收信标信号的场合，还包含信标本机振荡器与信标 AFC．在较小型雷达整机中，\gls{modulator}网络、\gls{switch-tube}甚至调制器电源也可能一并装入射频单元之中．这一趋势进一步延伸，便演化出将除控制装置与显像管以外的全部雷达部件都装入单一容器内的布局．
+
+\emph{射频组件的优点}——除最庞大的雷达整机外，前一段所列的那组部件可以紧凑地装入一个单人、至多双人即可搬运的单一容器之中．将发射机与接收机的核心部分集中封装在一个可拆卸的独立组件内，具有相当显著的优越性．一旦发生故障，只需几分钟就能换上一只备用射频头并重新接入雷达其余部分．故障诊断、修理、重新调校以及性能评估，全都能在装备齐全的测试台上完成．这对于机载雷达尤为有利．
+
+良好的工程实践提倡对微波雷达系统的\gls{rf-transmission-line}充气加压，以防液态水与水蒸气侵入．对于高空工作而言，加压往往是防止传输线击穿的绝对必要措施．磁控管的高压阴极电路亦复如此．充气加压能够保证干燥环境与海平面气压，从而免去了常规工程规范原本要求采用的庞大绝缘子与宽大空气间隙．若按加压条件进行设计，射频头的其他部件也可做得更小巧紧凑．由此稍加推广，自然会想到将整个射频头装入一只单一的加压容器内，并与通往天线的射频传输线共用同一气压．这种方案一并解决了另外两个问题：（1）射频头的工作部件不仅在使用期间，而且在运输和贮存期间都能免受最严酷的潮湿、盐雾与灰尘侵害；（2）屏蔽问题大为简化，既能将外部干扰挡在接收机灵敏部件之外，又能\origpage{421}将雷达发射机产生的干扰限制在内部，使其不致影响其他设备．
+
+\section{射频头的设计考量}\label{sec:rf-head-design}
+
+射频头所采用的结构形式，取决于它是工作在地面、舰船还是飞机上，取决于它暴露于自然环境的程度，也取决于磁控管的功率与发射频率．充气加压既有利也有弊．其弊端包括部件不易触及所带来的调校与维修不便，以及热量难以透过承压壁面散出．小型机载雷达的射频头毫无疑问会采用完全加压的整体结构；而极大型地面雷达的射频头则可能安放在防护机房内，完全不加压．在这两种极端类型之间，还有部分加压、部分不加压的折中设计．这方面并无一成不变的定规．本节将概述设计所必须满足的条件，随后给出两种截然不同设计的典型实例．
+
+\emph{散热}\footnote{《美国采暖与通风工程师学会手册》（\textit{Amer.\ Soc.\ of Heating and Ventilating Engineers Handbook}）．}——大多数射频头元件（例如碳质合成电阻、油浸纸介电容器以及鼓风机电动机）的最高安全环境温度约为 \qty{85}{\degreeCelsius}．在沙漠地区，暴露于烈日下的机罩内部，射频头周围的空气温度可能高达 \qty{50}{\degreeCelsius}．若该组件不加压，\qty{35}{\degreeCelsius} 的允许温差很容易满足．只需将一台普通鼓风机送出的气流合理导引，便可顺利将机壳内部释放的热量带到周围空气中．磁控管冷却鼓风机的气流往往就可以加以导引，一并承担所需的其余冷却任务．不过，出于电气屏蔽原因而严密封闭的子单元，可能仍需额外的空气循环．
+
+然而，当外部空气穿流射频头的自由通道被截断——正如采用承压外壳时必然出现的情况——将热量传递至外部空气的问题便很容易成为设计的制约因素．困难并不在于热量穿过金属壁本身；简短的计算即可表明，不到一度的温差便足以完成导热．几乎全部温降都发生在壁面两侧的滞止空气膜层上．自然对流在空气与壁面之间仅能提供 \num{9.3} 至 \qty{15.5}{W/(m^2\cdot K)} 的传热系数．如果取 \qty{30}{\degreeCelsius} 作为内部空气相对外部空气的安全温升，并假定内外两侧均为自然对流，那么上述平均传热系数所允许的最大热负荷仅为 \qty{186}{W/m^2}．沿表面吹拂轻柔气流所形成的强迫对流可将传热系数提高至 \qty{31}{W/(m^2\cdot K)}，但超过此值后，增大风速仅能带来缓慢的提升．要达到 \qty{62}{W/(m^2\cdot K)} 的数值，大约需要 \qty{15}{m/s} 的高速气流．
+
+\origpage{422}传热系数的提高，主要归功于紧贴实际壁面处形成了充分混合的湍流层，并减薄了导热不良的空气膜层厚度．磁控管的冷却强风近似满足这一条件，但在大面积上维持湍流需要消耗相当可观的功率．
+
+由此得出的结论是：对于 \qty{30}{\degreeCelsius} 的总空气温升，当内部采用适度鼓风而外部为自然对流时，热负荷可提高至 \qty{264}{W/m^2}；当内外两侧均采用鼓风时，则可提高至 \qty{465}{W/m^2}．这些数值均属近似估算，因为容器的几何形状从不简单，且在整个容器表面上绝不可能实现均匀一致的气流条件．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig11-26}}
+    \caption{改善加压容器散热的方法．}
+    \label{fig:pressurized-heat-transfer}
+\end{figure}
+
+在本文涉及的温差范围内，热辐射在传热中所起的作用甚微．不过，采用涂漆表面而非光亮金属表面仍然是值得的．散热片有助于增大有效换热面积，在自然对流条件下尤为有效，尽管换热增益并不与实际表面积成正比．如果强迫对流的气流方向并不沿着散热片排列，散热片便毫无益处，因为面积增大带来的好处会被其对气流的阻碍所抵消．
+
+\zcref{fig:pressurized-heat-transfer} 示出了改善传热的两种方案．在 \zcref{fig:pressurized-heat-transfer}a 中，内部和外部鼓风机对准壁面的同一部位吹风，该部位至少装设了若干散热片以增大有效换热面积．在紧邻鼓风机出口下方的湍流区域内，传热系数很高．在第二种方案（\zcref{fig:pressurized-heat-transfer}b）中，在加压容器壁面外紧贴套设了一层外壳．一台强力鼓风机在整个狭窄夹层空间内维持湍流，从而获得很高的传热系数．这种结构也可在加压外壳的内壁上如法炮制．
+
+\origpage{423}\emph{容器的类型}——如果射频头不加压，支承各部件的框架通常会做成矩形结构，与雷达其余部分所采用的标准制造工艺保持一致．零部件的布置将遵循常规的便于检修与操作原则．然而，如果该组件需要加压，就必须对容器作进一步考量．几乎必不可少的一项要求是：无需断开射频传输线或任何电源、信号电缆，就能卸下承压罩盖并进行测试与调校．这就排除了将支承托架附装在承压罩盖上的安装方式．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{figures/fig11-27.png}
+    \caption{\qty{3}{cm} 机载\glstext{rf-head}的外观图．}
+    \label{fig:airborne-rf-head-exterior}
+\end{figure}
+
+尽管矩形容器对空间的利用率最高，但它们很难承压，因为在受压时矩形容器有鼓胀成球形的趋势，从而在棱角处产生严重的剪应变．在舰载雷达中，由于预期压差很小，采用矩形罩盖是可行的．若尺寸不致过大，用轻金属铸造的矩形外壳也能具备足够强度，以承受机载射频头所要求的 \qty{207}{kPa} 试验压强．然而，更常见的做法是采用两端带穹顶的圆柱形外壳，因为这种结构仅承受拉应变，因而外壳可以做得十分轻巧．
+
+\zcref{fig:airborne-rf-head-exterior} 示出了加压机载容器设计的一个实例，\zcref{sec:illustrative-rf-heads} 将对其作详尽讨论．
+
+随着平均功率水平的提高，磁控管产生的热量随之增加，而接收机部件的发热量在不同雷达整机之间则基本保持恒定．如果发射机功率超过约 \qty{50}{kW}，任何合理尺寸的加压\origpage{424}容器所承受的热负荷都将超过 \zcref{sec:rf-head-design} 所设定的限值．\transnote{此处 \qty{50}{kW} 指典型脉冲占空比（约 \num{0.001}）下的峰值发射功率；另原文在本节内部自引 \zcref{sec:rf-head-design}，实指本节前文“散热”小节所设定的热负荷限值．}在这种情况下，通常的做法是将磁控管阳极和脉冲变压器外壳安装在加压外壳之外，并配用一台外部鼓风机对其进行冷却．磁控管的阴极连接则在加压内舱中完成，脉冲变压器输出引线与磁控管阴极引线均经由带密封垫片的套管引入该舱．波导射频传输线从磁控管输出端一直到容纳双工器的加压舱，乃至天线一侧，全程均充气加压．采用这种布局时，高电压仅出现在加压空间内部，而绝大部分热量则释放于外部开放空间中，可由外部鼓风机吹出的气流带走．
+
+\emph{监测仪表与测试点}——优良的雷达性能有赖于对每一部分工作状态的客观测试．核心雷达部件全部集中于射频头内，因此在射频头上配置必要的测试点便是设计工作的一部分．测试应当无需拆卸任何盖板即可进行．用于引入测试信号的\gls{directional-coupler}，既可安装在射频头外侧紧邻的天线传输线上，也可装在射频头内侧近旁，并通过电缆引至外壁上的测试插孔．在较高的微波频率下，电缆及其接头会引入不稳定因素，因而装在外侧更为可取．所需的视频输出插孔可以直接利用送往显示器的常规输出端，此时需要倒换电缆连接．如果视频输出管能够承受并联负载，则可增设一个专供测试使用的第二插孔．若测试仪需要在磁控管脉冲发出的时刻获得触发信号，可在脉冲变压器低端的对地旁路电路中串入几欧姆电阻来取出该信号，并经由屏蔽电缆送至合适的外部插孔．
+
+对射频头运行状态的其他检查可分为两类：（1）持续提供给远端操纵员的最基本监测信息；（2）打开盖板后进行的各项测试．
+
+磁控管平均电流是监测雷达整机运行状况最为重要的单项指标．若该电流处于正确数值，则表明磁控管正工作在其\gls{performance-chart}上的推荐工作点，几乎可以肯定正在向天线传输线输出射频功率．磁控管打火或调制器工作失常亦可从该电流中察觉．这一仪表读数构成了对雷达发射机工作状态的综合检验．
+
+供操纵员监测的第二重要项目是雷达晶体电流．如果它保持原有数值，就说明本机振荡器工作正常且晶体特性未发生变化．读数下降可能预示着晶体已烧毁或受损；而呈现周期性起伏则表明 AFC 正在搜索但未能锁定．
+
+\origpage{425}在操纵员席位处，仅凭一只配以选择开关的远端仪表，或借助射频头内的选择继电器，即可完成上述最基本的监测功能．如果整机配备信标 AFC，则雷达-信标切换继电器应当将远端仪表切换至信标腔晶体．此时，稳定的仪表读数不仅表明信标 AFC 已锁定，而且表明它锁定在了正确的频率上，因为该晶体所接收的能量正是穿过\gls{reference-cavity}而来的．
+
+在通常为开盖检查设置的各类测试点中，最不可或缺的是用于测量每一只晶体电流的插孔，以便调节本机振荡器的耦合度．对于同时也在远端监测电流的晶体，则采用切入式插孔（cut-in jack）．另一项值得监测的电流是\gls{second-detector}中的平均二极管电流，用于总灵敏度测试与接收机检查．此外还应配置一个测量 TR 管保活电流的插孔，以便核实 \gls{tr-switch}是否工作正常．
+
+在工作期间操纵员能够直接触及射频头的雷达整机中，上述全部监测均可在一只仪表与选择开关上完成．
+
+最重要的内部信号测试点是 AFC 视频输出端．在示波器上可以观测到鉴频器的输出波形以及任何杂散信号．有时该测试点也做成耳机插孔，以便戴上耳机后将过零点的听觉指示与最佳调谐频率加以比对．
+
+\section{射频头实例}\label{sec:illustrative-rf-heads}
+
+\emph{机载搜索雷达}——\zcref{fig:airborne-rf-head-exterior} 示出了一部近期设计的 \qty{3}{cm} 搜索与导航雷达所用射频头的外观图．某些飞机上可供利用的空间决定了容器必须采用宽扁外形．这种外形尺寸的轻型薄金属板压力容器必然具有穹顶状的顶盖与底壳．气密密封面位于直径 \qty{45.7}{cm} 的短中央圆筒段顶部附近．
+
+该雷达整机设计为在三种脉冲长度下工作：（1）\qty{5}{\micro s}、\qty{200}{Hz}，用于搜索；（2）\qty{2.5}{\micro s}、\qty{400}{Hz}，用于信标询问；（3）\qty{0.5}{\micro s}、\qty{800}{Hz}，用于高分辨力工作．如 \zcref{sec:bandwidth-pulse-energy} 所示，长脉冲能提供更远的作用距离，在测绘陆海分界线时尤为如此；同时它必须长于地面信标的脉宽甄别上限．信标询问脉冲则远大于触发信标所需的 \qty{2}{\micro s} 最小脉冲长度．
+
+脉冲由调制器经一根 \qty{50}{\ohm} 电缆送来，通过一只加压脉冲连接器接头进入射频头．随后该屏蔽电缆通往扇形（四分之一圆）的脉冲室．脉冲变压器套管与磁控管阴极套管均伸入该室之中．内部细部结构示于 \zcref{fig:airborne-rf-head-interior}．平时扇形室盖板处于盖紧状态，因此即使打开整个射频头的外盖，也\origpage{426}不会有高压裸露在外．脉冲室内还装有磁控管阴极灯丝加热变压器，以及在监测电路中为脉冲提供对地通路所必需的旁路电容器．所有离开这一严密屏蔽舱室的导线均经过滤波器，以将导线上的脉冲电压降至不会干扰通信设备的水平．由于脉冲变压器外壳本身产生一定热量，因而突出安装于气密舱之外．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.62\textwidth]{figures/fig11-28.png}
+    \caption{\qty{3}{cm} 机载\glstext{rf-head}的内部图．(a) 脉冲输入；(b) \glstext{pulse-transformer}；(c) 脉冲室；(d) 脉冲变压器套管；(e) \glstext{magnetron}阴极套管；(f) 鼓风机电动机；(g) AFC 机箱；(h) \glstext{receiver}机箱；(i) 信标\glstext{reference-cavity}；(j) \glstext{local-oscillator}屏蔽罩；(k) 双\glstext{mixer}；(l) TR 管．}
+    \label{fig:airborne-rf-head-interior}
+\end{figure}
+
+该组件的射频系统示于 \zcref{fig:airborne-rf-system}．其所用的 4J52 型磁控管采用“一体化”设计\glsidx{packaged-magnetron}，磁铁与管体合为一体．它工作在约 \qty{200}{kW} 的输入功率电平下，平均效率约为 \qty{30}{\percent}．\origpage{427}其阴极尺寸大于这一功率等级\origpage{428}磁控管的常规尺寸，因而该管更能可靠地产生 \qty{5}{\micro s} 的长脉冲而不致打火．它的冷却鼓风机还同时为射频头内部提供整体的空气循环．
+
+\begin{figure}[htb]
+    \centering
+    \resizebox{0.62\textwidth}{!}{\input{figures/fig11-29}}
+    \caption{射频系统．}
+    \label{fig:airborne-rf-system}
+\end{figure}
+
+射频头内部的波导接头并非气密结构，它们将射频头内的气压连通至天线波导传输线．然而在电气上，波导尽可能保持电气密封，以免封闭容器内的总泄漏功率高到足以干扰 AFC 的正常工作．每一处接合面均采用编织金属丝网垫片进行电密封．紧邻磁控管的一小段波纹柔性波导用以吸收尺寸公差，使各部件得以牢固栓紧而不致产生机械应力．
+
+该射频系统的双工器-混频器部分严格遵循 \fwdref{fig:12.12}{图 12.12} 所示的框图．TR 管为 1B24 型．其射频选择性相当高（半功率点之间约 \qty{50}{MHz}），以致当它调谐在雷达接收频率上时，接收信标信号的损耗可能高达 \qty{20}{dB}．为消除这一损耗，在 TR 管低功率侧的波导中距其输出窗口半个波导波长处，装有一支由电磁铁驱动的柱塞．通过调节柱塞伸入波导的深度，即可将 TR 管牵引调谐至新频率上的良好调谐状态．
+
+雷达晶体与 AFC 晶体的输出分别经由双层屏蔽电缆送往接收机机箱与 AFC 机箱．AFC 控制电路基本采用 \fwdref{sec:12.7}{第 12.7 节} 所述的形式．为了最充分地利用可用空间，接收机机箱做成圆弓形（圆缺形）．由中频放大级、第二检波器与视频输出级构成的常规电路链沿外周依次排布．中频放大器的带宽为 \qty{5}{MHz}，但在长脉冲工作状态下，一只继电器通过改变某一级级间调谐电路的负载，将带宽切换为 \qty{1.0}{MHz}．这是充分发挥长脉冲所预期灵敏度增益的必要措施．该带宽仍为脉冲长度倒数的 \num{5} 倍，而非 \zcref{sec:bandwidth-pulse-energy} 所确立的 \num{1} 至 \num{2} 倍最佳值．原因有二：（1）长脉冲期间电流波动引起的磁控管频率调制会导致频谱宽于理论值；（2）实用的 AFC 很难将整机调谐稳定在几分之一兆赫以内．
+
+除 TR 管的保活电源外，射频头内部不设直流电源．该保活电源是一只带阻容滤波器的小型半波整流电源，位于接收机机箱下方．本机振荡器、接收机及 AFC 所需的其余全部电压，均经由大型电缆连接器中的导线由外部集中电源引入．
+
+射频头内的各个子单元均采用插接式连\origpage{429}接设计，以便迅速拆下进行检修或更换备用件．系统还提供磁控管电流、雷达晶体电流与信标腔晶体电流的远端监测功能．
+
+\emph{舰载对空搜索雷达}——最后一个实例是用于持续对空警戒的大功率舰载雷达的射频单元．该射频头体现了许多适用于 \qty{10}{cm} 波段大功率整机（无论是否舰载）的优良设计要点．\zcref{fig:shipborne-rf-head-front} 示出了该射频头的正面图．
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.56\textwidth]{figures/fig11-30.png}
+    \caption{舰载雷达\glstext{rf-head}正面图．(a) 脉冲输入；(b) 搜索雷达\glstext{transmitter}舱；(c) 搜索雷达\glstext{receiver}；(d) ATR 管安装座；(e) AFC \glstext{mixer}；(f) 雷达\glstext{mixer}；(g) TR 管安装座；(h) 噪声源用射频开关；(i) 测高雷达\glstext{receiver}；(j) 测高雷达\glstext{duplexer}；(k, l) 内置控制与测试设备．}
+    \label{fig:shipborne-rf-head-front}
+\end{figure}
+
+这套装备是一部双雷达系统，包含工作在不同频率上的两部独立雷达：一部用于远程搜索，另一部用于\gls{height-finding}．两副天线安装在直径约 \qty{1.5}{m} 的转塔上，转塔内容纳射频头，并在测试时留有可供一名操纵员进入的空间．因此，这一布局\origpage{430}属于反射器背面安装方式，通往天线的波导路径很短，符合 \zcref{sec:reasons-rf-package} 中的建议．来自两台调制器的脉冲经由旋转关节传入．通往旋转转塔的其余全部电源、信号与控制连接均通过\gls{slip-ring}实现．
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.33\textwidth]{figures/fig11-31.png}
+    \caption{舰载雷达\glstext{transmitter}舱．(a) 磁铁；(b)“\glstext{doorknob-transition}”；(c) \glstext{magnetron}阴极套管；(d) 削尖电阻；(e) \glstext{pulse-transformer}输出套管；(f) 脉冲变压器外壳，其前方为另一部发射机的\glstext{directional-coupler}．}
+    \label{fig:shipborne-transmitter-compartment}
+\end{figure}
+
+两端的舱室各自容纳其中一部雷达的发射机部件\origpage{431}．\zcref{fig:shipborne-transmitter-compartment} 示出了其中一个舱室的内部细节；另一舱室中的部件完全相同，只是上下颠倒安装．来自调制器的脉冲经由机箱端部的脉冲连接器引入．对于远程搜索雷达，调制器送来的功率约为 \qty{2}{MW}，即 \qty{50}{\ohm} 电缆上约 \qty{10}{kV} 的电压．该功率并联馈入脉冲变压器初级绕组以及一个由 \qty{50}{\ohm} 电阻与 \qty{400}{pF} 电容器串联接地构成的削尖网络．该网络在电压上升期间、磁控管尚未开始汲取电流之前，为调制器提供瞬态负载．
+
+在远程搜索雷达中，一只 4J32 型磁控管提供 \qty{0.8}{MW} 的射频功率，脉冲长度为 \qty{1}{\micro s}，重复频率为 \qty{390}{Hz}．由于阴极峰值电压高达约 \qty{28}{kV}，必须保持良好的绝缘间隙．磁控管输出端采用外径 \qty{41.3}{mm} 的同轴线，但随即直接过渡至壁厚 \qty{2.03}{mm} 的 $\num{38.1} \times \qty{76.2}{mm}$ 标准波导．由于同轴线与波导的工作场强均已相当接近击穿电压，必须采用特殊渐变轮廓的“门把手式”过渡段．过渡段与波导出口之间的扼流法兰接头留有一道微小空气间隙，用以吸收磁控管安装中的公差．工作期间，整个磁控管高压舱处于严密关闭状态．上部的小舱室主要由脉冲变压器的波纹散热外壳占据．另一部雷达的天线波导从其前方穿过，定向耦合器便安放在这一便利位置上．
+
+中央舱段内装有两套双工器组件与两台接收机．搜索雷达的双工器组件横贯机箱下部．距磁控管最近的是 AFC 衰减器与混频器．该混频器属于 \zcref{sec:mixer} 中 \zcref{fig:coaxial-mixer-10cm} 所示的类型．一根同轴电缆从装在接收机箱内严密屏蔽舱室中的本机振荡器引入射频功率，另一根则将中频信号送往同一机箱内的 AFC 鉴频器与控制电路．
+
+沿波导往前并在相对一侧，装有两只无需调谐的低 $Q$ 值 ATR 管，间距为半个波导波长．这种布置赋予了系统宽带特性．\footnote{本丛书第 14 卷《微波双工器》（\textit{Microwave Duplexers}）．}谐振窗口构成波导宽壁的一部分．沿波导再往下半个波长、且与 AFC 衰减器位于同一侧处，是双工器 T 形接头．TR 腔在输入端由波导末端经膜片孔耦合，在输出端同样经膜片孔耦合至一只同轴式混频器——该混频器其余结构与 AFC 混频器相同．与 AFC 的情况一样，同轴电缆将该混频器与本机振荡器及接收机的相应部分相连．\transnote{原书此处误作“中频电缆”（i-f cables）；据上一段所述，连接本机振荡器与接收机的两根同轴电缆分别传输本振射频功率与中频信号．}
+
+双工器组件的最后一部分，是一只用于测试\origpage{432}接收机灵敏度的射频开关．在雷达正常工作位置，一段两端带有扼流法兰接头的直波导将功率直接送往天线．当然，两处接头的空气间隙处存在可观的射频泄漏，但精密制造使泄漏量保持在足够低的水平，不致影响同一舱室内的 AFC 混频器．一只安全开关可防止在波导未处于正确位置时开启磁控管．测试时，该直波导滑离原位，同时滑入一段经由探针馈电的匹配过渡段，用以引入测试信号．
+
+两台接收机与典型的地面及舰载整机相似，不同之处在于此处接收机内不含稳压电源．常规的中频与视频放大器、各类\gls{anticlutter-circuit}以及 AFC 电路一应俱全．严密的外壳提供了整体屏蔽，而中频放大器与本机振荡器还另设内屏蔽罩．
+
+这部雷达最引人注目的特色之一是其内置测试设备．操纵员可以进入转塔，将常规的远端控制权切换至转塔内的一套副本控制装置，从而直接操纵雷达并在所配示波器上观测回波或波形．一只多用途仪表可对 \zcref{sec:rf-head-design} 中提到的全部电流进行快速检查．至关重要的接收机灵敏度检验则利用一台速调管噪声源完成，其输出信号经由前述射频开关引入．这套测试设备的可靠性与日常复现性极为出色，将其内置于整机之中，使连续运转雷达的日常快速校验变得简便易行．整机通常可保持 \num{9} 至 \qty{12}{dB} 的\gls{noise-figure}．
+
+无论射频头还是波导均未充气加压．转塔内的防潮问题依靠电加热器解决：每当雷达停机时，加热器便自动接通；只需使内部温度比周围大气温度略高几度，即可防止凝露．天线传输线的适当位置还开有排水孔．

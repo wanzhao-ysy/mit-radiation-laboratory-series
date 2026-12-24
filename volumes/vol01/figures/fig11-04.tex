@@ -1,0 +1,95 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        hatch/.style={line width=0.28pt, black!75}
+    ]
+    % 短截线支承弯头（纵向剖切斜视图，对照原书 Fig. 11.4）
+    % 右端与下端为主同轴线直角弯头（弯头两侧及左支承短截线均为宽带加粗匹配段），
+    % 左端封闭帽形成四分之一波长短路支承短截线
+    \def\Lx{-2.10}
+    \def\Rx{3.40}
+    \def\By{-2.60}
+    \def\Ro{0.68}
+    \def\Ri{0.54}
+    \def\rc{0.18}
+    \def\rthick{0.31}
+    \def\rx{0.26}
+
+    % 1. 外导体剖面阴影（同相 45° 斜线，完整覆盖左封闭帽、全上壁与下伸管左右壁，零留白）
+    % 左封闭帽 + 上壁全段 + 下伸管左壁
+    \begin{pgfinterruptboundingbox}
+        \begin{scope}
+            \clip (\Lx, \Ro) -- (\Rx, \Ro) -- (\Rx, \Ri) -- (\Lx, \Ri)
+            arc (90:270:0.16 and \Ri) -- (-0.84, -\Ri) -- (-0.84, \By)
+            -- (-0.98, \By) -- (-0.98, -\Ro) -- (\Lx, -\Ro)
+            arc (270:90:0.24 and \Ro) -- cycle;
+            \foreach \i in {-6.12, -5.94, ..., 3.60} {
+                \draw[hatch] (\i, -2.70) -- (\i + 3.50, 0.80);
+            }
+        \end{scope}
+        % 下壁右侧 + 下伸管右壁
+        \begin{scope}
+            \clip (0.38, -\Ro) -- (\Rx, -\Ro) -- (\Rx, -\Ri) -- (0.24, -\Ri)
+            -- (0.24, \By) -- (0.38, \By) -- cycle;
+            \foreach \i in {-2.34, -2.16, ..., 3.60} {
+                \draw[hatch] (\i, -2.70) -- (\i + 2.20, -0.50);
+            }
+        \end{scope}
+    \end{pgfinterruptboundingbox}
+
+    % 2. 外管内部后壁纵深辅助线与下端开口后壁弧线（先于前景内导体绘制，保证正确遮挡）
+    \draw[line width=0.35pt, black!42] (\Lx + 0.04, 0.40) -- (\Rx - 0.12, 0.40);
+    \draw[line width=0.35pt, black!42] (0.24, -0.40) -- (\Rx - 0.12, -0.40);
+    \draw[line width=0.35pt, black!42] (-0.70, -0.46) -- (-0.70, \By + 0.12);
+    \draw[line width=0.35pt, black!42] (0.10, -0.46) -- (0.10, \By + 0.12);
+    % 下端开口外管后半圆弧（位于前景竖直内导体后方）
+    \draw[line width=0.72pt] (-0.84, \By) arc (180:0:0.54 and 0.16);
+
+    % 右端开口椭圆弧
+    \draw[line width=0.82pt] (\Rx, \Ro) arc (90:-90:{\rx} and \Ro);
+    \draw[line width=0.65pt] (\Rx, \Ri) arc (90:-90:{0.78*\rx} and \Ri);
+
+    % 3. 外管轮廓主描边
+    \draw[line width=0.82pt] (\Rx, \Ro) -- (\Lx, \Ro) arc (90:270:0.24 and \Ro) -- (-0.98, -\Ro) -- (-0.98, \By) -- (-0.84, \By);
+    \draw[line width=0.72pt] (\Rx, \Ri) -- (\Lx, \Ri) arc (90:270:0.16 and \Ri) -- (-0.84, -\Ri) -- (-0.84, \By);
+    \draw[line width=0.82pt] (\Rx, -\Ro) -- (0.38, -\Ro) -- (0.38, \By) -- (0.24, \By);
+    \draw[line width=0.72pt] (\Rx, -\Ri) -- (0.24, -\Ri) -- (0.24, \By);
+
+    % 4. 内部导体：水平连续加粗匹配段（自左端封闭帽起至 x = 1.25）与垂向加粗匹配段（至 y = -1.55）
+    % 先铺白遮挡后壁辅助线与下端外管后弧
+    \fill[white]
+    (-2.231, -\rthick) -- (-0.61, -\rthick) -- (-0.61, -1.55)
+    arc (180:360:{\rthick} and 0.10) -- (0.01, -\rthick) -- (1.25, -\rthick)
+    arc (-90:90:0.11 and \rthick) -- (-2.231, \rthick)
+    arc (145.0:215.0:0.16 and \Ri) -- cycle;
+
+    % 弯头加粗匹配段轮廓描边（平滑一体 T 形直筒相贯，无尖凸外角与横切灰线）
+    \draw[line width=0.80pt] (-2.231, \rthick) -- (1.25, \rthick);
+    \draw[line width=0.80pt] (-2.231, -\rthick) -- (-0.61, -\rthick) -- (-0.61, -1.55);
+    \draw[line width=0.80pt] (0.01, -1.55) -- (0.01, -\rthick) -- (1.25, -\rthick);
+    % 右端阶跃端面椭圆与下端阶跃前底弧（仅画可见前弧，不画背面透视虚弧）
+    \draw[line width=0.75pt] (1.25, 0) ellipse (0.11 and \rthick);
+    \draw[line width=0.75pt] (-0.61, -1.55) arc (180:360:{\rthick} and 0.10);
+    % 水平与垂向等径加粗圆筒相贯马鞍线（平滑圆润过渡）
+    \draw[line width=0.58pt] (-0.61, -\rthick) .. controls (-0.42, -0.02) and (-0.18, -0.02) .. (0.01, -\rthick);
+    % 圆柱表面轻微高光细线（严格收于圆筒内部，绝不穿出阶跃底弧或端椭圆）
+    \draw[line width=0.35pt, black!45] (-2.06, 0.15) -- (1.10, 0.15);
+    \draw[line width=0.35pt, black!45] (-0.46, -0.34) -- (-0.46, -1.52);
+
+    % 5. 右端正常直径内导体（x = 1.25 至 3.40）
+    \fill[white] (1.25, -\rc) rectangle (\Rx, \rc);
+    \draw[line width=0.78pt] (1.25, \rc) -- (\Rx, \rc) (1.25, -\rc) -- (\Rx, -\rc);
+    \draw[line width=0.55pt] (1.25, \rc) arc (90:270:0.06 and \rc);
+    \draw[line width=0.35pt, black!45] (1.32, 0.08) -- (\Rx - 0.10, 0.08);
+    \fill[white] (\Rx, 0) ellipse (0.08 and \rc);
+    \draw[line width=0.75pt] (\Rx, 0) ellipse (0.08 and \rc);
+    \draw[line width=0.52pt] (\Rx, 0) ellipse (0.04 and 0.10);
+
+    % 6. 下端正常直径内导体（y = -1.62 至 -2.68，自然伸出下端开口外管）
+    \fill[white] (-0.48, -1.62) -- (-0.48, \By - 0.08) arc (180:360:{\rc} and 0.07) -- (-0.12, -1.62) -- cycle;
+    \draw[line width=0.78pt] (-0.48, -1.63) -- (-0.48, \By - 0.08) arc (180:360:{\rc} and 0.07) -- (-0.12, -1.63);
+    \draw[line width=0.35pt, black!45] (-0.38, -1.70) -- (-0.38, \By - 0.08);
+    % 重绘下端阶跃前底弧使之完整压于细内杆前方（与原书 Fig. 11.4 一致）
+    \draw[line width=0.75pt] (-0.61, -1.55) arc (180:360:{\rthick} and 0.10);
+\end{tikzpicture}

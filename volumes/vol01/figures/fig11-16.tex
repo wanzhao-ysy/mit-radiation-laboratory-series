@@ -1,0 +1,55 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4pt, width=2.5pt]}, line width=0.65pt}
+    ]
+    % =========================================================
+    % 1 us 脉冲期间的 TR 漏功率（对照原书 Fig. 11.16）
+    % =========================================================
+
+    % 纵轴指示线与标题（显式负 x 坐标 + rotate=90，避免 above 误偏）
+    \draw[arr] (0.00, 0.25) -- (0.00, 3.60);
+    \node[rotate=90, anchor=south, font=\footnotesize] at (-0.15, 1.92) {漏功率};
+
+    % 顶部水平参考短线（指示尖峰顶端高度）
+    \draw[line width=0.55pt] (-0.28, 3.60) -- (1.28, 3.60);
+
+    % 漏功率波形曲线
+    % 基线 y = 0.25，脉冲起点 x = 1.25，脉宽 1 us -> 终点 x = 4.65
+    \draw[line width=0.95pt]
+    (0.05, 0.25) -- (1.00, 0.25)
+    .. controls (1.20, 0.25) and (1.24, 0.30) .. (1.26, 0.65)
+    -- (1.29, 3.56)
+    .. controls (1.30, 3.62) and (1.33, 3.62) .. (1.35, 3.48)
+    -- (1.42, 1.28)
+    .. controls (1.45, 0.96) and (1.55, 0.92) .. (1.78, 0.92)
+    -- (4.05, 0.92)
+    .. controls (4.35, 0.92) and (4.48, 0.78) .. (4.62, 0.42)
+    .. controls (4.70, 0.28) and (4.82, 0.25) .. (5.05, 0.25)
+    -- (5.85, 0.25);
+
+    % 标注：尖峰（折线指示箭头）
+    \draw[arr] (2.05, 3.12) -- (1.76, 3.12) -- (1.76, 3.24) -- (1.38, 3.24);
+    \node[font=\footnotesize, anchor=west] at (2.08, 3.12) {“尖峰”};
+
+    % 标注：小于 0.01 us（一对水平相向箭头夹住尖峰宽度）
+    \draw[arr] (0.78, 2.02) -- (1.24, 2.02);
+    \draw[arr] (2.00, 2.02) -- (1.43, 2.02);
+    \node[font=\footnotesize, anchor=west] at (2.04, 2.02) {小于 \qty{0.01}{\micro s}};
+
+    % 标注：平坦区
+    \draw[arr] (4.55, 1.26) -- (4.22, 1.26) -- (3.88, 0.95);
+    \node[font=\footnotesize, anchor=west] at (4.58, 1.26) {“平坦区”};
+
+    % 横轴时间方向与 1 us 脉宽标尺
+    \node[font=\footnotesize, anchor=west] at (-0.20, -0.32) {时间};
+    \draw[arr] (0.55, -0.32) -- (1.06, -0.32);
+
+    % 脉宽起止界线（x = 1.25 与 x = 4.65）
+    \draw[line width=0.55pt] (1.25, -0.05) -- (1.25, -0.58);
+    \draw[line width=0.55pt] (4.65, -0.05) -- (4.65, -0.58);
+    \draw[{Stealth[length=3.6pt, width=2.2pt]}-, line width=0.55pt] (1.27, -0.32) -- (1.92, -0.32);
+    \draw[-{Stealth[length=3.6pt, width=2.2pt]}, line width=0.55pt] (3.98, -0.32) -- (4.63, -0.32);
+    \node[font=\footnotesize] at (2.95, -0.32) {脉宽 \qty{1}{\micro s}};
+\end{tikzpicture}

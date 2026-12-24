@@ -1,0 +1,93 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4.5pt, width=2.8pt]}, line width=0.75pt},
+        dim/.style={{Stealth[length=3.8pt, width=2.4pt]}-{Stealth[length=3.8pt, width=2.4pt]}, line width=0.55pt}
+    ]
+    % =========================================================
+    % 双线传输线上的双工系统（对照原书 Fig. 11.14）
+    % =========================================================
+
+    % 1. 磁控管（左侧立体方盒）
+    \fill[white] (0.00, 1.50) rectangle (1.35, 2.75);
+    \draw[line width=0.80pt] (0.00, 1.50) rectangle (1.35, 2.75);
+    \draw[line width=0.72pt]
+    (0.00, 2.75) -- (0.28, 2.88) -- (1.58, 2.88) -- (1.58, 1.65) -- (1.35, 1.50);
+    \draw[line width=0.72pt] (1.35, 2.75) -- (1.58, 2.88);
+    \node[font=\footnotesize, align=center] at (0.675, 2.125) {磁控管};
+
+    % 2. 接收机（右上立体方盒）
+    \fill[white] (5.35, 1.95) rectangle (6.75, 3.25);
+    \draw[line width=0.80pt] (5.35, 1.95) rectangle (6.75, 3.25);
+    \draw[line width=0.72pt]
+    (5.35, 3.25) -- (5.68, 3.42) -- (7.02, 3.42) -- (7.02, 2.12) -- (6.75, 1.95);
+    \draw[line width=0.72pt] (6.75, 3.25) -- (7.02, 3.42);
+    \node[font=\footnotesize, align=center] at (6.05, 2.60) {接收机};
+
+    % 3. 磁控管至天线的双线传输线（向下右斜行，斜率 dy/dx = -0.56）
+    % 上导线：起点 (1.35, 2.35) -> 经 ATR (2.35, 1.79) -> T 节点 J1 (3.45, 1.17) -> 箭头 (5.55, 0.00)
+    % 下导线：起点 (0.85, 1.50) -> T 节点 J2 (2.95, 0.32) -> 箭头 (5.05, -0.85)
+    \coordinate (M1) at (1.35, 2.35);
+    \coordinate (M2) at (0.85, 1.50);
+    \coordinate (J1) at (3.45, 1.17);
+    \coordinate (J2) at (2.95, 0.32);
+    \coordinate (A1) at (5.45, 0.05);
+    \coordinate (A2) at (4.95, -0.80);
+
+    % 接收机 T 形支路双线（由 J1, J2 向右上斜行至接收机左壁，斜率 +0.50）
+    \coordinate (R1) at (5.35, 2.12);
+    \coordinate (R2) at (5.35, 1.52);
+
+    % 下主线（全程连续）
+    \draw[arr] (M2) -- (A2);
+    % 上主线（在 ATR 处串联断开）
+    \draw[line width=0.75pt] (M1) -- (1.88, 2.05);
+    \draw[arr] (2.68, 1.60) -- (A1);
+
+    % 接收机支路双线（从 J1, J2 引向接收机，J2 线跨越上主线）
+    \draw[line width=0.75pt] (J1) -- (R1);
+    % 下支路（J2 到 R2，在跨越上主线处略作自然连贯，与原图一致）
+    \draw[line width=0.75pt] (J2) -- (5.35, 1.52);
+
+    % T 形连接圆点
+    \fill (J1) circle (1.5pt);
+    \fill (J2) circle (1.5pt);
+
+    % 4. ATR 串联开关盒（位于上主线距 J1 为 lambda/2 处）
+    \begin{scope}[shift={(1.82, 1.50)}]
+        \fill[white] (0, 0) rectangle (0.84, 0.80);
+        \draw[line width=0.78pt] (0, 0) rectangle (0.84, 0.80);
+        \draw[line width=0.68pt] (0, 0.80) -- (0.20, 0.92) -- (1.02, 0.92) -- (1.02, 0.14) -- (0.84, 0);
+        \draw[line width=0.68pt] (0.84, 0.80) -- (1.02, 0.92);
+        \node[font=\scriptsize\bfseries] at (0.42, 0.40) {ATR};
+    \end{scope}
+    % 重描 ATR 进出线端头
+    \draw[line width=0.75pt] (1.35, 2.35) -- (1.82, 2.08);
+
+    % 5. TR 并联开关盒（跨接在接收机支路双线间，距 T 节点 lambda/4）
+    \begin{scope}[shift={(4.02, 1.38)}]
+        \fill[white] (0, 0) rectangle (0.76, 0.62);
+        \draw[line width=0.78pt] (0, 0) rectangle (0.76, 0.62);
+        \draw[line width=0.68pt] (0, 0.62) -- (0.18, 0.74) -- (0.94, 0.74) -- (0.94, 0.12) -- (0.76, 0);
+        \draw[line width=0.68pt] (0.76, 0.62) -- (0.94, 0.74);
+        \node[font=\scriptsize\bfseries] at (0.38, 0.31) {TR};
+    \end{scope}
+
+    % 6. 尺寸界线与电长度标注（lambda/2 与 lambda/4）
+    % ATR 中心 x = 2.24；T 节点 J1 x = 3.45；TR 中心 x = 4.40
+    \draw[line width=0.45pt] (2.24, 2.48) -- (2.24, 3.65);
+    \draw[line width=0.45pt] (3.45, 1.25) -- (3.45, 3.65);
+    \draw[line width=0.45pt] (4.40, 2.18) -- (4.40, 3.65);
+
+    % lambda/2 斜尺寸线（沿主线方向，平行于 ATR-J1）
+    \draw[dim] (2.24, 3.42) -- (3.45, 2.86);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (2.84, 3.14) {$\dfrac{\lambda}{2}$};
+
+    % lambda/4 斜尺寸线（沿支路方向，平行于 J1-TR）
+    \draw[dim] (3.45, 2.86) -- (4.40, 3.34);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (3.92, 3.10) {$\dfrac{\lambda}{4}$};
+
+    % 接天线标注
+    \node[font=\footnotesize, anchor=west] at (5.38, -0.35) {接天线};
+\end{tikzpicture}

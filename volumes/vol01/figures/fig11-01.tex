@@ -1,0 +1,173 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        arr/.style={-{Stealth[length=4.2pt, width=2.6pt]}, line width=0.65pt},
+        hatch/.style={line width=0.28pt, black!75}
+    ]
+    % 开槽同轴线与滑动探针（局部前剖视图，对照原书 Fig. 11.1）
+    % 外导体水平圆筒：x = -3.0 至 3.0，外半高 Ro = 0.68，内半高 Ri = 0.56，椭圆水平半轴 rx = 0.24
+    % 内导体半高 rc = 0.17
+    \def\L{-3.0}
+    \def\R{3.0}
+    \def\Ro{0.68}
+    \def\Ri{0.56}
+    \def\rc{0.17}
+    \def\rx{0.24}
+
+    % 1. 外导体圆柱轮廓（左端圆弧封闭轮廓，右端开口）
+    \fill[white] (\L, \Ro) arc (90:270:{\rx} and \Ro) -- (\R, -\Ro) arc (-90:90:{\rx} and \Ro) -- cycle;
+    \draw[line width=0.82pt] (\L, \Ro) arc (90:270:{\rx} and \Ro) -- (\R, -\Ro);
+    \draw[line width=0.82pt] (\L, \Ro) -- (\R, \Ro);
+    % 外圆筒底部轻微圆柱光泽辅助线（严格收于左右轮廓弧内侧）
+    \draw[line width=0.32pt, black!42] (\L - 0.12, -0.50) -- (\R - 0.24, -0.50);
+    \draw[line width=0.30pt, black!35] (\L - 0.08, -0.58) -- (\R - 0.22, -0.58);
+
+    % 2. 右端同轴截面（外管壁剖面环 + 内腔 + 严格裁切于内孔内的内导体端头）
+    \fill[black!10] (\R, 0) ellipse ({\rx} and \Ro);
+    \draw[line width=0.82pt] (\R, 0) ellipse ({\rx} and \Ro);
+    \fill[white] (\R, 0) ellipse ({0.80*\rx} and \Ri);
+    \begin{scope}
+        \clip (\R, 0) ellipse ({0.80*\rx} and \Ri);
+        % 仅在内孔可见区域内绘制自然伸出的内导体短段与端面，严禁横切外椭圆边缘
+        \fill[black!8] (\R, 0) ellipse ({0.80*\rx} and \Ri);
+        \fill[white] (\R - 0.30, -\rc) rectangle (\R - 0.02, \rc);
+        \draw[line width=0.68pt] (\R - 0.30, \rc) -- (\R - 0.02, \rc);
+        \draw[line width=0.68pt] (\R - 0.30, -\rc) -- (\R - 0.02, -\rc);
+        \fill[white] (\R - 0.02, 0) ellipse (0.075 and \rc);
+        \draw[line width=0.68pt] (\R - 0.02, 0) ellipse (0.075 and \rc);
+        \draw[line width=0.45pt] (\R - 0.02, 0) ellipse (0.036 and 0.085);
+    \end{scope}
+    \draw[line width=0.68pt] (\R, 0) ellipse ({0.80*\rx} and \Ri);
+
+    % 3. 顶部开槽导轨板后半与左右实心段（跨骑于外管顶部，留出中央前剖视窗口）
+    % 左后顶面至右后顶面完整外框（先铺白遮盖外管上缘）
+    \fill[white]
+    (-1.62, 0.54) -- (-0.803, 0.54) -- (-0.64, 0.68) -- (0.54, 0.68)
+    -- (0.397, 0.54) -- (1.52, 0.54) -- (1.80, 0.80) -- (-1.34, 0.80) -- cycle;
+    % 导轨板左前立面与右前立面
+    \fill[white] (-1.62, 0.44) rectangle (-0.803, 0.54);
+    \fill[white] (0.397, 0.44) rectangle (1.52, 0.54);
+    % 导轨板右侧厚度面
+    \fill[black!10] (1.52, 0.44) -- (1.80, 0.70) -- (1.80, 0.80) -- (1.52, 0.54) -- cycle;
+
+    % 4. 中央前部剖视窗口（清晰露出空腔、完整中心内导体及垂向探针针尖）
+    % 左切口外弧（圆心 (-0.62, 0)，半径 0.24 x 0.68，角 139.7° 至 214.0°）
+    % 右切口外弧（圆心 (0.58, 0)，半径 0.24 x 0.68，角 139.7° 至 214.0°）
+    \begin{scope}
+        % 窗口内部空腔区域
+        \path[fill=black!8]
+        (-0.803, 0.44) arc (139.7:214.0:{\rx} and \Ro)
+        -- (0.381, -0.38)
+        arc (214.0:139.7:{\rx} and \Ro)
+        -- (0.54, 0.68) -- (-0.64, 0.68) -- cycle;
+
+        % 窗口下缘水平剖切壁厚平台（y = -0.38 至 -0.30，精准收于右切口外弧 x = 0.365，零遮挡、零穿出）
+        \fill[white] (-0.819, -0.38) -- (0.381, -0.38) -- (0.365, -0.30) -- (-0.782, -0.30) -- cycle;
+        \begin{pgfinterruptboundingbox}
+            \begin{scope}
+                \clip (-0.819, -0.38) -- (0.381, -0.38) -- (0.365, -0.30) -- (-0.782, -0.30) -- cycle;
+                \foreach \i in {-1.05, -0.93, ..., 0.55} {
+                    \draw[hatch] (\i, -0.40) -- (\i + 0.14, -0.26);
+                }
+            \end{scope}
+        \end{pgfinterruptboundingbox}
+
+        % 窗口左侧外管壁剖切厚度带（外弧与内弧之间，上端齐平 y = 0.44，下端齐平 y = -0.30）
+        \fill[white]
+        (-0.803, 0.44) arc (139.7:214.0:{\rx} and \Ro)
+        -- (-0.782, -0.30)
+        arc (212.39:128.21:{0.80*\rx} and \Ri)
+        -- cycle;
+        \begin{pgfinterruptboundingbox}
+            \begin{scope}
+                \clip
+                (-0.803, 0.44) arc (139.7:214.0:{\rx} and \Ro)
+                -- (-0.782, -0.30)
+                arc (212.39:128.21:{0.80*\rx} and \Ri)
+                -- cycle;
+                \foreach \i in {-1.60, -1.48, ..., -0.40} {
+                    \draw[hatch] (\i, -0.45) -- (\i + 0.95, 0.50);
+                }
+            \end{scope}
+        \end{pgfinterruptboundingbox}
+
+        % 窗口内清晰露出的中心内导体（y = -0.17 至 +0.17，上下均留充足空腔）
+        \begin{scope}
+            \clip
+            (-0.782, -0.30) arc (212.39:128.21:{0.80*\rx} and \Ri)
+            -- (0.397, 0.44)
+            arc (139.7:214.0:{\rx} and \Ro)
+            -- cycle;
+            \fill[white] (-0.90, -\rc) rectangle (0.50, \rc);
+            \draw[line width=0.78pt] (-0.90, \rc) -- (0.50, \rc);
+            \draw[line width=0.78pt] (-0.90, -\rc) -- (0.50, -\rc);
+            \draw[line width=0.35pt, black!45] (-0.85, 0.06) -- (0.45, 0.06);
+        \end{scope}
+    \end{scope}
+
+    % 剖视窗口边框主描边
+    \draw[line width=0.74pt] (-0.803, 0.44) arc (139.7:214.0:{\rx} and \Ro) -- (0.381, -0.38);
+    \draw[line width=0.62pt] (-0.739, 0.44) arc (128.21:212.39:{0.80*\rx} and \Ri) -- (0.365, -0.30);
+    \draw[line width=0.74pt] (0.397, 0.44) arc (139.7:214.0:{\rx} and \Ro);
+    \draw[line width=0.60pt] (-0.803, 0.44) -- (-0.739, 0.44) (-0.819, -0.38) -- (-0.782, -0.30);
+
+    % 导轨板轮廓描边与顶部纵向细槽
+    \draw[line width=0.74pt] (-1.62, 0.44) -- (-1.62, 0.54) -- (-0.803, 0.54) -- (-0.803, 0.44) -- cycle;
+    \draw[line width=0.74pt] (0.397, 0.44) -- (0.397, 0.54) -- (1.52, 0.54) -- (1.52, 0.44) -- cycle;
+    \draw[line width=0.74pt]
+    (-1.62, 0.54) -- (-1.34, 0.80) -- (1.80, 0.80) -- (1.52, 0.54);
+    \draw[line width=0.70pt] (1.52, 0.44) -- (1.80, 0.70) -- (1.80, 0.80);
+    % 导轨板剖切折角线
+    \draw[line width=0.70pt] (-0.803, 0.54) -- (-0.64, 0.68) -- (0.54, 0.68) -- (0.397, 0.54);
+    % 顶部左右纵向开槽（清晰表明探针沿纵向槽滑动）
+    \fill[black!78] (-1.28, 0.645) -- (-0.64, 0.645) -- (-0.60, 0.685) -- (-1.24, 0.685) -- cycle;
+    \fill[black!78] (0.54, 0.645) -- (1.36, 0.645) -- (1.40, 0.685) -- (0.58, 0.685) -- cycle;
+
+    % 5. 探针细针（从探针套筒底部洁净垂入空腔，停在内导体上方留出清晰微隙，零重叠虚线）
+    \fill[white] (-0.11, 0.25) rectangle (-0.05, 0.66);
+    \draw[line width=0.68pt] (-0.11, 0.66) -- (-0.11, 0.25) arc (180:360:0.03 and 0.015) -- (-0.05, 0.66);
+
+    % 6. 顶部垂直探针圆筒与平滑衔接的倾斜同轴输出套筒
+    % 底部阶梯固定座
+    \fill[white] (-0.34, 0.66) -- (-0.34, 0.75) arc (180:0:0.26 and 0.08) -- (0.18, 0.66) arc (0:-180:0.26 and 0.08) -- cycle;
+    \draw[line width=0.72pt] (-0.34, 0.66) -- (-0.34, 0.75) (0.18, 0.66) -- (0.18, 0.75);
+    \draw[line width=0.68pt] (-0.34, 0.66) arc (180:360:0.26 and 0.08);
+    \draw[line width=0.68pt] (-0.08, 0.75) ellipse (0.26 and 0.08);
+
+    % 主垂直探针圆筒
+    \fill[white] (-0.28, 0.75) -- (-0.28, 1.00) arc (180:0:0.20 and 0.068) -- (0.12, 0.75) arc (0:-180:0.20 and 0.068) -- cycle;
+    \draw[line width=0.74pt] (-0.28, 0.75) -- (-0.28, 1.00) (0.12, 0.75) -- (0.12, 1.00);
+    \draw[line width=0.68pt] (-0.28, 0.75) arc (180:360:0.20 and 0.068);
+    \draw[line width=0.68pt] (-0.08, 1.00) ellipse (0.20 and 0.068);
+    \draw[line width=0.52pt] (-0.08, 1.00) ellipse (0.115 and 0.042);
+
+    % 倾斜同轴输出套筒（从顶部同心衬套平滑弯折过渡至 48° 直线段）
+    \fill[white]
+    (-0.175, 1.00) .. controls (-0.175, 1.15) and (-0.11, 1.24) .. (-0.031, 1.304)
+    -- (0.210, 1.572) -- (0.352, 1.444) -- (0.111, 1.176)
+    .. controls (0.06, 1.12) and (0.015, 1.08) .. (0.015, 1.00)
+    arc (0:-180:0.095 and 0.034) -- cycle;
+    \draw[line width=0.74pt]
+    (-0.175, 1.00) .. controls (-0.175, 1.15) and (-0.11, 1.24) .. (-0.031, 1.304) -- (0.210, 1.572);
+    \draw[line width=0.74pt]
+    (0.015, 1.00) .. controls (0.015, 1.08) and (0.06, 1.12) .. (0.111, 1.176) -- (0.352, 1.444);
+    \draw[line width=0.58pt] (-0.175, 1.00) arc (180:360:0.095 and 0.034);
+
+    % 倾斜套筒端面椭圆、中心引针与严格共轴的“接指示仪表”引出箭头
+    \begin{scope}[shift={(0.281, 1.508)}, rotate=48]
+        \fill[white] (0, 0) ellipse (0.038 and 0.095);
+        \draw[line width=0.68pt] (0, 0) ellipse (0.038 and 0.095);
+        \draw[line width=0.76pt] (0, 0) -- (0.18, 0);
+        \draw[arr] (0.25, 0) -- (0.72, 0);
+    \end{scope}
+
+    % 7. 左右传输方向箭头与中文标注
+    \draw[arr] (-4.10, 0.04) -- (-3.34, 0.04);
+    \node[below, align=center, font=\footnotesize] at (-3.84, -0.06) {来自\\发生器};
+
+    \draw[arr] (3.34, -0.04) -- (4.10, -0.04);
+    \node[below, align=center, font=\footnotesize] at (3.78, -0.14) {接负载};
+
+    \node[right, align=left, font=\footnotesize] at (0.80, 2.02) {接指示仪表};
+\end{tikzpicture}

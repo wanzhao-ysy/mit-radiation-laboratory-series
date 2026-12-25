@@ -1,0 +1,96 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        swdot/.style={draw, line width=0.68pt, fill=white, circle, inner sep=1.25pt},
+        lbl/.style={font=\scriptsize, align=center},
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.06)
+            -- (0.12, -0.12) -- (-0.12, -0.23) -- (0.12, -0.34)
+            -- (-0.12, -0.45) -- (0.12, -0.56) -- (-0.12, -0.67)
+            -- (0, -0.73) -- (0, -0.80);
+        }
+    ]
+    % 底部公共地线
+    \draw[wire] (1.72, 0.40) -- (7.12, 0.40);
+
+    % 左侧第二检波二极管（圆心 (1.00, 1.38)，半径 0.54）
+    \draw[wire] (1.00, 1.38) circle (0.54);
+    \node[lbl, anchor=north] at (1.00, 0.72) {第二\\检波器};
+    % 屏极（上）
+    \draw[line width=1.05pt] (0.76, 1.54) -- (1.24, 1.54);
+    \draw[wire] (1.00, 1.54) -- (1.00, 2.76) -- (2.06, 2.76);
+    % 阴极（下，引线向下自然止于管外，与原图一致）
+    \draw[wire] (0.76, 1.16) -- (0.76, 1.24) -- (1.24, 1.24) -- (1.24, 0.78);
+
+    % 中频旁路电容
+    \node[dot] at (1.72, 2.76) {};
+    \draw[wire] (1.72, 2.76) -- (1.72, 2.24);
+    \draw[line width=0.92pt] (1.52, 2.24) -- (1.92, 2.24);
+    \draw[line width=0.92pt] (1.52, 2.08) .. controls (1.66, 2.14) and (1.78, 2.14) .. (1.92, 2.08);
+    \draw[wire] (1.72, 2.12) -- (1.72, 0.40);
+
+    % 高频扼流圈 RFC（水平 4 匝）
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] ({2.06 + 0.19*\k}, 2.76) arc (180:0:0.095 and 0.12);
+    }
+    \node[lbl, anchor=south] at (2.44, 2.94) {RFC};
+    \draw[wire] (2.82, 2.76) -- (3.86, 2.76);
+
+    % 3k 负载电阻
+    \node[dot] at (3.16, 2.76) {};
+    \draw[wire] (3.16, 2.76) -- (3.16, 1.48);
+    \pic at (3.16, 1.48) {vRes};
+    \draw[wire] (3.16, 0.68) -- (3.16, 0.40);
+    \node[dot] at (3.16, 0.40) {};
+    \node[lbl, anchor=east] at (3.00, 1.08) {3k};
+
+    % 51 pF 上支路电容与 0.01 下支路电容
+    \node[dot] at (3.60, 2.76) {};
+    \draw[line width=0.92pt] (3.86, 2.58) -- (3.86, 2.94);
+    \draw[line width=0.92pt] (4.02, 2.58) .. controls (3.96, 2.70) and (3.96, 2.82) .. (4.02, 2.94);
+    \node[lbl, anchor=south] at (3.94, 3.00) {\qty{51}{pF}};
+    \draw[wire] (3.98, 2.76) -- (6.24, 2.76) -- (6.24, 1.38) -- (6.52, 1.38);
+
+    \draw[wire] (3.60, 2.76) -- (3.60, 1.88) -- (3.86, 1.88);
+    \draw[line width=0.92pt] (3.86, 1.70) -- (3.86, 2.06);
+    \draw[line width=0.92pt] (4.02, 1.70) .. controls (3.96, 1.82) and (3.96, 1.94) .. (4.02, 2.06);
+    \node[lbl, anchor=north] at (3.94, 1.66) {0.01};
+    \draw[wire] (3.98, 1.88) -- (4.42, 1.88);
+
+    % 单刀双掷切换开关（枢轴在上，当前接通 0.01 电容）
+    \node[dot] at (4.62, 2.76) {};
+    \draw[wire] (4.62, 2.76) -- (4.62, 2.28);
+    \draw[wire] (4.62, 2.28) -- (4.42, 1.88);
+    \node[swdot] at (4.62, 2.28) {};
+    \node[swdot] at (4.42, 1.88) {};
+    \node[swdot] at (4.82, 1.88) {};
+
+    % 20k 微分电阻
+    \draw[wire] (4.82, 1.82) -- (4.82, 1.48);
+    \pic at (4.82, 1.48) {vRes};
+    \draw[wire] (4.82, 0.68) -- (4.82, 0.40);
+    \node[dot] at (4.82, 0.40) {};
+    \node[lbl, anchor=east] at (4.66, 1.08) {20k};
+
+    % 1M 栅漏电阻
+    \node[dot] at (5.48, 2.76) {};
+    \draw[wire] (5.48, 2.76) -- (5.48, 2.46);
+    \pic at (5.48, 2.46) {vRes};
+    \draw[wire] (5.48, 1.66) -- (5.48, 0.40);
+    \node[dot] at (5.48, 0.40) {};
+    \node[lbl, anchor=west] at (5.64, 2.06) {1M};
+
+    % 右侧视频放大器三极管（圆心 (6.82, 1.42)，半径 0.54）
+    \draw[wire] (6.82, 1.42) circle (0.54);
+    \node[lbl, anchor=south] at (6.82, 2.08) {视频\\放大器};
+    % 屏极短引线
+    \draw[line width=1.05pt] (6.58, 1.62) -- (7.06, 1.62);
+    \draw[wire] (6.82, 1.62) -- (6.82, 2.02);
+    % 控制栅极
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (6.52, 1.38) -- (7.12, 1.38);
+    % 阴极接地
+    \draw[wire] (6.52, 1.12) -- (6.52, 1.18) -- (7.12, 1.18) -- (7.12, 0.40);
+\end{tikzpicture}

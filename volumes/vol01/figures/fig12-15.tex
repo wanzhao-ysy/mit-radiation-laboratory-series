@@ -1,0 +1,116 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        swdot/.style={draw, line width=0.68pt, fill=white, circle, inner sep=1.25pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.68pt},
+        vararr/.style={-{Stealth[length=3.5pt, width=2.0pt]}, line width=0.60pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.24);
+            \draw[wire] (-0.24, -0.24) -- (0.24, -0.24);
+            \draw[wire] (-0.16, -0.33) -- (0.16, -0.33);
+            \draw[wire] (-0.08, -0.42) -- (0.08, -0.42);
+        },
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.06)
+            -- (0.12, -0.12) -- (-0.12, -0.23) -- (0.12, -0.34)
+            -- (-0.12, -0.45) -- (0.12, -0.56) -- (-0.12, -0.67)
+            -- (0, -0.73) -- (0, -0.80);
+        }
+    ]
+    % 左侧输入端：至末级中频屏极、耦合电容、调谐电感与接地母线
+    \draw[arr] (0.72, 2.74) -- (0.72, 3.22);
+    \node[lbl, anchor=south] at (1.58, 3.24) {至末级中频屏极};
+    \draw[line width=0.92pt] (0.54, 2.74) -- (0.90, 2.74);
+    \draw[line width=0.92pt] (0.54, 2.58) .. controls (0.66, 2.64) and (0.78, 2.64) .. (0.90, 2.58);
+    \draw[wire] (0.72, 2.62) -- (0.72, 1.54);
+    \node[dot] at (0.72, 1.84) {};
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (0.72, {1.54 - 0.19*\k}) arc (90:270:0.11 and 0.095);
+    }
+    \draw[wire] (0.72, 0.78) -- (0.72, 0.48);
+    \node[dot] at (0.72, 0.48) {};
+    \pic at (0.72, 0.48) {gnd};
+    \draw[wire] (0.72, 0.48) -- (4.56, 0.48) -- (4.56, 1.62);
+
+    % 左侧卧式检波二极管（圆心 (1.84, 1.94)，半径 0.56；左为阴极，右为屏极）
+    \draw[wire] (1.84, 1.94) circle (0.56);
+    \draw[wire] (0.72, 1.84) -- (1.60, 1.84) -- (1.60, 2.24) -- (1.52, 2.24);
+    \draw[line width=1.05pt] (2.08, 1.68) -- (2.08, 2.20);
+    \draw[wire] (2.08, 1.94) -- (2.94, 1.94);
+
+    % 10 pF 旁路电容
+    \node[dot] at (2.64, 1.94) {};
+    \draw[wire] (2.64, 1.94) -- (2.64, 1.32);
+    \draw[line width=0.92pt] (2.44, 1.32) -- (2.84, 1.32);
+    \draw[line width=0.92pt] (2.44, 1.16) .. controls (2.58, 1.22) and (2.70, 1.22) .. (2.84, 1.16);
+    \draw[wire] (2.64, 1.20) -- (2.64, 0.48);
+    \node[dot] at (2.64, 0.48) {};
+    \node[lbl, anchor=east] at (2.42, 1.24) {\qty{10}{pF}};
+
+    % 中频扼流电感（水平 4 匝）与 5k 负载电阻
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] ({2.94 + 0.19*\k}, 1.94) arc (180:0:0.095 and 0.11);
+    }
+    \draw[wire] (3.70, 1.94) -- (4.06, 1.94) -- (4.06, 2.18) -- (4.56, 2.18);
+    \node[dot] at (4.06, 1.94) {};
+    \draw[wire] (4.06, 1.94) -- (4.06, 1.54);
+    \pic at (4.06, 1.54) {vRes};
+    \draw[wire] (4.06, 0.74) -- (4.06, 0.48);
+    \node[dot] at (4.06, 0.48) {};
+    \node[lbl, anchor=east] at (3.90, 1.14) {5k};
+
+    % 单刀双掷开关（接通检波器输出或接地）
+    \draw[wire] (5.02, 1.94) -- (4.56, 2.18);
+    \node[swdot] at (4.56, 2.18) {};
+    \node[swdot] at (4.56, 1.62) {};
+    \node[swdot] at (5.02, 1.94) {};
+
+    % 中间阴极跟随器三极管（圆心 (5.84, 1.94)，半径 0.56）
+    \draw[wire] (5.84, 1.94) circle (0.56);
+    \draw[line width=1.05pt] (5.58, 2.22) -- (6.10, 2.22);
+    \draw[arr] (5.84, 2.22) -- (5.84, 3.16);
+    \node[lbl, anchor=south] at (5.84, 3.18) {$+$};
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (5.54, 1.94) -- (6.14, 1.94);
+    \draw[wire] (5.08, 1.94) -- (5.54, 1.94);
+    \draw[wire] (5.54, 1.58) -- (5.54, 1.66) -- (6.14, 1.66) -- (6.14, 0.94);
+
+    % 阴极 51k 电阻至 -150 V 与 220 退耦电阻
+    \node[dot] at (6.14, 1.06) {};
+    \pic at (6.14, 0.94) {vRes};
+    \draw[arr] (6.14, 0.14) -- (6.14, -0.22);
+    \node[lbl, anchor=east] at (5.98, 0.54) {51k};
+    \node[lbl, anchor=west] at (6.26, -0.14) {\qty{-150}{V}};
+
+    % 水平 220 电阻
+    \draw[wire] (6.14, 1.06) -- (6.40, 1.06)
+    -- (6.46, 1.18) -- (6.57, 0.94) -- (6.68, 1.18)
+    -- (6.79, 0.94) -- (6.90, 1.18) -- (7.01, 0.94)
+    -- (7.07, 1.06) -- (7.74, 1.06);
+    \node[lbl, anchor=south] at (6.76, 1.24) {220};
+
+    % 栅极调谐电感与旁路电容
+    \node[dot] at (7.44, 1.06) {};
+    \draw[wire] (7.44, 1.06) -- (7.44, 1.26);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (7.44, {2.02 - 0.19*\k}) arc (90:270:0.11 and 0.095);
+    }
+    \draw[vararr] (7.22, 1.18) -- (7.70, 2.08);
+    \draw[wire] (7.44, 2.02) -- (7.44, 2.22) -- (7.86, 2.22) -- (7.86, 1.94) -- (8.22, 1.94);
+
+    % 旁路电容至右侧中频管阴极地线
+    \draw[line width=0.92pt] (7.74, 0.88) -- (7.74, 1.24);
+    \draw[line width=0.92pt] (7.90, 0.88) .. controls (7.84, 1.00) and (7.84, 1.12) .. (7.90, 1.24);
+    \draw[wire] (7.86, 1.06) -- (8.84, 1.06);
+
+    % 右侧中频放大器示意管（圆心 (8.54, 1.94)，半径 0.56）
+    \draw[wire] (8.54, 1.94) circle (0.56);
+    \node[lbl, anchor=south] at (8.54, 2.58) {中频放大器};
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (8.22, 1.94) -- (8.86, 1.94);
+    \draw[wire] (8.24, 1.58) -- (8.24, 1.66) -- (8.84, 1.66) -- (8.84, 0.48);
+    \node[dot] at (8.84, 1.06) {};
+    \pic at (8.84, 0.48) {gnd};
+\end{tikzpicture}

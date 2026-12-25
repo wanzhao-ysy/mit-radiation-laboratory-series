@@ -1,0 +1,67 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        lbl/.style={font=\scriptsize}
+    ]
+    % 左侧五极管（圆心 (0.85, 2.08)，半径 0.54）
+    \draw[wire] (0.85, 2.08) circle (0.54);
+    \draw[line width=1.05pt] (0.60, 2.38) -- (1.10, 2.38);
+    \draw[wire] (0.85, 2.38) -- (0.85, 2.94) -- (3.32, 2.94);
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (0.56, 2.24) -- (1.14, 2.24);
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (0.56, 2.11) -- (1.14, 2.11);
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (0.56, 1.98) -- (1.14, 1.98);
+    \draw[wire] (0.56, 1.74) -- (0.56, 1.82) -- (1.14, 1.82) -- (1.14, 1.74);
+    \draw[wire] (0.56, 1.82) -- (0.56, 1.24);
+
+    % 初级并联电阻 R_p 与初级电感 L_p -> B+
+    \node[dot] at (2.26, 2.94) {};
+    \draw[wire] (2.26, 2.94) -- (2.26, 2.48)
+    -- (2.40, 2.41) -- (2.12, 2.29) -- (2.40, 2.17)
+    -- (2.12, 2.05) -- (2.40, 1.93) -- (2.12, 1.81)
+    -- (2.26, 1.74) -- (2.26, 0.72);
+    \node[lbl, anchor=east] at (2.06, 2.08) {$R_p$};
+    \node[dot] at (2.26, 1.12) {};
+    \node[lbl, anchor=north] at (2.26, 0.70) {$\text{B} +$};
+
+    \draw[wire] (3.32, 2.94) -- (3.32, 2.48);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (3.32, {2.48 - 0.21*\k}) arc (90:-90:0.13 and 0.105);
+    }
+    \node[lbl, anchor=east] at (3.22, 2.06) {$L_p$};
+    \draw[wire] (3.32, 1.64) -- (3.32, 1.12) -- (2.26, 1.12);
+
+    % 次级电感 L_s 与次级并联电阻 R_s -> 接地
+    \draw[wire] (4.00, 2.94) -- (4.00, 2.48);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (4.00, {2.48 - 0.21*\k}) arc (90:270:0.13 and 0.105);
+    }
+    \node[lbl, anchor=west] at (4.10, 2.06) {$L_s$};
+    \draw[wire] (4.00, 1.64) -- (4.00, 1.12) -- (4.98, 1.12);
+
+    \draw[wire] (4.00, 2.94) -- (6.40, 2.94);
+    \node[dot] at (4.98, 2.94) {};
+    \draw[wire] (4.98, 2.94) -- (4.98, 2.48)
+    -- (5.12, 2.41) -- (4.84, 2.29) -- (5.12, 2.17)
+    -- (4.84, 2.05) -- (5.12, 1.93) -- (4.84, 1.81)
+    -- (4.98, 1.74) -- (4.98, 0.86);
+    \node[lbl, anchor=west] at (5.16, 2.08) {$R_s$};
+    \node[dot] at (4.98, 1.12) {};
+
+    % 次级接地符号
+    \draw[wire] (4.72, 0.86) -- (5.24, 0.86);
+    \draw[wire] (4.80, 0.77) -- (5.16, 0.77);
+    \draw[wire] (4.88, 0.68) -- (5.08, 0.68);
+
+    % 右侧五极管（圆心 (6.70, 3.06)，半径 0.54）
+    \draw[wire] (6.70, 3.06) circle (0.54);
+    \draw[line width=1.05pt] (6.45, 3.36) -- (6.95, 3.36);
+    \draw[wire] (6.70, 3.36) -- (6.70, 3.92);
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (6.40, 3.22) -- (7.00, 3.22);
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (6.40, 3.08) -- (7.00, 3.08);
+    \draw[wire, dash pattern=on 2.6pt off 1.9pt] (6.40, 2.94) -- (7.00, 2.94);
+    \draw[wire] (6.40, 2.70) -- (6.40, 2.78) -- (7.00, 2.78) -- (7.00, 2.70);
+    \draw[wire] (6.40, 2.78) -- (6.40, 2.20);
+\end{tikzpicture}

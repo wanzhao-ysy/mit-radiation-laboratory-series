@@ -1,0 +1,95 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=3pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.65pt},
+        sarr/.style={-{Stealth[length=3.3pt, width=2.0pt]}, line width=0.55pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % =========================================================
+    % 1. 天线与方位角 theta，虚线机械轴连至数据发送器
+    % =========================================================
+    \draw[wire] (0.35, 3.65) .. controls (0.65, 3.35) and (0.65, 2.75) .. (0.35, 2.45);
+    \draw[wire] (0.58, 3.05) -- (1.02, 3.05);
+    \draw[wire] (1.02, 3.05) -- (1.02, 2.68);
+    \node[lbl, anchor=west] at (0.72, 3.24) {天线};
+    % 旋转箭头 theta
+    \draw[sarr] (0.86, 2.76) arc (125:385:0.19 and 0.14);
+    \node[font=\scriptsize, anchor=west] at (1.16, 2.68) {$\theta$};
+    % 竖直传动虚线
+    \draw[wire, dash pattern=on 4pt off 2.5pt] (1.02, 2.50) -- (1.02, 1.12);
+
+    % 底部：数据发送器 -> 机械随动器
+    \node[blk, minimum width=1.90cm, minimum height=0.82cm] (tx) at (1.02, 0.70) {数据发送器};
+    \node[blk, minimum width=1.90cm, minimum height=0.82cm] (rep) at (8.30, 0.70) {机械随动器};
+    \draw[arr] (tx.east) -- (rep.west);
+
+    % =========================================================
+    % 2. 定时器与距离扫描锯齿波
+    % =========================================================
+    \node[blk, minimum width=1.42cm, minimum height=0.88cm] (timer) at (3.20, 3.16) {定时器};
+    \draw[arr] (3.20, 4.10) -- (timer.north);
+    \node[lbl, anchor=south] at (3.20, 4.12) {触发};
+
+    % 距离扫描输出线与锯齿波
+    \draw[arr] (timer.east) -- (6.24, 3.16);
+    \draw[line width=0.60pt] (4.22, 3.30) -- (4.42, 3.30) -- (4.76, 3.66) -- (4.76, 3.30)
+    -- (4.94, 3.30) -- (5.28, 3.66) -- (5.28, 3.30) -- (5.44, 3.30);
+    \node[lbl] at (4.84, 4.02) {距离扫描};
+
+    % =========================================================
+    % 3. CRT 管颈、旋转偏转线圈与齿轮传动
+    % =========================================================
+    % CRT 外轮廓（上下断口锯齿）
+    \draw[wire] (5.92, 4.44) -- (6.72, 3.74) -- (6.72, 2.02)
+    -- (6.88, 2.08) -- (7.02, 1.96) -- (7.18, 2.06) -- (7.36, 1.96) -- (7.52, 2.05) -- (7.64, 2.00)
+    -- (7.64, 3.74) -- (8.46, 4.44)
+    .. controls (7.95, 4.34) and (7.52, 4.48) .. (7.18, 4.38)
+    .. controls (6.78, 4.28) and (6.36, 4.50) .. (5.92, 4.44);
+    \node[font=\scriptsize, align=center] at (7.18, 3.96) {阴极\\射线管};
+
+    % 两侧交叉排线偏转线圈
+    \begin{scope}
+        \clip (6.24, 2.84) rectangle (6.64, 3.52);
+        \foreach \k in {-8,...,8} {
+            \draw[line width=0.38pt] ({6.24 + 0.10*\k}, 2.84) -- ({6.94 + 0.10*\k}, 3.54);
+            \draw[line width=0.38pt] ({6.24 + 0.10*\k}, 3.54) -- ({6.94 + 0.10*\k}, 2.84);
+        }
+    \end{scope}
+    \draw[wire] (6.24, 2.84) rectangle (6.64, 3.52);
+
+    \begin{scope}
+        \clip (7.72, 2.84) rectangle (8.12, 3.52);
+        \foreach \k in {-8,...,8} {
+            \draw[line width=0.38pt] ({7.72 + 0.10*\k}, 2.84) -- ({8.42 + 0.10*\k}, 3.54);
+            \draw[line width=0.38pt] ({7.72 + 0.10*\k}, 3.54) -- ({8.42 + 0.10*\k}, 2.84);
+        }
+    \end{scope}
+    \draw[wire] (7.72, 2.84) rectangle (8.12, 3.52);
+
+    % 齿轮与旋转偏转线圈标注
+    \draw[wire, fill=white] (8.12, 2.84) rectangle (8.48, 2.98);
+    \draw[line width=0.55pt] (8.24, 2.84) -- (8.24, 2.98);
+    \draw[line width=0.55pt] (8.36, 2.84) -- (8.36, 2.98);
+    \draw[wire, dash pattern=on 4pt off 2.5pt] (8.30, 1.12) -- (8.30, 2.84);
+    \node[lbl, anchor=west] at (8.46, 2.66) {齿轮};
+    \draw[sarr] (8.05, 3.68) arc (145:-35:0.20 and 0.12);
+    \node[lbl, anchor=west] at (8.38, 3.58) {旋转偏转\\线圈};
+
+    % =========================================================
+    % 4. 右侧 PPI 荧光屏示意圆
+    % =========================================================
+    \begin{scope}[shift={(10.95, 2.48)}]
+        \draw[wire] (0, 0) circle (1.28);
+        % 水平参考虚线与倾角 theta 的径向距离扫描线
+        \draw[wire, dash pattern=on 4pt off 2.5pt] (0, 0) -- (1.06, 0);
+        \draw[wire] (0, 0) -- (34:1.10);
+        \draw[line width=0.52pt] (0.44, 0) arc (0:34:0.44);
+        \node[font=\scriptsize] at (16:0.64) {$\theta$};
+        \node[lbl, anchor=east] at (-0.06, 0.36) {距离\\扫描};
+        % 顺时针旋转方向弧箭头
+        \draw[sarr] (72:1.06) arc (72:36:1.06);
+    \end{scope}
+\end{tikzpicture}

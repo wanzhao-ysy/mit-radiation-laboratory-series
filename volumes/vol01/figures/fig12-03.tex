@@ -1,0 +1,146 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.70pt},
+        blk/.style={draw, line width=0.70pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.62pt},
+        sarr/.style={-{Stealth[length=3.1pt, width=1.8pt]}, line width=0.52pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % =========================================================
+    % 1. 上半部：框图与正交偏转线圈 CRT
+    % =========================================================
+    % 天线与旋转变压器
+    \draw[wire] (0.45, 7.62) .. controls (0.72, 7.36) and (0.72, 6.84) .. (0.45, 6.58);
+    \draw[wire] (0.66, 7.10) -- (0.98, 7.10) -- (0.98, 6.72);
+    \draw[sarr] (0.82, 6.78) arc (125:385:0.17 and 0.12);
+    \node[font=\scriptsize, anchor=east] at (0.50, 6.62) {$\theta$};
+    \draw[wire, dash pattern=on 3.5pt off 2.2pt] (0.98, 6.55) -- (0.98, 6.18);
+
+    \node[blk, minimum width=1.42cm, minimum height=0.70cm] (res) at (0.98, 5.82) {旋转变压器};
+
+    % 定时器与触发 (a)、锯齿波 (b)
+    \node[blk, minimum width=1.28cm, minimum height=0.76cm] (timer) at (2.78, 6.94) {定时器};
+    \draw[arr] (2.78, 7.72) -- (timer.north);
+    \node[lbl, anchor=south] at (2.78, 7.74) {触发 (a)};
+    \draw[arr] (timer.west) -- (1.38, 6.94) -- (1.38, 6.18);
+    % 小锯齿波 (b)
+    \draw[line width=0.55pt] (1.32, 7.04) -- (1.42, 7.04) -- (1.60, 7.30) -- (1.60, 7.04)
+    -- (1.72, 7.04) -- (1.90, 7.30) -- (1.90, 7.04) -- (2.00, 7.04);
+    \node[font=\scriptsize] at (1.74, 6.72) {(b)};
+
+    % 两路放大器：R sin theta (c) 与 R cos theta (d)
+    \node[blk, minimum width=1.36cm, minimum height=0.66cm] (amp-s) at (5.38, 6.86) {放大器};
+    \node[blk, minimum width=1.36cm, minimum height=0.66cm] (amp-c) at (5.38, 5.76) {放大器};
+
+    \draw[arr] (res.east |- 0, 5.96) -- (3.76, 5.96) -- (3.76, 6.86) -- (amp-s.west);
+    \node[font=\scriptsize, anchor=south] at (4.24, 6.90) {$R\sin\theta$};
+    \node[font=\scriptsize, anchor=north] at (4.24, 6.82) {(c)};
+
+    \draw[arr] (res.east |- 0, 5.76) -- (amp-c.west);
+    \node[font=\scriptsize, anchor=south] at (4.24, 5.80) {$R\cos\theta$};
+    \node[font=\scriptsize, anchor=north] at (4.24, 5.72) {(d)};
+
+    % CRT 轮廓（锯齿断口，顶边平滑闭合至左右两端）
+    \draw[wire] (6.80, 7.78) -- (6.98, 7.62) -- (7.17, 7.80) -- (7.36, 7.62)
+    -- (7.55, 7.80) -- (7.74, 7.62) -- (7.93, 7.80) -- (8.12, 7.62)
+    -- (8.31, 7.80) -- (8.50, 7.62) -- (8.69, 7.80) -- (8.88, 7.62)
+    -- (9.06, 7.80) -- (9.24, 7.62) -- (9.42, 7.78);
+    \draw[wire] (6.80, 7.78) -- (7.58, 7.06) -- (7.58, 4.98)
+    -- (7.74, 5.10) -- (7.92, 4.94) -- (8.10, 5.10) -- (8.28, 4.94) -- (8.46, 5.10) -- (8.64, 4.98)
+    -- (8.64, 7.06) -- (9.42, 7.78);
+    \node[font=\scriptsize] at (8.11, 7.26) {阴极射线管};
+
+    % 垂直偏转线圈（3 匝）与水平偏转线圈（2 匝）及接地
+    \draw[wire] (amp-s.east) -- (7.38, 6.86) -- (7.38, 6.58);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] (7.38, {6.58 - 0.19*\k}) arc (90:-90:0.12 and 0.095);
+    }
+    \draw[wire] (7.38, 6.01) -- (7.38, 5.66);
+
+    \draw[wire] (amp-c.east) -- (6.72, 5.76);
+    \foreach \k in {0, 1} {
+        \draw[wire] ({6.72 + 0.22*\k}, 5.76) arc (180:360:0.11 and 0.14);
+    }
+    \draw[wire] (7.16, 5.76) -- (7.38, 5.76);
+    % 公共接地点
+    \draw[wire] (7.38, 5.66) -- (7.14, 5.66) -- (7.14, 5.44);
+    \draw[wire] (6.98, 5.44) -- (7.30, 5.44);
+    \draw[wire] (7.04, 5.37) -- (7.24, 5.37);
+    \draw[wire] (7.09, 5.30) -- (7.19, 5.30);
+
+    % =========================================================
+    % 2. 左下半部：四组波形 (a)-(d)
+    % =========================================================
+    \node[lbl, anchor=west] at (0.35, 4.46) {波形：};
+    \node[lbl, anchor=west] at (0.35, 4.10) {(a) 触发};
+    \node[lbl, anchor=west] at (0.35, 3.46) {(b) 时基 ($R$)};
+    \node[lbl, anchor=west] at (0.35, 2.74) {(c) $R\sin\theta$};
+    \node[lbl, anchor=west] at (0.35, 1.90) {(d) $R\cos\theta$};
+
+    % (a) 触发脉冲（左右两段竖脉冲，中间虚线省略）
+    \draw[wire] (2.60, 4.02) -- (3.85, 4.02);
+    \draw[wire, dash pattern=on 4pt off 3pt] (3.92, 4.14) -- (6.95, 4.14);
+    \draw[wire] (7.02, 4.02) -- (8.45, 4.02);
+    \foreach \k in {0,...,6} {
+        \pgfmathsetmacro{\tx}{2.72 + \k*0.16}
+        \draw[wire] (\tx, 4.02) -- (\tx, 4.30);
+    }
+    \foreach \k in {0,...,7} {
+        \pgfmathsetmacro{\tx}{7.10 + \k*0.16}
+        \draw[wire] (\tx, 4.02) -- (\tx, 4.30);
+    }
+
+    % (b) 时基 (R) 锯齿波（左右两段，中间虚线省略）
+    \foreach \k in {0,...,6} {
+        \pgfmathsetmacro{\tx}{2.72 + \k*0.16}
+        \draw[wire] (\tx, 3.36) -- (\tx+0.13, 3.64) -- (\tx+0.16, 3.36);
+    }
+    \draw[wire, dash pattern=on 4pt off 3pt] (3.92, 3.46) -- (6.95, 3.46);
+    \foreach \k in {0,...,7} {
+        \pgfmathsetmacro{\tx}{7.10 + \k*0.16}
+        \draw[wire] (\tx, 3.36) -- (\tx+0.13, 3.64) -- (\tx+0.16, 3.36);
+    }
+
+    % (c) R sin theta（约 1.15 个天线旋转周期的正弦包络锯齿波）
+    \foreach \k in {0,...,36} {
+        \pgfmathsetmacro{\tx}{2.72 + \k*0.152}
+        \pgfmathsetmacro{\amp}{0.30*sin(\k*11.2 - 12)}
+        \draw[wire] (\tx, 2.74) -- (\tx+0.125, {2.74 + \amp}) -- (\tx+0.152, 2.74);
+    }
+
+    % (d) R cos theta（按原书 Fig. 12.3 波形绘制：起点负向，过零与 (c) 峰谷正交）
+    \foreach \k in {0,...,36} {
+        \pgfmathsetmacro{\tx}{2.72 + \k*0.152}
+        \pgfmathsetmacro{\amp}{-0.30*cos(\k*11.2 - 12)}
+        \draw[wire] (\tx, 1.90) -- (\tx+0.125, {1.90 + \amp}) -- (\tx+0.152, 1.90);
+    }
+
+    % =========================================================
+    % 3. 右侧两个显示面示意圆：电子式 PPI 与 RHI
+    % =========================================================
+    % 上圆：电子式 PPI
+    \begin{scope}[shift={(10.95, 6.22)}]
+        \draw[wire] (0, 0) circle (1.20);
+        \draw[wire] (0, 0) -- (0.66, 0) -- (0.66, 0.48) -- cycle;
+        \node[font=\scriptsize, anchor=north] at (0.34, -0.04) {$R\cos\theta$};
+        \node[font=\scriptsize, rotate=90, anchor=north] at (0.70, 0.24) {$R\sin\theta$};
+        \node[font=\scriptsize, anchor=south east] at (0.38, 0.26) {$R$};
+        \draw[line width=0.48pt] (0.28, 0) arc (0:36:0.28);
+        \node[font=\tiny] at (17:0.42) {$\theta$};
+        \node[lbl, anchor=north] at (0, -1.26) {电子式 PPI};
+    \end{scope}
+
+    % 下圆：RHI（偏心原点）
+    \begin{scope}[shift={(10.95, 2.95)}]
+        \draw[wire] (0, 0) circle (1.20);
+        \draw[wire] (-0.60, -0.56) -- (0.52, -0.56) -- (0.52, 0.66) -- cycle;
+        \node[font=\scriptsize, anchor=north] at (-0.04, -0.58) {$K_1 R\cos\epsilon$};
+        \node[font=\scriptsize, rotate=90, anchor=north] at (0.56, 0.05) {$K_2 R\sin\epsilon$};
+        \node[font=\scriptsize, anchor=south east] at (0.00, 0.12) {$R$};
+        \draw[line width=0.48pt] (-0.30, -0.56) arc (0:47:0.30);
+        \node[font=\tiny] at (-0.18, -0.43) {$\epsilon$};
+        \node[lbl, anchor=north] at (0, -1.26) {RHI};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,129 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dwire/.style={line width=0.72pt, dash pattern=on 4pt off 2.6pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        dblk/.style={draw, line width=0.72pt, dash pattern=on 4pt off 2.6pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        circ/.style={draw, circle, line width=0.72pt, fill=white, font=\scriptsize, align=center, minimum size=1.34cm, inner sep=1pt},
+        dcirc/.style={draw, circle, line width=0.72pt, dash pattern=on 4pt off 2.6pt, fill=white, font=\scriptsize, align=center, minimum size=1.34cm, inner sep=1pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.68pt},
+        darr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.68pt, dash pattern=on 4pt off 2.6pt},
+        sarr/.style={-{Stealth[length=3.2pt, width=1.9pt]}, line width=0.58pt},
+        swdot/.style={draw, line width=0.68pt, fill=white, circle, inner sep=1.2pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % =========================================================
+    % 1. 顶部射频主波导：磁控管、ATR 开关、衰减器、TR 开关、天线
+    % =========================================================
+    \node[draw, circle, line width=0.72pt, fill=white, font=\scriptsize, minimum size=1.28cm, inner sep=1pt] (mag) at (0.68, 6.22) {磁控管};
+
+    % 主波导双壁
+    \draw[wire] (1.30, 6.38) -- (5.42, 6.38) -- (5.42, 6.72) -- (5.80, 6.72) -- (5.80, 6.38) -- (10.75, 6.38) -- (12.05, 7.00) -- (12.05, 5.52) -- (10.75, 6.12) -- (6.68, 6.12);
+    \draw[wire] (1.30, 6.12) -- (2.28, 6.12);
+    \draw[wire] (2.56, 6.12) -- (6.36, 6.12);
+    \node[lbl, anchor=west] at (5.92, 6.60) {ATR 开关};
+    \node[lbl] at (11.35, 6.26) {天线};
+
+    % AFC 衰减器支路（磁控管右侧向下）
+    \draw[wire] (2.28, 6.12) -- (2.28, 4.78);
+    \draw[wire] (2.56, 6.12) -- (2.56, 4.78);
+    % 衰减片阴影示意
+    \draw[wire, fill=black!18] (2.30, 6.08) .. controls (2.46, 5.82) and (2.46, 5.20) .. (2.30, 4.94) -- cycle;
+    \node[lbl, anchor=east] at (1.50, 5.38) {衰减器};
+    \draw[sarr] (1.54, 5.38) -- (2.18, 5.38);
+
+    % TR 开关支路
+    \draw[wire] (6.36, 6.12) -- (6.36, 5.64) -- (5.74, 5.64) -- (5.74, 5.32) -- (6.36, 5.32) -- (6.36, 4.78);
+    \draw[wire] (6.68, 6.12) -- (6.68, 5.64) -- (7.30, 5.64) -- (7.30, 5.32) -- (6.68, 5.32) -- (6.68, 4.78);
+    \node[lbl, anchor=east] at (5.60, 5.48) {TR 开关};
+    \draw[sarr] (5.84, 5.48) -- (6.28, 5.48);
+    \draw[sarr] (7.20, 5.48) -- (6.76, 5.48);
+    \draw[sarr] (6.52, 5.28) -- (6.52, 4.86);
+
+    % =========================================================
+    % 2. 中排主要单元（实线雷达部分 + 虚线信标部分）
+    % =========================================================
+    \node[blk, minimum width=1.52cm, minimum height=0.96cm] (afc-mix) at (2.42, 4.30) {AFC 晶体\\混频器};
+    \node[circ] (rad-lo) at (4.46, 4.30) {雷达本机\\振荡器};
+    \node[blk, minimum width=1.52cm, minimum height=0.96cm] (rad-mix) at (6.52, 4.30) {雷达晶体\\混频器};
+    \node[dcirc] (bcn-lo) at (8.46, 4.30) {信标本机\\振荡器};
+    \node[dcirc] (bcn-cav) at (10.16, 4.30) {信标\\参考腔};
+    \node[dblk, minimum width=1.22cm, minimum height=0.96cm] (bcn-x) at (11.74, 4.30) {信标\\晶体};
+
+    % 中排水平连接
+    \draw[wire] (rad-lo.west) -- (afc-mix.east);
+    \draw[sarr] (3.66, 4.30) -- (3.32, 4.30);
+    \draw[wire] (rad-lo.east) -- (rad-mix.west);
+    \draw[sarr] (5.26, 4.30) -- (5.60, 4.30);
+    \draw[dwire] (bcn-lo.west) -- (rad-mix.east);
+    \draw[sarr] (7.70, 4.30) -- (7.40, 4.30);
+    \draw[dwire] (bcn-lo.east) -- (bcn-cav.west);
+    \draw[sarr] (9.18, 4.30) -- (9.42, 4.30);
+    \draw[dwire] (bcn-cav.east) -- (bcn-x.west);
+    \draw[sarr] (10.86, 4.30) -- (11.10, 4.30);
+
+    % 至雷达中频放大器
+    \draw[wire] (rad-mix.south) -- (6.52, 3.12) -- (10.30, 3.12);
+    \draw[sarr] (9.10, 3.12) -- (9.50, 3.12);
+    \node[lbl, anchor=north] at (9.55, 3.04) {至雷达中频\\放大器};
+
+    % =========================================================
+    % 3. 左侧实线 AFC 环路（中频放大器与鉴频器、脉冲积分器、锯齿波发生器）
+    % =========================================================
+    \node[blk, minimum width=1.52cm, minimum height=0.96cm] (if-disc) at (2.42, 2.38) {中频放大器\\与鉴频器};
+    \node[blk, minimum width=1.52cm, minimum height=0.92cm] (integrator) at (2.42, 0.56) {脉冲\\积分器};
+    \node[blk, minimum width=1.52cm, minimum height=0.92cm] (sawtooth) at (4.58, 0.56) {锯齿波\\发生器};
+
+    \draw[wire] (afc-mix.south) -- (if-disc.north);
+    \draw[sarr] (2.42, 3.56) -- (2.42, 3.22);
+
+    % 脉冲积分器 -> 锯齿波发生器
+    \draw[wire] (integrator.east) -- (sawtooth.west);
+    \draw[sarr] (3.30, 0.56) -- (3.64, 0.56);
+
+    % 锯齿波发生器 -> 上方切换开关
+    \draw[wire] (sawtooth.north) -- (4.58, 3.16);
+    \draw[sarr] (4.58, 1.85) -- (4.58, 2.25);
+
+    % 上方单刀双掷开关（枢轴在 (4.58, 3.16)，左触点接雷达本振，右触点虚线接信标本振）
+    \draw[wire] (4.46, 3.63) -- (4.46, 3.44);
+    \draw[wire] (4.58, 3.16) -- (4.46, 3.44);
+    \node[swdot] at (4.58, 3.16) {};
+    \node[swdot] at (4.46, 3.44) {};
+    \node[swdot] (sw-top-r) at (4.82, 3.44) {};
+
+    % 下方单刀双掷开关（枢轴在 (2.42, 1.32)，上触点接鉴频器，右触点虚线接符合检波器）
+    \draw[wire] (if-disc.south) -- (2.42, 1.62);
+    \draw[wire] (2.42, 1.62) -- (2.42, 1.32) -- (integrator.north);
+    \node[swdot] at (2.42, 1.62) {};
+    \node[swdot] at (2.42, 1.32) {};
+    \node[swdot] (sw-bot-r) at (2.68, 1.48) {};
+
+    % =========================================================
+    % 4. 右下方虚线信标 AFC 环路
+    % =========================================================
+    \node[dblk, minimum width=1.48cm, minimum height=0.96cm] (osc1k) at (6.52, 2.38) {\qty{1000}{Hz}\\振荡器};
+    \node[dblk, minimum width=1.48cm, minimum height=0.92cm] (coinc) at (6.52, 0.56) {符合\\检波器};
+    \node[dblk, minimum width=1.52cm, minimum height=0.92cm] (audio) at (8.72, 0.56) {音频\\放大器};
+
+    % 上方开关右触点 -> 虚线至信标本振
+    \draw[dwire] (sw-top-r.east) -- (8.46, 3.44) -- (bcn-lo.south);
+    \draw[sarr] (7.22, 3.44) -- (7.54, 3.44);
+    \draw[sarr] (8.46, 2.58) -- (8.46, 2.94);
+
+    % 1000 Hz 振荡器 -> 信标本振 & 符合检波器
+    \draw[dwire] (osc1k.east) -- (8.46, 2.38) -- (8.46, 3.44);
+    \draw[dwire] (6.88, 1.90) -- (6.88, 1.02);
+    \draw[sarr] (6.88, 1.58) -- (6.88, 1.24);
+    \draw[dwire] (bcn-x.south) -- (11.74, 0.56) -- (audio.east);
+    \draw[sarr] (11.74, 2.15) -- (11.74, 1.80);
+
+    \draw[dwire] (audio.west) -- (coinc.east);
+    \draw[sarr] (7.76, 0.56) -- (7.46, 0.56);
+
+    % 符合检波器 -> 下方开关右触点
+    \draw[dwire] (6.16, 1.02) -- (6.16, 1.48) -- (sw-bot-r.east);
+    \draw[sarr] (4.30, 1.48) -- (3.92, 1.48);
+\end{tikzpicture}

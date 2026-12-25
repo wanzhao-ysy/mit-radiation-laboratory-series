@@ -1,0 +1,58 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        lbl/.style={
+            font=\scriptsize,
+            inner sep=0.8pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1214 x 757；10.1 cm 印刷宽度对应有效分辨率 305.3 DPI >= 300 DPI）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=10.1cm]{figures/fig12-24.png}%
+    };
+
+    % 在归一化 [0,1]x[0,1] 坐标系中精确遮盖 9 处英文标注并覆写对应中文标注（完整保留硬件实拍与全部引线箭头）
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部底盖区域（2 处）
+        \fill[white] (0.452, 0.908) rectangle (0.558, 0.945);
+        \node[lbl, anchor=center] at (0.505, 0.927) {底盖};
+
+        \fill[white] (0.514, 0.783) rectangle (0.615, 0.820);
+        \node[lbl, anchor=center] at (0.565, 0.802) {弹性指片};
+
+        % 中部白色标注带（5 处）
+        \fill[white] (0.110, 0.518) rectangle (0.284, 0.551);
+        \node[lbl, anchor=center] at (0.197, 0.535) {信号中频输入电路};
+
+        \fill[white] (0.358, 0.490) rectangle (0.510, 0.546);
+        \node[lbl, anchor=center] at (0.434, 0.524) {自动频率电路};
+
+        \fill[white] (0.545, 0.516) rectangle (0.675, 0.548);
+        \node[lbl, anchor=center] at (0.610, 0.533) {控制放大器};
+
+        % 避开右侧斜向下引线箭头 (0.792, 0.514)
+        \fill[white] (0.700, 0.518) rectangle (0.816, 0.548);
+        \fill[white] (0.728, 0.493) rectangle (0.788, 0.519);
+        \node[lbl, anchor=center, align=center] at (0.756, 0.525) {视频放大器\\[-2.0pt]电路};
+
+        % 避开右侧向下引线箭头 (0.916, 0.510)
+        \fill[white] (0.855, 0.520) rectangle (0.955, 0.550);
+        \fill[white] (0.874, 0.496) rectangle (0.913, 0.521);
+        \node[lbl, anchor=center, align=center] at (0.905, 0.536) {视频输出插孔};
+
+        % 底部白色标注带（2 处）
+        \fill[white] (0.100, 0.018) rectangle (0.190, 0.052);
+        \node[lbl, anchor=center] at (0.145, 0.036) {弹簧卡夹};
+
+        \fill[white] (0.352, 0.020) rectangle (0.489, 0.054);
+        \node[lbl, anchor=center] at (0.420, 0.038) {信号中频放大器};
+    \end{scope}
+\end{tikzpicture}

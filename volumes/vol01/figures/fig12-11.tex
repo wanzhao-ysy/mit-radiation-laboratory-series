@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        axis/.style={line width=0.72pt},
+        curve/.style={line width=0.95pt},
+        dline/.style={line width=0.65pt, dash pattern=on 3.2pt off 2.2pt},
+        arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.65pt},
+        lbl/.style={font=\footnotesize}
+    ]
+    % 坐标轴
+    \draw[arr] (0.50, -0.95) -- (0.50, 2.00);
+    \draw[axis] (0.38, 0.00) -- (8.30, 0.00);
+
+    % 纵轴与横轴标注
+    \node[lbl, rotate=90, anchor=south] at (0.36, 0.92) {电压};
+    \node[lbl, anchor=north] at (4.45, -0.68) {本机振荡器频率};
+    \draw[sarr] (5.72, -0.88) -- (6.46, -0.88);
+
+    % 三条竖直虚线：f_0 - f_i, f_0, f_0 + f_i
+    \draw[dline] (2.05, 0.00) -- (2.05, 1.38);
+    \draw[dline] (4.45, 0.00) -- (4.45, 1.38);
+    \draw[dline] (6.85, 0.00) -- (6.85, 1.38);
+
+    \node[lbl, anchor=south] at (2.05, 1.40) {$f_0 - f_i$};
+    \node[lbl, anchor=south] at (4.45, 1.40) {$f_0$};
+    \node[lbl, anchor=south] at (6.85, 1.40) {$f_0 + f_i$};
+
+    % 鉴频器输出脉冲高度对称解析曲线：
+    % 左侧（以 f_0 - f_i 为中心，左负右正）与右侧（以 f_0 + f_i 为中心，左正右负）
+    \draw[curve, domain=0.75:3.55, samples=90, smooth]
+    plot (\x, {1.12 * sqrt(2.7182818) * ((\x - 2.05)/0.36) * exp(-0.5 * ((\x - 2.05)/0.36)^2)});
+    \draw[curve, domain=5.35:8.15, samples=90, smooth]
+    plot (\x, {-1.12 * sqrt(2.7182818) * ((\x - 6.85)/0.36) * exp(-0.5 * ((\x - 6.85)/0.36)^2)});
+
+    % 正负号标注
+    \node[font=\scriptsize] at (1.69, -0.44) {$-$};
+    \node[font=\scriptsize] at (2.41, 0.44) {$+$};
+    \node[font=\scriptsize] at (6.49, 0.44) {$+$};
+    \node[font=\scriptsize] at (7.21, -0.44) {$-$};
+\end{tikzpicture}

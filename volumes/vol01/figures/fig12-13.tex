@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        axis/.style={line width=0.72pt},
+        curve/.style={line width=0.95pt},
+        dcurve/.style={line width=0.88pt, dash pattern=on 4pt off 2.6pt},
+        dline/.style={line width=0.62pt, dash pattern=on 3.2pt off 2.4pt},
+        sarr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.62pt},
+        lbl/.style={font=\footnotesize}
+    ]
+    % 坐标轴
+    \draw[axis] (0.60, 0.00) -- (0.60, 3.10);
+    \draw[axis] (0.60, 0.00) -- (7.55, 0.00);
+    \node[lbl, rotate=90, anchor=south] at (0.46, 1.58) {晶体电流};
+    \node[lbl, anchor=north] at (6.40, -0.10) {频率};
+    \draw[sarr] (6.92, -0.26) -- (7.48, -0.26);
+
+    % 谐振中心竖直虚线与半功率点宽度 \mupDelta f 标注
+    \draw[dline] (3.45, -0.78) -- (3.45, 2.58);
+    \draw[dline] (2.89, 1.08) -- (2.89, 3.04);
+    \draw[dline] (4.01, 1.08) -- (4.01, 3.04);
+    \node[lbl] at (3.45, 2.86) {$\mupDelta f$};
+    \draw[sarr] (3.16, 2.86) -- (2.91, 2.86);
+    \draw[sarr] (3.74, 2.86) -- (3.99, 2.86);
+
+    % 谐振曲线（实线）及其严格解析导数曲线（虚线）
+    % I(u) = 2.15 / (1 + 0.4142136*u^2)^2，在 u = +/-1 (x = 3.45 +/- 0.56) 处严格取半功率值 1.075
+    \draw[curve, domain=1.45:5.45, samples=110, smooth]
+    plot (\x, {2.15 / (1 + 0.4142136 * ((\x - 3.45)/0.56)^2)^2});
+    % 严格解析导数比例曲线：峰谷位于 u = +/-0.695，在 u = 0 处严格过零
+    \draw[dcurve, domain=1.25:5.65, samples=110, smooth]
+    plot (\x, {-3.606 * ((\x - 3.45)/0.56) / (1 + 0.4142136 * ((\x - 3.45)/0.56)^2)^3});
+
+    % 导数曲线指引标注
+    \node[lbl, anchor=west] at (4.72, -1.32) {导数曲线};
+    \draw[sarr] (4.68, -1.32) -- (4.08, -1.26);
+\end{tikzpicture}

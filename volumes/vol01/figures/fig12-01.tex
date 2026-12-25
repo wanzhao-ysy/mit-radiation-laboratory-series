@@ -1,0 +1,328 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.68pt},
+        thickbox/.style={line width=1.15pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.65pt},
+        sarr/.style={-{Stealth[length=3.2pt, width=1.9pt]}, line width=0.55pt},
+        dot/.style={fill=black, circle, inner sep=1.1pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % =========================================================
+    % 1. 左上射频前端：天线、旋转关节、TR、ATR、衰减器、至磁控管
+    % =========================================================
+    % 抛物面天线反射器与馈源喇叭
+    \draw[wire] (0.05, 8.95) .. controls (0.58, 8.60) and (0.72, 8.05) .. (0.72, 7.65)
+    .. controls (0.72, 7.25) and (0.58, 6.80) .. (0.05, 6.45);
+    \draw[wire] (0.42, 7.65) -- (0.92, 7.65);
+    \draw[wire] (0.42, 7.53) -- (0.42, 7.77);
+    \node[lbl, anchor=north] at (0.38, 6.55) {天线};
+
+    % 天线至旋转关节及波导（双线表示射频波导/传输线）
+    \draw[wire] (0.92, 7.65) -- (0.92, 9.10);
+    \draw[wire] (0.99, 7.65) -- (0.99, 9.10);
+    % 旋转关节
+    \draw[wire, fill=white] (0.76, 9.10) rectangle (1.15, 9.38);
+    \node[lbl, anchor=east] at (0.72, 9.52) {旋转\\关节};
+    % 旋转关节向上引出至顶部主射频传输线
+    \draw[wire] (0.92, 9.38) -- (0.92, 10.18) -- (7.45, 10.18);
+    \draw[wire] (0.99, 9.38) -- (0.99, 10.10) -- (1.60, 10.10);
+    \draw[wire] (1.67, 10.10) -- (3.12, 10.10);
+    \draw[wire] (3.19, 10.10) -- (7.45, 10.10);
+    \node[lbl, anchor=west] at (7.52, 10.14) {至磁控管};
+
+    % TR 支路
+    \draw[wire] (1.60, 10.10) -- (1.60, 6.72);
+    \draw[wire] (1.67, 10.10) -- (1.67, 6.72);
+    \draw[wire, fill=white] (1.42, 6.18) rectangle (1.85, 6.72);
+    \node[lbl] at (1.635, 6.45) {TR};
+    \draw[wire] (1.60, 6.18) -- (1.60, 5.20) -- (2.36, 5.20);
+    \draw[wire] (1.67, 6.18) -- (1.67, 5.27) -- (2.36, 5.27);
+
+    % ATR 盒与衰减器支路
+    \draw[wire] (2.10, 10.10) -- (2.10, 9.62) -- (2.36, 9.62) -- (2.36, 10.10);
+    \node[lbl] at (2.68, 9.84) {ATR};
+    \draw[wire] (3.12, 10.10) -- (3.12, 9.62) -- (3.19, 9.62) -- (3.19, 10.10);
+    \draw[wire] (3.12, 9.62) -- (3.12, 8.65);
+    \draw[wire] (3.19, 9.62) -- (3.19, 8.65);
+    \draw[wire, fill=white] (3.02, 9.62) rectangle (3.29, 9.95);
+    \node[lbl, anchor=west] at (3.36, 9.80) {衰减器};
+
+    % =========================================================
+    % 2. 接收机粗线外框（x = 2.08..10.35, y = 4.50..9.28）
+    % =========================================================
+    \draw[thickbox] (2.08, 4.50) rectangle (10.35, 9.28);
+    \node[font=\footnotesize\bfseries] at (8.65, 7.25) {接收机};
+
+    % 左列三单元：AFC 晶体混频器、本机振荡器（圆）、雷达晶体混频器
+    \node[blk, minimum width=1.42cm, minimum height=0.92cm] (afc-mix) at (2.98, 8.20) {AFC 晶体\\混频器};
+    \node[draw, circle, line width=0.72pt, fill=white, font=\scriptsize, align=center, minimum size=1.18cm, inner sep=1pt] (lo) at (2.98, 6.72) {本机\\振荡器};
+    \node[blk, minimum width=1.42cm, minimum height=0.92cm] (rad-mix) at (2.98, 5.24) {雷达晶体\\混频器};
+
+    % 本振向上下两混频器的馈送箭头
+    \draw[arr] (lo.north) -- (afc-mix.south);
+    \draw[arr] (lo.south) -- (rad-mix.north);
+
+    % 中列三单元：中频放大器与鉴频器、AFC 控制电路、中频放大器
+    \node[blk, minimum width=1.52cm, minimum height=0.94cm] (afc-if) at (6.30, 8.20) {中频放大器\\与鉴频器};
+    \node[blk, minimum width=1.52cm, minimum height=0.92cm] (afc-ctrl) at (6.30, 6.72) {AFC 控制\\电路};
+    \node[blk, minimum width=1.52cm, minimum height=0.92cm] (if-amp) at (6.30, 5.24) {中频\\放大器};
+
+    % 右下单元：第二检波器与视频放大器
+    \node[blk, minimum width=1.54cm, minimum height=0.92cm] (det-vid) at (9.32, 5.24) {第二检波器\\与视频放大器};
+
+    % 接收机内部连线与标注
+    \draw[arr] (afc-mix.east) -- node[above, font=\scriptsize] {中频} (afc-if.west);
+    \draw[arr] (afc-if.south) -- (afc-ctrl.north);
+    \draw[arr] (afc-ctrl.west) -- node[above, font=\scriptsize] {本振控制电压} (lo.east);
+    \draw[arr] (rad-mix.east) -- node[above, font=\scriptsize] {中频} (if-amp.west);
+    \draw[arr] (if-amp.east) -- node[above, font=\scriptsize] {放大后的} node[below, font=\scriptsize] {中频} (det-vid.west);
+
+    % =========================================================
+    % 3. 显示器电路粗线外框（x = 0.08..10.35, y = 0.12..4.26）
+    % =========================================================
+    \draw[thickbox] (0.08, 0.12) rectangle (10.35, 4.26);
+    \node[font=\footnotesize\bfseries] at (5.20, 0.36) {显示器电路};
+
+    % 天线机械传动虚线（竖直向下穿过显示器电路顶边至电位器中心）
+    \draw[wire, dash pattern=on 4pt off 2.5pt] (0.95, 7.60) -- (0.95, 2.56);
+
+    % 电位器与放大器（如需要）
+    \draw[wire, fill=white] (0.95, 2.56) circle (0.50);
+    \draw[sarr] (0.58, 2.94) -- (1.34, 2.18);
+    \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (0.95, 2.56) {电位器};
+    \node[font=\scriptsize] at (1.66, 2.76) {$+$};
+    \node[font=\scriptsize] at (1.66, 2.36) {$-$};
+    \draw[wire] (1.42, 2.76) -- (1.54, 2.76);
+    \draw[wire] (1.42, 2.36) -- (1.54, 2.36);
+
+    \node[blk, minimum width=1.42cm, minimum height=0.84cm] (az-amp) at (0.95, 1.32) {放大器\\（如需要）};
+    \draw[arr] (0.95, 2.06) -- (az-amp.north);
+
+    % 定时器虚线框（x = 2.10..7.12, y = 0.88..4.08）
+    \draw[wire, dash pattern=on 5pt off 3pt] (2.10, 0.88) rectangle (7.12, 4.08);
+    \node[lbl, fill=white, inner sep=1.5pt] at (4.62, 0.88) {定时器};
+
+    % 定时器内部四个方框
+    \node[blk, minimum width=1.34cm, minimum height=0.88cm] (sq-gen) at (3.00, 3.38) {方波\\发生器};
+    \node[blk, minimum width=1.36cm, minimum height=0.88cm] (mk-gen) at (6.24, 3.38) {距离标记\\发生器};
+    \node[blk, minimum width=1.34cm, minimum height=0.88cm] (sw-gen) at (3.00, 1.66) {距离扫描\\发生器};
+    \node[blk, minimum width=1.36cm, minimum height=0.88cm] (sw-amp) at (6.24, 1.66) {距离扫描\\放大器};
+
+    % 混合电路（位于定时器右侧、显示器电路内）
+    \node[blk, minimum width=1.32cm, minimum height=0.88cm] (mix-ckt) at (9.32, 3.38) {混合电路};
+
+    % 触发输入与（波形 a）
+    \draw[arr] (0.95, 3.38) -- (sq-gen.west);
+    \node[lbl, above=2pt] at (1.56, 3.80) {触发};
+    % 小波形 a（负窄脉冲）
+    \draw[line width=0.55pt] (1.12, 3.74) -- (1.30, 3.74) -- (1.33, 3.55) -- (1.36, 3.74)
+    -- (1.74, 3.74) -- (1.77, 3.55) -- (1.80, 3.74) -- (1.98, 3.74);
+    \node[font=\tiny] at (1.62, 3.20) {（波形 a）};
+
+    % 方波发生器 -> 距离标记发生器 与（波形 b）
+    \draw[arr] (sq-gen.east) -- (mk-gen.west);
+    \draw[line width=0.55pt] (3.85, 3.54) -- (4.00, 3.54) -- (4.00, 3.76) -- (4.42, 3.76)
+    -- (4.42, 3.54) -- (4.65, 3.54) -- (4.65, 3.76) -- (5.07, 3.76) -- (5.07, 3.54) -- (5.22, 3.54);
+    \node[font=\tiny] at (4.54, 3.19) {（波形 b）};
+
+    % 方波输出分支：向下分别至距离扫描发生器、向右至 CRT 阴极
+    \node[dot] at (3.92, 3.38) {};
+    \draw[wire] (3.92, 3.38) -- (3.92, 2.48);
+    \node[dot] at (3.92, 2.48) {};
+    \draw[arr] (3.92, 2.48) -- (3.00, 2.48) -- (sw-gen.north);
+
+    % 距离扫描发生器 -> 距离扫描放大器 与（波形 c）
+    \draw[arr] (sw-gen.east) -- (sw-amp.west);
+    \draw[line width=0.55pt] (3.92, 1.84) -- (4.10, 1.84) -- (4.50, 2.04) -- (4.50, 1.84)
+    -- (4.72, 1.84) -- (5.12, 2.04) -- (5.12, 1.84) -- (5.25, 1.84);
+    \node[font=\tiny] at (4.56, 1.46) {（波形 c）};
+
+    % 距离标记发生器 -> 混合电路 与（波形 d）
+    \draw[arr] (mk-gen.east) -- (mix-ckt.west);
+    \draw[line width=0.55pt] (7.28, 3.54) -- (8.46, 3.54);
+    \foreach \mx in {7.36, 7.46, 7.56, 7.66, 7.76, 8.02, 8.12, 8.22, 8.32, 8.42} {
+        \draw[line width=0.52pt] (\mx, 3.54) -- (\mx, 3.74);
+    }
+    \node[font=\tiny] at (7.86, 3.19) {（波形 d）};
+
+    % 接收机视频输出 -> 混合电路
+    \draw[arr] (det-vid.south) -- node[left, font=\scriptsize, pos=0.65] {视频} (mix-ckt.north);
+
+    % 距离扫描放大器输出（放大锯齿波）-> CRT 第一对偏转板
+    \draw[wire] (sw-amp.east) -- (9.88, 1.66) -- (9.88, 2.02) -- (12.40, 2.02) -- (12.40, 1.58);
+    \draw[arr] (8.25, 1.66) -- (8.65, 1.66);
+    % 放大后的锯齿波示意
+    \draw[line width=0.55pt] (7.38, 1.84) -- (7.54, 1.84) -- (7.94, 2.26) -- (7.94, 1.84)
+    -- (8.16, 1.84) -- (8.56, 2.26) -- (8.56, 1.84) -- (8.70, 1.84);
+
+    % =========================================================
+    % 4. 右上四组同步时序波形 (a)-(d)（x = 11.45..16.75）
+    % =========================================================
+    \node[lbl, anchor=east] at (11.38, 9.18) {(a) 触发};
+    \draw[wire] (11.48, 9.22) -- (11.90, 9.22) -- (11.96, 8.70) -- (12.04, 9.22)
+    -- (14.12, 9.22) -- (14.18, 8.70) -- (14.26, 9.22)
+    -- (16.34, 9.22) -- (16.40, 8.70) -- (16.48, 9.22) -- (16.82, 9.22);
+
+    \node[lbl, anchor=east] at (11.38, 8.20) {(b) 方波};
+    \draw[wire] (11.48, 7.78) -- (11.96, 7.78) -- (11.96, 8.32) -- (13.48, 8.32)
+    -- (13.48, 7.78) -- (14.18, 7.78) -- (14.18, 8.32) -- (15.70, 8.32)
+    -- (15.70, 7.78) -- (16.40, 7.78) -- (16.40, 8.32) -- (16.82, 8.32);
+    % 等待时间标注（两个方向箭头指向方波间隔）
+    \draw[sarr] (13.10, 8.06) -- (13.46, 8.06);
+    \draw[sarr] (14.56, 8.06) -- (14.20, 8.06);
+    \node[font=\tiny, align=center] at (13.83, 8.06) {等待\\时间};
+
+    \node[lbl, anchor=east] at (11.38, 6.84) {(c) 距离\\扫描};
+    \draw[wire] (11.48, 6.62) -- (11.96, 6.62) -- (13.48, 7.28) -- (13.48, 6.62)
+    -- (14.18, 6.62) -- (15.70, 7.28) -- (15.70, 6.62)
+    -- (16.40, 6.62) -- (16.82, 6.82);
+
+    \node[lbl, anchor=east] at (11.38, 5.66) {(d) 标记};
+    \draw[wire] (11.48, 5.56) -- (16.82, 5.56);
+    % 第一周期 6 个标记尖峰（在 11.96..13.48 之间等距）
+    \foreach \k in {0, 1, 2, 3, 4, 5} {
+        \pgfmathsetmacro{\tx}{11.96 + \k*0.295}
+        \draw[wire] (\tx-0.04, 5.56) -- (\tx, 6.02) -- (\tx+0.04, 5.56);
+    }
+    % 第二周期 6 个标记尖峰（在 14.18..15.70 之间等距）
+    \foreach \k in {0, 1, 2, 3, 4, 5} {
+        \pgfmathsetmacro{\tx}{14.18 + \k*0.295}
+        \draw[wire] (\tx-0.04, 5.56) -- (\tx, 6.02) -- (\tx+0.04, 5.56);
+    }
+    % 第三周期 2 个可见标记尖峰
+    \foreach \k in {0, 1} {
+        \pgfmathsetmacro{\tx}{16.40 + \k*0.295}
+        \draw[wire] (\tx-0.04, 5.56) -- (\tx, 6.02) -- (\tx+0.04, 5.56);
+    }
+
+    % =========================================================
+    % 5. 右中两个显示器面示意圆：A 型 与 B 型
+    % =========================================================
+    % A 型显示圆
+    \begin{scope}[shift={(12.42, 4.44)}]
+        \draw[wire] (0, 0) circle (0.86);
+        \draw[wire] (-0.74, -0.08) -- (0.74, -0.08);
+        % 噪声草纹与若干较高回波脉冲
+        \foreach \i in {0,...,36} {
+            \pgfmathsetmacro{\xx}{-0.72 + \i*0.04}
+            \pgfmathsetmacro{\hh}{0.07 + 0.14*abs(sin(47*\i + 9)*cos(23*\i + 5))}
+            \draw[line width=0.45pt] (\xx, -0.08) -- (\xx, {-0.08 + \hh});
+        }
+        % 三个回波尖峰 + 等距距离标记刻痕
+        \draw[line width=0.62pt] (-0.42, -0.08) -- (-0.40, 0.34) -- (-0.38, -0.08);
+        \draw[line width=0.62pt] (0.04, -0.08) -- (0.06, 0.42) -- (0.08, -0.08);
+        \draw[line width=0.62pt] (0.44, -0.08) -- (0.46, 0.28) -- (0.48, -0.08);
+        \foreach \mx in {-0.55, -0.22, 0.11, 0.44} {
+            \draw[line width=0.48pt] (\mx, -0.08) -- (\mx, -0.17);
+        }
+        \node[font=\tiny] at (-0.10, -0.36) {距离};
+        \draw[sarr] (0.20, -0.36) -- (0.62, -0.36);
+        \node[lbl, anchor=north] at (0, -0.90) {A 型};
+    \end{scope}
+
+    % B 型显示圆
+    \begin{scope}[shift={(15.00, 4.44)}]
+        \draw[wire] (0, 0) circle (0.86);
+        % 内部矩形窗口与水平距离标记线
+        \draw[line width=0.58pt] (-0.46, -0.38) rectangle (0.46, 0.56);
+        \foreach \yy in {-0.16, 0.08, 0.32} {
+            \draw[line width=0.45pt] (-0.46, \yy) -- (0.46, \yy);
+        }
+        % 几个目标亮斑短横线
+        \draw[line width=0.90pt] (-0.28, 0.20) -- (-0.14, 0.20);
+        \draw[line width=0.90pt] (0.14, 0.42) -- (0.28, 0.42);
+        \draw[line width=0.90pt] (0.08, -0.04) -- (0.22, -0.04);
+        \draw[line width=0.90pt] (-0.28, -0.26) -- (-0.14, -0.26);
+        % 左侧距离箭头与底部方位箭头
+        \draw[sarr] (-1.04, -0.36) -- (-1.04, 0.60);
+        \node[font=\tiny, rotate=90, fill=white, inner sep=1pt] at (-1.04, 0.06) {距离};
+        \draw[sarr] (-0.58, -0.58) -- (0.58, -0.58);
+        \node[font=\tiny, fill=white, inner sep=0.8pt] at (0, -0.58) {方位};
+        \node[lbl, anchor=north] at (0, -0.90) {B 型};
+    \end{scope}
+
+    % =========================================================
+    % 6. 右下显示器（阴极射线管 CRT 与 A/B 切换开关）
+    % =========================================================
+    % CRT 外壳轮廓
+    \draw[wire] (10.95, 1.80) -- (13.85, 1.80) -- (15.72, 2.86)
+    .. controls (16.16, 1.95) and (16.16, 0.85) .. (15.56, 0.02)
+    -- (13.85, 1.12) -- (10.95, 1.12) -- cycle;
+
+    % 阴极（竖条 + 左侧上下小折耳）
+    \draw[wire] (11.42, 1.62) -- (11.54, 1.62) -- (11.54, 1.28) -- (11.42, 1.28);
+    \draw[sarr] (11.00, 1.38) .. controls (11.14, 1.44) and (11.28, 1.45) .. (11.44, 1.44);
+    \node[font=\tiny, anchor=east] at (10.90, 1.36) {阴极};
+    % 方波线进入阴极顶部
+    \draw[wire] (3.92, 2.48) -- (11.42, 2.48) -- (11.42, 1.62);
+    \draw[arr] (9.10, 2.48) -- (9.50, 2.48);
+
+    % 控制栅极（竖直虚线）
+    \draw[wire, dash pattern=on 3pt off 2pt] (11.82, 1.72) -- (11.82, 1.12);
+    \draw[sarr] (11.62, 1.04) -- (11.79, 1.24);
+    \node[font=\tiny, anchor=east] at (11.62, 1.01) {栅极};
+
+    % 第一对偏转板（水平偏转板对，上下薄矩形）
+    \draw[wire] (12.14, 1.54) rectangle (12.66, 1.60);
+    \draw[wire] (12.14, 1.32) rectangle (12.66, 1.38);
+    % 下板接地
+    \draw[wire] (12.40, 1.32) -- (12.40, 0.96);
+    \draw[wire] (12.24, 0.96) -- (12.56, 0.96);
+    \draw[wire] (12.30, 0.89) -- (12.50, 0.89);
+    \draw[wire] (12.36, 0.82) -- (12.44, 0.82);
+
+    % 第二对偏转板（透视倾斜平行四边形对）
+    \draw[wire] (13.06, 1.66) -- (13.52, 1.66) -- (13.40, 1.30) -- (12.94, 1.30) -- cycle;
+    \draw[wire] (13.12, 1.61) -- (13.58, 1.61) -- (13.46, 1.25) -- (13.00, 1.25) -- cycle;
+    % 上板向上接地
+    \draw[wire] (13.30, 1.66) -- (13.30, 2.12) -- (13.64, 2.12) -- (13.64, 2.00);
+    \draw[wire] (13.50, 2.00) -- (13.78, 2.00);
+    \draw[wire] (13.55, 1.94) -- (13.73, 1.94);
+    \draw[wire] (13.60, 1.88) -- (13.68, 1.88);
+
+    % 电子束虚线与荧光屏标注
+    \draw[wire, dash pattern=on 3.5pt off 2.2pt] (11.86, 1.46) -- (13.28, 1.46) -- (16.02, 0.96);
+    \node[font=\tiny, rotate=-10, fill=white, inner sep=1pt] at (14.82, 1.32) {电子束};
+    \node[font=\tiny] at (15.16, 2.16) {荧光屏};
+    \draw[sarr] (15.46, 2.06) -- (15.86, 2.00);
+
+    % 底部两只联动/独立切换开关（处于 A 位）
+    % 左开关（接栅极）：枢轴 (11.82, 0.96)，A 端 (11.44, 0.62) 接地，B 端 (12.18, 0.62)
+    \draw[wire] (11.82, 1.12) -- (11.82, 0.96);
+    \draw[sarr] (11.78, 0.92) -- (11.48, 0.66);
+    \draw[wire, fill=white] (11.82, 0.96) circle (0.055);
+    \draw[wire, fill=white] (11.44, 0.62) circle (0.055);
+    \draw[wire, fill=white] (12.18, 0.62) circle (0.055);
+    \node[font=\tiny, anchor=north] at (11.44, 0.54) {A};
+    \node[font=\tiny, anchor=north] at (12.18, 0.54) {B};
+    % 左开关 A 端接地
+    \draw[wire] (11.38, 0.62) -- (11.12, 0.62) -- (11.12, 0.84) -- (10.78, 0.84) -- (10.78, 0.72);
+    \draw[wire] (10.64, 0.72) -- (10.92, 0.72);
+    \draw[wire] (10.69, 0.66) -- (10.87, 0.66);
+    \draw[wire] (10.74, 0.60) -- (10.82, 0.60);
+
+    % 右开关（接第二对偏转板）：枢轴 (13.26, 0.96)，A 端 (12.88, 0.62)，B 端 (13.62, 0.62)
+    \draw[wire] (13.26, 1.25) -- (13.26, 0.96);
+    \draw[sarr] (13.22, 0.92) -- (12.92, 0.66);
+    \draw[wire, fill=white] (13.26, 0.96) circle (0.055);
+    \draw[wire, fill=white] (12.88, 0.62) circle (0.055);
+    \draw[wire, fill=white] (13.62, 0.62) circle (0.055);
+    \node[font=\tiny, anchor=north] at (12.88, 0.54) {A};
+    \node[font=\tiny, anchor=west] at (13.69, 0.58) {B};
+
+    % 混合电路输出（视频加标记）-> 开关左 B 与右 A 的公共节点
+    \draw[wire] (mix-ckt.south) -- (9.32, 0.44) -- (12.53, 0.44) -- (12.53, 0.62);
+    \draw[wire] (12.24, 0.62) -- (12.82, 0.62);
+    \node[dot] at (12.53, 0.62) {};
+    \draw[arr] (9.80, 0.44) -- (10.10, 0.44);
+    \node[lbl, anchor=east] at (9.24, 1.06) {视频加\\标记};
+
+    % 方位放大器输出 -> 右开关 B 端
+    \draw[wire] (az-amp.south) -- (0.95, 0.24) -- (13.62, 0.24) -- (13.62, 0.56);
+
+    % 显示器总标题
+    \node[font=\footnotesize\bfseries] at (12.15, -0.02) {显示器};
+\end{tikzpicture}

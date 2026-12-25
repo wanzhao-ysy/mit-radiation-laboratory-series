@@ -1,0 +1,125 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        caplbl/.style={
+            font=\scriptsize,
+            align=center,
+            inner sep=0pt,
+            anchor=north
+        }
+    ]
+    % 450 DPI 单通道灰度示波器实拍波形网格（4 列 × 3 行，统一图高 2.74 cm，总宽约 14.84 cm ≈ 0.96\textwidth）
+    % 第 1 行：800 Hz（y_img = 8.40，y_lbl = 8.28）
+    \node[anchor=south, inner sep=0pt] at (1.74, 8.40) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_01.png}%
+    };
+    \node[caplbl] at (1.74, 8.28) {%
+        空载\\
+        \qty{800}{Hz}\\
+        CF 1.71\enskip FF 1.16%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (5.56, 8.40) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_02.png}%
+    };
+    \node[caplbl] at (5.56, 8.28) {%
+        扼流圈输入电源 $\tfrac{1}{4}$ 负载\\
+        功率因数 0.9，\qty{800}{Hz}\\
+        $\text{CF} > 2$\enskip FF 1.24%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (9.36, 8.40) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_03.png}%
+    };
+    \node[caplbl] at (9.36, 8.28) {%
+        满载\\
+        \qty{800}{Hz}\\
+        CF 1.40\enskip FF 1.09%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (13.10, 8.40) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_04.png}%
+    };
+    \node[caplbl] at (13.10, 8.28) {%
+        满载，带扼流圈输入电源\\
+        功率因数 0.9，\qty{800}{Hz}\\
+        CF 1.47\enskip FF 1.12%
+    };
+
+    % 第 2 行：1200 Hz（y_img = 4.20，y_lbl = 4.08）
+    \node[anchor=south, inner sep=0pt] at (1.74, 4.20) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_05.png}%
+    };
+    \node[caplbl] at (1.74, 4.08) {%
+        空载\\
+        \qty{1200}{Hz}\\
+        CF 1.70\enskip FF 1.16%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (5.56, 4.20) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_06.png}%
+    };
+    \node[caplbl] at (5.56, 4.08) {%
+        扼流圈输入电源 $\tfrac{1}{4}$ 负载\\
+        功率因数 0.9，\qty{1200}{Hz}\\
+        $\text{CF} > 2$\enskip FF 1.19%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (9.36, 4.20) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_07.png}%
+    };
+    \node[caplbl] at (9.36, 4.08) {%
+        满载，功率因数 1.0\\
+        \qty{1200}{Hz}\\
+        CF 1.47\enskip FF 1.11%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (13.10, 4.20) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_08.png}%
+    };
+    \node[caplbl] at (13.10, 4.08) {%
+        满载，带扼流圈输入电源\\
+        功率因数 0.9，\qty{1200}{Hz}\\
+        CF 1.62\enskip FF 1.14%
+    };
+
+    % 第 3 行：1600 Hz（y_img = 0.00，y_lbl = -0.12）
+    \node[anchor=south, inner sep=0pt] at (1.74, 0.00) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_09.png}%
+    };
+    \node[caplbl] at (1.74, -0.12) {%
+        空载\\
+        \qty{1600}{Hz}\\
+        CF 1.70\enskip FF 1.14%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (5.56, 0.00) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_10.png}%
+    };
+    \node[caplbl] at (5.56, -0.12) {%
+        扼流圈输入电源 $\tfrac{1}{4}$ 负载\\
+        功率因数 0.9，\qty{1600}{Hz}\\
+        CF 1.86\enskip FF 1.15%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (9.36, 0.00) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_11.png}%
+    };
+    \node[caplbl] at (9.36, -0.12) {%
+        满载，功率因数 1.0\\
+        \qty{1600}{Hz}\\
+        CF 1.45\enskip FF 1.09%
+    };
+
+    \node[anchor=south, inner sep=0pt] at (13.10, 0.00) {%
+        \includegraphics[height=2.74cm]{figures/fig14-01_12.png}%
+    };
+    \node[caplbl] at (13.10, -0.12) {%
+        满载，带扼流圈输入电源\\
+        功率因数 0.9，\qty{1600}{Hz}\\
+        CF 1.59\enskip FF 1.12%
+    };
+\end{tikzpicture}

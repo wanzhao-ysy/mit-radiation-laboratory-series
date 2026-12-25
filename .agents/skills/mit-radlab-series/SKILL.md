@@ -39,7 +39,7 @@ description: >-
        - **纯正文分块并发或轻接力**：正文剥离绘图负担后，可按天然分部拆为 3–4 路纯文本并行写作至 `build/tmp/scratch/chYY_pK.tex`（各路不直接修改 `common/terms.tex`，改为文末列明建议新增术语，由主 Agent 统一合并 `chapters/chYY.tex`、集中写入 `common/terms.tex` 并顺读跨块衔接与 `\gls` 首次出现次序），或按纯文轻接力与并行绘图同步执行；
        - **单章快编预检**：合并后先用 `build/tmp/scratch/chYY_preview.tex` 仅编译本章（~30 秒），提前捕杀全部 TikZ 语法错误与 `Overfull \hbox` 并快速目视排错，干净后再将本章接入 `volumes/volXX/main.tex` 运行完整 `just build <vol> && just check`（审核与终版交付仍严格基于全卷真实构建产物）．
   3. **只读 Reviewer Subagents 双盲独立审核**（不修改仓库文件，返回纯文本问题清单；大章按语义块与重电路图密度细粒度分片并行派发，如 `4×2 = 8` 路至 `6×2 = 12` 路，确保每路 B 审仅盯 1–2 幅全页重电路图、单路上下文稳守 `< 50k–60k`）：
-     - **Reviewer A（底本完整性审计）**：逐页核对所辖分块的原书扫描图与 `.tex` 译文，验证节题/分部标题、段落数、编号与无编号公式、表格、图题、`\origpage` 连续性、1:1 作者 `\footnote` 数量是否分毫不差，确认无未申报的静默原书修改，并检查译文流畅度与跨块术语衔接．
+     - **Reviewer A（底本完整性审计）**：逐页核对所辖分块的原书扫描图与 `.tex` 译文，验证节题/分部标题、段落数、编号与无编号公式、表格、图题、`\origpage` 连续性、1:1 作者 `\footnote` 数量是否分毫不差，确认无未申报的静默原书修改，并检查译文流畅度与跨块术语衔接（提示：报告中仅用行号、页码、极短关键词与中文概括，避免大段逐字照抄 1947 原书英文句以防误触输出过滤）．
      - **Reviewer B（数理、SI、宏规范与视觉审计）**：用 `uv run python` 独立重算所辖分块全部公式系数与 SI 换算数值；检查 `main.ind` 拼音索引排序与宏规范；将编译出的 `build/volXX.pdf` 中所辖分块含图/含表页渲染为 PNG（密集电路图按 400–800 DPI 分象限核对），与原书扫描图逐幅核对曲线走向、坐标轴上下限、刻度数值、器件连线节点及照片正向裁切质量．
   4. **主 Agent 精要终审、按需并行返修与进度同步**：主 Agent 仅抽查审核报告指出的存疑/分歧项与核心推导；若审出多幅互不重叠插图需微调，可派发 2–3 路并发修图 Subagent 同步落盘、主 Agent 同步修正文并经单章快编目视复验，最终跑通全卷构建与门禁、同步更新根目录 `AGENTS.md` 中的章节进度，并将待确认的原书勘误与历史照片清单汇总向用户汇报．
 
@@ -79,12 +79,12 @@ description: >-
   1. **CGS / 高斯电磁方程 → 有理化 SI**：麦克斯韦方程组、极化率与电磁散射公式统一改写为有理化 SI，引入真空介电常数 $\varepsilon_0$、真空磁导率 $\mu_0$，无量纲相对介电常数与相对磁导率明确记作 $\varepsilon_{\symup{r}}$、$\mu_{\symup{r}}$（例如高斯制球体电极化率 $a^3 \frac{\varepsilon - 1}{\varepsilon + 2}$ 改写为 $4\muppi\varepsilon_0 a^3 \frac{\varepsilon_{\symup{r}} - 1}{\varepsilon_{\symup{r}} + 2}$），同时**保留原书时间谐波相因子的正负号约定**（$\symup{e}^{\pm\symup{i}\omega t}$）．仅当方程代数结构因高斯制转 SI 出现 $4\muppi\varepsilon_0$ 等额外系数时附一句简明 `\transnote` 交代；单纯物理量数值换算不加注记．
   2. **1940s 常见工程单位映射**：`Mc/sec, kc/sec` → `\unit{MHz}`, `\unit{kHz}`；脉冲重复频率 `pps` → `\unit{Hz}`；转速 `rpm` → `\unit{r/min}`；`°K` → `\unit{K}`；`°F` → `\unit{\degreeCelsius}`；`cm/mm Hg` → `\unit{kPa}`；严格区分陆里 `statute mile`（$\qty{1.609344}{km}$）与海里 `nautical mile`（$\qty{1.852}{km}$）；对数相对量 `dB` 及历史装备固有波段/型号名（如 `\qty{10}{cm}` / `\qty{3}{cm}` 波段、`SCR-268`、`AN/CPS-1`、`P7` 荧光屏）直接保留．普通算例直接给出干净 SI 值，**不附加 `（原书取 6 ft）` 等冗余括注**；仅在数值代表特定真实装备固有英制工程标称规格时保留简短说明．
   3. **有效数字四原则**：① 物理常数定义类理想算例取整洁等价 SI 值（如时延测距算例直接取 `\qty{150}{m}` 与 `\qty{5}{m}` 对应 $\tfrac{1}{30}\,\unit{\micro s}$）；② 含单位经验公式按物理关系精确重算系数并保留同阶有效数字（如 $R_{\symup{h}}\,(\unit{km}) = 4.12\sqrt{h\,(\unit{m})}$）；③ 实验测量值与数表按原有效数字换算（如 `120 ft` → `\qty{36.6}{m}`，`10 ft^2` → `\qty{0.93}{m^2}`）；④ 粗略数量级估值取自然整值（如“约 2000 ft”译为“约 `\qty{600}{m}`”）．
-  4. **`siunitx` 排印写法**：复合单位**统一采用字面斜杠写法**（如 `\qty{150}{m/s}`、`\qty{1.38e-23}{J/K}`、`\unit{dB/km}`、`\unit{g/m^3}`、`\unit{r/min}`，特殊符号用 `\micro`、`\degree`、`\degreeCelsius`、`\percent`、`\ohm`），禁止混用 `\meter\per\second` 以免渲染为负指数造成全书单位风格分裂；符号或分数后接单位用窄空 `\,`（如 `$\symcal{B}\,\unit{Hz}$`）；显式正号（`\qty{+10}{dB}`）由 `retain-explicit-plus` 自动保留；中文正文内数值范围写 `至`（如 `\num{12} 至 \num{400}`）．
+  4. **`siunitx` 排印写法**：复合单位**统一采用字面斜杠写法**（如 `\qty{150}{m/s}`、`\qty{1.38e-23}{J/K}`、`\unit{dB/km}`、`\unit{g/m^3}`、`\unit{r/min}`，特殊符号用 `\micro`、`\degree`、`\degreeCelsius`、`\percent`、`\ohm`），禁止混用 `\meter\per\second` 以免渲染为负指数造成全书单位风格分裂；符号或分数后接单位用窄空 `\,`（如 `$\symcal{B}\,\unit{Hz}$`）；显式正号（`\qty{+10}{dB}`）由 `retain-explicit-plus` 自动保留；带标称值与容差的 `A ± B` 数值须局部加 `[uncertainty-mode=separate]`（如 `\qty[uncertainty-mode=separate]{27.5 \pm 2.0}{V}`），以免 `siunitx` v3 默认渲染为紧凑括号式 `27.5(20)`；中文正文内数值范围写 `至`（如 `\num{12} 至 \num{400}`）．
 
 ## 4. 页码、引用、表格、术语索引与插图视觉规范
 
 - **原书页码 `\origpage{<页码>}` 与脚注分流**：
-  - `\origpage{...}` 底层为 `\marginpar`，**严禁置于 `figure`/`table` 浮动体、`\footnote`/`\transnote`、`tabular`、`minipage` 及任何数学环境内部**；段落中途翻页紧贴汉字或标点无缝嵌入（如 `大雾天气，\origpage{3}雷达图像`），前后不加空格；列表项内紧放在 `\item ` 之后．
+  - `\origpage{...}` 底层为 `\marginpar`，**严禁置于 `figure`/`table` 浮动体、`\footnote`/`\transnote`、`tabular`、`minipage` 及任何数学环境内部**；段落中途翻页紧贴汉字或标点无缝嵌入（如 `大雾天气，\origpage{3}雷达图像`），前后不加空格；列表项内紧放在 `\item ` 之后；跨越无正文的全页插图页时，相邻两个 `\origpage` 须错开不同分句/行（间隔至少 2 行，勿紧贴同一行，并避免切开复合专有名词），以免触发 `Marginpar moved` 警告．
   - `\footnote{...}` **严格 1:1 对应原书作者脚注**（整条完整译出，不删句、不夹带译注、不无中生有）；`\transnote{...}` 仅用于经确认的原书勘误或必须说明的单位制/历史约定．
 - **交叉引用与前向动态预埋（`\fwdref`）**：
   - 已译出的章节、公式、图表统一用语义标签加 `\zcref{...}`（正文引子图写 `\zcref{fig:xx}a`，`subcaption` 图注内用 `(\subref{...})`；连续区间写 `\zcref{sec:a} 至 \zcref{sec:b}`）．
@@ -94,7 +94,7 @@ description: >-
 - **表格排版样板**：
   - 统一使用 `booktabs` 三线表（`\toprule`、`\midrule`、`\bottomrule`，无竖线，首尾列加 `@{}`）；纯数值对齐列优先采用 `siunitx` 的 `S[table-format=...]` 列型（非数值表头须加 `{...}` 保护）；跨页超宽多列汇总表优先仿原书逻辑拆分为两张正向竖版表（第二张使用 `\ContinuedFloat\caption{...（续）}` 且不加 `\label`，并重复首列名称），确保全套 PDF 保持统一竖向 A4 尺寸、双页对开齐平且屏幕阅读无需歪头．
   - **表格列对齐、断行与表宽细则**：文字说明类首列（stub column）与备注列正文一律**左对齐**（禁止对长短悬殊的多行文字使用居中对齐），且**文字列表头必须与正文同向左对齐**（杜绝“表头居中、表身左对齐”的视觉脱节）；数值、公式与简短定性标签列（如“是/否”）居中或按小数点对齐；`m{...}`/`p{...}` 列内需手工断行时，在语义边界或括号节号前使用 `\newline`（勿用 `\\`，以免截断整行）以杜绝拆词孤字；表格总宽应完整包裹上方符号说明行（避免说明行左右超出 `\toprule`）．
-  - 原书无标题表（仅有表号如 `TABLE 2.3`）使用空 `\caption{}` 保留表号；表注严禁放进 `\caption`，统一置于 `tabular` 下方 `{\footnotesize \begin{minipage}{...} \hangindent=0.8em\noindent$^{*}$ ...\end{minipage}}` 内．
+  - 原书无标题表（仅有表号如 `TABLE 2.3`）使用空 `\caption{}` 保留表号；表注严禁放进 `\caption`，统一置于 `tabular` 下方 `{\footnotesize \begin{minipage}{...} \hangindent=0.8em\noindent$^{*}$ ...\end{minipage}}` 内，且 `minipage` 宽度不得宽于实测三线表横线宽度，避免表注左右突出表格边界．
 - **术语注册与拼音索引（`common/terms.tex`）**：
   - 完整语法：
     - `\newradterm[父级索引项]{id}{中文名}{英文原名}[纯汉字同音排序键]`：正文首次 `\gls{id}` 自动排印 `中文名（英文原名）`，后续自动排印 `中文名`，并写入索引；

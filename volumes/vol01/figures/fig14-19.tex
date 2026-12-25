@@ -1,0 +1,221 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        dashbox/.style={line width=0.72pt, dash pattern=on 5.5pt off 3.5pt},
+        dot/.style={fill=black, circle, inner sep=1.18pt},
+        term/.style={draw=black, fill=white, line width=0.78pt, circle, inner sep=1.75pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.18);
+            \draw[wire] (-0.23, -0.18) -- (0.23, -0.18);
+            \draw[wire] (-0.15, -0.26) -- (0.15, -0.26);
+            \draw[wire] (-0.07, -0.34) -- (0.07, -0.34);
+        },
+        hCoilU/.pic={
+            \foreach \k in {0, 1, 2, 3} {
+                \draw[wire] ({0.22*\k}, 0)
+                .. controls ({0.22*\k}, 0.24) and ({0.22*\k + 0.22}, 0.24) ..
+                ({0.22*\k + 0.22}, 0);
+            }
+            \foreach \k in {1, 2, 3} {
+                \draw[wire] ({0.22*\k}, 0)
+                .. controls ({0.22*\k - 0.04}, -0.11) and ({0.22*\k + 0.04}, -0.11) ..
+                ({0.22*\k}, 0);
+            }
+        },
+        vCoilR/.pic={
+            \foreach \k in {0, 1, 2, 3} {
+                \draw[wire] (0, {-0.22*\k})
+                .. controls (0.24, {-0.22*\k}) and (0.24, {-0.22*\k - 0.22}) ..
+                (0, {-0.22*\k - 0.22});
+            }
+            \foreach \k in {1, 2, 3} {
+                \draw[wire] (0, {-0.22*\k})
+                .. controls (-0.11, {-0.22*\k + 0.04}) and (-0.11, {-0.22*\k - 0.04}) ..
+                (0, {-0.22*\k});
+            }
+        },
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.06)
+            -- (0.11, -0.13) -- (-0.11, -0.24) -- (0.11, -0.35)
+            -- (-0.11, -0.46) -- (0.11, -0.57) -- (-0.11, -0.68)
+            -- (0, -0.74) -- (0, -0.82);
+        },
+        hCap/.pic={
+            \draw[line width=0.95pt] (0, -0.22) -- (0, 0.22);
+            \draw[line width=0.95pt] (0.14, -0.22) .. controls (0.07, -0.06) and (0.07, 0.06) .. (0.14, 0.22);
+        },
+        diode/.pic={
+            \fill[black] (-0.10, -0.09) -- (-0.10, 0.09) -- (0.09, 0) -- cycle;
+            \draw[line width=0.94pt] (0.10, -0.105) -- (0.10, 0.105);
+        },
+    ]
+    % =========================================================
+    % 1. 左侧端子 A, B, C, D, Gnd 及标注（右侧留足间距避免贴线）
+    % =========================================================
+    \node[term] (tA) at (0.58, 4.30) {};
+    \node[lbl, anchor=east] at (0.42, 4.30) {$A$};
+    \node[lbl, anchor=south] at (1.38, 4.36) {\qty{115}{V} 三相};
+
+    \node[term] (tB) at (0.58, 3.74) {};
+    \node[lbl, anchor=east] at (0.42, 3.74) {$B$};
+    \node[lbl, anchor=north] at (1.38, 3.68) {\qty{26}{V} 单相};
+
+    \node[term] (tC) at (0.58, 2.26) {};
+    \node[lbl, anchor=east] at (0.42, 2.26) {$C$};
+    \node[lbl, anchor=south] at (1.38, 2.32) {\qty{115}{V} 三相};
+
+    \node[term] (tD) at (0.58, 1.56) {};
+    \node[lbl, anchor=east] at (0.42, 1.56) {$D$};
+    \node[lbl, anchor=south] at (1.42, 1.60) {\qty{+28}{V} 直流};
+    \node[lbl, anchor=north] at (1.42, 1.50) {输入电源};
+
+    \node[term] (tG) at (0.58, 0.96) {};
+    \node[lbl, anchor=north] at (0.58, 0.84) {接地};
+    \draw[wire] (tG.east) -- (1.26, 0.96);
+    \pic at (1.26, 0.96) {gnd};
+
+    % =========================================================
+    % 2. 交流发电机虚线框：励磁绕组 1/2 与三角形电枢（宽敞无撞字）
+    % =========================================================
+    \draw[dashbox] (3.92, 0.96) rectangle (6.72, 5.82);
+    \node[lbl, anchor=north] at (5.32, 0.90) {交流发电机};
+
+    % 交流发电机励磁绕组 1（完全位于框内，上留白充足）
+    \pic at (4.88, 5.14) {hCoilU};
+    \node[lbl, anchor=south] at (5.32, 5.42) {交流发电机};
+    \node[lbl, anchor=north] at (5.32, 5.04) {励磁绕组 1};
+
+    % 交流发电机励磁绕组 2
+    \pic at (4.88, 1.56) {hCoilU};
+    \node[lbl, anchor=south] at (5.32, 1.84) {交流发电机};
+    \node[lbl, anchor=north] at (5.32, 1.46) {励磁绕组 2};
+
+    % 三角形连接交流发电机电枢（宽敞展开，标签居中央不撞线圈）
+    \coordinate (Vg) at (4.30, 3.28);
+    \coordinate (Va) at (6.26, 4.30);
+    \coordinate (Vc) at (6.26, 2.26);
+    \node[dot] at (Vg) {};
+    \node[dot] at (Va) {};
+    \node[dot] at (Vc) {};
+
+    % 右竖边绕组（Va -> Vc）
+    \draw[wire] (Va) -- (6.26, 3.72);
+    \pic at (6.26, 3.72) {vCoilR};
+    \draw[wire] (6.26, 2.84) -- (Vc);
+
+    % 上斜边绕组（Vg -> Va，dx=1.96, dy=1.02 -> 角度 27.49 度，长 2.210 cm）
+    \begin{scope}[shift={(Vg)}, rotate=27.49, transform shape]
+        \draw[wire] (0, 0) -- (0.60, 0);
+        \pic at (0.60, 0) {hCoilU};
+        \draw[wire] (1.48, 0) -- (2.21, 0);
+        % B 端 26 V 抽头在 y = 3.74（dy = 0.46 -> 沿边距 Vg 为 0.46/sin(27.49°) = 0.997）
+        \coordinate (VtapB) at (0.997, 0);
+    \end{scope}
+    \node[dot] at (VtapB) {};
+
+    % 下斜边绕组（Vg -> Vc，角度 -27.49 度，长 2.210 cm）
+    \begin{scope}[shift={(Vg)}, rotate=-27.49, transform shape]
+        \draw[wire] (0, 0) -- (0.60, 0);
+        \pic at (0.60, 0) {hCoilU};
+        \draw[wire] (1.48, 0) -- (2.21, 0);
+    \end{scope}
+    \node[lbl] at (5.52, 3.28) {发电机\\电枢};
+
+    % 端子 A, B, C 接线
+    \draw[wire] (tA.east) -- (Va);
+    \draw[wire] (tB.east) -- (VtapB);
+    \draw[wire] (tC.east) -- (Vc);
+
+    % 公共接地顶点 Vg 向左出框接地并上接电抗器
+    \draw[wire] (Vg) -- (3.24, 3.28);
+    \node[dot] at (3.24, 3.28) {};
+    \pic at (3.24, 3.28) {gnd};
+
+    % 端子 D (+28 V) 接线
+    \draw[wire] (tD.east) -- (4.88, 1.56);
+    \node[dot] at (2.74, 1.56) {};
+    \draw[wire] (2.74, 1.56) -- (2.74, 5.14) -- (4.88, 5.14);
+    \draw[wire] (2.74, 1.56) -- (2.74, 0.24) -- (10.74, 0.24);
+    \draw[wire] (5.76, 1.56) -- (9.16, 1.56);
+
+    % =========================================================
+    % 3. 调压电阻器（接于励磁绕组 1 右端与地之间）
+    % =========================================================
+    \draw[wire] (5.76, 5.14) -- (7.22, 5.14) -- (7.22, 4.42);
+    \node[dot] at (7.22, 4.74) {};
+    \draw[wire] (7.22, 4.74) -- (7.74, 4.74) -- (7.74, 4.00);
+    \draw[arr] (7.74, 4.00) -- (7.36, 4.00);
+    \pic at (7.22, 4.42) {vRes};
+    \draw[wire] (7.22, 3.60) -- (7.22, 3.40);
+    \pic at (7.22, 3.40) {gnd};
+    \node[lbl, anchor=west] at (7.82, 4.04) {调压\\电阻器};
+
+    % =========================================================
+    % 4. 顶部：电抗器（带中间抽头）、电容器与全波桥式整流器
+    % =========================================================
+    \draw[wire] (3.24, 3.28) -- (3.24, 6.40) -- (4.76, 6.40);
+    \pic at (4.76, 6.40) {hCoilU};
+    \draw[wire] (4.76, 6.18) -- (5.64, 6.18);
+    \draw[wire] (4.76, 6.06) -- (5.64, 6.06);
+    \node[lbl, anchor=south east] at (4.70, 6.44) {电抗器};
+    % 抽头位于第 2 匝波峰 (4.76 + 0.33 = 5.09)
+    \node[dot] at (5.09, 6.58) {};
+    \draw[wire] (5.09, 6.58) -- (5.09, 6.96) -- (7.52, 6.96);
+    \pic at (7.52, 6.96) {hCap};
+    \draw[wire] (7.66, 6.96) -- (11.18, 6.96);
+
+    % B 端经顶部导线接桥式整流器上顶点
+    \node[dot] at (2.28, 3.74) {};
+    \draw[wire] (2.28, 3.74) -- (2.28, 8.72) -- (11.18, 8.72);
+
+    % 全波桥式整流器（全部 4 只二极管朝左导通：T->L, B->L, R->T, R->B）
+    \coordinate (rT) at (11.18, 8.72);
+    \coordinate (rL) at (10.30, 7.84);
+    \coordinate (rB) at (11.18, 6.96);
+    \coordinate (rR) at (12.06, 7.84);
+    \draw[wire] (rL) -- (rT) -- (rR) -- (rB) -- cycle;
+    \foreach \pt in {rT, rL, rB, rR} {\node[dot] at (\pt) {};}
+    \pic[rotate=-135, transform shape] at ($(rT)!0.5!(rL)$) {diode};
+    \pic[rotate=135, transform shape] at ($(rB)!0.5!(rL)$) {diode};
+    \pic[rotate=135, transform shape] at ($(rR)!0.5!(rT)$) {diode};
+    \pic[rotate=-135, transform shape] at ($(rR)!0.5!(rB)$) {diode};
+    \node[lbl] at (11.18, 7.84) {整流器};
+
+    % =========================================================
+    % 5. 右下：电动机虚线框（各绕组与电动机电枢间留足上下间距）
+    % =========================================================
+    \draw[dashbox] (8.72, -0.06) rectangle (12.64, 3.44);
+    \node[lbl, anchor=north west] at (8.84, 3.34) {电动机};
+
+    % 调速励磁绕组（接桥式整流器左右直流端）
+    \draw[wire] (rL) -- (9.96, 7.84) -- (9.96, 2.86) -- (10.74, 2.86);
+    \pic at (10.74, 2.86) {hCoilU};
+    \draw[wire] (11.62, 2.86) -- (12.38, 2.86) -- (12.38, 7.84) -- (rR);
+    \node[lbl, anchor=south] (srfLbl) at (11.18, 3.88) {调速励磁\\绕组};
+    \draw[arr] (11.18, 3.86) .. controls (11.22, 3.58) and (11.20, 3.38) .. (11.18, 3.16);
+
+    % 串励绕组
+    \pic at (9.16, 1.56) {hCoilU};
+    \node[lbl, anchor=north] at (9.60, 1.42) {串励\\绕组};
+    \draw[wire] (10.04, 1.56) -- (10.50, 1.56);
+
+    % 电动机电枢
+    \draw[wire, fill=white] (11.18, 1.56) circle (0.56);
+    \fill[black] (10.50, 1.46) rectangle (10.62, 1.66);
+    \fill[black] (11.74, 1.46) rectangle (11.86, 1.66);
+    \node[lbl] at (11.18, 1.56) {电动机\\电枢};
+
+    % 并励绕组（与上方电枢圆之间留宽裕空白）
+    \pic at (10.74, 0.24) {hCoilU};
+    \node[lbl, anchor=south] at (11.18, 0.50) {并励绕组};
+
+    % 电动机右电刷与并励绕组右端汇接接地
+    \draw[wire] (11.86, 1.56) -- (13.34, 1.56) -- (13.34, 0.24);
+    \draw[wire] (11.62, 0.24) -- (13.34, 0.24);
+    \node[dot] at (13.34, 0.24) {};
+    \pic at (13.34, 0.24) {gnd};
+\end{tikzpicture}

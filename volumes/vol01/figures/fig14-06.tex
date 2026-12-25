@@ -1,0 +1,81 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=7.50cm, y=0.75cm,
+        line cap=round, line join=round,
+        axisbox/.style={line width=0.75pt},
+        curve/.style={line width=0.95pt, black},
+        dcurve/.style={line width=0.90pt, black, dash pattern=on 5.0pt off 2.8pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.62pt},
+        lbl/.style={font=\scriptsize},
+        axlbl/.style={font=\footnotesize},
+    ]
+    % 严格像素数字化自 400 DPI 扫描页 orig_562.png（框宽 1000 px × 框高 1000 px）
+    % 横轴 t in [0, 1.2] s（总宽 9.0 cm）；纵轴 I in [0, 12] × 10^2 A（总高 9.0 cm）
+
+    % 1. 外框与内向刻度线
+    \draw[axisbox] (0, 0) rectangle (1.2, 12);
+
+    \foreach \xt in {0.2, 0.4, 0.6, 0.8, 1.0} {
+        \draw[axisbox] (\xt, 0) -- (\xt, 0.22);
+    }
+    \foreach \yt in {2, 4, 6, 8, 10} {
+        \draw[axisbox] (0, \yt) -- (0.022, \yt);
+    }
+
+    % 2. 坐标刻度数字与轴标题
+    \foreach \xv/\xl in {0/0, 0.2/0.2, 0.4/0.4, 0.6/0.6, 0.8/0.8, 1.0/1.0, 1.2/1.2} {
+        \node[below=3pt, lbl] at (\xv, 0) {\xl};
+    }
+    \node[below=16pt, axlbl] at (0.6, 0) {时间 / \unit{s}};
+
+    \foreach \yv/\yl in {0/0, 2/2, 4/4, 6/6, 8/8, 10/10} {
+        \node[left=3pt, lbl] at (0, \yv) {\yl};
+    }
+    \node[left=3pt, lbl] at (0, 12) {$10^{2} \times 12$};
+    \node[rotate=90, anchor=south, axlbl] at (-0.125, 6.0) {电流 / \unit{A}};
+
+    % 3. 两条起动电流曲线（剪裁在坐标框内）
+    \begin{scope}
+        \clip (0, 0) rectangle (1.2, 12);
+
+        % 实线：加装辅助起动继电器机组（分段在 t = 0.988 s 处发生尖锐折跃）
+        \draw[curve] plot[smooth] coordinates {
+            (0.000, 6.20) (0.025, 5.87) (0.055, 5.48) (0.085, 5.13)
+            (0.115, 4.80) (0.145, 4.49) (0.175, 4.23) (0.203, 3.99)
+            (0.240, 3.72) (0.280, 3.45) (0.320, 3.17) (0.360, 2.93)
+            (0.400, 2.66) (0.440, 2.42) (0.480, 2.20) (0.520, 1.99)
+            (0.560, 1.79) (0.600, 1.61) (0.640, 1.43) (0.680, 1.26)
+            (0.720, 1.11) (0.760, 0.97) (0.800, 0.85) (0.840, 0.72)
+            (0.880, 0.62) (0.920, 0.57) (0.960, 0.54) (0.988, 0.525)
+        };
+        \draw[curve] (0.988, 0.525) -- (0.995, 0.73) -- (1.000, 0.94)
+        -- (1.005, 1.12)
+        .. controls (1.012, 1.24) and (1.028, 1.42) .. (1.042, 1.42)
+        .. controls (1.060, 1.41) and (1.080, 1.26) .. (1.100, 1.13)
+        .. controls (1.132, 0.95) and (1.163, 0.80) .. (1.200, 0.68);
+
+        % 虚线：未改装机组电流（t = 0.198 s 次级接触器过早闭合导致电流骤升至 11.27 × 10^2 A）
+        \draw[dcurve] (0.198, 4.02) -- (0.201, 7.20) -- (0.204, 8.85)
+        .. controls (0.209, 9.75) and (0.220, 10.45) .. (0.236, 10.94)
+        .. controls (0.252, 11.18) and (0.268, 11.28) .. (0.280, 11.27)
+        .. controls (0.305, 11.22) and (0.340, 10.87) .. (0.380, 10.32)
+        .. controls (0.420, 9.62) and (0.460, 8.78) .. (0.500, 7.87)
+        .. controls (0.540, 6.74) and (0.575, 5.45) .. (0.600, 4.21)
+        .. controls (0.625, 3.28) and (0.660, 2.47) .. (0.700, 1.76)
+        .. controls (0.745, 1.26) and (0.790, 0.90) .. (0.840, 0.72)
+        .. controls (0.890, 0.54) and (0.940, 0.41) .. (0.990, 0.345)
+        -- (1.070, 0.32);
+    \end{scope}
+
+    % 4. 右上角图例
+    \draw[dcurve] (0.58, 10.95) -- (0.72, 10.95);
+    \node[lbl, anchor=west] at (0.74, 10.95) {未改装机组电流};
+
+    \draw[curve] (0.58, 10.05) -- (0.72, 10.05);
+    \node[lbl, anchor=west, align=left] at (0.74, 9.88) {加装辅助起动继电器\\机组电流};
+
+    % 5. “次级接触器闭合”双指向箭头标注
+    \node[lbl, align=center] (sc) at (0.91, 3.60) {次级接触器\\闭合};
+    \draw[arr] (0.76, 3.72) -- (0.215, 4.02);
+    \draw[arr] (0.76, 3.55) -- (0.985, 0.65);
+\end{tikzpicture}

@@ -1,0 +1,43 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.88,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black
+        }
+    ]
+    % 400 DPI 单通道灰度历史照片底图（1647 x 901，已无损清洁背景上的英文标注与旧引线）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.78\textwidth]{figures/fig14-03.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        \node[lbl, anchor=center] (spicer) at (0.350, 0.888) {斯派塞传动轴};
+        \draw[line width=0.65pt, -{Stealth[length=4.0pt, width=2.4pt]}]
+        (spicer.south) -- (0.377, 0.775);
+
+        \node[lbl, anchor=center] (gearbox) at (0.650, 0.955) {齿轮箱};
+        \draw[line width=0.65pt, -{Stealth[length=4.0pt, width=2.4pt]}]
+        (gearbox.south) -- (0.637, 0.862);
+
+        \node[lbl, anchor=center] (dcgen) at (0.876, 0.868) {直流发电机};
+        \draw[line width=0.65pt, -{Stealth[length=4.0pt, width=2.4pt]}]
+        ($(dcgen.south) + (0.028, 0)$) -- (0.938, 0.690);
+
+        \node[lbl, anchor=center] (acgen) at (0.892, 0.160) {交流发电机};
+        \draw[white, line width=0.68pt, -{Stealth[length=4.0pt, width=2.4pt]}]
+        ($(acgen.north) + (0.015, 0)$) -- (0.941, 0.349);
+    \end{scope}
+\end{tikzpicture}

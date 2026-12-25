@@ -1,0 +1,612 @@
+% !TeX root = ../main.tex
+\chapter{雷达主电源}\label{ch:prime-power-supplies}
+\chapterauthor{M.~M.~哈伯德（M. M. Hubbard）与 P.~C.~雅各布斯（P. C. Jacobs）}
+
+\origpage{555}雷达设备的工作需要高压（\num{1000} 至 \qty{10000}{V}）直流电、中压（\num{200} 至 \qty{600}{V}）直流电，以及电子管灯丝供电（通常既可以是交流电，也可以是直流电）．通常，所需的直流电压是通过变压器和整流器（热离子型或干片型）由交流电源获得的．电源设计因应用场合而异，机载安装、地面系统安装与舰载安装各有不同．
+
+\chapterpart{机载系统}
+
+飞机上的雷达电源如若可能，应当取自直接产生的交流电．当此法不可行时，也有办法将飞机电气系统的低压直流电变换为所需形式的供电电压．
+
+\begin{table}[htbp]
+    \centering
+    \caption{推荐电源}
+    \label{tab:recommended-power-sources}
+    \small
+    \begin{tabular}{@{} l p{5.6cm} p{5.4cm} @{}}
+        \toprule
+        雷达负载 / \unit{W}       & 推荐雷达电源                             & 备选方案                                              \\
+        \midrule
+        小于 \num{150}          & 振子电源                               & 电动直流变流机                                           \\
+        \numrange{150}{250}   & \qty{400}{Hz} 单相电动交流发电机组           & 电动直流变流机                                           \\
+        \numrange{250}{750}   & 发动机直接驱动 \qty{400}{Hz} 或更高频率单相交流发电机 & \qty{400}{Hz} 单相电动交流发电机组                          \\
+        \numrange{750}{10000} & 发动机直接驱动 \qty{400}{Hz} 或更高频率三相交流发电机 & 功率不超过 \qty{2300}{W} 时，选用 \qty{400}{Hz} 单相电动交流发电机组 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+当今飞机的电气系统通常为 \qty{12}{V} 或 \qty{24}{V} 直流电．少数飞机配有 \qty{110}{V} 直流电源．这些额定值均为标称值；一套“\qty{24}{V}”飞机系统实际通常提供 \qty[uncertainty-mode=separate]{27.5 \pm 2.0}{V} 电压．
+
+\section{频率的选择}\label{sec:choice-of-frequency}
+
+在早期雷达研制中，最具争议的问题之一是选定用作雷达\gls{prime-power-supply}的交流频率．一台按频率 $f$ 正确设计的变压器，在高达 $3f$ 的频率下尚能勉强工作，但在 $f/2$ 的频率下便会\origpage{556}烧毁．变压器感应电压的一般方程
+\begin{equation}
+    \label{eq:transformer-emf-flux}
+    E = k \cdot n \cdot \odv{\phi}{t}
+\end{equation}
+对于固定的铁芯截面积，可给出
+\begin{equation}
+    \label{eq:transformer-emf-b}
+    E = k \cdot n \cdot A \odv{B}{t},
+\end{equation}
+式中 $k$ 为常数，$n$ 为所考虑绕组的匝数，$\phi$ 为与这些匝数交链的磁通，$A$ 为铁芯截面积，$B$ 为铁芯中的磁感应强度．对于频率为 $f$ 的正弦电压，有
+\begin{equation}
+    \label{eq:transformer-emf-max}
+    E_{\text{max}} = k \cdot n \cdot f \cdot A \cdot B_{\text{max}}.
+\end{equation}
+
+因此，在给定情形下若其他各项均保持不变，对于固定输入电压，当 $f$ 减半时，$B_{\text{max}}$ 必然加倍．由于铁芯损耗是 $B_{\text{max}}$ 的函数，使 $B_{\text{max}}$ 加倍会导致励磁电流和铁芯损耗急剧增大．随着 $f$ 升高，$B_{\text{max}}$ 相应减小，铁芯截面积乃至整台变压器的重量都可以减轻．将频率从 \qty{60}{Hz} 提高到 \qty{400}{Hz}，可使变压器重量减轻 \qty{50}{\percent}．但将 $f$ 从 \qty{400}{Hz} 提高到 \qty{800}{Hz} 时，铁芯截面积已难以进一步大幅缩减，因为在 $B_{\text{max}}$ 恒定时，单位质量的铁损随频率的增长快于线性增长．这一频率变化至多能使重量减轻 \qty{10}{\percent}．
+
+除变压器之外，还必须考虑旋转电机的性能．为了使\gls{alternator}和交流电动机具有稳定的性能和最轻的重量，\qty{400}{Hz} 优于 \qty{800}{Hz}（关于波形，见 \zcref{sec:wave-shape}）．现有的大多数\gls{airborne-radar}整机都是按 \qty{400}{Hz} 最低供电频率设计的，看来这一频率将继续作为标称标准．变频交流发电机也得到了应用；取决于飞机发动机的转速，其最高频率与最低频率之比通常为 \num{2}:\num{1}．常见频率范围有 \num{400} 至 \qty{800}{Hz}、\num{800} 至 \qty{1600}{Hz} 以及 \num{1200} 至 \qty{2400}{Hz}．\zcref{tab:standard-power-frequencies} 列出了刚结束的战争期间盟军军用飞机所采用的电源频率．
+
+\begin{table}[htbp]
+    \centering
+    \caption{标准电源频率}
+    \label{tab:standard-power-frequencies}
+    \small
+    \begin{tabular}{@{} l l @{}}
+        \toprule
+        用户 & 频率 / \unit{Hz} \\
+        \midrule
+        美国陆军航空队（USAAF） & \num{400}（固定） \\
+        美国陆军航空队（USAAF） & \num{400} 至 \num{800}（可变） \\
+        美国海军（USN） & \num{800}（固定） \\
+        美国海军（USN） & \num{800} 至 \num{1600}（可变） \\
+        美国海军（USN） & \num{400} 至 \num{800}（三相，可变） \\
+        英国皇家空军（RAF） & $\left\{ \begin{tabular}{@{}l@{}}
+                                   \num{1200} 至 \num{2400}（可变） \\
+                                   \num{1300} 至 \num{2600}（可变）
+                               \end{tabular} \right.$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{波形}\label{sec:wave-shape}
+
+\origpage{557}由于雷达所用的全部电能要么转换为直流电，要么用于加热，因此对正弦波形本身并无固有要求．\footnote{这一说法存在一个应当提及的例外：在交流\gls{resonance-charging}\gls{modulator}中，发电机必须输出良好的正弦波．}然而，输出电压波形较差的交流发电机在负载变化时，其波形可能会发生极为显著的改变．由于大多数雷达电源的最终要求都是获得稳定的直流电压，因此必须在最大电压与有效值电压之间保持固定关系，二者之比称为“\gls{crest-factor}”或“幅值因数”（amplitude factor）．采用电容器输入式的整流电路，其输出直流电压是峰值电压的函数．对于采用扼流圈输入式的整流器，有效值电压与平均值电压之比则十分重要；这一比值称为“\gls{form-factor}”．在所有负载条件下，这两个比值都应尽可能保持恒定．采用具有低\gls{subtransient-reactance}的交流发电机更容易满足这一条件．在实用上，宜采用按 \qty{400}{Hz} 设计的常规凸极旋转磁场同步交流发电机，而不宜采用在更高频率下工作的高阻抗\gls{inductor-alternator}．尽管感应子式交流发电机的电抗可以通过串联电容来中和（例如本迪克斯 800-1-C 型 \qty{800}{Hz} \gls{motor-alternator}的做法），但这种平衡仅在具有固定功率因数的某一特定负载值下才完全有效．负载变化会引起波形变化．因此，即便\gls{voltage-regulator}（\zcref{sec:voltage-regulators}）工作完美，能够维持恒定的 $E_{\text{av}}$ 或 $E_{\text{rms}}$，加到雷达上的输出直流电压仍可能变化过大（见 \zcref{fig:eclipse-nea6-waveforms}）．
+
+此外，感应子式交流发电机各台单机之间的特性差异也很大．对同一型号的不同单机实测所得的\gls{crest-factor}变化范围可达 \num{1.15} 至 \num{1.75}．若需由此类交流发电机取电，雷达整流器用变压器应当带有初级抽头，而灯丝电源则应由单独的变压器提供．
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/fig14-01}
+    \caption{埃克利普斯 NEA-6 发电机的电压波形．CF——\glstext{crest-factor}；FF——\glstext{form-factor}．}
+    \label{fig:eclipse-nea6-waveforms}
+\end{figure}
+
+\section{直接驱动交流发电机}\label{sec:direct-driven-alternators}
+
+由于所有电能归根结底都来自飞机发动机的旋转，若直接利用机械旋转来驱动交流发电机，便可减少可能引发故障的装置数量．直接驱动交流发电机通常输出频率随发动机转速变化的交流电．这对雷达工作而言通常是令人满意的．在某些复杂部件（例如解方程电路）中以及\gls{synchro}应用中，固定频率是必需的．在这些场合下，尤其是在交流负载很重时，\origpage{558}往往宜将允许变频的那部分负载交由发动机交流发电机供电，而另用一台小型\gls{inverter}机组来提供所需的定频电源．
+
+\origpage{559}对于接近 \qty{1}{kW} 的负载，特别是电流需求很大的系统，采用三相发电可以显著减轻重量．这种做法通常并不能减轻变压器的重量，但交流发电机更轻或更可靠，而且对应更高纹波频率的滤波器在体积和重量上都要小得多、轻得多．在一个具体实例中，一套输出 \qty{3}{kW} 直流电的三相电源比同等的单相装置减轻了近 \qty{32}{kg}．
+
+\origpage{560}在许多情况下，发动机安装法兰盘数量的限制会迫使人们选用双用途发电机，例如本迪克斯航空公司（Bendix Aviation Corporation）的 NEA-7 型发电机；该机可提供 \qty{27.5}{V}、\qty{125}{A} 的直流电，同时在轴转速为 \num{4000} 至 \qty{8000}{r/min} 时输出电压独立控制的 \qty{2500}{VA}、\qty{115}{V}、\num{800} 至 \qty{1600}{Hz} 单相交流电（见 \zcref{fig:eclipse-nea7-generator}）．大型三相直接驱动交流发电机的一个典型例子，是 \zcref{fig:ge-dual-output-gearbox} 所示的通用电气公司（General Electric Company，简称 GE）\qty{10}{kVA}、三相、\num{208}/\qty{120}{V}、\num{400} 至 \qty{800}{Hz} 发电机．该照片展示的是为 TBM-3 飞机设计的安装方案，利用一台辅助齿轮箱从 TBM-3 的单个发动机安装法兰盘引出双路输出．这种变通办法通常比试图（以很低的效率）把直流电转换成大“份量”的交流电要成功得多．当输出安装法兰盘空间紧缺时，很值得考虑这类“双出口”齿轮箱．在老式发动机（副轴转速为 \num{2000} 至 \qty{4000}{r/min}）上，往往可以在齿轮箱中引入增速比，以便采用高输出的 \num{4000} 至 \qty{8000}{r/min} 交流发电机．人们就曾设计过这样一台齿轮箱，使同一台通用电气公司发电机能够配用于 B-17-G 飞机发动机的低速副轴．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/fig14-02.png}
+    \caption{埃克利普斯 NEA-7 双电压发电机．}
+    \label{fig:eclipse-nea7-generator}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/fig14-03}
+    \caption{通用电气公司用于三相交流雷达电源与飞机直流供电的双输出齿轮箱及发电机．}
+    \label{fig:ge-dual-output-gearbox}
+\end{figure}
+
+未来的大型飞机很可能会配备提供 \num{208}/\qty{120}{V}（相线对中性线 \qty{120}{V}，相间 \qty{208}{V}）三相 \qty{400}{Hz} 定频电力的电气系统．这将提供 \num{200}/\qty{115}{V} 的母线电压．初步试验表明，这类系统——尤其是多台大型发电机并联运行的系统——将是稳定、可靠的，并可直接用于雷达．\footnote{%
+H.~E.~Keneipp and C.~G.~Veinott, ``A 40-kva, 400-cycle Aircraft Alternator,'' \textit{AIEE Transactions}, \textbf{63}, 816--820 (November 1944).\par
+L.~G.~Levoy, Jr., ``Parallel Operation of Main Engine-driven 400-cycle Aircraft Generator,'' \textit{AIEE Transactions}, \textbf{64}, 811--816 (December 1945).\par
+W.~K.~Boice and L.~G.~Levoy, Jr., ``Aircraft Alternator Drives,'' \textit{AIEE Transactions}, \textbf{64}, 534--540 (July 1945).\par
+M.~M.~Hubbard, ``Investigation of 3-phase 208/120-volt 400-cycle Aircraft Alternators,'' RL Group Report 56-061545.%
+}
+
+\emph{直接驱动交流发电机的替代方案小结}——在任何给定情况下，如果不能采用直接驱动交流发电机，或者功率需求很小以致配备专用发电机并不实际，则有五种替代方案：
+
+\begin{enumerate}
+    \item \gls{motor-alternator}．直流电动机输入，\qty{400}{Hz} 或 \qty{800}{Hz} 输出．
+    \item 逆变器．输入与输出同（1），但采用单一磁路——即真正意义上的逆变器．
+    \item \gls{dynamotor}．低压直流输入，单路（或多路）高压直流输出．
+    \item \origpage{561}机械振子．低压直流输入，输出直流电、\qty{120}{Hz} 交流电或其任意组合．
+    \item 电子逆变器．低压直流输入，按需输出．
+\end{enumerate}
+
+方案（2）和（5）可以立即摒弃．电子逆变器虽然在理论上最为理想，但由于电子管屏极压降导致效率低下，仅在几瓦的功率水平下才具有实用性．逆变器通常不可取，因为它们无法稳压．这样剩下的便是电动交流发电机组、电动直流变流机和振子．换向器直径、片间电压以及高空运行等方面的实际限制制约了电动直流变流机的应用．例如，试图使用输出高于 \qty{1200}{V} 的电动直流变流机绝非明智之举．配有\gls{voltage-regulator}的电动交流发电机组是最可靠的变换手段．
+
+\section{电动交流发电机组}\label{sec:motor-alternator-sets}
+
+\zcref{tab:motor-alternator-sizes} 给出了目前常用的电动交流发电机组规格．\transnote{本表末列系按容量与精确换算质量之比重新计算，以保持表内自洽；原书在 \qty{1000}{VA}、\qty{14.5}{kg} 处将对应比功率印作折合 \qty{69.4}{VA/kg}，较精确比值偏高约 \qty{0.8}{\percent}．}
+
+\begin{table}[htbp]
+    \centering
+    \caption{常用电动交流发电机组规格}
+    \label{tab:motor-alternator-sizes}
+    \small
+    \begin{tabular}{
+            @{}
+            c
+            S[table-format=3.0]
+            c
+            S[table-format=2.1, table-space-text-post={$^{\dagger}$}, table-align-text-post=false]
+            c
+            @{}
+        }
+        \toprule
+        容量 / \unit{VA}               & {输出频率 / \unit{Hz}} & 相数                & {重量 / \unit{kg}}   & \unit{VA/kg}            \\
+        \midrule
+        \num{100}                    & 400                & \num{3}           & {—}                & —                       \\
+        \num{250}                    & 400                & \num{1} 或 \num{3} & 5.9                & \num{42.4}              \\
+        \num{500}                    & 400                & \num{1}           & 10.4               & \num{47.9}              \\
+        \num{750}                    & 400                & \num{1} 或 \num{3} & 17.2               & \num{43.5}              \\
+        \num{840}$^{*}$~(\num{1000}) & 800                & \num{1}           & 14.5{$^{\dagger}$} & \num{57.9}~(\num{68.9}) \\
+        \num{1500}                   & 400                & \num{1}           & 24.9               & \num{60.1}              \\
+        \num{2500}                   & 400                & \num{1}           & 34.0               & \num{73.5}              \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{4pt}
+    {\footnotesize
+        \begin{minipage}{9.0cm}
+            \hangindent=0.8em\noindent$^{*}$ \num{840} 为铭牌额定值．在海拔低于 \qty{3050}{m} 且采用鼓风冷却工作时，可得 \qty{1000}{VA}．\par
+            \hangindent=0.8em\noindent$^{\dagger}$ 包含外部射频滤波器与 \qty{12}{\micro F} 串联电容器的重量．若干常用 \qty{400}{Hz} 电动交流发电机组的照片见 \zcref{fig:ge-pe218d-inverter,fig:leland-motor-alternator,fig:ge-motor-alternator,fig:wincharger-hc-governor-photo}．
+        \end{minipage}
+    }
+\end{table}
+
+在大电流工况下，尤其是在高空，电刷磨损会成为问题．对于一切需要在海拔 \qty{6100}{m} 以上运行且带有电刷的旋转装置，都必须注意配备合适的“高空”电刷．\footnote{%
+L.~M.~Robertson, ``Effect of Altitude on Electric Apparatus,'' \textit{Electrical Engineering} (June, 1945).\par
+Paul Lebenbaum, Jr., ``Altitude Rating of Electric Apparatus,'' \textit{Transactions AIEE}, \textbf{63}, 955--960 (December, 1944).\par
+D.~Ramadanoff and S.~W.~Glass, ``High-altitude Brush Problem,'' \textit{Transactions AIEE}, \textbf{63}, 825--829 (November, 1944).\par
+Howard M.~Elsey, ``Treatment of High-altitude Brushes,'' \textit{Transactions AIEE} (August, 1945).%
+}\transnote{原书本处脚注第三篇文献第一作者姓氏误印作 Ramandanoff．}
+
+对于额定容量为 \qty{750}{VA} 或以上的电动交流发电机组，起动电流往往是一个严重问题，因为它可能达到\origpage{562}正常满载电流的 \num{5} 至 \num{10} 倍．如此高的起动电流会导致：（1）电刷过度磨损；（2）飞机电气系统电压骤降；（3）除非采用超规格接触器，否则接触器触点负载过重．极高的电流甚至可能使叠层电刷爆裂．\origpage{563}电气系统的电压骤降还可能导致关键继电器或接触器释放．为减小初始电流冲击，需串联接入一只电阻（通常是一个辅助电动机串励绕组）．待电动机升至正常转速后，再由一只接触器将该电阻短接切除（见 \zcref{fig:inverter-starting-contactors}）．这虽然减小了初始起动电流，但如果次级接触器闭合过早，电流仍会再度急剧上升．如 \zcref{fig:inverter-aux-starting-relay} 所示接入一只辅助起动继电器，可以进一步延迟次级接触器的闭合．\zcref{fig:pe218d-starting-current} 中的曲线表明了采用辅助起动继电器后起动电流的降低效果．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig14-04}}
+    \caption{\qty{1500}{VA} 与 \qty{2500}{VA} \glstext{inverter}的电动机电路，示出起动继电器与接触器．}
+    \label{fig:inverter-starting-contactors}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig14-05}}
+    \caption{在 \zcref{fig:inverter-starting-contactors} 电路中加装辅助起动继电器．}
+    \label{fig:inverter-aux-starting-relay}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.78\textwidth}{!}{\input{figures/fig14-06}}
+    \caption{美国陆军通信兵 PE-218-D 型 \qty{1500}{VA} \glstext{motor-alternator}的起动电流．\glstext{alternator}空载．}
+    \label{fig:pe218d-starting-current}
+\end{figure}
+
+\section{稳压器}\label{sec:voltage-regulators}
+
+由于无论负载、轴转速和直流输入电压如何变化，都必须保持输出电压恒定，因此交流发电机都配用某种形式的稳压装置．对于雷达应用而言，\gls{electronic-voltage-regulator}是最令人满意的类型．尽管它比简单的机械式稳压器更重，但在输出功率为 \qty{750}{VA} 或以上的系统中，均应采用电子稳压器．
+
+\emph{电子稳压器}——电子稳压器由压敏元件、放大器以及向发电机或交流发电机励磁绕组提供直流励磁的输出级组成．
+
+实验型稳压器中曾采用过三种压敏元件．第一种是 VR 管电桥，由接至受控交流发电机输出端的变压器和整流器供电．可在整流器上加接适当的滤波器，从而按输出波形的峰值进行稳压．同理，也可以采用其他类型的滤波器，按输出电压的平均值，或按峰值与平均值之间某个选定值进行稳压．滤波器会引入一个时间常数，在某些情况下该时间常数过长，无法达到所需的响应速率．
+
+第二种压敏元件由贝尔电话实验室（Bell Telephone Laboratories）研制，是一种由\gls{thermistor}组成、以交流电激励的电桥网络．它能产生易于放大的交流误差输出电压，但缺点是时间常数较长．尽管热敏电阻电桥在宽温度变化范围内较难补偿，但它按输出波形的有效值进行稳压，这对某些应用而言是一大优势．
+
+第三种形式的压敏元件是工作在饱和发射区的钨丝二极管．灯丝经由变压器由交流发电机输出端加热，而阳极\origpage{564}则由直流电源激励．其屏极电流近似与交流发电机输出电压有效值的四次方成正比．只要灯丝直径很细，就能以极短的时间常数提供非常灵敏的信号电压．此类二极管必须结构坚固，以确保即便在剧烈机械振动下也能保持管内电极的机械间距，从而维持电子管特性不变．
+
+放大器采用常规形式，但必须具有足够的增益以提供所需的总灵敏度．由压敏元件、放大器、输出级和交流发电机组成的联合体若要稳定运行，就必须满足伺服系统的常规稳定性条件．
+
+交流发电机励磁绕组的直流励磁由接自交流发电机输出端的可控整流器提供．这种可控整流器可以是由\gls{saturable-reactor}控制的变压器与整流器组合，也可以采用栅控\gls{thyratron}进行整流．
+
+\origpage{565}贝尔电话实验室研制了一种 KS-15055 型稳压励磁机，全套重约 \qty{5.4}{kg}，专为配合 PE-218 逆变器使用（见 \zcref{fig:ks15055-electronic-regulator}）．它可将 \qty{115}{V} 输出稳定在约 \qty{\pm 0.5}{V}（有效值）以内，但响应相当缓慢，温度补偿也仅属一般．后期型号改进了温度补偿性能．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\textwidth]{figures/fig14-07.png}
+    \caption{贝尔电话实验室设计的 KS-15055 型\glstext{electronic-voltage-regulator}．}
+    \label{fig:ks15055-electronic-regulator}
+\end{figure}
+
+通用电气公司研制了类似的 3GVA10BY1 型稳压器，配用于 PE-218-D 逆变器；该稳压器采用了饱和二极管压敏元件（见 \zcref{fig:ge-pe218d-inverter}）．它可将 \qty{115}{V} 输出稳定在约 \qty{\pm 0.1}{V}（有效值）以内，具有良好的响应特性与温度特性，但该二极管对振动较为敏感．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{figures/fig14-08.png}
+    \caption{通用电气公司 PE-218-D 型 \qty{1500}{VA}、\qty{115}{V}、\qty{400}{Hz} 机载\glstext{inverter}及其\glstext{electronic-voltage-regulator}．}
+    \label{fig:ge-pe218d-inverter}
+\end{figure}
+
+1944 年下半年，人们对电子稳压器研制的兴趣日益浓厚，因为当时出现了一种采用发动机驱动交流发电机的趋势，而这类发电机的容量过大，除非加装独立励磁发电机，否则无法用\gls{carbon-pile-regulator}来控制．赖特机场（Wright Field）的航空技术勤务司令部（ATSC）装备处资助研制了两种稳压器，用于控制和激励额定值为 \qty{8}{kVA}、单相、\num{400} 至 \qty{800}{Hz}、交流 \qty{115}{V} 的发动机驱动交流发电机．其中由贝尔实验室研制的一种重 \qty{15}{kg}；据报其运行十分令人满意．
+
+1945 年，\gls{radiation-laboratory}着手研制采用饱和二极管压敏元件、输出级使用栅控闸流管的稳压器．其意图在于完善一种大致通用的稳压器，只需改变闸流管输出即可适用于不同的交流发电机．两种型号的研制工作已进展至初步试验样机阶段：一种用于单相逆变器，并已应用于 PU-7 型 \qty{2.5}{kVA} 机组；另一种用于额定容量为 \num{6.5} 至 \qty{12}{kVA} 的三相发动机驱动交流发电机．试验结果很有前景，而且看来几乎可以\origpage{566}肯定，无论对地面固定发电设备还是对机载设备，都能研制出令人满意的电子稳压器．
+
+\emph{机械式稳压器}——所有机械式稳压器在存在振动时都容易出现工作失常，因为它们都是靠弹簧与磁力相平衡的灵敏装置．机械式稳压器由两个主要部分组成：（1）与发电机励磁绕组串联的可变电阻；（2）由发电机输出电压驱动的控制装置，它通过改变该可变电阻来维持输出电压恒定．飞机上常用的两类机械式稳压器是碳堆式和指触式．
+
+\emph{碳堆稳压器}——碳堆稳压器（\zcref{fig:carbon-pile-cross-section}）最早在英国研制，在当地以其发明者之名而称为牛顿稳压器（Newton regulator）．其可变电阻元件由一叠置于陶瓷或钢化玻璃圆筒内的碳片或环形碳片构成．该圆筒装在一个金属外壳中，外壳起散去碳堆热量和提供结构支撑的作用．碳堆的一端抵靠在由径向片簧顶持的压钮上；\origpage{567}另一端则由一只通常称为碳堆螺钉或碳堆调节螺钉的螺钉抵住．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.84\textwidth}{!}{\input{figures/fig14-09}}
+    \caption{\glstext{carbon-pile-regulator}的剖面图．}
+    \label{fig:carbon-pile-cross-section}
+\end{figure}
+
+该稳压器的控制元件为螺线管线圈与衔铁．流经螺线管线圈的电流与被调电压成正比，而铁芯对衔铁的吸力与二者之间的气隙及线圈电流成正比．\transnote{此处系原书物理表述疏误：未饱和电磁铁的吸力实际随气隙增大而减小，近似与气隙平方成反比、与线圈电流平方成正比．}气隙可通过移动铁芯来调节；这构成了稳压器所需进行的调节之一．
+
+当铁芯位置固定且碳堆调节螺钉旋紧时，发电机的输出电压较高．随着碳堆螺钉逐渐旋松，电压将下降，到达一个最低点后回升，随后又再次下降，如 \zcref{fig:carbon-pile-adjustment} 所示．在峰顶左侧或谷底右侧，发电机均能正常稳压．在这两点之间，即曲线的下降斜率段上，稳压是不稳定的．曲线在峰顶左侧的斜率小于谷底右侧的斜率，因此稳压效果更好．然而，在这一区域内碳堆所受压力较小，因而更容易受到机械振动与冲击的影响．因此，最新的做法是将稳压器调节至工作在谷底的右侧．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.62\textwidth}{!}{\input{figures/fig14-10}}
+    \caption{\glstext{carbon-pile-regulator}的调节特性．$A$ 点——谷底——\qty{115}{V}；$B$ 点——最佳工作点——\qty{117}{V}．}
+    \label{fig:carbon-pile-adjustment}
+\end{figure}
+
+碳堆稳压器最初用于逆变器时，是直接安装在旋转电机上的．由于稳压器对振动敏感，这引发了严重故障．碳堆的振动会造成\origpage{568}交流电压的\gls{amplitude-modulation}或“\gls{jitter}”，在雷达整机中表现为\gls{indicator}荧光屏上的\gls{spoking}与图像模糊（见 \zcref{fig:am-jitter-waveform}）．这种调制的频率通常为 \qty{30}{Hz} 或 \qty{40}{Hz}．所能容许的最大“抖动”约为 \num{1} 至 \qty{1.5}{V}．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/fig14-11.png}
+    \caption{呈现\glstext{amplitude-modulation}的输出波形．}
+    \label{fig:am-jitter-waveform}
+\end{figure}
+
+稳压器应当如 \zcref{fig:regulator-vibration-mount} 所示进行减振安装．这一措施与将稳压器调至谷底旋紧一侧相配合，不仅有助于消除上述故障，还能延长稳压器两次校准之间的间隔，并减少碳片的磨损．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{figures/fig14-12.png}
+    \caption{\glstext{voltage-regulator}的典型减振支架．}
+    \label{fig:regulator-vibration-mount}
+\end{figure}
+
+碳堆稳压器易受潮气影响．碳堆中的水分会显著降低其电阻，因此在充满饱和水蒸气的大气中静置一段时间后起动电动交流发电机组时，输出电压往往偏高——约 \num{135} 至 \qty{145}{V}．机组运行一小时或更长时间后，水分通常会被驱散，电压随即恢复正常．在这一烘干期间，碳片常常会被\origpage{569}烧毁，因为随着水膜逐渐减薄，它可能在碳片表面某一特定点发生击穿，而该处极高的电流密度足以烧蚀碳片．一旦发生这种情况，就必须拆下稳压器碳堆并更换受损碳片．
+
+碳堆稳压器的一个根本缺陷是缺乏保证整叠碳片上电压均匀分布的手段．某些碳片接触面可能贴合紧密，压降很低；另一些则可能接触松弛，压降很高．如果单个接触面的压降超过 \num{1} 至 \qty{2}{V}，就可能产生火花，从而毁坏碳堆．
+
+在负载变化的条件下，稳压器会动作以增大或减小励磁电流；正如任何此类调节动作一样，这可能会引起\gls{hunting}．为了减小振荡摆动，目前大多数较大型的交流发电机都配用一只如 \zcref{fig:stabilizing-transformer-circuit} 所示的\gls{stabilizing-transformer}．这种变压器能够依据励磁变化率提供校正作用．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.72\textwidth}{!}{\input{figures/fig14-13}}
+    \caption{\qty{400}{Hz} 机载\glstext{inverter}的\glstext{voltage-regulator}电路中\glstext{stabilizing-transformer}的原理图．}
+    \label{fig:stabilizing-transformer-circuit}
+\end{figure}
+
+碳堆的电阻范围为 \num{2} 至 \qty{60}{\ohm}．\footnote{尽管 \qty{35}{W} 碳堆稳压器可以在 \num{2} 至 \qty{60}{\ohm} 的电阻范围内工作，但实践表明最好仅使用 \num{2} 至 \qty{30}{\ohm} 的范围，因为高阻端往往不够稳定．}其电气额定值以允许散热速率为基准，以瓦特表示．机载逆变器上常用的型号额定功率为 \qty{35}{W}．较小的逆变器——特别是埃克利普斯（Eclipse）\qty{100}{VA} 和 \qty{250}{VA} 机组——采用额定功率为 \qty{20}{W} 的小型稳压器；而 \qty{2500}{VA} 逆变器则采用 \qty{75}{W} 稳压器，其外形尺寸与 \qty{35}{W} 型号相同，但加装了散热片以提高散热速率．为了能够选用比常规情形更小的稳压器，可在碳堆两端并联一只固定电阻．这种接法会增大碳堆所必须工作的电阻范围，因此必须注意不要超过碳堆的最大稳定工作范围．\footnote{W.~G.~Neild, ``Carbon-pile Regulators for Aircraft,'' \textit{AIEE Transactions}, \textbf{63}, 839--842 (November, 1944).}
+
+机载逆变器常用的碳堆稳压器线圈电阻为 \qty{185}{\ohm}，直流额定电流为 \num{115} 至 \qty{125}{mA}，由此产生 \num{21} 至 \qty{23}{V} 的压降．由于被调电压为 \qty{115}{V} 交流电，因此必须进行整流和降压．整流由一只硒干片整流器完成，并串联一只提供一定温度\origpage{570}补偿的“碳化硅棒电阻”（globar resistor）．降压则通过小型自耦变压器或降压电阻实现．\footnote{第三种方法是在电枢绕组上引出低压抽头，这种方法用于 \qty{1500}{VA} 的 PE-218 系列逆变器以及若干其他机型．}无论采用何种方式，都会在整流器的交流侧或直流侧接入一只可变电阻，以提供范围约 \qty{10}{V} 的电压调节．
+
+\zcref{fig:ge-10kva-regulator} 示出了用于 \qty{10}{kVA}、三相、\qty{208}{V} 发动机驱动发电机的碳堆稳压器；\zcref{fig:gea2b2-regulator-schematic} 为该电路的原理图．\transnote{原书本段正文称该发电机额定电压为 \qty{208}{V}，而 \zcref{fig:gea2b2-regulator-schematic} 原图图题作 \qty{230}{V}，此处均照原书保留．}请注意接成开口三角形（V 形）的两台电压互感器，它们向调节线圈供电，从而使被调电压为三个线电压的平均值．同时还请注意螺线管上的防摆动电路和防摆动线圈．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{figures/fig14-14.png}
+    \caption{通用电气公司用于 \qty{10}{kVA} \glstext{alternator}的\glstext{voltage-regulator}．}
+    \label{fig:ge-10kva-regulator}
+\end{figure}
+
+进一步改进碳堆稳压器很可能会大大拓展这种装置的实用价值．第二次世界大战结束之际，俄亥俄州代顿的利兰电气公司（Leland Electric Company）已研制出改进型碳堆稳压器的实验样机；与早期军用型号相比，它们似乎具有大幅拓宽的电阻工作范围和更佳的防潮性能．
+
+\emph{指触式稳压器}——\gls{finger-type-regulator}在工作原理上与碳堆式相似，只是其电阻按固定级差步进变化，而不是在最小阻值与最大阻值之间连续可变．其机械结构随\origpage{571}制造商的不同而差异很大．一般而言，由螺线管线圈和可动衔铁组成的压敏元件连接到一只多触点接触器上．衔铁从闭合位置向断开位置移动时，会逐级短接与各触点相连的分级电阻．选择电阻分级时必须兼顾交流发电机的励磁特性，使每一级电阻变化都能产生近似相等的输出电压变化．单级电阻所引起的输出电压增量决定了稳压器的灵敏度极限．通常还配有一只空气缓冲筒，以阻尼衔铁的任何振荡或\gls{hunting}．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig14-15}}
+    \caption{通用电气公司 GEA-2-B2 型\glstext{voltage-regulator}与带励磁机的三相 \qty{230}{V} \glstext{alternator}原理图．}
+    \label{fig:gea2b2-regulator-schematic}
+\end{figure}
+
+在野战勤务中，指触式稳压器的实用性受到触点容易粘连烧蚀以及潮湿和含盐空气造成触点腐蚀的限制．此外，这种装置在野战条件下极难修理．因此，指触式稳压器极少用于雷达系统．
+
+\section{调速器}\label{sec:speed-regulators}
+
+\gls{motor-alternator}发出的交流频率随输入电压、负载、高度和温度的变化而在很大范围内变动．在高空会遇到低温和低空气密度．低温通过减小电动机励磁电路的电阻而倾向于降低转速，而低空气密度则因风阻损耗减小而允许转速升高．下列试验数据表明了 \qty{1500}{VA} 的 PE-218-C 和 PE-218-D 型\gls{inverter}出现最高频率和最低频率的条件：
+
+\origpage{572}在 \qty{28.5}{V}、$\tfrac{1}{4}$ 负载、高度 \qty{10700}{m}、\qty{-15}{\degreeCelsius} 时的最高频率，
+\begin{center}
+    \begin{tabular}{@{}l@{\qquad}r@{}}
+        利兰 PE-218-C & \qty{485}{Hz} \\
+        GE PE-218-D & \qty{458}{Hz}
+    \end{tabular}
+\end{center}
+在 \qty{28.5}{V}、满载、海平面、\qty{-35}{\degreeCelsius} 时的最低频率，
+\begin{center}
+    \begin{tabular}{@{}l@{\qquad}r@{}}
+        利兰 PE-218-C & \qty{401}{Hz} \\
+        GE PE-218-D & \qty{392}{Hz}
+    \end{tabular}
+\end{center}
+
+输入电压和温度变化所引起的频率变化列于 \zcref{tab:inverter-freq-temp-voltage}．\transnote{原书 \zcref{tab:inverter-freq-temp-voltage} 上半部分第三列表头误印作 PE-218-G，据同表下方总调整率栏、本节正文及 \zcref{tab:motor-alternator-speed-control} 均作 PE-218-C，此处已据以更正．}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\glstext{inverter}频率随温度与电压的变化}
+    \label{tab:inverter-freq-temp-voltage}
+    \small
+    \begin{tabular}{
+            @{}
+            S[table-format=2.0]
+            S[table-format=-2.0]
+            S[table-format=3.1]
+            S[table-format=3.1]
+            @{}
+        }
+        \toprule
+                          &                              &              \multicolumn{2}{c}{频率 / \unit{Hz}}              \\
+        \cmidrule(lr){3-4}
+        {输入电压 / \unit{V}} & {温度 / \unit{\degreeCelsius}} & {\shortstack{利兰\\PE-218-C}} & {\shortstack{GE 公司\\PE-218-D}} \\
+        \midrule
+        26                & -45                          & 373                         & 379                            \\
+                          & +25                          & 396                         & 396                            \\
+                          & +55                          & 406                         & 398                            \\
+        29                & -45                          & 411                         & 404                            \\
+                          & +25                          & 443                         & 423                            \\
+                          & +55                          & 449                         & 428                            \\
+        \midrule
+        \multicolumn{2}{@{}l}{总调整率}                      & {\shortstack{利兰\\PE-218-C}} & {\shortstack{GE 公司\\PE-218-D}} \\
+        \midrule
+        \multicolumn{2}{@{}l}{以 \unit{Hz} 计}             & 76                          & 49                             \\
+        \multicolumn{2}{@{}l}{以 \unit{\percent} 计}       & 17.0                        & 11.5                           \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+全部数据均在海平面且逆变器处于满额定负载下测得．GE PE-218-D 机组在励磁绕组中串联了一只补偿电阻，这使其调整率略优．该机组还带有一只可调电阻，允许在约 \qty{40}{Hz} 的范围内调节频率．这两台逆变器示于 \zcref{fig:leland-motor-alternator,fig:ge-motor-alternator}．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{figures/fig14-16.png}
+    \caption{利兰电气公司带调节器的机载\glstext{motor-alternator}．}
+    \label{fig:leland-motor-alternator}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{figures/fig14-17.png}
+    \caption{通用电气公司带调节器的机载\glstext{motor-alternator}．}
+    \label{fig:ge-motor-alternator}
+\end{figure}
+
+在大多数雷达应用中，这样的频率变化范围并无不妥．然而，某些\gls{indicator}电路和计算电路要求严格得多的频率调整率，大约在 \qty{\pm 2.5}{\percent} 量级．良好的调速性能还能大大减轻稳压的难度．顺应逆变器需要更好转速特性的要求，最新的陆海军联合规范（AN-I-10）规定了如下频率限值：对于 \qty{26}{V} 至 \qty{29}{V} 之间的全部电压以及从 $\tfrac{1}{8}$ 负载至满载的任意负载，在 \qty{-10}{\degreeCelsius} 至 \qty{+10}{\degreeCelsius} 的\origpage{573}温度范围内，允许的频率限值应为 \qty{390}{Hz} 至 \qty{410}{Hz}；\origpage{574}在相同的电压和负载范围内，对于 \qty{-55}{\degreeCelsius} 至 \qty{+70}{\degreeCelsius} 的温度范围，频率限值应为 \qty{380}{Hz} 至 \qty{420}{Hz}．
+
+\zcref{tab:motor-alternator-speed-control} 给出了目前普遍使用的逆变器的频率范围，并在“备注”栏中标明了电动机类型或调速方法．所有数据均指 \qty{25}{\degreeCelsius} 温度和海平面气压下的情况．
+
+\begin{table}[htbp]
+    \centering
+    \caption{若干\glstext{motor-alternator}的调速特性}
+    \label{tab:motor-alternator-speed-control}
+    \small
+    \begin{tabular}{
+            @{}
+            l
+            S[table-format=4.0]
+            c
+            l
+            S[table-format=3.0]
+            S[table-format=3.0]
+            l
+            @{}
+        }
+        \toprule
+                    & \multicolumn{2}{c}{额定值} &           &                       \multicolumn{2}{c}{频率 / \unit{Hz}}                       &  \\
+        \cmidrule(lr){2-3}\cmidrule(lr){5-6}
+        制造商         & {\unit{VA}} & 相数 & 型号        & {\shortstack{\qty{26}{V}\\满载}} & {\shortstack{\qty{29}{V}\\$\tfrac{1}{3}$ 负载}} & 备注     \\
+        \midrule
+        埃克利普斯       & 100         & 三相 & 12123-1-A & 410                            & 410                                           & 李氏调速器  \\
+        埃克利普斯       & 250         & 三相 & 12121-1-A & 400                            & 410                                           & 李氏调速器  \\
+        利兰          & 500         & 单相 & 10596     & 395                            & 475                                           & 复励     \\
+        温查杰         & 750         & 单相 & PU-16     & 390                            & 403                                           & 碳堆调速器  \\
+        霍尔泽-卡伯特     & 1000        & 三相 & MG-153    & 340                            & 395                                           & 谐振式    \\
+        利兰          & 1500        & 单相 & PE-218-C  & 395                            & 450                                           & 并励     \\
+        GE          & 1500        & 单相 & PE-218-D  & 395                            & 440                                           & 并励     \\
+        艾尔韦斯        & 2500        & 单相 & PU-7      & 410                            & 430                                           & 调节励磁绕组 \\
+        埃克利普斯$^{*}$ & 840         & 单相 & 800-1-C   & 730                            & 900                                           & 复励     \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{4pt}
+    {\footnotesize
+        \begin{minipage}{10.7cm}
+            \hangindent=0.8em\noindent$^{*}$ 标称额定频率为 \qty{800}{Hz}．
+        \end{minipage}
+    }
+\end{table}
+
+\emph{李氏调速器}——\gls{lee-regulator}是一种离心式装置，它交替断开和闭合串联在电动机励磁绕组中一只固定电阻两端的短路通路．短路触点装在离心装置上，可设定在彼此相差 \qty{5}{\percent} 以内的任意预定转速下断开和闭合．因此调速性能良好，速度调整率可维持在约 \qty{5}{\percent}．此类\gls{speed-regulator}会产生大量难以抑制的射频噪声，并对输出电压造成明显的调制．
+
+\emph{稳压器控制}——调速也可以借助由发电机\gls{voltage-regulator}控制的调节励磁绕组来实现．这种方法应用于由温查杰公司（Wincharger Corporation）设计、并由温查杰与艾尔韦斯（Airways）制造的 \qty{2500}{VA}、PU-7 型逆变器中．其原理图示于 \zcref{fig:pu7-wiring-diagram}．\transnote{原书 \zcref{fig:pu7-wiring-diagram} 中自“主接触器”与“次级接触器”之间母线直接引向“串励绕组”与“电动机电枢”节点的粗实线，在电路拓扑上会将次级接触器与串励绕组永久短接（对照 \zcref{fig:inverter-starting-contactors,fig:inverter-aux-starting-relay}），疑系原书制图连线笔误；本图照原貌忠实复刻．}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.90\textwidth}{!}{\input{figures/fig14-18}}
+    \caption{PU-7 型机载\glstext{motor-alternator}原理接线图，\qty{2500}{VA}，\qty{115}{V}，\qty{400}{Hz}．}
+    \label{fig:pu7-wiring-diagram}
+\end{figure}
+
+当输入电压或逆变器负载变化时，稳压器中碳堆的电阻随之改变，以维持输出电压恒定．这同时也沿正确方向改变流经电动机调节励磁绕组的电流，从而维持转速恒定．电动机的设计保证主励磁绕组与调节励磁绕组之间具有适当的磁通分配．调节励磁绕组和\origpage{575}交流发电机励磁绕组的电阻必须与碳堆的正常电阻范围保持适当关系，才能获得良好的调速性能．
+
+\origpage{576}如果将稳压器从电路中拆下，\gls{alternator}仍会发出电压，因为励磁电流会经由电动机调节励磁绕组流至发电机励磁绕组．而对于不\origpage{577}带调节励磁绕组的逆变器，将稳压器从电路中拆下会使交流发电机电压消失．
+
+为了采用这种方法获得良好效果，电动机励磁绕组必须在饱和以下工作，这会增加磁路的重量．
+
+\emph{调谐电路控制}——霍尔泽-卡伯特电气公司（Holtzer-Cabot Electric Company）在其 MG-153 型逆变器（\zcref{fig:mg153-schematic-circuit}）中采用了一种颇有意思的调速方法．与向调节励磁绕组供电的整流器串联连接的电抗器和电容器，设计为在远高于交流发电机额定频率（本例中为 \qty{400}{Hz}）的频率下发生谐振．因此，该电路工作在谐振曲线的低频侧；任何转速变化都会改变电路的电抗，从而沿正确方向改变励磁电流以实现调速．万一电动机达到的转速\origpage{578}所产生的频率高于谐振频率，电机转速便会持续升高，仅受摩擦损耗和风阻损耗的限制．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig14-19}}
+    \caption{霍尔泽-卡伯特 MG-153 型机载\glstext{motor-alternator}电路原理图．额定输出：三相 \qty{750}{VA}、\qty{115}{V}、\qty{400}{Hz}；单相 \qty{250}{VA}、\qty{26}{V}、\qty{400}{Hz}．接地端为各电路公共端．}
+    \label{fig:mg153-schematic-circuit}
+\end{figure}
+
+\emph{离心控制}——机载逆变器上最新采用的调速方法是霍尔泽-卡伯特电气公司所使用的\gls{carbon-pile-governor}．该调速器示于 \zcref{fig:hc-carbon-pile-governor}，安装在 \qty{750}{VA} 的 PU-16 型逆变器上的实物则示于 \zcref{fig:wincharger-hc-governor-photo}．电气连接示于原理图 \zcref{fig:pu16-inverter-schematic} 中．逆变器轴端的离心装置作用于碳堆，使转速升高时减小施加在碳堆上的压力，转速降低时增大该压力．如 \zcref{fig:hc-carbon-pile-governor} 所示，电机静止时，碳堆由旋转部件中的大螺旋弹簧压紧．此时电阻最小，提供最大励磁以获得良好的起动特性．随着电机转速升高，离心重锤压缩弹簧并减小碳堆上的压力，使其电阻增大．若电机超过额定转速，碳堆将被调节螺钉下方的弹簧压缩．在额定转速下，碳堆在这两根弹簧之间保持平衡，转速的微小变化即会引起相对较大的电阻变化．弹簧 $A$ 和 $B$ 用于定位容纳碳堆的套管．\footnote{C.~T.~Button, ``A Carbon-pile Speed Governor,'' \textit{AIEE Transactions}, \textbf{65}, 4 (January 1946).}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig14-20}}
+    \caption{霍尔泽-卡伯特电气公司\glstext{carbon-pile-governor}．}
+    \label{fig:hc-carbon-pile-governor}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \raisebox{-0.5\height}{\includegraphics[width=0.47\textwidth]{figures/fig14-21a.png}}%
+    \hfill
+    \raisebox{-0.5\height}{\includegraphics[width=0.47\textwidth]{figures/fig14-21b.png}}
+    \caption{温查杰公司带霍尔泽-卡伯特调速装置的机载\glstext{motor-alternator}．}
+    \label{fig:wincharger-hc-governor-photo}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig14-22}}
+    \caption{温查杰 PU-16 型机载\glstext{inverter}电路原理图，\qty{750}{VA}，\qty{115}{V}，\qty{400}{Hz}．}
+    \label{fig:pu16-inverter-schematic}
+\end{figure}
+
+\emph{电子调速装置}——本迪克斯航空公司埃克利普斯-先锋分部（Eclipse-Pioneer Division）最近研制出一种电子调速装置，用于容量为 \qty{1500}{VA} 及以上的电动交流发电机组．该调速器设计用于将转速保持在陆海军联合规范 AN-I-10 规定的限值以内．
+
+\section{电动直流变流机}\label{sec:dynamotors}
+
+\origpage{579}对于在不超过 \qty{1000}{V} 或 \qty{1200}{V} 下向较小型雷达整机提供中等功率的应用，\gls{dynamotor}在重量和效率方面往往比逆变器更为经济．电动直流变流机在定子上装有常规直流并励绕组和串励绕组，在转子上装有一个或多个电枢绕组．转子绕组通过电刷和换向器由输入电压激励．
+
+可在单个转子绕组上引出抽头以获得所需的次级电压；也可以采用独立的转子绕组，合理选择其与初级绕组的匝数比以提供正确的输出电压．所需的直流电压由次级绕组经换向器引出．人们已制造出输出电压高达 \qty{2000}{V} 的电动直流变流机，但这类电机在换向和绝缘方面面临严峻困难．双输出和三输出电动直流变流机十分常见，也已制成若干具有四路输出的电机（\zcref{fig:eicor-aircraft-dynamotor}），但因所涉及的绕组和换向器数目过多，再多输出已不切实际．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\textwidth]{figures/fig14-23.png}
+    \caption{艾科尔公司（Eicor Inc.）机载\glstext{dynamotor}．}
+    \label{fig:eicor-aircraft-dynamotor}
+\end{figure}
+
+军用飞机所用的电动直流变流机按 \qty{27.5}{V} 输入电压制造．汽车、商用飞机及其他杂项用途的电动直流变流机则按 \num{6}、\num{12}、\num{32} 和 \qty{110}{V} 输入电压制造．输出额定值从 \qty{14}{V} 或更低直至 \qty{1200}{V} 以上，电流从 \qty{30}{mA} 至 \qty{5}{A}，可一次采用两路、三路或四路任意组合．重量从总输出 \qty{20}{W} 时的 \qty{2.3}{kg} 到输出 \qty{400}{W} 时的 \qty{11.8}{kg} 不等．效率介于 \qty{40}{\percent} 至 \qty{60}{\percent} 之间．
+
+电动直流变流机的电压调整率较差．此外，输入电压的变动可能高达 \qty{10}{\percent}．若实际线路电压为 \qty{27.5}{V}，可将电动直流变流机\origpage{580}设计为 \qty{19}{V} 或 \qty{20}{V} 输入，并在供电线路中串联一只可变控制电阻．该电阻可以采用\gls{carbon-pile-regulator}，将碳堆串联在线路中，而将其工作线圈跨接在紧靠电动直流变流机前方的线路两端．在恒定负载下，当输入电压在 \qty{25}{V} 至 \qty{29}{V} 之间变化时，输出电压的调整率可保持在 \qty{5}{\percent} 至 \qty{10}{\percent} 范围内．随着负载变化，调整率会变差．
+
+\emph{升压电枢调压}——改善电动直流变流机电压调整率的一项近期进展，是在电动直流变流机\origpage{581}内部增设\gls{booster-armature}绕组和调节励磁绕组．\zcref{fig:bendix-dynamotor-photo} 的照片展示了一台三电压输出电动直流变流机，\zcref{fig:booster-dynamotor-schematic} 则以原理图形式示出了一台双电压输出电机的电路．在任何多输出电动直流变流机中，只能对其中一路电压进行稳压，但除非各电路负载极不均衡，否则未稳压的各路电压都会紧密跟随被稳压的电压．调压可通过以下几种方式实现：（1）所有输出电路都在升压电枢上绕有绕组，尽管仅对其中一路加以控制（\zcref{fig:booster-dynamotor-schematic}）；（2）仅被稳压的那一路电压设有升压绕组；（3）被稳压的电压完全在升压电枢绕组中产生．第三种方法仅适用于低电压，因为产生高电压需要大量匝数和相对较高的励磁电流．\footnote{无论在哪种情况下，对最高电压输出进行稳压都很少切实可行，因为稳压器线圈电路中需要接入限流电阻，而在高电压下电阻中的损耗会过大．同时，对较高电压进行稳压也没那么重要，因为这很容易由雷达整机内部的稳压电路完成．}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\textwidth]{figures/fig14-24.png}
+    \caption{本迪克斯\glstext{dynamotor}．}
+    \label{fig:bendix-dynamotor-photo}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig14-25}}
+    \caption{带升压绕组和调节励磁绕组的双输出\glstext{dynamotor}原理图．}
+    \label{fig:booster-dynamotor-schematic}
+\end{figure}
+
+当输入电压在 \qty{25}{V} 至 \qty{29}{V} 范围内、电动直流变流机从空载到满载变化时，输出电压的变化约为 \qty{3}{\percent}．升压电枢和调节励磁绕组会增大电动直流变流机的尺寸和重量，但稳压器本身可以比串联稳压器小得多，因为它承载的只是励磁电流而非线路电流．
+
+\section{振子电源}\label{sec:vibrator-power-supplies}
+
+若所需功率相对较小，则\gls{vibrator-power-supply}颇为实用．常规振子（例如汽车收音机中商用的那种）能够向变压器提供 \qty{50}{W} 至 \qty{60}{W} 的方波交流电．变压器输出经整流和滤波后，即可提供适当电压的直流电．
+
+与电动直流变流机不同，振子电源能够提供多路不同的直流输出电压，而不会使电源重量不成比例地增加．例如，完全可以同时提供 \qty{2500}{V}、\qty{5}{mA}，\qty{250}{V}、\qty{100}{mA} 以及 \qty{-150}{V}、\qty{5}{mA} 的直流输出，而其总重量与按 \qty{115}{V}、\qty{60}{Hz} 交流线路供电设计的常规电源大致相当．刚述及的这种振子电源重 \qty{2.7}{kg} 至 \qty{3.6}{kg}，视其封装方式和所需滤波程度而定．
+
+振子电源的输出电压可采用串联电子管式电子稳压器来稳压，但这种稳压器往往会浪费功率．此外，整流管阴极也会消耗输出功率．当需要多路直流输出电压时，\origpage{582}整流管阴极可能会消耗掉 \qty{50}{W} 至 \qty{60}{W} 可用功率中的很大一部分．
+
+可将两台或多台振子电源设计为在直流输出侧串联或并联运行，从而用小型振子获得更大的电流或电压．市面上已有能够由 \qty{12}{V} 至 \qty{14}{V} 或 \qty{24}{V} 至 \qty{28}{V} 直流电源提供 \qty{200}{W} 及以上功率的大型振子，但对于大于 \qty{250}{W} 的输出，通常还是采用常规逆变器配变压器-整流器电源更为方便．
+
+以直流输出与直流输入之比计，振子电源的效率通常为 \qty{50}{\percent} 至 \qty{70}{\percent}．
+
+通常必须采取预防措施来降低振子电源产生的无线电干扰．在电源输入引线中串入小型射频扼流圈、在输入和输出端接入云母射频旁路电容器，并采取周密的屏蔽和接地措施，对于机载应用通常即可提供足够的无线电干扰抑制．若要求极低的噪声电平，则可能需要将振子、变压器以及每个直流纹波滤波器分别加以屏蔽，并在变压器的每条连接线上使用射频扼流圈．不过，在振子电源中抑制无线电噪声通常比在小型电动直流变流机中省事．
+
+振子可封装在气密容器内供货，因而能够设计出适用于极端高度和湿度条件的电源．
+
+量产型小型振子的簧片频率约为 \qty{100}{Hz} 至 \qty{115}{Hz}．配合设计良好的电源使用时，这类振子的有效寿命至少为 \qty{500}{h}．
+
+近期已研制出簧片频率约为 \qty{180}{Hz} 的振子．在这一较高频率下可以使用更小的变压器，从而可使总重量减轻 \qty{20}{\percent} 至 \qty{25}{\percent}．这类振子的寿命可能略短于低频振子．关于振子电源更详尽的论述见本丛书第 17 卷第 12 章．
+
+\section{机载雷达电源建议小结}\label{sec:aircraft-power-summary}
+
+\begin{enumerate}
+    \item 从整体上通盘考虑特定飞机的雷达-无线电电源问题．可以省去哪些电动直流变流机？可以合并哪些逆变器？全部设备是否统一设计为由同一标准交流电源供电？往往由此节省的重量便足以使诸如\gls{electronic-voltage-regulator}之类的精密改进措施物有所值．
+    \item 凡有可能，均应采用直接驱动发电机，既可以是恒频的（若飞机已如此装备），也可以是变频的．如果\origpage{583}整机中有部分电路需要固定频率，则考虑增设一台直流-交流辅助电动交流发电机组．
+    \item 对发动机发电机或电动交流发电机组采用电子稳压．
+    \item 对小负载考虑采用振子．
+\end{enumerate}
+
+\chapterpart{地面与舰载系统}
+
+地面雷达系统的电源应尽可能取自商用电网，同时遵循下文概述的若干预防措施．地面雷达供电的一般问题可分为四大类：
+
+\begin{enumerate}
+    \item 具备商用电网供电的固定台站．
+    \item 无商用电网供电的固定台站所用大型系统（要求在任何条件下均高度可靠），或机动式大型系统．
+    \item 无商用电网的固定台站或机动用途所用小型系统．
+    \item 小型超便携机动整机．
+\end{enumerate}
+
+在选用特定的发动机-发电机组或任意特定交流发电机时，若要获得令人满意的性能和特性，就必须认真审视机组（尤其是交流发电机）的规格．通信兵手册 TM 11-223 中载有一份颇具参考价值的陆军标准电源一览表．然而，其中列出的多数机组最初并非针对雷达而设计．因此，不经改装，其电气性能未必能满足雷达需求．关于选择交流发电机和发动机-发电机组所涉及诸因素的更详尽讨论，见《辐射实验室丛书》第 17 卷第 12 章．
+
+\section{固定台站}\label{sec:fixed-locations}
+
+为雷达设施配备商用电网供电时，必须着重考虑三项主要因素：（1）所需的可靠性；（2）电源电压稳定性；（3）公共负载带来的干扰．
+
+\emph{可靠性}——若必须提供极高可靠性的供电，则来自一级公用电力企业的商用供电最为令人满意，前提是配有与正常供电互为冗余的应急馈电线路（最好沿备用路由敷设）接至公用电力系统的网络变电站．同时还应配备一台应急内燃机-交流发电机组（若认为必要，可设为自动起动）．这种配置优于长期依赖就地发电．必须遵循定期维护计划：应急发动机每周至少空载运行 1 小时，每月\origpage{584}至少满载运行 2 小时．对于上述这类应急供电，汽油\gls{prime-mover}可靠且令人满意．
+
+\emph{电源电压稳定性}——若供电取自电压不稳定的电源，则必须采用就地稳压措施．如果电压变化缓慢且无瞬变，则可通过带自动或手动控制的\gls{induction-regulator}、手动或伺服驱动的抽头自耦变压器，或（对于小负载）\gls{variac}予以消除．例如，考虑由与其他电力用户共用线路供电的偏远信标站\glsidx{radar-beacon}使用商用电网的情况．夜幕降临时，线路负载增加会使信标站处的电压降低．伺服驱动的自耦调压器已证明在此类场合颇为有效．
+
+\emph{公共负载的干扰}——若与雷达共用供电线路的负载具有很高的间歇性用电需求，尤其是当系统总容量相对于这些负载偏小时，可能会遇到严重的瞬变干扰．隔离电动发电机组是解决此类难题的唯一令人满意的方案．若并非必须同步频率，则采用感应电动机驱动优于结构更复杂的同步电动机．在可能的情况下，使输入与输出供电规格保持一致，并提供在发生故障时旁路该隔离机组的手段，是一种良好做法．也就是说，若主电网为三相 \qty{220}{V}、\qty{60}{Hz}，则该电动发电机组应为三相 \qty{220}{V}（\qty{60}{Hz}）输入、三相 \qty{220}{V}（\qty{58}{Hz}）输出．
+
+\section{无商用电网处的大型系统}\label{sec:large-systems-no-commercial-power}
+
+在要求原动机 24 小时连续运行的场合，必须配备两套相同的发电设备，一用一备．两套设备应当可以互换，并交替投入运行，以确保可靠供电．若要求极高的可靠性，则应配备三台发动机；这样便可以拆检维护其中一台，而不致在运行发动机发生故障时冒整个系统彻底瘫痪的风险．所配发电机的容量应始终至少为估算负载的两倍，以便日后加装最初未予规定的辅助设备．在连续运行方面，柴油发动机显然比汽油发动机更为可靠．柴油燃料和柴油废气也更为安全．
+
+对于大于 \qty{7.5}{kVA} 的负载，应采用 \num{208}/\qty{120}{V} 三相 \qty{60}{Hz} 交流电．选用三相 \qty{60}{Hz} 是可取的，因为该规格的电动机结构紧凑且操作简便．如果重量很重要，采用三相电源通常还能减轻整流-滤波电源的重量．
+
+对于大型机动系统，宜先调研美国陆军标准电源机组的供应情况．遗憾的是，此类系统中的稳压器\origpage{585}对于雷达设备几乎一律不能令人满意，因为它们往往会使交流电压产生幅值调制．人们常常不得不改用手动变阻器来控制励磁机励磁绕组或交流发电机励磁绕组．雷达负载通常恒定或近似恒定，待设备达到正常工作温度后，手动控制只需偶尔调节即可．这类发动机通常装有\gls{flyball-governor}，维护良好时令人满意，可将输出频率维持在约 \qty{58}{Hz} 至 \qty{62}{Hz} 的范围内．
+
+\section{小型机动设备}\label{sec:smaller-mobile-units}
+
+若要求高可靠性，尽管存在重量代价，此时仍必须遵守与大型系统相同的考虑．例如，一部要求在任何条件下每天运行 24 小时的导航辅助设备，即便仅消耗 \qty{750}{W}，也必须采用保守设计、长寿命的原动机并配备备用设备．
+
+人们在将重约 \qty{230}{kg}、输出 \qty{5}{kW} 的机组封装成便于携运的形式方面倾注了大量设计心血．针对输出功率高达约 \qty{2}{kW} 的电源机组，二冲程汽油发动机也取得了长足发展．将来很可能会有各种额定功率的二冲程发动机配 \qty{400}{Hz} 发电机机组面世；与同等额定功率的四冲程发动机配 \qty{60}{Hz} 发电机机组相比，这类机组轻巧紧凑得多．
+
+诚然，二冲程发动机也存在一些缺点．与小型四冲程发动机相比，它们往往更难起动，并且由于排气口和火花塞容易积炭，往往需要更多维护．然而，作为机动机组，除了重量轻和结构紧凑之外，它们还具备两项优点：在野外更易于修理，并且比容易出现气门积炭和烧蚀的四冲程发动机所需更换的零件更少．
+
+\section{超便携设备}\label{sec:ultraportable-units}
+
+凡要求极轻重量之处，只能通过牺牲可靠性或缩短所需工作时间来换取．
+
+超便携地面雷达系统通常所需功率极小．若仅需工作数小时，这类系统可由小型蓄电池供电，用以驱动振子电源或电动直流变流机．
+
+若需要更长的工作时间，威斯康星州拉辛的雅各布森制造公司（Jacobsen Manufacturing Company）和宾夕法尼亚州费城的贾德森制造公司（Judson Manufacturing Company）已研制出与永磁励磁 \qty{400}{Hz} 发电机相连的极小型二冲程发动机．
+
+雅各布森公司生产一种额定功率 \qty{125}{W}、\qty{400}{Hz}、重约 \qty{5.9}{kg} 的机组．其单缸风冷二冲程发动机直接连接\origpage{586}至永磁发电机．转速由风叶调速器控制．
+
+贾德森公司生产多种小型型号，其中一种额定功率为 \qty{150}{W}、\qty{400}{Hz}，重约 \qty{6.8}{kg}．其总体设计与雅各布森机组相似，只是发动机与发电机之间通过皮带连接．
+
+永磁发电机的输出电压无法直接调节，但在输出端串联电容可在负载变化时将输出电压稳定在约 \qty{\pm 5}{\percent} 以内．通过手动调节发动机上的调速器，可以改变电压以补偿温度变化．
+
+除常规汽油发动机之外，人们还已着手开展小型原动机的研制工作．\gls{radiation-laboratory}曾制造出能够输出约 \qty{300}{W} 机械功率的小型蒸汽机，但在工作结束时尚未研制出令人满意的锅炉．小型蒸汽机和燃气轮机因其易于控制且灵活性强而颇具吸引力．进一步研制或许能催生出若干颇有价值的小型原动机．
+
+\section{舰载雷达系统}\label{sec:ship-radar-systems}
+
+为大型舰载雷达系统供电所面临的问题主要是稳定性．多数现代军舰配备三相 \qty{440}{V}、\qty{60}{Hz} 电源，但该电源会受到 \qty{10}{\percent} 至 \qty{20}{\percent} 的电压瞬变波动以及约 \qty{5}{\percent} 的频率瞬变波动．这些瞬变是由炮塔驱动装置和飞机升降机等大型负载的突然投入引起的．
+
+由 \qty{60}{Hz} 电动发电机组为雷达系统供电已取得良好效果．该机组采用感应电动机驱动交流发电机；在负载不太重时，输入电压变化引起的电动机转速变化相对较小．电动机转速虽倾向于随频率变化，但机组的机械惯量通常足以在常见的短时频率瞬变期间维持转速．感应电动机的额定功率应比驱动交流发电机所需功率大 \qty{50}{\percent} 左右．最好使交流发电机的输出规格与舰船电网相同，以便在电动交流发电机组发生故障或停机维护时，雷达系统能够直接由舰船电网供电．
+
+电动机与交流发电机之间可采用直接联轴或皮带连接；因结构简单，通常优先采用直接联轴．直接连接的交流发电机其输出频率将比 \qty{60}{Hz} 低一个感应电动机的转差频率．这使输出频率落于 \qty{57}{Hz} 至 \qty{58}{Hz}，对于变压器或其他 \qty{60}{Hz} 设备的运行通常令人满意．
+
+目前尚无真正令人满意的方法来稳定该交流发电机的输出电压．大多数现有稳压器\origpage{587}都倾向于不稳定，表现出约 \qty{20}{Hz} 至 \qty{40}{Hz} 的快速\gls{hunting}．这对照明或电动机负载或许不成问题，却是导致 PPI 显示器\glsidx{ppi}出现\gls{spoking}以及其他形式雷达显示不稳定的主要原因之一．
+
+有一种使用稳压器的方法已取得一定程度的成功，即在励磁电路中将一只变阻器与稳压器的调节电阻串联起来．假设需要 \qty{115}{V} 输出，可将稳压器调定在 \qty{118}{V} 至 \qty{120}{V} 稳压，并利用变阻器接入足够的电阻，使得整机处于正常工作温度且满雷达负载时电压恰为 \qty{115}{V}．这样一来，在正常工作条件下，稳压器处于完全退出状态而不起作用．如果电压升高（例如在预热期间或雷达处于待机状态时），一旦电压升至 \qty{118}{V} 至 \qty{120}{V}，稳压器便会切入以阻止电压进一步上升．如果出现高于正常的负载导致输出电压下降，则必须手动调节该变阻器．不过，由于电动发电机组起到机电飞轮的作用以吸收舰船电源中的瞬变波动，整个系统的运行仍相当平稳且令人满意．

@@ -1,0 +1,129 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        dot/.style={fill=black, circle, inner sep=1.18pt},
+        arr/.style={-{Stealth[length=4.2pt, width=2.5pt]}, line width=0.72pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.18);
+            \draw[wire] (-0.21, -0.18) -- (0.21, -0.18);
+            \draw[wire] (-0.13, -0.26) -- (0.13, -0.26);
+            \draw[wire] (-0.06, -0.34) -- (0.06, -0.34);
+        },
+        vRes/.pic={
+            % Vertical zigzag resistor, length 0.72 cm downwards
+            \draw[wire] (0, 0) -- (0, -0.06)
+            -- (0.11, -0.12) -- (-0.11, -0.22) -- (0.11, -0.32)
+            -- (-0.11, -0.42) -- (0.11, -0.52) -- (-0.11, -0.62)
+            -- (0, -0.67) -- (0, -0.72);
+        },
+        vCoilL/.pic={
+            % 4-loop vertical coil bulging LEFT, length 0.96 cm downwards
+            \foreach \k in {0, 1, 2, 3} {
+                \draw[wire] (0, {-0.24*\k})
+                .. controls (-0.26, {-0.24*\k}) and (-0.26, {-0.24*\k - 0.24}) ..
+                (0, {-0.24*\k - 0.24});
+            }
+            \foreach \k in {1, 2, 3} {
+                \draw[wire] (0, {-0.24*\k})
+                .. controls (0.12, {-0.24*\k + 0.04}) and (0.12, {-0.24*\k - 0.04}) ..
+                (0, {-0.24*\k});
+            }
+        },
+        vCoilR/.pic={
+            % 4-loop vertical coil bulging RIGHT, length 0.96 cm downwards
+            \foreach \k in {0, 1, 2, 3} {
+                \draw[wire] (0, {-0.24*\k})
+                .. controls (0.26, {-0.24*\k}) and (0.26, {-0.24*\k - 0.24}) ..
+                (0, {-0.24*\k - 0.24});
+            }
+            \foreach \k in {1, 2, 3} {
+                \draw[wire] (0, {-0.24*\k})
+                .. controls (-0.12, {-0.24*\k + 0.04}) and (-0.12, {-0.24*\k - 0.04}) ..
+                (0, {-0.24*\k});
+            }
+        },
+        diode/.pic={
+            % Oriented along +x axis (anode at -0.11, cathode bar at +0.11)
+            \fill[black] (-0.11, -0.10) -- (-0.11, 0.10) -- (0.10, 0) -- cycle;
+            \draw[line width=0.95pt] (0.11, -0.11) -- (0.11, 0.11);
+        },
+    ]
+    % =========================================================
+    % 1. 左侧：直流正极、碳堆稳压器可变电阻、交流发电机励磁绕组与初级 P
+    % =========================================================
+    \draw[wire] (3.30, 4.10) -- (3.30, 3.66);
+    \node[lbl, anchor=south] at (3.30, 4.14) {直流正极};
+
+    % 碳堆稳压器可变电阻（斜箭头右上穿过）
+    \pic at (3.30, 3.66) {vRes};
+    \draw[arr] (2.98, 3.04) -- (3.66, 3.62);
+    \node[lbl, anchor=east] at (2.88, 3.44) {碳堆\\稳压器};
+
+    % 分支节点
+    \draw[wire] (3.30, 2.94) -- (3.30, 2.40);
+    \node[dot] at (3.30, 2.40) {};
+
+    % 交流发电机励磁绕组（并联在初级 P 左侧）
+    \draw[wire] (3.30, 2.40) -- (1.82, 2.40) -- (1.82, 2.02);
+    \pic at (1.82, 2.02) {vCoilL};
+    \node[lbl, anchor=east] at (1.46, 1.54) {交流发电机\\励磁绕组};
+    \draw[wire] (1.82, 1.06) -- (1.82, 0.68) -- (3.30, 0.68);
+
+    % 稳定变压器初级绕组 P
+    \draw[wire] (3.30, 2.40) -- (3.30, 2.02);
+    \pic at (3.30, 2.02) {vCoilR};
+    \node[lbl, anchor=east] at (3.02, 1.54) {P};
+    \draw[wire] (3.30, 1.06) -- (3.30, 0.68);
+
+    % 接地节点
+    \node[dot] at (2.56, 0.68) {};
+    \pic at (2.56, 0.68) {gnd};
+
+    % =========================================================
+    % 2. 稳定变压器铁芯与次级绕组 S + 稳压器控制线圈
+    % =========================================================
+    \draw[wire] (3.68, 2.06) -- (3.68, 1.02);
+    \draw[wire] (3.82, 2.06) -- (3.82, 1.02);
+
+    % 稳压器控制线圈（位于 S 正上方）
+    \pic at (4.20, 3.78) {vCoilL};
+    \draw[wire] (4.20, 2.82) -- (4.20, 2.02);
+
+    % 次级绕组 S
+    \pic at (4.20, 2.02) {vCoilL};
+    \node[lbl, anchor=west] at (4.48, 1.54) {S};
+
+    % 上下引线至桥式整流器左右直流端
+    \draw[wire] (4.20, 3.78) -- (4.20, 4.10) -- (5.24, 4.10) -- (5.24, 2.00);
+    \draw[wire] (4.20, 1.06) -- (4.20, 0.68) -- (7.16, 0.68) -- (7.16, 2.00);
+
+    % =========================================================
+    % 3. 全波桥式整流器（左/右接直流负载，上/下接 115 V 400 Hz 交流输入）
+    % =========================================================
+    \coordinate (rL) at (5.24, 2.00);
+    \coordinate (rT) at (6.20, 2.96);
+    \coordinate (rR) at (7.16, 2.00);
+    \coordinate (rB) at (6.20, 1.04);
+
+    \draw[wire] (rL) -- (rT) -- (rR) -- (rB) -- cycle;
+    \node[dot] at (rL) {};
+    \node[dot] at (rT) {};
+    \node[dot] at (rR) {};
+    \node[dot] at (rB) {};
+
+    % 4 只整流元件（全部朝左侧导通：T->L, B->L, R->T, R->B）
+    \pic[rotate=-135, transform shape] at ($(rT)!0.5!(rL)$) {diode};
+    \pic[rotate=135, transform shape] at ($(rB)!0.5!(rL)$) {diode};
+    \pic[rotate=135, transform shape] at ($(rR)!0.5!(rT)$) {diode};
+    \pic[rotate=-135, transform shape] at ($(rR)!0.5!(rB)$) {diode};
+
+    \node[lbl] at (6.20, 2.00) {整流器};
+
+    % 交流输入线（115 V, 400 Hz）
+    \draw[wire] (rT) -- (8.36, 2.96);
+    \draw[wire] (rB) -- (8.36, 1.04);
+    \node[lbl] at (7.86, 2.00) {\qty{115}{V}\\\qty{400}{Hz}};
+\end{tikzpicture}

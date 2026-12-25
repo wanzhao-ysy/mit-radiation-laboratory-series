@@ -1,0 +1,60 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=0.50cm, y=0.50cm,
+        line cap=round, line join=round,
+        gridline/.style={line width=0.35pt, black!45},
+        axisbox/.style={line width=0.75pt},
+        curve/.style={line width=0.95pt, black},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.65pt},
+        lbl/.style={font=\scriptsize},
+        axlbl/.style={font=\footnotesize},
+    ]
+    % 严格像素数字化自 400 DPI 扫描页 orig_567.png：
+    % 精确核实网格为 15 列 × 12 行（纵轴 110..122 V，每格 1 V；横轴 0..15 格）
+    % 映射：X = col in [0, 15]，Y = V - 110 in [0, 12]
+
+    % 1. 均匀方格网（15 × 12）
+    \foreach \ix in {1, ..., 14} {
+        \draw[gridline] (\ix, 0) -- (\ix, 12);
+    }
+    \foreach \iy in {1, ..., 11} {
+        \draw[gridline] (0, \iy) -- (15, \iy);
+    }
+
+    % 2. 外框
+    \draw[axisbox] (0, 0) rectangle (15, 12);
+
+    % 3. 坐标轴刻度与标题
+    \foreach \yv/\yt in {0/110, 5/115, 10/120} {
+        \node[left=3pt, lbl] at (0, \yv) {\yt};
+    }
+    \node[rotate=90, anchor=south, axlbl] at (-1.55, 6.0) {交流输出电压 / \unit{V}};
+
+    % 底部方向箭头（旋出 / 旋入）与横轴标题
+    \draw[arr] (1.35, -0.78) -- (0.05, -0.78);
+    \node[lbl, anchor=west] at (1.42, -0.78) {旋出};
+    \node[lbl, anchor=east] at (13.58, -0.78) {旋入};
+    \draw[arr] (13.65, -0.78) -- (14.95, -0.78);
+    \node[axlbl, anchor=north] at (7.50, -1.25) {碳堆螺钉圈数};
+
+    % 4. 碳堆稳压器调节特性曲线（严格像素采样点）
+    \begin{scope}
+        \clip (0, 0) rectangle (15, 12);
+        \draw[curve] plot[smooth] coordinates {
+            (0.00, 3.42) (0.55, 3.70) (1.32, 4.14) (2.08, 4.62)
+            (2.60, 5.00) (3.34, 5.43) (4.09, 5.86) (5.10, 6.42)
+            (6.11, 7.02) (6.87, 7.47) (7.62, 7.81) (8.10, 7.96)
+            (8.63, 7.68) (9.14, 7.08) (9.66, 6.08) (9.95, 5.54)
+            (10.22, 5.26) (10.48, 5.18) (10.80, 5.29) (11.17, 5.53)
+            (11.66, 6.13) (12.17, 7.00) (12.67, 7.80) (13.19, 8.63)
+            (13.69, 9.39) (14.19, 10.11) (14.70, 10.93) (15.00, 11.38)
+        };
+    \end{scope}
+
+    % 5. 特征点 A（谷底 115 V）与 B（最佳工作点 117 V）标注（白底防压网格）
+    \node[lbl, fill=white, inner sep=1pt] (ptA) at (11.55, 3.40) {$A$};
+    \draw[arr] (ptA.north west) -- (10.48, 5.08);
+
+    \node[lbl, fill=white, inner sep=1pt] (ptB) at (13.85, 4.45) {$B$};
+    \draw[arr] (ptB.north west) -- (12.24, 6.92);
+\end{tikzpicture}

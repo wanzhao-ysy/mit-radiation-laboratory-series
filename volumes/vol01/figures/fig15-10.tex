@@ -1,0 +1,225 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        unit/.style={
+            draw,
+            dashed,
+            line width=0.55pt,
+            dash pattern=on 4pt off 2.4pt
+        },
+        blk/.style={
+            draw,
+            line width=0.65pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=2pt
+        },
+        wire/.style={
+            line width=0.55pt
+        },
+        lbl/.style={
+            font=\scriptsize,
+            align=center,
+            inner sep=1.2pt
+        },
+        unitlbl/.style={
+            font=\footnotesize,
+            align=center,
+            inner sep=1.5pt
+        },
+        midarr/.style={
+            -{Stealth[length=4.5pt, width=2.8pt]}
+        }
+    ]
+
+    % 辅助宏：在路径中间绘制单个实心方向箭头（起点 -> 方向目标点）
+    \newcommand{\arrtip}[2]{%
+        \draw[line width=0.55pt, -{Stealth[length=4.5pt, width=2.8pt]}] #1 -- #2;%
+    }
+
+    % ====================================================================
+    % 1. 收发机（Transmitter-receiver，左侧带弧形加压鼻罩与右侧法兰）
+    % ====================================================================
+    % 虚线外框（加压圆顶外壳 + 右侧安装法兰）
+    \draw[unit]
+    (1.42, 5.75) -- (5.45, 5.75)
+    (1.42, 1.45) -- (5.45, 1.45)
+    (5.45, 5.95) -- (5.45, 1.25)
+    (1.42, 5.75) .. controls (-0.18, 5.05) and (-0.18, 2.15) .. (1.42, 1.45);
+    % 鼻罩与机身内部虚线隔板
+    \draw[line width=0.45pt, dash pattern=on 2.5pt off 2.0pt, black!70]
+    (1.42, 5.65) -- (1.42, 1.55);
+
+    % 鼻罩内部模块：调制器与磁控管
+    \node[font=\footnotesize, align=center] at (0.78, 3.60) {调制器\\[-1pt]与\\[-1pt]磁控管};
+
+    % 内部实线子框
+    \node[blk, minimum width=1.42cm, minimum height=0.88cm] (td) at (2.32, 5.12) {延时装置};
+    \node[blk, minimum width=1.42cm, minimum height=0.88cm] (rx) at (3.94, 5.12) {接收机};
+    \node[blk, minimum width=3.04cm, minimum height=0.62cm] (dup) at (3.13, 4.18) {双工器};
+    \node[blk, minimum width=1.34cm, minimum height=0.86cm] (mix) at (2.28, 3.24) {混频器};
+    \node[blk, minimum width=1.34cm, minimum height=0.88cm] (trig) at (2.28, 2.14) {触发\\[-1pt]放大器};
+    \node[blk, minimum width=1.52cm, minimum height=1.64cm] (afc) at (3.89, 2.74) {搜索与信标\\[-1pt]AFC 单元};
+    \node[blk, minimum width=0.52cm, minimum height=3.92cm] (trlv) at (5.05, 3.60) {低\\压\\电\\源};
+
+    \node[unitlbl, anchor=north] at (3.30, 1.32) {收发机};
+
+    % ====================================================================
+    % 2. 显示器（Indicator，上部居中偏左，含阴极射线管虚实轮廓）
+    % ====================================================================
+    % 虚线外框（上矩形 + 下喇叭口）
+    \draw[unit]
+    (5.58, 10.12) -- (7.42, 10.12) -- (7.42, 7.30) -- (7.92, 6.72)
+    -- (5.08, 6.72) -- (5.58, 7.30) -- cycle;
+
+    % 内部阴极射线管轮廓（浅灰填充，显露锥面用细实线，被子框遮挡管颈用细虚线）
+    \fill[black!5]
+    (6.05, 9.96) -- (6.95, 9.96) -- (6.95, 7.36) -- (7.58, 6.80)
+    -- (5.42, 6.80) -- (6.05, 7.36) -- cycle;
+    \draw[line width=0.45pt, black!75]
+    (6.05, 7.42) -- (5.42, 6.80) -- (7.58, 6.80) -- (6.95, 7.42);
+    \draw[line width=0.42pt, dash pattern=on 2.2pt off 1.8pt, black!60]
+    (6.05, 7.42) -- (6.05, 9.96) -- (6.95, 9.96) -- (6.95, 7.42);
+
+    % 内部三个实线子框（白底覆盖管颈，外加透视细虚线标示管颈穿行）
+    \node[blk, minimum width=1.52cm, minimum height=0.68cm] (vid) at (6.50, 9.60) {视频放大器};
+    \node[blk, minimum width=1.52cm, minimum height=0.68cm] (foc) at (6.50, 8.64) {聚焦磁铁};
+    \node[blk, minimum width=1.52cm, minimum height=0.68cm] (def) at (6.50, 7.68) {偏转轭};
+
+    % 显示器与阴极射线管标注
+    \node[unitlbl, anchor=south east] at (5.46, 9.68) {显示器};
+    \node[lbl, anchor=north] (crtlbl) at (6.50, 6.66) {阴极射线管};
+    \draw[line width=0.45pt, -{Stealth[length=3.8pt, width=2.4pt]}]
+    (crtlbl.east) .. controls (7.60, 6.50) and (7.72, 6.68) .. (7.38, 6.96);
+
+    % ====================================================================
+    % 3. 同步机（Synchronizer，中央核心单元）
+    % ====================================================================
+    \draw[unit] (8.18, 3.22) rectangle (12.02, 7.26);
+
+    \node[blk, minimum width=1.64cm, minimum height=1.24cm] (swp) at (9.18, 6.44) {扫描电路};
+    \node[blk, minimum width=1.64cm, minimum height=1.24cm] (ig) at (11.02, 6.44) {亮度选通与\\[-1pt]触发电路};
+    \node[blk, minimum width=1.64cm, minimum height=1.24cm] (tim) at (9.18, 4.92) {定时振荡器};
+    \node[blk, minimum width=1.64cm, minimum height=1.24cm] (rmk) at (11.02, 4.92) {距离标记\\[-1pt]电路};
+    \node[blk, minimum width=3.48cm, minimum height=0.58cm] (ctl) at (10.10, 3.68) {控制装置};
+
+    \node[unitlbl, anchor=south] at (11.02, 7.32) {同步机};
+
+    % ====================================================================
+    % 4. 同步机电源（Synchronizer power supply，最右侧单元）
+    % ====================================================================
+    \draw[unit] (13.48, 2.75) rectangle (15.62, 6.18);
+
+    \node[blk, minimum width=1.72cm, minimum height=1.18cm] (hvps) at (14.55, 5.34) {高压电源};
+    \node[blk, minimum width=1.72cm, minimum height=1.18cm] (lvps) at (14.55, 3.60) {低压电源};
+
+    \node[unitlbl, anchor=north] at (14.55, 2.62) {同步机电源};
+
+    % ====================================================================
+    % 5. 天线与自整角机组件（Antenna & Selsyn，底部中右；忠实原图不加虚线外框）
+    % ====================================================================
+
+    % 粗水平安装基座横梁
+    \draw[line width=1.8pt] (8.24, 1.12) -- (11.98, 1.12);
+
+    % 自整角机（Selsyn）实线框
+    \node[blk, minimum width=1.52cm, minimum height=0.80cm, anchor=south] (sel) at (11.12, 1.15) {自整角机};
+
+    % 天线机械支架横杆与抛物面反射器
+    \draw[line width=0.55pt] (8.34, 0.72) -- (9.66, 0.72);
+    \draw[line width=1.05pt] (8.42, -0.02) .. controls (8.72, 0.48) and (9.30, 0.68) .. (9.96, 0.66);
+    \node[unitlbl, anchor=north west] at (9.46, 0.40) {天线};
+
+    % ====================================================================
+    % 6. 纵倾配平控制与指示器（Trim control and indicator，底部中左）
+    % ====================================================================
+    \draw[line width=0.65pt, fill=white] (6.16, 1.18) rectangle (7.64, 1.82);
+    % 内部微型纵倾姿态指示窗
+    \draw[line width=0.45pt]
+    (6.52, 1.54) .. controls (6.72, 1.48) and (7.02, 1.48) .. (7.22, 1.54)
+    .. controls (7.02, 1.59) and (6.72, 1.59) .. cycle;
+    % 右侧手控配平摇柄
+    \draw[line width=0.60pt, fill=white]
+    (7.45, 1.64) -- (7.54, 1.62) -- (7.38, 0.98) -- (7.28, 1.00) -- cycle;
+    \draw[line width=0.55pt, fill=white] (7.33, 0.99) circle[radius=0.07];
+    \node[lbl, anchor=north] at (6.90, 0.88) {纵倾配平控制\\[-1pt]与指示器};
+
+    % ====================================================================
+    % 7. 系统全部互连信号线、电源线与机械控制线（逐条核对原图箭头）
+    % ====================================================================
+
+    % (1) 高压：同步机电源 -> 显示器
+    \draw[wire] (14.55, 6.18) -- (14.55, 10.52) -- (6.50, 10.52) -- (6.50, 10.12);
+    \arrtip{(14.55, 8.20)}{(14.55, 8.58)}
+    \node[lbl, anchor=north] at (10.52, 10.48) {高压};
+
+    % (2) 距离标记、亮度选通、扫描：同步机 -> 显示器（三条正交折线）
+    \draw[wire] (9.88, 7.26) -- (9.88, 9.60) -- (7.42, 9.60);
+    \arrtip{(8.62, 9.60)}{(8.24, 9.60)}
+    \node[lbl, anchor=south] at (8.45, 9.65) {距离标记};
+
+    \draw[wire] (9.36, 7.26) -- (9.36, 8.64) -- (7.42, 8.64);
+    \arrtip{(8.50, 8.64)}{(8.12, 8.64)}
+    \node[lbl, anchor=south] at (8.36, 8.69) {亮度选通};
+
+    \draw[wire] (8.84, 7.26) -- (8.84, 7.68) -- (7.42, 7.68);
+    \arrtip{(8.28, 7.68)}{(7.90, 7.68)}
+    \node[lbl, anchor=south] at (8.12, 7.73) {扫描};
+
+    % (3) 视频信号：收发机 -> 显示器
+    \draw[wire]
+    (5.45, 5.45) -- (6.62, 5.45) -- (6.62, 6.18) -- (4.78, 6.18)
+    -- (4.78, 9.60) -- (5.58, 9.60);
+    \arrtip{(6.62, 5.64)}{(6.62, 6.02)}
+    \arrtip{(5.02, 9.60)}{(5.40, 9.60)}
+    \node[lbl, anchor=east] at (4.66, 7.88) {视频信号};
+
+    % (4) 搜索-信标、调制器触发、接收机增益：同步机 -> 收发机（三条向左）
+    \draw[wire] (8.18, 4.92) -- (5.45, 4.92);
+    \arrtip{(6.96, 4.92)}{(6.58, 4.92)}
+    \node[lbl, anchor=south] at (6.82, 4.96) {搜索-信标};
+
+    \draw[wire] (8.18, 4.30) -- (5.45, 4.30);
+    \arrtip{(6.96, 4.30)}{(6.58, 4.30)}
+    \node[lbl, anchor=south] at (6.82, 4.34) {调制器触发};
+
+    \draw[wire] (8.18, 3.68) -- (5.45, 3.68);
+    \arrtip{(6.96, 3.68)}{(6.58, 3.68)}
+    \node[lbl, anchor=south] at (6.82, 3.72) {接收机增益};
+
+    % (5) 直流电源（向左）与交流电源（向右）：同步机 <-> 同步机电源
+    \draw[wire] (13.48, 5.10) -- (12.02, 5.10);
+    \arrtip{(12.92, 5.10)}{(12.54, 5.10)}
+    \node[lbl, anchor=south] at (12.75, 5.15) {直流电源};
+
+    \draw[wire] (12.02, 3.92) -- (13.48, 3.92);
+    \arrtip{(12.56, 3.92)}{(12.94, 3.92)}
+    \node[lbl, anchor=south] at (12.75, 3.97) {交流电源};
+
+    % (6) 射频线：收发机 <-> 天线（水平段向右箭头，竖直段向上箭头）
+    \draw[wire] (5.45, 2.38) -- (9.16, 2.38) -- (9.16, 0.44);
+    \arrtip{(6.72, 2.38)}{(7.10, 2.38)}
+    \arrtip{(9.16, 1.46)}{(9.16, 1.84)}
+    \node[lbl, anchor=south] at (6.92, 2.43) {射频线};
+
+    % (7) 纵倾配平控制机械软轴 -> 天线横杆
+    \draw[wire] (7.64, 1.56) -- (8.62, 1.56) -- (8.62, 0.72);
+    \arrtip{(8.62, 1.52)}{(8.62, 1.24)}
+
+    % (8) 俯仰控制：同步机 -> 天线基座
+    \draw[wire] (9.96, 3.22) -- (9.96, 1.12);
+    \arrtip{(9.96, 2.86)}{(9.96, 2.48)}
+    \node[lbl, anchor=east] at (9.88, 2.68) {俯仰控制};
+
+    % (9) 扫描（三根平行双向线）：同步机 <-> 自整角机
+    \foreach \xx in {10.82, 11.12, 11.42} {
+        \draw[wire] (\xx, 3.22) -- (\xx, 1.95);
+        \arrtip{(\xx, 2.94)}{(\xx, 2.64)}
+        \arrtip{(\xx, 2.24)}{(\xx, 2.54)}
+    }
+    \node[lbl, anchor=west] at (11.54, 2.60) {扫描};
+\end{tikzpicture}

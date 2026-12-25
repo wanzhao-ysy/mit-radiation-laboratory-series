@@ -1,0 +1,59 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            inner sep=1.2pt,
+            text=black
+        },
+        lblpill/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.84,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black
+        }
+    ]
+    % 450 DPI 单通道灰度历史照片底图（1807 x 2022，已无损清洁灰纹背景两处旧字与外缘噪点）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.78\textwidth]{figures/fig15-09.png}%
+    };
+
+    % 在归一化 [0,1]x[0,1] 坐标系中精确遮净纯白底原英文标注并覆写全部 6 处中文部件名
+    % 完整保留原书 6 条精准黑色引线与显示器荧光屏内原始指向箭头
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 1. Antenna -> 天线
+        \fill[white] (0.671, 0.938) rectangle (0.782, 0.980);
+        \node[lbl, anchor=west] at (0.673, 0.958) {天线};
+
+        % 2. Transmitter-receiver -> 收发机（原灰纹底旧字已在底图局部同纹无缝复原）
+        \node[lblpill, anchor=south] at (0.758, 0.798) {收发机};
+
+        % 3. Sychronizer power supply -> 同步机电源
+        \fill[white] (0.095, 0.746) rectangle (0.245, 0.805);
+        \node[lbl, anchor=south] at (0.175, 0.750) {同步机电源};
+
+        % 4. Indicator -> 显示器
+        \fill[white] (0.854, 0.398) rectangle (0.960, 0.435);
+        \node[lbl, anchor=west] at (0.855, 0.413) {显示器};
+
+        % 5. Viewing hood -> 观察罩（原桌面网点底旧字已在底图同纹无缝复原，跨暗电缆处加细白描边引线）
+        \node[lblpill, anchor=center] (hood) at (0.512, 0.193) {观察罩};
+        \draw[white, line width=1.15pt] (0.512, 0.212) -- (0.543, 0.285);
+        \draw[black, line width=0.58pt, -{Stealth[length=3.4pt, width=2.1pt]}]
+        (0.512, 0.212) -- (0.543, 0.285);
+
+        % 6. Sychronizer -> 同步机
+        \fill[white] (0.350, 0.006) rectangle (0.486, 0.042);
+        \node[lbl, anchor=north] at (0.398, 0.041) {同步机};
+    \end{scope}
+\end{tikzpicture}

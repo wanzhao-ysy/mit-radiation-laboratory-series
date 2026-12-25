@@ -69,7 +69,7 @@ description: >-
 - **章内结构宏与文献排印体例**：
   - **章署名与作者脚注**：`\chapterauthor{作者中文名（英文名）}`；若原书在章或分部作者名上挂有执笔分工脚注，因内部居中环境限制，须写 `\chapterauthor{...作者名\footnotemark}` 并在紧接下一行写 `\footnotetext{...}`．
   - **章内无编号分部标题与分部作者**：统一使用 `radlab.sty` 提供的 `\chapterpart{分部标题}`（如 `\chapterpart{简单目标}`），分部下若带独立作者行则紧跟 `\partauthor{...}`，禁止手写零散 `\addvspace`．
-  - **人名、缩写与引文格式**：人名首次出现写 `中文译名（英文原名）`；西文缩写句点后用 `.\ ` 防句末宽间距（如 `\textit{Phys.\ Rev.}\ \textbf{32}, 110 (1928)`、`RL Report No.\ 787`）；正文语义强调用 `\emph{...}`（楷体），外文词与书刊/舰船名用 `\textit{...}`，英文论文篇名用 `` ``...'' ``．
+  - **人名、缩写与引文格式**：人名首次出现写 `中文译名（英文原名）`；西文缩写句点后用 `.\ ` 防句末宽间距（如 `\textit{Phys.\ Rev.}\ \textbf{32}, 110 (1928)`、`RL Report No.\ 787`）；正文语义强调用 `\emph{...}`（楷体），外文词与书刊/舰船名用 `\textit{...}`，英文论文篇名用 `` ``...'' ``；开关铭文等拉丁小型大写字母改用 `{\small OFF-ON}` 而禁用 `\textsc{...}`，以免中文字体族缺少 `sc` 字形触发字体回退警告．
 - **数学排印细则**：
   - **禁用全部传统 `\math**` 指令**（`\mathrm`, `\mathbf`, `\mathit`, `\mathbb`, `\mathcal` 等），全用 `unicode-math` 原生 `\sym**` 与 `\mup**`（向量/矢量场与零向量用粗斜体 `\symbfit{...}`；单字符正体数学下标用 `\symup{...}`，多字母缩写或中文描述下标用 `\text{...}`）．
   - **正体常数（零自定义简写宏）**：自然底数 `\symup{e}`、虚数单位 `\symup{i}` / `\symup{j}`、圆周率 `\muppi`（及 `\mupDelta`、`\mupOmega` 等原生直立希腊字母）．聊天与 Markdown 汇报中写公式用 `\mathrm` / `\boldsymbol` 以兼容 KaTeX，`.tex` 源码严格用 `\sym**` / `\mup**`．

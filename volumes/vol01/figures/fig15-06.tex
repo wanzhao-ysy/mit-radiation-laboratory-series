@@ -1,0 +1,66 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            inner sep=1.2pt,
+            text=black
+        }
+    ]
+    % 480 DPI 单通道灰度历史照片底图（1916 x 641，已完整裁净上方原英文白条与四周扫描框线）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.84\textwidth]{figures/fig15-06.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部白边区 5 处中文部件标注（与原书 X 坐标精确对应）
+        \node[lbl, anchor=south] (blower) at (0.136, 1.115) {鼓风机预留空间};
+        \node[lbl, anchor=south] (motor) at (0.318, 1.115) {\qty{60}{Hz} 三相电动机};
+        \node[lbl, anchor=south] (gen) at (0.538, 1.115) {\qty{400}{Hz} 交流发电机};
+        \node[lbl, anchor=south] (phase) at (0.702, 1.115) {调制器调相控制};
+        \node[lbl, anchor=south] (win) at (0.892, 1.115) {火花隙观察窗};
+
+        % 1. 鼓风机预留空间 -> 左侧机柜空腔（白边用黑线，入深色机柜顶缘 v=0.965 后转白线黑描边）
+        \draw[black, line width=0.62pt] (0.146, 1.105) -- (0.1645, 0.965);
+        \draw[black, line width=1.40pt, -{Stealth[length=4.5pt, width=3.1pt]}]
+        (0.1645, 0.965) -- (0.214, 0.590);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.1645, 0.965) -- (0.214, 0.590);
+
+        % 2. 60 Hz 三相电动机 -> 左侧电动机主体
+        \draw[black, line width=0.62pt] (0.325, 1.105) -- (0.3403, 0.965);
+        \draw[black, line width=1.40pt, -{Stealth[length=4.5pt, width=3.1pt]}]
+        (0.3403, 0.965) -- (0.378, 0.620);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.3403, 0.965) -- (0.378, 0.620);
+
+        % 3. 400 Hz 交流发电机 -> 中右部交流发电机主体
+        \draw[black, line width=0.62pt] (0.546, 1.105) -- (0.5671, 0.965);
+        \draw[black, line width=1.40pt, -{Stealth[length=4.5pt, width=3.1pt]}]
+        (0.5671, 0.965) -- (0.610, 0.680);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.5671, 0.965) -- (0.610, 0.680);
+
+        % 4. 调制器调相控制 -> 右侧调相控制机构
+        \draw[black, line width=0.62pt] (0.692, 1.105) -- (0.7125, 0.965);
+        \draw[black, line width=1.40pt, -{Stealth[length=4.5pt, width=3.1pt]}]
+        (0.7125, 0.965) -- (0.760, 0.640);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.7125, 0.965) -- (0.760, 0.640);
+
+        % 5. 火花隙观察窗 -> 右上椭圆形观察窗
+        \draw[black, line width=0.62pt] (0.892, 1.105) -- (0.8623, 0.965);
+        \draw[black, line width=1.40pt, -{Stealth[length=4.5pt, width=3.1pt]}]
+        (0.8623, 0.965) -- (0.812, 0.728);
+        \draw[white, line width=0.62pt, -{Stealth[length=3.8pt, width=2.3pt]}]
+        (0.8623, 0.965) -- (0.812, 0.728);
+    \end{scope}
+\end{tikzpicture}

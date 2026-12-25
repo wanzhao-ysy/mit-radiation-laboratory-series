@@ -1,0 +1,1038 @@
+% !TeX root = ../main.tex
+\chapter{动目标显示}\label{ch:moving-target-indication}
+\chapterauthor{A.~G.~埃姆斯利（A. G. Emslie）与 R.~A.~麦康奈尔（R. A. McConnell）}
+
+\chapterpart{引言}
+
+\section{动目标显示的作用}\label{sec:role-of-mti}
+
+\origpage{626}\gls{mti}（MTI）的目的，是以这样一种方式呈现\gls{pulse-radar}设备所接收到的信号：使运动目标显现出来，而静止物体不产生响应．实现这一目的的最先进方法，是使运动目标能够呈现在\gls{ppi}（PPI）上．\zcref{fig:mti-ppi-comparison} 示出了两幅 PPI 照片，一幅开启了 MTI，另一幅未开启 MTI，它们拍摄于马萨诸塞州贝德福德（Bedford, Mass.）的一部地面雷达，所用波长为 \qty{10.7}{cm}，\gls{prf}为 \qty{300}{Hz}．可以看出，\gls{ground-clutter}已被彻底消除．\zcref{fig:mti-ppi-storm} 中的照片拍摄于马萨诸塞州波士顿（Boston, Mass.）；在该处，由于一圈低矮山丘的遮蔽，\gls{clutter}在超过 \qty{16}{km} 处便不再明显延伸．这些照片拍摄于一部波长为 \qty{10.7}{cm}、脉冲重复频率为 \qty{1650}{Hz} 的雷达，展示了 MTI 在减弱暴风雨回波方面的显著效能．
+
+当雷达设备装设在运动中的舰艇或飞机上时，MTI 问题会变得更困难一些，结果也较不令人满意，因为待消除的杂波本身也在相对于雷达设备运动，运动目标与静止目标之间的截然分界不复存在．尽管如此，仍然可以对 MTI 作出适当安排，使得从飞机上能够看到在地面上行驶的车辆．对于舰载雷达，则可以对舰艇自身的运动进行补偿，从而能够在\gls{sea-clutter}和暴风雨回波的背景中看到其他舰艇与飞机．
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig16-01a.png}
+        \caption{}
+        \label{fig:mti-ppi-comparison-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig16-01b.png}
+        \caption{}
+        \label{fig:mti-ppi-comparison-b}
+    \end{subfigure}
+    \caption{常规与\glstext{mti} PPI 显示对比：(\subref{fig:mti-ppi-comparison-a}) 常规荧光屏，\qty{56}{km} 扫描；(\subref{fig:mti-ppi-comparison-b}) 带\glstext{mti}的荧光屏，\qty{56}{km} 扫描．}
+    \label{fig:mti-ppi-comparison}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.62\textwidth]{figures/fig16-02a.png}
+    \vspace{0.5em}
+
+    \includegraphics[width=0.62\textwidth]{figures/fig16-02b.png}
+    \caption{连续拍摄的 \qty{48}{km} 常规与\glstext{mti} PPI 照片．注意在 \qty{10}{\degree}、\qty{40}{km} 处，\qty{60}{\degree}、\qty{24}{km} 处及 \qty{150}{\degree}、\qty{48}{km} 处的暴风雨回波．在\glstext{mti} PPI 上可见七架飞机．}
+    \label{fig:mti-ppi-storm}
+\end{figure}
+
+\section{动目标显示的基本原理}\label{sec:basic-principles-of-mti}
+
+解决 MTI 问题涉及两个基本构想：其一，是一种对固定目标和运动目标作出不同响应的接收方法；其二，是一种利用这一差异、仅选出运动目标的装置．
+
+这种接收方法总是以某种形式利用\gls{doppler-effect}．最简单的装置如 \zcref{fig:doppler-cw-system} 所示．来自\gls{transmitter}的功率与来自目标的\gls{cw}\gls{echo}相混频．经检波后，两个频率 $f$ 与 $f'$ 之间的拍频便可在耳机中听到．\origpage{627}回波频率由熟知的多普勒公式给出：
+\[
+    f' = \frac{c + v}{c - v} f.
+\]
+\origpage{628}于是\gls{beat-frequency}为
+\[
+    f_{\symup{d}} = f' - f = \frac{2v}{c - v} f.
+\]
+\origpage{629}由于目标速度 $v$ 与光速 $c$ 相比非常小，该式可以写成
+\[
+    f_{\symup{d}} = \frac{2v}{c} f = \frac{2v}{\lambda}.
+\]
+当 $v$ 以 \unit{km/h} 计、$\lambda$ 以 \unit{cm} 计时，该式变为
+\[
+    f_{\symup{d}} = \frac{55.6\,v}{\lambda}.
+\]
+例如，参见 \zcref{fig:doppler-vs-lambda}\transnote{原书此处误印为 \zcref{fig:fm-beat-waveforms}，实际给出不同径向速度下多普勒频率随波长变化曲线的为 \zcref{fig:doppler-vs-lambda}，此处予以订正．}．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.75\textwidth}{!}{\input{figures/fig16-03}}
+    \caption{采用\glstext{cw}系统的\glstext{doppler-effect}．}
+    \label{fig:doppler-cw-system}
+\end{figure}
+
+\zcref{fig:doppler-cw-system} 的装置不能给出距离信息．通过像 \zcref{fig:doppler-pulsed-lf} 那样将发射出去的波列斩断成脉冲，即可弥补这一不足．此时耳机中听到的拍频由一连串脉冲组成，其包络具有\gls{doppler-frequency} $f_{\symup{d}}$．注意，多普勒效应也可以看作使回波在相邻脉冲之间产生相移．这一相位变化很容易计算，并且可以证明它等价于频移．目标在相邻脉冲之间运动的距离为 $vT$，其中 $T$ 为重复周期．因此，每个脉冲传播的路程比前一个脉冲缩短 $2vT$．这相当于 $2vT/\lambda$ 个波长，因而每个脉冲与下一个脉冲之间的相位变化为 $2\muppi \cdot 2vT/\lambda$．由此得到的拍频仍为 $2v/\lambda$，与前相同．
+
+\origpage{630}为了利用 \zcref{fig:doppler-pulsed-lf} 的方案获取距离信息，可用一台与\gls{modulator}同步的 \gls{a-scope}取代耳机．\gls{a-scope}的显示外观如 \zcref{fig:doppler-beats-ascope} 所示，图中在若干静止目标之间可以看到一个运动目标．运动目标呈现出的蝴蝶状外观，正是 \zcref{fig:doppler-pulsed-lf} 所示脉冲振幅变化的结果．静止目标在各脉冲之间保持恒定的相位，因而具有稳定的振幅．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.72\textwidth}{!}{\input{figures/fig16-04}}
+    \caption{适用于低频的脉冲系统中的\glstext{doppler-effect}．}
+    \label{fig:doppler-pulsed-lf}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.58\textwidth}{!}{\input{figures/fig16-05}}
+    \caption{\glstext{a-scope}上的多普勒拍频．}
+    \label{fig:doppler-beats-ascope}
+\end{figure}
+
+\zcref{fig:doppler-pulsed-lf} 的装置可用于数百兆赫的频率，但在缺乏合适功率放大器的情况下，在\gls{microwave}频段并不实用．不过，利用 \zcref{fig:doppler-microwave-system} 所示的电路可以获得同样的效果\footnote{“\gls{second-time-around-echo}”——即来自前第二个脉冲的接收信号——无法由 \zcref{fig:doppler-microwave-system} 的装置予以对消．}，该图给出了微波脉冲雷达的基本框图并附加了一台参考振荡器．这台参考振荡器提供一个连续波信号，用来与进入的回波进行拍频．由于发射机在每个脉冲都以随机相位起振，因此必须在每一次脉冲发射时使参考振荡器的相位与发射机的相位相匹配．\origpage{631}这可以通过让来自发射机的足够功率进入振荡器的\gls{resonant-cavity}来实现，从而迫使该振荡器与发射机保持步调一致．这一过程称为“锁定”振荡器的相位，或者使其成为“相干”的．此时 \gls{a-scope}的显示外观将与 \zcref{fig:doppler-beats-ascope} 所示的相同．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.65\textwidth}{!}{\input{figures/fig16-06}}
+    \caption{微波多普勒系统．虚线示出必须在普通雷达设备上增添的部分．}
+    \label{fig:doppler-microwave-system}
+\end{figure}
+
+至此已经提到了两种呈现多普勒信息的方法：听觉法（\zcref{fig:doppler-cw-system}）和 \gls{a-scope}法（\zcref{fig:doppler-microwave-system}）．这两种显示器仅在天线静止或极慢速旋转时才有用．在正常扫描速率下，必须以这样一种方式将信号显示在 PPI 上，使得荧光屏上只出现运动目标．这可以通过 \zcref{fig:pulse-to-pulse-cancellation} 所示的\gls{pulse-to-pulse-cancellation}法来实现，图中前四条迹线表示 \zcref{fig:doppler-beats-ascope} 中 \gls{a-scope}的连续扫描．该方案是将第 1 次扫描的信号延迟整整一个重复周期，再从第 2 次扫描的信号中将其减去．同样地，将第 2 次扫描延迟并从第 3 次扫描中减去，依此类推．所得结果示于 \zcref{fig:pulse-to-pulse-cancellation} 的后三条迹线中．这一过程可由 \zcref{fig:delay-line-cancellation} 的装置连续地执行：信号被分成两个通道，其中一个通道包含一条\gls{supersonic-delay-line}，然后再将两路信号汇合起来进行对消．采用这一方案时的一个重要实际问题，是\gls{delay-line}的输出信号在多大程度上能够忠实模拟输入信号，因为延迟线复现信号的保真度直接影响所能达到的最大杂波对消程度．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.68\textwidth}{!}{\input{figures/fig16-07}}
+    \caption{\glstext{pulse-to-pulse-cancellation}．前四条迹线表示 \glstext{a-scope}的连续扫描．后三条迹线示出对消后的信号．}
+    \label{fig:pulse-to-pulse-cancellation}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.58\textwidth}{!}{\input{figures/fig16-08}}
+    \caption{脉冲间相位恒定信号的对消．}
+    \label{fig:delay-line-cancellation}
+\end{figure}
+
+也可以借助一种“\gls{storage-tube}”来延迟信号，其工作方式类似于电视中使用的光电摄像管（Iconoscope）．在经受过最彻底测试的 MTI 系统中，均采用超声延迟线作为延迟器件，因此在下文中假定使用超声延迟线．使用存储管具有某些优点，尤其是能够将 MTI 应用于\origpage{632}重复频率存在“\gls{time-jitter}”的系统中（见本丛书第 19 卷第 25 章）．
+
+\section{实用动目标显示系统}\label{sec:practical-mti-system}
+
+\zcref{fig:practical-mti-block} 是一部实用 MTI 系统的框图．它可以看作 \zcref{fig:doppler-microwave-system} 装置的改进：不再将信号与射频参考信号进行拍频，而改为在中频完成同样的操作．这是通过对\gls{locking-pulse}和回波信号同时应用\gls{superheterodyne}原理来实现的．同一台\gls{stable-local-oscillator}向两台\gls{mixer}提供信号，其中一台混频器将锁相脉冲的频率降至 \qty{30}{MHz}，另一台则将回波信号的频率降至 \qty{30}{MHz}．来自第一台混频器的中频锁相脉冲加到一台中心频率为中频的振荡器上，从而使其相位与锁相脉冲相干．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig16-09}}
+    \caption{实用\glstext{mti}系统．}
+    \label{fig:practical-mti-block}
+\end{figure}
+
+就\gls{receiver}的输出而言，\zcref{fig:doppler-microwave-system,fig:practical-mti-block} 的电路是完全等价的．来自静止目标的中频回波信号的相位，取决于发射机的起始相位、\gls{local-oscillator}的起始相位以及距离（距离决定了在发射脉冲往返于目标期间本机振荡器所经历的周期数）．由\gls{coherent-oscillator}提供的中频参考信号的相位，则取决于发射机和本机振荡器的起始相位，以及距离（距离决定了在回波时间内相干振荡器所经历的周期数）．当中频回波信号与中频参考信号相互拍频时，发射机和本机振荡器的起始相位相互抵消，于是接收机输出的相位便仅取决于本机振荡器与相干振荡器所经历的周期数．这两台振荡器均制得十分稳定；因此，来自静止目标的拍频信号在各脉冲之间具有稳定的振幅．当目标运动时，其距离在脉冲与脉冲之间发生变化，振荡器在回波时间内所经历的相位随之改变，从而产生涨落的输出信号．
+
+\origpage{633}\zcref{fig:lab-supersonic-delay-line} 示出了一种简单的实验室型延迟线．它由一根充满水银的钢管构成，钢管两端用清漆黏结着 X 切石英晶体．在每片晶体的外侧，用同样的方法连接着一个充满水银的\gls{end-cell}．当在一片晶体两侧（即端池中的水银与钢管中的水银之间）施加交变电压时，由于压电效应，晶体厚度发生周期性变化．晶体的振动以超声波的形式传入水银中，并沿钢管以 \qty{1430}{m/s} 的速度传播，对应的延迟量为 \qty{6.93}{\micro s/cm}．超声波到达延迟线另一端时，使接收晶体发生振动，而这一振动在晶体两面之间产生交变电压．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.72\textwidth}{!}{\input{figures/fig16-10}}
+    \caption{实验室型\glstext{supersonic-delay-line}．}
+    \label{fig:lab-supersonic-delay-line}
+\end{figure}
+
+水银端池除了充当电极之外，还起着防止晶体反射超声波的作用．当晶体在其谐振频率下受激励时，它相当于一个半波长声学变换器；因此，延迟线两端均由端池实现了良好端接．进入端池的声波被端池的倾斜后端面打散并吸收．
+
+自由石英晶体具有极高的 $Q$ 值，因而带宽极窄，无法传输微秒级脉冲．在延迟线中，水银对晶体的负载作用使晶体近乎处于临界阻尼状态——即 $Q$ 值接近于 1．因此，例如当晶体按 \qty{15}{MHz} 切割时，其带宽可达数兆赫．频率响应曲线在晶体的谐振频率处达到极大值，而在零频率处降为零．由此可见，不可能将视频脉冲不失真地直接通过延迟线传输；取而代之，是用这些脉冲去调制一个频率等于晶体谐振频率的载波．
+
+\zcref{fig:delay-line-circuits-block} 比 \zcref{fig:delay-line-cancellation} 更详细地示出了对消电路的布置．来自 MTI 接收机的视频信号对一台采用常规电视电路设计的 \qty{15}{MHz} 振荡器与放大器进行调幅．其输出信号一方面送至 \qty{15}{MHz} 延迟线的输入晶体，另一方面送至双通道放大器的“未延迟”通道．该放大器的“延迟”通道接收来自延迟线的输出信号并将其放大．放大器的两个通道\origpage{634}各自配有独立的\gls{diode-detector}，其接法使两路输出具有相反的信号极性，从而可以通过调节振幅，使延迟信号与未延迟信号在相加时彼此抵消．由于来自运动目标的视频信号是双极性的（参见 \zcref{fig:pulse-to-pulse-cancellation}），因此在 PPI 之前的电路中接入了一级整流器．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig16-11}}
+    \caption{\glstext{delay-line}电路框图．}
+    \label{fig:delay-line-circuits-block}
+\end{figure}
+
+为了获得良好的对消效果，放大器两个通道中的信号必须在时间上极为精确地匹配．这意味着脉冲重复周期必须与超声延迟线的延迟时间高度精确地一致．水银中的声速随温度变化，每 \qty{1}{\degreeCelsius} 约变化三千分之一，因此温度变化会引起延迟时间漂移．对此可以通过设置一台脉冲重复频率随延迟时间变化而调整的触发发生器加以补偿．实现这一补偿的一种简单方法，是像 \zcref{fig:mti-trigger-generator} 所示那样，在触发发生器中采用另一条超声延迟线作为定时元件．该电路的工作过程如下：当\gls{blocking-oscillator}触发起振时，它向系统送出一个触发脉冲，同时也冲击激励一个 \qty{15}{MHz} 谐振电路．由此建立起来的振荡通过延迟线，随后经放大和检波．延迟后的信号用作触发信号加回到间歇振荡器，后者于是再次触发并开始新的循环．通过将其中一条延迟线做成长度可变的（这需要采用与 \zcref{fig:lab-supersonic-delay-line} 不同的设计），即可使触发电路与信号电路中的延迟在初始时\origpage{635}得以匹配．两条延迟线紧靠着安装在一个隔热箱内，以使两者的温度变化保持一致．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.56\textwidth}{!}{\input{figures/fig16-12}}
+    \caption{触发发生器．}
+    \label{fig:mti-trigger-generator}
+\end{figure}
+
+\section{获得相干性的其他方案}\label{sec:alternative-coherence-methods}
+
+\zcref{fig:doppler-microwave-system,fig:practical-mti-block} 示出了在回波信号与参考信号之间建立相干性的两种不同方法：在第一种方法中，被锁相的振荡器工作在射频，且信号在射频相加；在第二种方法中，锁相与相加均在中频完成．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig16-13}}
+    \caption{中频锁相、中频相加．(a) 由发射机进行中频锁相、中频相加；(b) 由振荡器进行中频锁相、中频相加．}
+    \label{fig:if-locking-if-addition}
+\end{figure}
+
+也可以在射频锁相而在中频相加．此外，还可以让振荡器来锁定发射机的相位，而不是反过来由发射机锁定振荡器．因此，各种电路方案可按以下三点分类：
+\begin{enumerate}
+    \item 是由发射机锁定振荡器，还是反过来由振荡器锁定发射机；
+    \item 锁相是在射频进行还是在中频进行；
+    \item \origpage{636}信号是在射频相加还是在中频相加．
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig16-14}}
+    \caption{射频锁相、射频相加．(a) 由发射机进行射频锁相、射频相加；(b) 由振荡器进行射频锁相、射频相加．}
+    \label{fig:rf-locking-rf-addition}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig16-15}}
+    \caption{射频锁相、中频相加．(a) 由发射机进行射频锁相、中频相加；(b) 由振荡器进行射频锁相、中频相加．}
+    \label{fig:rf-locking-if-addition}
+\end{figure}
+
+\origpage{637}取遍所有可能的组合，我们得到 $2^3$ 种不同类型的电路，分别示于 \zcref{fig:if-locking-if-addition} 至 \zcref{fig:if-locking-rf-addition}．
+
+\zcref{fig:if-locking-if-addition}a 所示的电路较其他方案具有优势．首先，信号在中频相加，这使得信号在相加之前便能得到放大．其次，中频锁相优于射频锁相．对于发射机而言，射频锁相难以实现，因为所需的功率很大；\origpage{638}如果要对稳定射频振荡器进行锁相，也同样困难，因为要使该振荡器保持稳定就需要很高的 $Q$ 值．对相干中频振荡器进行锁相则很容易，因为在相同的允许频率变化率下，其 $Q$ 值可以降至百分之一．\zcref{fig:if-locking-if-addition}b 所示采用中频锁相与中频相加的方案不够方便，因为它需要一台功率放大器．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.88\textwidth}{!}{\input{figures/fig16-16}}
+    \caption{中频锁相、射频相加．(a) 由发射机进行中频锁相、射频相加；(b) 由振荡器进行中频锁相、射频相加．}
+    \label{fig:if-locking-rf-addition}
+\end{figure}
+
+\chapterpart{性能准则与系统参数的选择}
+
+动目标显示的首要目标，当然是在运动目标回波与固定目标回波之间达到高度的鉴别能力，从而突出运动目标回波．为实现这一目标，必须消除或大幅削弱来自固定目标的回波（即杂波），同时将运动目标回波相对于剩余杂波和接收机固有噪声保持在最佳灵敏度水平．
+
+由于对运动目标的识别基于返回回波在相邻脉冲之间的变化，固定回波信号中存在的任何变化都会妨碍其消除．这类不希望出现的变化有两类：（1）返回回波中固有的变化，主要源于目标本身的内部运动或扫描效应；（2）雷达设备的不稳定性或其他缺陷所引起的虚假变化．所采用的方法和为整机选定的参数应当尽量减小固有涨落的影响；而消除虚假变化则在很大程度上取决于精心的工程设计．
+
+在选择系统参数时还须考虑另一项因素：由于不同的径向速度在脉冲与脉冲之间产生不同的相对相位变化，某些速度区间在产生大的未对消信号方面远比另一些速度区间有效．事实上，相邻脉冲间整整一周的相位变化——即脉间径向移动半个波长——完全等价于没有变化．因此，存在某些“盲”速度区间，在其中目标的整体运动不会产生可辨识的显示．由于这些区间的中心速度由雷达的波长和脉冲重复频率决定，因此可以在一定限度内加以安排，使其尽可能少地落入所关注目标的预期速度范围之内．
+
+接下来的几节将从理论与实践两方面详细讨论固定系统上涉及杂波消除和目标可见度的各种因素．当系统处于运动状态时所引入的附加因素将在稍后加以阐述．
+
+\section{稳定度要求}\label{sec:mti-stability-requirements}
+
+\emph{拍频振荡器的频率}——来自静止目标的视频信号振幅可以写成\origpage{639}
+\begin{equation}
+    \label{eq:mti-video-amp}
+    y = y_0 \cos\phi,
+\end{equation}
+式中 $y_0$ 为中频振幅，$\phi$ 为中频回波信号与参考信号之间的相位差．如前所述，$\phi$ 仅取决于在回波时间 $t_1$ 内稳定本机振荡器和相干振荡器各自经历的周期数．因此有
+\[
+    \phi = (\omega_{\symup{l}} \pm \omega_{\symup{c}}) t_1,
+\]
+式中 $\omega_{\symup{l}}$ 和 $\omega_{\symup{c}}$ 分别为稳定本机振荡器和相干振荡器的角频率．当本机振荡器调谐在磁控管频率以下时取正号，调谐在其以上时取负号．如果两台振荡器中任一台的频率在脉冲与脉冲之间变化了 $\mupDelta\omega$，则由此产生的相位变化为
+\[
+    \mupDelta\phi = t_1 \mupDelta\omega.
+\]
+如果频率以均匀速率漂移，则有
+\[
+    \mupDelta\omega = T \odv{\omega}{t},
+\]
+式中 $T$ 为重复周期．于是得到
+\begin{equation}
+    \label{eq:mti-phase-change}
+    \mupDelta\phi = T t_1 \odv{\omega}{t}.
+\end{equation}
+现在，由 \zcref{eq:mti-video-amp} 可求得拍频振幅的相对变化为
+\[
+    \frac{\mupDelta y}{y_0} = -\sin\phi\,\mupDelta\phi,
+\]
+其最大值等于 $\mupDelta\phi$．对于高性能 MTI 系统，可以容许 $\mupDelta y / y_0$ 达到 \qty{6}{\percent}，因为这代表对消后剩余杂波振幅的最大值，而平均剩余值将远小于 \qty{6}{\percent}．与之对应的 $\mupDelta\phi$ 值为 \qty{0.06}{rad}，即 $\tfrac{1}{100}$ 周．将此值代入 \zcref{eq:mti-phase-change}，即得允许的频率漂移率为
+\begin{equation}
+    \label{eq:mti-stalo-drift-rate}
+    \odv{f}{t} = \frac{1}{100 T t_1}.
+\end{equation}
+
+例如，当 $T = \qty{1000}{\micro s}$（脉冲重复频率为 \qty{1000}{Hz}）且 $t_1 = \qty{500}{\micro s}$（目标距离为 \qty{80}{km}）时，该值为 \qty{20}{kHz/s}．后文将会看到，若不采取某种特殊的稳频手段，本机振荡器无法达到如此低的漂移率．另一方面，对于相干振荡器而言，采用设计精良的振荡器电路便很容易达到这一指标．
+
+\origpage{640}迄今为止，我们一直假定相干振荡器与中频回波信号精确调谐一致．若非如此，则视频信号不再是矩形脉冲，而是包含若干个拍频周期，如 \zcref{fig:coho-detuning} 所示．对于运动目标，这些拍频周期在脉冲与脉冲之间沿水平方向移动，在 \gls{a-scope}上呈现出被填满的外观．\zcref{fig:coho-detuning}b 实际上表示的是相干中频信号而非相干视频信号，此时相干振荡器起着第二本机振荡器的作用．因此，当信号通过\gls{video-amplifier}时，由于视频放大器的通带特性不适用于中频信号，就会产生\gls{signal-to-noise-ratio}损失．有趣的是，从理论上讲，将相干振荡器充分失谐，并用具有合适\gls{passband}的\gls{if-amplifier}取代视频放大器，反而可以获得信噪比增益\footnote{A.~G.~Emslie, ``MTI Using Coherent IF,'' RL Group Report No.\ 104---8/22/45．}．然而，由于这种方案要求对消电路具有高得多的精度，因此保留视频放大器并确保相干振荡器始终与中频信号良好调谐或许更为稳妥．只要每个脉冲内包含的拍频周期不足四分之一，就不会出现严重的信噪比损失．这意味着，例如对于 \qty{1}{\micro s} 的脉冲，失谐量应小于 \qty{0.25}{MHz}．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.62\textwidth}{!}{\input{figures/fig16-17}}
+    \caption{失谐\glstext{coherent-oscillator}的影响．(a) 振荡器与中频信号调谐一致；(b) 振荡器失谐．}
+    \label{fig:coho-detuning}
+\end{figure}
+
+\emph{磁控管频率}——现在可以考察对\gls{magnetron}频率稳定度的要求．频率变化 $\mupDelta f_{\symup{m}}$ 的效应，是将“视频”脉冲内的拍频周期数改变 $\tau \mupDelta f_{\symup{m}}$，式中 $\tau$ 为脉冲宽度．出于与讨论拍频振荡器时相类似的理由，这一量在脉冲与脉冲之间不应超过 $\tfrac{1}{100}$ 周．于是，按与前相同的方法得到允许的漂移率为
+\begin{equation}
+    \label{eq:mti-magnetron-drift-rate}
+    \odv{f_{\symup{m}}}{t} = \frac{1}{100 T \tau}.
+\end{equation}
+
+当 $T = \qty{1000}{\micro s}$、$\tau = \qty{1}{\micro s}$ 时，该漂移率为 \qty{10}{MHz/s}，是拍频振荡器允许漂移率的 \num{500} 倍．由此我们可以得出结论：如果在配有 MTI 的系统上发现有必要采用\gls{afc}，则应将其施加于磁控管，而不是本机振荡器．
+
+在存在扩展地杂波的情况下，磁控管频率在脉冲与脉冲之间的变化还会引起另一种效应．考虑两个在距离上恰好重叠的杂波信号．如果磁控管频率变化 $\mupDelta f_{\symup{m}}$，这两个回波之间就会产生等于 $\tau \mupDelta f_{\symup{m}}$ 周的相对相移．这一相移会使\origpage{641}回波在重叠区域内发生振幅拍频，即便不存在相干参考信号时也是如此．由于此处相移的表达式与前面的表达式完全相同，因此 \zcref{eq:mti-magnetron-drift-rate} 在这里同样适用．
+
+如果磁控管频率在发射脉冲期间发生变化，视频脉冲中也会出现额外的周期．这种变化主要发生在脉冲的起始和末尾．若 $\mupDelta f_1$ 表示频率偏离脉冲中部频率值的最大偏离量，则拍频周期数必然小于 $\tau \mupDelta f_1$．按照与前相同的准则，我们应要求
+\begin{equation}
+    \label{eq:mti-magnetron-intrapulse}
+    \tau \mupDelta f_1 < \frac{1}{4}.
+\end{equation}
+对于 \qty{1}{\micro s} 的脉冲，这给出 $\mupDelta f_1 < \qty{0.25}{MHz}$．不过，由于大部分效应集中在脉冲两端附近，实际上可能允许大得多的频率变化．因为脉冲内的频率分布模式在脉冲与脉冲之间并不改变，所以对消质量不受影响，涉及的只是运动目标信噪比的轻微损失．
+
+\emph{对消设备}——接下来考察对消设备的稳定度要求．信号在 PPI 上的可检测性可以粗略地用电压脉冲下的面积来衡量．因此，如果触发延迟线与信号延迟线的延迟时间相差 $\mupDelta\tau_1$，则每个回波都会留下两个宽度为 $\mupDelta\tau_1$ 的未对消尖峰．例如，为了将信号对消至 \qty{4}{\percent}，我们必须使 $\mupDelta\tau_1$ 小于脉冲宽度的 \qty{2}{\percent}．两条延迟线应当能够在这一容差内相互匹配并每次至少持续 \qty{1}{h}．同样地，延迟通道与未延迟通道中信号的振幅也应当在 \qty{4}{\percent} 之内相互匹配并每次持续 \qty{1}{h}．
+
+\emph{调制器}——重复频率在脉冲与脉冲之间的变化会产生与延迟线不匹配相同的效应．因此，调制器相对于触发脉冲的点火时间变化不应超过脉冲宽度的 \qty{2}{\percent}，对于 \qty{1}{\micro s} 的脉冲即为 \qty{0.02}{\micro s}．
+
+最后，必须考虑脉冲宽度变化的影响．如果脉冲宽度在相邻脉冲间变化了 $\mupDelta\tau$，则会留下一个宽度为 $\mupDelta\tau$ 的未对消尖峰．因此，我们不应允许 $\mupDelta\tau / \tau$ 超过 \qty{4}{\percent}．
+
+当相干振荡器与中频回波信号失谐时，脉冲宽度的变化还会对相干振荡器的相位产生间接影响．例如，假定锁相脉冲在脉冲持续期间迫使相干振荡器以中频作受迫振动，而在脉冲结束后恢复到其固有频率．那么相干振荡器的相位变化由 $\mupDelta\tau \cdot \mupDelta f$（以周计）给出，其中 $\mupDelta f$ 是相干振荡器\origpage{642}偏离调谐频率的失谐量．取 $\mupDelta\tau = \qty{0.04}{\micro s}$（对应 $\tau = \qty{1}{\micro s}$），并允许 $\tfrac{1}{100}$ 周的相位变化，即得 $\mupDelta f = \qty{0.25}{MHz}$．
+
+\emph{要求汇总}——\zcref{tab:mti-stability-requirements} 汇总了各项稳定度要求\transnote{原书 \zcref{tab:mti-stability-requirements} 第四行将磁控管脉冲内频率变化的最大允许值误印为频漂率单位（折合 \qty{0.25}{MHz/s}）；按 \zcref{eq:mti-magnetron-intrapulse}，其量纲应为频率变化量，表中已订正为 \qty{0.25}{MHz}．}．应当指出，这些数值代表近乎理想的条件，即待对消的杂波本身不存在任何涨落．如果由于某种原因（例如高扫描速率），杂波在脉冲与脉冲之间本来就涨落 \qty{10}{\percent} 或 \qty{15}{\percent}，那么追求对消到 \qty{3}{\percent} 或 \qty{4}{\percent} 便毫无意义．在这种情况下，表中的某些要求可以大幅放宽．
+
+\begin{table}[htbp]
+    \centering
+    \caption{高性能系统的稳定度要求（\glstext{prf}为 \qty{1000}{Hz}，脉冲宽度 \qty{1}{\micro s}，\glstext{ground-clutter}延伸至 \qty{80}{km}）}
+    \label{tab:mti-stability-requirements}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        部件      & 物理量         & 最大允许值                     \\
+        \midrule
+        稳定本机振荡器 & 频率漂移        & \qty{20}{kHz/s}           \\
+        相干振荡器   & 频率漂移        & \qty{20}{kHz/s}           \\
+        磁控管     & 频率漂移        & \qty{10}{MHz/s}           \\
+        磁控管     & 脉冲内频率变化     & \qty{0.25}{MHz}（且可能允许大得多） \\
+        调制器与磁控管 & 脉冲间的脉宽变化    & \qty{4}{\percent}         \\
+        相干振荡器   & 偏离中频的失谐量    & \qty{0.25}{MHz}           \\
+        调制器     & 相对于触发脉冲的稳定度 & \qty{0.02}{\micro s}      \\
+        延迟线     & 延迟时间的相对漂移   & \qty{0.02}{\micro s/h}    \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{杂波内部涨落}\label{sec:internal-clutter-fluctuations}
+
+本节讨论由\gls{clutter}内部运动——例如\gls{ground-clutter}中树木的摆动——所引起的回波涨落．地杂波图像中可能包含来自单个目标的强回波，特别是在存在几何形状简单的大型构筑物的区域．水塔与建筑物立面的回波强度很容易与山坡所产生的复合回波相当．然而，构筑物的回波通常相当稳定，因为这类目标在风中摆动不大，在天线静止时不会造成严重的对消问题．
+
+大多数地杂波都是复合的，也就是说，某一瞬时的回波振幅是大量小回波的矢量和，这些小回波来自散布在一片由\gls{beamwidth}\origpage{643}与半个脉冲长度所确定的地面区域内的各个独立目标，如 \zcref{fig:composite-clutter}a 所示．各个独立目标可能包括岩石、树干、树枝、树叶等．其中一些（例如岩石）是固定不动的，另一些（例如树枝和树叶）则在风中运动．在 \zcref{fig:composite-clutter}b 中，矢量 $R_1$ 表示固定目标的贡献，$R_2$ 表示运动目标的贡献，$R$ 为合成信号．到下一个脉冲时，$R_2$ 变为 $R_2'$，合成信号变为 $R'$．小矢量 $r$ 即脉冲间的变化．
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-18}
+    \caption{地杂波的复合性质．(a) 被照射的杂波区域；(b) 信号的各分量：固定杂波 $= R_1$，运动杂波 $= R_2$，合成信号 $= R$，下一个脉冲的合成信号 $= R'$，脉冲间变化 $= r$．}
+    \label{fig:composite-clutter}
+\end{figure}
+
+被照射区域内的独立运动目标数目如此庞大，以至于即便其中最大的一个，其幅度与它们的总和相比也很小．此外，各回波信号的相位彼此完全独立．在这两个条件下，矢量 $R_2$ 具有与统计噪声相似的概率分布——也就是说，该矢量的端点在点 $O'$ 附近服从高斯分布．脉冲间变化 $r$ 同样服从高斯分布．
+
+联系 $r$ 与 $R_2$ 的最终结果如下：
+\begin{equation}
+    \label{eq:clutter-fluctuation-r}
+    (r)_{\text{rms}} = \frac{k}{\lambda f_{\symup{r}}} (R_2)_{\text{rms}},
+\end{equation}
+式中，$f_{\symup{r}}$ 为\gls{prf}，$\lambda$ 为波长，$k$ 为取决于风速与地形类型的因子．H.~戈尔茨坦（H. Goldstein）已对 $(r)_{\text{rms}}$ 与 $(R)_{\text{rms}}$ 之比作过测量．\footnote{本丛书第 13 卷第 6.13 至 6.21 节．}\zcref{tab:clutter-fluctuation-values} 给出了由脉冲重复频率为 \qty{333}{Hz} 时测得的实验数据外推所得的典型数值，同时还给出了固定杂波与变化杂波的电压比．对于海面回波与风暴回波，不存在固定分量．
+
+\begin{table}[htb]
+    \centering
+    \caption{杂波涨落的典型实测值}
+    \label{tab:clutter-fluctuation-values}
+    \begin{tabular}{
+            @{}
+            l
+            S[table-format=1.1]
+            c
+            S[table-format=2.0]
+            S[table-format=2.0]
+            S[table-format=2.0]
+            @{}
+        }
+        \toprule
+                                         &                                                     & 固定与变化分量   &            \multicolumn{3}{c@{}}{总回波与均方根涨落之比 / \unit{dB}}            \\
+        \cmidrule(l){4-6}
+        \raisebox{1.4ex}[0pt][0pt]{杂波类型} & {\raisebox{1.4ex}[0pt][0pt]{$\lambda$ / \unit{cm}}} & 均方根电压比    & {$\text{PRF} = \qty{500}{Hz}$} & {\qty{1000}{Hz}} & {\qty{2000}{Hz}} \\
+        \midrule
+        雷暴                               & 9.2                                                 & 0         & 5                              & 11               & 17               \\
+        海面回波                             & 9.2                                                 & 0         & 13                             & 19               & 25               \\
+        海面回波                             & 3.2                                                 & 0         & 8                              & 14               & 20               \\
+        林地（风速 \qty{72}{km/h}）            & 3.2                                                 & 0         & 14                             & 20               & 26               \\
+        林地（风速 \qty{40}{km/h}）            & 3.2                                                 & $\ll 1$   & 22                             & 28               & 34               \\
+        林地（风速 \qty{40}{km/h}）            & 9.2                                                 & \num{0.9} & 34                             & 39               & 46               \\
+        林地（风速 \qty{16}{km/h}）            & 9.2                                                 & \num{3.7} & 51                             & 54               & 57               \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\origpage{644}关于上述实验数值的普遍性，有必要作几点说明．\gls{sea-clutter}的振幅与速度均可预期随天气状况而大幅变化．风暴回波的性质亦是多变的，或许取决于风暴内部的湍流．在脉冲重复频率为 \qty{2000}{Hz} 的 \qty{10}{cm} \gls{mti}系统中，经常观测到风暴回波衰减 \qty{10}{dB} 或更多．但在某些场合，尽管风速为切向，风暴某些区域的回波衰减却微乎其微．
+
+表中林地为夏季的新英格兰林地．有限的证据表明，其随季节的变化甚微．然而，就地杂波而言，仍存在若干重要问题．在波士顿附近一台脉冲重复频率为 \qty{300}{Hz} 的 \qty{10}{cm} 动目标显示系统的\gls{ppi}上，人们曾在难以解释的条件下观测到成千上万个未被对消的目标．这些目标很可能是鸟群，并且人们注意到它们的数量在日落后即刻增多．
+
+在向其他波长外推时应当牢记，不能指望 \zcref{eq:clutter-fluctuation-r} 的波长依赖关系严格成立．在 \qty{10}{cm} 波长下可忽略不计的某些运动反射体，在 \qty{3}{cm} 波长下可能变得重要．
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-19}
+    \caption{孤立目标回波的扫描涨落．(a) 线性接收机；(b) 限幅接收机．}
+    \label{fig:scanning-fluctuations-isolated}
+\end{figure}
+
+\section{扫描引起的涨落}\label{sec:fluctuations-due-to-scanning}
+
+当雷达波束扫过一个简单的孤立目标时，接收到的回波逐脉冲变化，如 \zcref{fig:scanning-fluctuations-isolated}a 所示．回波的包络即为天线方向图（双程电压方向图），而最大的脉冲间变化 $\mupDelta y$ 出现在天线方向图斜率最大之处．因此，如果用高斯误差曲线来近似实际天线方向图，便可以很容易地算出 $\mupDelta y$．其结果可写作
+\begin{equation}
+    \label{eq:scanning-linear-isolated}
+    \frac{\mupDelta y}{y_0} = \frac{1.43}{n},
+\end{equation}
+式中，$y_0$ 为最大接收电压，$n$ 为天线转过等于\origpage{645}波束宽度（按单程半功率点之间量度）的角度期间所发射的脉冲数．例如，对于一个以 \qty{6}{r/min} 旋转、脉冲重复频率为 \qty{1000}{Hz} 的 \qty{1}{\degree} 波束，$n$ 为 \num{28}，因而 $\mupDelta y$ 为 $y_0$ 的 \qty{5}{\percent}．这代表采用线性接收机时对消后留下的残余量．
+
+下一节将表明，为了从 PPI 上完全去除所有杂波，必须采用非线性接收机．\zcref{fig:scanning-fluctuations-isolated}b 示出了简单限幅接收机的输出；最大脉冲间变化 $\mupDelta y_1$ 比先前小，且出现在天线方向图更偏外侧的位置．此时的涨落由下式给出：
+\begin{equation}
+    \label{eq:scanning-limiting-isolated}
+    \frac{\mupDelta y_1}{y_1} = \frac{k}{n},
+\end{equation}
+式中，$k$ 不再是常数，而是取决于最大输入信号 $y_0$ 与限幅电平 $y_1$ 之比，如 \zcref{tab:scanning-limiting-k} 所示．
+
+\begin{table}[htb]
+    \centering
+    \caption{}
+    \label{tab:scanning-limiting-k}
+    \begin{tabular}{@{}S[table-format=4.0]@{\qquad}S[table-format=1.1]@{}}
+        \toprule
+        {$y_0 / y_1$} & {$k$} \\
+        \midrule
+        10            & 5.1   \\
+        100           & 7.2   \\
+        1000          & 8.7   \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+不难注意到，当输入信号强度在很大范围内变化时，$k$ 的变化并不大．这使得不同强度的杂波都很容易被消除．
+
+现在来考虑扩展地杂波情形下的涨落．正如 \zcref{sec:internal-clutter-fluctuations} 所见，此类杂波的回波由大量散射元贡献的矢量和构成．当波束扫过地面时，新的散射元进入照射区，而旧的散射元移出波束．因此，信号在振幅和相位两方面都会产生涨落，如 \zcref{fig:scanning-fluctuations-extended} 所示，其中 $R$ 为某一瞬时的信号电压，$R'$ 为经过一个重复周期后的信号电压，而脉冲间的变化由矢量 $r$ 表示．如果假定各散射元大小相等且随机分布，则不难\footnote{A.~G.~Emslie, ``Moving Target Indication on MEW,'' RL Report No.\ 1080, Feb.\ 19, 1946．}算出 $R$ 与 $r$ 的均方根值之比．其结果为
+\begin{equation}
+    \label{eq:scanning-extended-general}
+    \frac{r_0}{R_0} = \frac{\Theta}{n} \left\{ \frac{\int [f'(\theta)]^2 \odif{\theta}}{\int [f(\theta)]^2 \odif{\theta}} \right\}^{1/2},
+\end{equation}
+\origpage{646}式中，$r_0$ 和 $R_0$ 分别为 $r$ 和 $R$ 的均方根值，$\Theta$ 为波束宽度，$n$ 为每波束宽度内的脉冲数，$f(\theta)$ 为天线方向图（双程电压方向图）．对于高斯型天线方向图，可得方程
+\begin{equation}
+    \label{eq:scanning-rms-ratio}
+    \frac{r_0}{R_0} = \frac{1.66}{n}.
+\end{equation}
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-20}
+    \caption{扩展目标回波的扫描涨落．}
+    \label{fig:scanning-fluctuations-extended}
+\end{figure}
+
+把涨落分解为振幅部分与相位部分是十分方便的．为此，可将矢量 $r$ 分解为两个分量：一个沿 $R$ 的方向，另一个与 $R$ 垂直．这两个分量的均方根值均为 $r_0 / \sqrt{2}$．于是，振幅的均方根涨落为 $r_0 / \sqrt{2}$，相位的均方根涨落近似为 $r_0 / (R_0 \sqrt{2})$．因此可写为
+\begin{equation}
+    \label{eq:scanning-amp-phase-rms}
+    \begin{aligned}
+        \text{均方根脉冲间振幅涨落} & = \frac{1.66}{n\sqrt{2}} R_0,         \\
+        \text{均方根脉冲间相位涨落} & = \frac{1.66}{n\sqrt{2}}\,\unit{rad}.
+    \end{aligned}
+\end{equation}
+
+上述方程适用于散射元均匀分布的情形．人们可能会以为，散射元密度的突然间断会引起更大的涨落．为了说明事实并非如此，可以考察积分 $\left\{ \int [f'(\theta)]^2 \odif{\theta} \right\}^{1/2}$，它与均方根脉冲间涨落 $r_0$ 成正比．当散射元均匀分布时，积分限从 $-\infty$ 到 $+\infty$．如果在距波束中心 $\theta_1$ 处存在密度间断，则积分限变为 $\theta_1$ 到 $\infty$；由于被积函数处处为正，所得积分值反而比先前更小．
+
+\section{接收机特性}\label{sec:mti-receiver-characteristics}
+
+理想情况下，动目标显示系统应当从荧光屏上消除全部杂波信号，同时对处于无杂波区以及处于杂波中的运动目标均保持最高灵敏度．实际上，由于杂波涨落以及对消完善程度有限等因素，这并不总是能够做到．在这种情况下，较为理想的做法是对对消后的残余杂波加以调整，使其呈现在荧光屏上时在振幅与纹理方面均与接收机噪声相似．
+
+无论杂波涨落是由扫描还是由风的作用引起的，其振幅分布原本就与噪声相似．因此，余下的唯一问题就是将均方根涨落处处归结为同一数值．实现这一目标有两种途径：第一种依托于杂波振幅涨落的性质，第二种依托于相位涨落的性质．
+
+如前所述，振幅的均方根涨落与均方根杂波振幅成正比．因此，若 $x$ 为接收机\origpage{647}输入端的杂波大小，则振幅的总增量可写作
+\[
+    \mupDelta x = k x + N,
+\]
+式中，$k x$ 为杂波涨落的振幅分量，$N$ 为中频噪声矢量在 $x$ 方向上的分量．输出涨落 $\mupDelta y$ 由下式给出：
+\[
+    \mupDelta y = \odv{y}{x} \mupDelta x,
+\]
+我们要求它与杂波振幅 $x$ 无关．由此可得
+\[
+    \odv{y}{x} = \frac{K}{k x + N},
+\]
+式中，$K$ 为 $\mupDelta y$ 的（恒定）值．按 $x = 0$ 时 $y = 0$ 的条件对该方程积分，即得\gls{if-amplifier}特性的如下表达式：
+\begin{equation}
+    \label{eq:lin-log-characteristic}
+    y = \frac{K}{k} \ln \left( 1 + \frac{k x}{N} \right).
+\end{equation}
+对于使涨落 $k x$ 远小于噪声的 $x$ 值，该特性呈线性；对于较大的 $x$ 值，该特性呈对数形式．具有这种特性的接收机称为\gls{lin-log-receiver}．
+
+线性-对数中频放大器的输出必须与参考信号相加，然后再进行检波．由于杂波不仅振幅变化，相位也在变化，在存在参考信号时，检波器会将杂波的相位变化转换为振幅变化，而不幸的是这种振幅变化并非与杂波大小无关．不过可以证明，只要将参考信号电平保持在略低于接收机特性线性段最大振幅的水平，就不会造成严重危害．
+
+获得均匀输出涨落的第二种方法，利用的是杂波的均方根相位变化与杂波大小无关这一事实．因此，只需采用一个限幅中频放大器以去除振幅变化，随后再接一个\gls{phase-sensitive-detector}，将相位变化转换为均匀的振幅变化即可．为了对杂波中运动的目标获得最大灵敏度，相敏检波器必须具有线性特性——即输出振幅变化应与输入相位变化成正比．这可以通过采用\gls{balanced-detector}将参考信号与限幅中频放大器的输出混频来实现．
+
+下面比较这两类接收机的相对优缺点．如果采用线性-对数接收机，就可以省去 \zcref{fig:delay-line-circuits-block} 中\origpage{648}所示的振荡器和放大器，而将中频信号连同参考信号直接送入\gls{delay-line}．此时放大器工作在接收机所采用的中频上．这些改动使电路更为简洁，并避免了载波调制与解调方面的问题．不过，失去对延迟线与比较放大器工作频率的自由选择权是一项缺点．此外，这种方法不适用于“碟背式”雷达整机，因为中频信号不便于经由\gls{slip-ring}引出．线性-对数接收机的这种用法，仅应在简洁性与紧凑性最为关键时采用．一般而言，这类接收机仍应按常规方式与振荡器和放大器（\zcref{fig:delay-line-circuits-block}）配合使用．
+
+限幅接收机的一项重要优点是，输出视频信号的振幅范围仅从噪声延伸至限幅电平．如此小的动态范围使得对消电路易于设计．在同等性能条件下，线性-对数接收机的动态范围要大 \num{6} 至 \qty{12}{dB}．
+
+对于一般动目标显示用途，限幅型接收机更为可取．但有一类动目标显示系统，是依靠运动目标在杂波振幅中所引起的涨落来探测杂波中的运动目标的．在这类系统中必须使用线性-对数接收机，因为限幅接收机无法检测振幅变化．
+
+\zcref{tab:wind-scanning-fluctuations} 给出了接收机问题中所涉各量级的概念．其中风吹引起的涨落取自 \zcref{tab:clutter-fluctuation-values} 中林地、风速 \qty{40}{km/h} 时的数值；扫描效应则由 \zcref{sec:fluctuations-due-to-scanning} 中的扩展杂波公式导出．可以看到，在低脉冲重复频率和窄波束情况下，扫描效应占主导地位；而在高脉冲重复频率和宽波束情况下，两种效应大致相当．第一种情况下的涨落粗略为 \qty{10}{\percent}，显著大于部件不稳定性引起的涨落．另一方面，第二种情况下的涨落仅约 \qty{1}{\percent}，因而与系统不稳定性相比可以忽略不计．
+
+\begin{table}[htb]
+    \centering
+    \caption{风吹与扫描引起的涨落}
+    \label{tab:wind-scanning-fluctuations}
+    \small
+    \begin{tabular}{
+            @{}
+            S[table-format=1.1]
+            S[table-format=4.0]
+            S[table-format=1.0]
+            S[table-format=1.0]
+            S[table-format=3.0]
+            S[table-format=-2.0]
+            S[table-format=-2.0]
+            @{}
+        }
+        \toprule
+        {$\lambda$ /} & {PRF /} & {波束宽度 /} & {扫描速率 /} & {每波束宽度} & {风吹效应} & {扫描效应} \\
+        \addlinespace[2pt]
+        {\unit{cm}} & {\unit{Hz}} & {\unit{\degree}} & {(\unit{r/min})} & {脉冲数} & {$\dfrac{\text{均方根涨落}}{\text{均方根总回波}}$ / \unit{dB}} & {$\dfrac{\text{均方根涨落}}{\text{均方根总回波}}$ / \unit{dB}} \\
+        \addlinespace[3pt]
+        \midrule
+        9.2 & 500 & 1 & 4 & 21 & -34 & -22 \\
+        9.2 & 2000 & 3 & 4 & 250 & -46 & -44 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\origpage{649}我们来考察在这两种情况下应如何调节限幅接收机．由于只选出了涨落的相位部分，视频输出的涨落比总输入涨落小 $1/\sqrt{2}$，即 \qty{3}{dB}．于是，第一种情况下的 \qty{-22}{dB} 在输出端变为 \qty{-25}{dB}，这意味着输出均方根涨落约为限幅电平的 $\tfrac{1}{18}$．因此，为了在 PPI 上获得均匀的背景，应当调节限幅级之前的接收机增益控制，使均方根噪声同样为限幅电平的 $\tfrac{1}{18}$．此时“峰值”噪声约为限幅电平的 $\tfrac{1}{6}$．噪声相对于限幅电平的这一调节，是在 \gls{a-scope}上观察限幅接收机输出的同时完成的．完成这一步之后，再调节视频增益控制，使噪声和对消残余恰好显示在 PPI 上．\zcref{fig:mti-ppi-comparison} 中的动目标显示照片展示了各项调节均正确的情形，此时杂波残余与噪声融为一体．\zcref{fig:mti-ppi-storm} 中的相应照片则展示了调节不当的情形：接收机噪声相对于限幅电平过大，结果残余杂波未能显示在荧光屏上，在原先杂波所在之处出现了黑色“空洞”．在这种情况下，对杂波中运动目标的灵敏度会遭受过度损失．
+
+在第二种情况（高脉冲重复频率、宽波束）下，起主导作用的涨落来自系统不稳定性；如果满足全部稳定度要求，其量级可能约为 \qty{5}{\percent}（峰值）．因此，此时接收机峰值噪声应调至限幅电平的 \qty{5}{\percent}．
+
+\section{目标可见度}\label{sec:mti-target-visibility}
+
+本节将讨论两个问题．第一个问题涉及运动目标处于无杂波区时的可见度，其中既包括云层等不需要的目标，也包括飞机等期望探测的目标．第二个问题则关注与地杂波出现在同一距离和方位上的运动目标的可见度．
+
+\emph{无杂波区的目标}——我们在 \zcref{sec:basic-principles-of-mti} 中已经看到，对于运动目标，动目标显示接收机输出的视频脉冲按\gls{doppler-frequency} $f_{\symup{d}}$ 受到振幅调制．因此，某一瞬时 $t$ 的脉冲振幅为
+\[
+    y_1 = y_0 \cos 2\muppi f_{\symup{d}} t.
+\]
+下一个脉冲的振幅为
+\[
+    y_2 = y_0 \cos 2\muppi f_{\symup{d}} (t + T).
+\]
+因此，对消后的视频脉冲为
+\begin{equation}
+    \label{eq:mti-canceled-video}
+    y = y_1 - y_2 = 2 y_0 \sin(\muppi f_{\symup{d}} T) \sin 2\muppi f_{\symup{d}} \left( t + \frac{T}{2} \right).
+\end{equation}
+可见，对消后的脉冲同样呈现出多普勒调制频率，其振幅为
+\begin{equation}
+    \label{eq:mti-canceled-amp}
+    y_0' = 2 y_0 \sin(\muppi f_{\symup{d}} T).
+\end{equation}
+
+\origpage{650}当 $f_{\symup{d}}$ 为脉冲重复频率的整数倍时，该表达式为零；由于 $f_{\symup{d}} = 2 v / \lambda$，第一个“\gls{blind-speed}”由下式给出：
+\[
+    f_{\symup{d}} T = \frac{2 v_1 T}{\lambda} = 1,
+\]
+即
+\begin{equation}
+    \label{eq:mti-blind-speed}
+    v_1 = \frac{\lambda}{2 T} = \frac{\lambda f_{\symup{r}}}{2},
+\end{equation}
+式中 $f_{\symup{r}}$ 为脉冲重复频率．换言之，当目标在相邻两个脉冲之间移动 $\lambda/2$（或其整数倍）的距离时，目标看起来仿佛静止不动．以数值表示为
+\begin{equation}
+    \label{eq:mti-blind-speed-num}
+    \text{第一盲速} = \lambda f_{\symup{r}} / 55.6 \qquad (\text{$\lambda$ 以 \unit{cm} 计，速度以 \unit{km/h} 计}).
+\end{equation}
+
+回到 \zcref{eq:mti-canceled-video} 可以看出，整流后的平均对消信号由下式给出：
+\begin{equation}
+    \label{eq:mti-avg-rectified}
+    \overline{|y|} = \frac{4}{\muppi} y_0 \lvert \sin(\muppi f_{\symup{d}} T) \rvert.
+\end{equation}
+
+我们必须将这一振幅与对消后的噪声振幅作比较．延迟通道中的噪声振幅与未延迟通道中的噪声振幅完全独立，因此必须将两个通道的噪声功率相加，从而在对消后使噪声振幅增大 $\sqrt{2}$ 倍．于是，加装动目标显示所引起的\gls{signal-to-noise-ratio}变化由如下因子表示：
+\begin{equation}
+    \label{eq:mti-snr-factor}
+    \frac{4}{\muppi\sqrt{2}} \lvert \sin(\muppi f_{\symup{d}} T) \rvert.
+\end{equation}
+其数值系数约为 \num{0.9}．因此，动目标显示对以最佳速度运动的目标几乎不引起损失，但对其他速度的目标会带来损失．\zcref{fig:mti-velocity-response} 示出了动目标显示的电压响应相对于普通雷达整机响应的曲线．
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-21}
+    \caption{无杂波区目标的响应曲线．第一盲速的值为 $\lambda f_{\symup{r}} / 55.6$（$\lambda$ 以 \unit{cm} 计，速度以 \unit{km/h} 计）．}
+    \label{fig:mti-velocity-response}
+\end{figure}
+
+可以观察到，低速时的响应与速度 $v$ 成正比，可写作如下形式：
+\begin{equation}
+    \label{eq:mti-small-speed-response}
+    \frac{\text{响应}}{\text{最大响应}} \approx \muppi f_{\symup{d}} T = \muppi \frac{v}{v_1},
+\end{equation}
+式中 $v_1$ 为第一盲速\transnote{原书在 \zcref{eq:mti-snr-factor} 之后漏印公式编号 \num{19}，将该式径编为 \num{20} 并顺延至 \num{28}；本重排本采用自然连续编号，所有公式交叉引用均已相应同步．}．举例而言，考虑一台 $\lambda = \qty{9.2}{cm}$、$f_{\symup{r}} = \qty{2000}{Hz}$ 的雷达．由 \zcref{eq:mti-blind-speed-num} 可得 $v_1 = \qty{331}{km/h}$．对于一朵以 \qty{48}{km/h} 径向移动的风暴云，\zcref{eq:mti-small-speed-response} 中的比值变为 $1/2.2$ 或 \qty{-7}{dB}，而 \zcref{tab:clutter-fluctuation-values} 表明云内部运动引起的涨落仅为 \qty{-17}{dB}．从动目标显示的观点\origpage{651}来看，云的平动比其内部运动更为严重．应当注意到，当脉冲重复频率改变时，这两种效应是同步变化的．
+
+一个颇有意思的问题是：如果给定大小的目标以相等概率具有任意径向速度，它被发现的概率有多大？假设目标以 \zcref{fig:mti-velocity-response} 中的某一最佳速度运动时，产生的信号为\gls{minimum-detectable-signal}的 $N$ 倍．那么在其他速度下的相对响应为
+\[
+    N \sin(\muppi f_{\symup{d}} T).
+\]
+只要该量大于 $1$，目标就能被看到；出现这种情况的概率为
+\begin{equation}
+    \label{eq:mti-detection-prob}
+    \frac{\frac{\muppi}{2} - \arcsin\frac{1}{N}}{\frac{\muppi}{2}}.
+\end{equation}
+该表达式的曲线绘制在 \zcref{fig:mti-target-probability} 中．当 $N = \sqrt{2}$ 时概率为 \num{0.5}；因此在这个意义上可以说，动目标显示会带来电压为 $\sqrt{2}$ 倍（即 \qty{3}{dB}）的平均损失．\footnote{\label{fn:mti-psd-noise}上述讨论忽略了相敏检波器会将噪声电压减小 $\sqrt{2}$ 倍这一事实．因此，\zcref{eq:mti-snr-factor} 应乘以 $\sqrt{2}$，\zcref{fig:mti-velocity-response} 的纵坐标亦应如此；而 \zcref{fig:mti-target-probability} 中动目标显示曲线的横坐标则应除以 $\sqrt{2}$．由此可见，采用动目标显示可能并不会带来平均损失．}
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-22}
+    \caption{发现运动目标的概率．}
+    \label{fig:mti-target-probability}
+\end{figure}
+
+\emph{杂波中的目标}——我们在 \zcref{sec:internal-clutter-fluctuations,sec:fluctuations-due-to-scanning} 中已经看到，扩展杂波无论是由风吹还是由扫描引起的涨落，都具有类噪声性质．正是这种“杂波噪声”出现在动目标显示荧光屏上原本由杂波占据的区域，并被调节至与普通噪声亮度相同．处于\origpage{652}杂波中的运动目标必须与杂波噪声竞争，其情形与无杂波区的目标同普通接收机噪声竞争颇为相似．\zcref{fig:moving-target-in-clutter} 是杂波中运动目标的矢量图．合成矢量的脉冲间变化 $r$ 与杂波涨落一样，同时具有振幅分量与相位分量．由于 $s$ 以多普勒频率 $f_{\symup{d}}$ 旋转，不难求得 $r$ 的大小：$s$ 与 $s'$ 之间的夹角为 $2\muppi f_{\symup{d}} T$，因而
+\begin{equation}
+    \label{eq:mti-clutter-vector-r}
+    r = 2 s \sin(\muppi f_{\symup{d}} T).
+\end{equation}
+该式与 \zcref{eq:mti-canceled-amp} 相同，表明杂波中的目标同样存在盲速．若对 \zcref{eq:mti-clutter-vector-r} 按所有速度取算术平均，可得
+\begin{subequations}
+    \label{eq:mti-avg-r}
+    \begin{equation}
+        \label{eq:mti-avg-r-a}
+        \bar{r} = \frac{4 s}{\muppi}.
+    \end{equation}
+    另一方面，若按速度取中位数——即我们在讨论无杂波区目标时所取的平均值——则得
+    \begin{equation}
+        \label{eq:mti-avg-r-b}
+        \bar{r} = \sqrt{2} s.
+    \end{equation}
+\end{subequations}
+由于这两个 $\bar{r}$ 值仅相差 \qty{10}{\percent}（约 \qty{1}{dB}），取哪一个并无妨碍．\zcref{eq:mti-avg-r-a} 给出的数值同时也是来自信号发生器的非相干信号的算术平均值．因此，在测量中可以用信号发生器发出的信号代替真实目标的回波，而不会引入明显误差．
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-23}
+    \caption{杂波中的运动目标：杂波 $= R$，目标 $= s$，下一个脉冲时的目标 $= s'$，脉冲间变化 $= r$．}
+    \label{fig:moving-target-in-clutter}
+\end{figure}
+
+当 $\bar{r}$ 至少为均方根杂波涨落 $r_0$ 的三倍时，可以预期运动目标或信号发生器的尖峰信号能够在 PPI 上被看到．利用 \zcref{eq:mti-avg-r-a}，这一条件可写作
+\begin{equation}
+    \label{eq:mti-scv-ratio}
+    s = \frac{3\muppi}{4} r_0 = 2.4 r_0.
+\end{equation}
+也就是说，信号振幅应当比均方根杂波涨落大 \qty{8}{dB}．
+
+将可见度条件用均方根杂波振幅 $R_0$ 而非均方根涨落来表示，往往更为方便．对于扫描效应，借助 \zcref{eq:scanning-rms-ratio} 可导出如下简洁关系：
+\begin{equation}
+    \label{eq:mti-scanning-k}
+    \frac{R_0}{s} = \frac{n}{4} \qquad (\text{扫描}),
+\end{equation}
+式中 $n$ 为每波束宽度内的脉冲数．对于风吹效应，由 \zcref{eq:clutter-fluctuation-r} 可得
+\begin{equation}
+    \label{eq:mti-wind-k}
+    \frac{R_0}{s} \propto \lambda f_{\symup{r}} \qquad (\text{风吹}).
+\end{equation}
+\origpage{653}正如 \zcref{sec:internal-clutter-fluctuations} 末尾所指出的，对 $\lambda$ 的依赖关系只是近似的．
+
+比值 $R_0 / s$ 可称为“\gls{subclutter-visibility}”，它给出了动目标显示系统性能的一种度量．当扫描效应、风吹效应以及系统不稳定性的影响同时存在时，必须回到 \zcref{eq:mti-scv-ratio} 并将其写作
+\begin{equation}
+    \label{eq:mti-total-fluctuation}
+    s = 2.4 \bigl( r_{0\text{扫描}}^2 + r_{0\text{风吹}}^2 + r_{0\text{系统}}^2 \bigr)^{1/2},
+\end{equation}
+因为这三种涨落彼此独立．由于每种涨落都与杂波大小成正比，由此便得
+\begin{equation}
+    \label{eq:mti-subclutter-visibility}
+    \frac{R_0}{s} = \frac{1}{\left( \dfrac{1}{K_1^2 n^2} + \dfrac{1}{K_2^2 \lambda^2 f_{\symup{r}}^2} + \dfrac{1}{K_3^2} \right)^{1/2}},
+\end{equation}
+式中分母中的各项分别对应扫描、风吹和系统不稳定性的影响．$K_1$ 与 $K_2$ 均为常数，而 $K_3$ 可能在某种程度上依赖于 $\lambda$ 与 $f_{\symup{r}}$．例如，在 \qty{3}{cm} 波长下稳定本机振荡器很可能比在 \qty{10}{cm} 波长下更困难．此外，\zcref{eq:mti-stalo-drift-rate} 表明脉冲重复频率也会进入稳定度条件．然而，为简单起见，下文假定\emph{总}系统不稳定性与 $\lambda$ 和 $f_{\symup{r}}$ 无关．
+
+\section{系统参数的选择}\label{sec:choice-of-mti-system-constants}
+
+设计带有动目标显示的地面雷达整机时，目标如下：
+\begin{enumerate}
+    \item 对杂波中的运动目标具有最高灵敏度．
+    \item 对无杂波区的运动目标具有最高灵敏度．
+    \item 对云层等不需要的运动物体达到最大对消效果．
+\end{enumerate}
+
+上述某些目标与雷达整机的常规指标直接冲突．例如，宽波束与低扫描速率能够减小扫描涨落，因而有助于实现第一项目标，但却会降低分辨力并制约信息获取速率．正因为如此，动目标显示应当从一开始就融入雷达整机设计，而不应作为事后附加的功能．
+
+\emph{亚杂波可见度}——由 \zcref{eq:mti-subclutter-visibility} 可以看出，增大 $n$ 与 $\lambda f_{\symup{r}}$ 可以提高亚杂波可见度，但当扫描涨落与风吹涨落已降至等于系统不稳定性所引起的涨落之后，继续大幅超越这一点便收效甚微．一部设计良好的系统，其均方根不稳定性可能为 \qty{2}{\percent}；在此情形下，由 \zcref{eq:mti-scv-ratio} 可得所能达到的最大亚杂波可见度为 \qty{26}{dB}．于是，就没有必要使单独由扫描或风吹决定的亚杂波可见度大于 \qty{30}{dB}．对于扫描而言，由 \zcref{eq:mti-scanning-k} 可知，这意味着 $n$ 无需大于每波束宽度 \num{120} 个脉冲．再由 \zcref{eq:mti-scv-ratio} 可知，均方根风吹涨落应比总回波低 \qty{22}{dB}\transnote{原书此处存在分贝加减反号误算：由 \zcref{eq:mti-scv-ratio}（$s = 2.4\,r_0$，约 \qty{+7.6}{dB}），欲使风吹亚杂波可见度 $R_0/s$ 达 \qty{30}{dB}，所需总回波与均方根风吹涨落之比 $R_0/r_0$ 实应不低于 \qty{38}{dB}（对应 \zcref{tab:clutter-fluctuation-values} 中林地 \qty{9.2}{cm}、\qty{1000}{Hz} 行的 \qty{39}{dB}）；原书误减而非相加约 \qty{8}{dB} 得 \qty{22}{dB}，据此所引 \qty{3.2}{cm}、\qty{500}{Hz} 行实际仅对应约 \qty{14}{dB} 的亚杂波可见度．因下文数值均承接此处结果，正文保持原貌．}．如 \zcref{tab:clutter-fluctuation-values} 所示，这恰好是林地在 $\lambda = \qty{3.2}{cm}$、\origpage{654}$f_{\symup{r}} = \qty{500}{Hz}$ 且风速为 \qty{40}{km/h} 时的数值．因此，针对这一风速，$\lambda f_{\symup{r}}$ 应约为 \num{1600}．一般而言，不作其他牺牲而达到所需的 $\lambda f_{\symup{r}}$ 值并不困难，但要达到所需的 $n$ 值却不容易．扫描涨落是动目标显示设计中的主要难题．
+
+参量 $n$ 与波束宽度及脉冲重复频率成正比，与扫描速率成反比．当脉冲重复频率为 \qty{720}{Hz}、\qty{1}{\degree} 波束以 \qty{1}{r/min} 旋转时，$n$ 等于 \num{120}．尽管这组参数满足上述条件，但如此低的扫描速率对许多用途来说都太慢了．要在不损失亚杂波可见度的前提下提高扫描速率，就必须增大波束宽度或提高脉冲重复频率；另一种选择则是承受亚杂波可见度的损失，这在某些场合下或许是最佳方案．例如，如果目标回波全都强于杂波，那么 \qty{0}{dB} 的亚杂波可见度便已足够．此时扫描速率可提高至 \qty{30}{r/min}．因此，采取一切可行方法来减小杂波相对于运动目标的幅度——例如在俯仰面内进行波束赋形、采用窄脉冲以及审慎选择站址——具有极为重要的意义．
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-24}
+    \caption{随机飞机的径向速度分布，假定所有地速在 \qty{160}{km/h} 至 \qty{640}{km/h} 范围内等可能，且所有航向等可能．}
+    \label{fig:radial-velocity-distribution}
+\end{figure}
+
+\emph{盲速}——前文已经看到，当所有径向速度等可能出现时，动目标显示会引起约 \qty{3}{dB} 的“平均”损失．\footnote{\label{fn:mti-blind-loss-ref}见 \zcref{fn:mti-psd-noise}．}无论盲速恰好落在何处，这一结论都成立．然而，我们关心的是飞机和云层这类径向速度呈非均匀分布的目标，并希望确定这些情形下的最佳盲速值．
+
+\zcref{fig:radial-velocity-distribution} 示出了这样一类飞机的径向速度分布：其地速在 \qty{160}{km/h} 至 \qty{640}{km/h} 之间等可能取值，且飞行方向随机．从该图很难选出最佳盲速．不论在 \qty{0}{km/h} 至 \qty{640}{km/h} 区间内存在许多盲速，还是第一个最佳速度恰好位于例如 \qty{640}{km/h} 处，很可能都会像均匀分布的情形一样产生约 \qty{3}{dB} 的平均损失\footnotemark[\value{footnote}]．盲速本身的选择并无特别要紧之处；但在诸如机场交通管制等特殊场合下，飞机的径向速度可以加以规定，从而可据此选定盲速．
+
+\origpage{655}为了对不需要的运动物体获得最大程度的对消，应使第一盲速 $v_1$ 尽可能大．例如，由 \zcref{eq:mti-small-speed-response} 可知，若 $v_1$ 为物体径向速度的 \num{30} 倍，则响应将为最大值的 \qty{10}{\percent}．对以 \qty{48}{km/h} 运动的云而言，这给出 $v_1 \approx \qty{1450}{km/h}$，就 \zcref{fig:radial-velocity-distribution} 而言，这是一个适宜的数值．由于 $v_1 = \lambda f_{\symup{r}} / 55.6$，可见在采用常规脉冲重复频率时，只有将波长增大到 \qty{100}{cm} 量级，才能获得如此高的 $v_1$ 值．因此，在微波频段上，风暴回波的衰减很难超过约 \qty{10}{dB}．
+
+在探测速度与云层相近的舰船时，人们可能会以为舰船会随云层一同被对消掉．事实并非如此，因为舰船在视距以内产生的信号比云层强得多，经过 \qty{10}{dB} 对消之后依然清晰显著．
+
+\chapterpart{运动平台上的动目标显示}
+
+\section{平台运动速度的补偿}\label{sec:compensation-for-system-velocity}
+
+\zcref{fig:mti-moving-system} 示出了雷达系统装在舰船或飞机上时，为补偿平台速度所需采取的措施．\zcref{fig:mti-moving-system}a 所示的\gls{phase-shift-unit}以与平台运动改变\gls{permanent-echo}相位相同的速率来改变参考信号的相位，其效果相当于赋予平台一个虚速度，从而抵消实际速度．
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/fig16-25}
+    \caption{运动平台上的动目标显示．(a) 示出移相单元位置的系统框图；(b) 移相单元的简化框图．}
+    \label{fig:mti-moving-system}
+\end{figure}
+
+\zcref{fig:mti-moving-system}b 为移相单元的框图．一个振荡器提供处于多普勒频率的信号，并将其与参考信号混频，再由晶体滤波器选出上\gls{sideband}．将多普勒频率叠加到参考信号上，等效于以 $f_{\symup{d}}\,\unit{Hz}$ 的速率移动\gls{coherent-oscillator}的相位．应当注意，这并不等同于单纯将相干振荡器调谐至频率 $f_{\symup{c}} + f_{\symup{d}}$，因为移相器是在振荡器锁定\emph{之后}施加作用的．关于移相单元的全部细节，可参阅 V.~A.~奥尔森（V. A. Olson）的报告．\footnote{V.~A.~Olson, ``A Moving Coho Conversion Unit,'' RL Report No.\ 975, Apr.\ 3, 1946．}
+
+多普勒频率取决于速度的径向分量，因而与方位角的余弦成正比．随着天线扫描，必须自动改变多普勒振荡器的频率．
+
+在机载雷达整机中，还存在进一步的复杂因素：径向速度取决于俯角，这意味着地杂波的多普勒频率随距离而变化．因此，移相单元不能用于大\origpage{656}俯角处的杂波；必须采用其他方法，例如下文即将介绍的非相干法．
+
+\section{非相干法}\label{sec:noncoherent-method}
+
+我们在 \zcref{fig:moving-target-in-clutter}\transnote{原书此处误印为 \zcref{fig:scanning-fluctuations-isolated}，实际展示杂波中运动目标合成回波振幅与相位同时变化的为 \zcref{fig:moving-target-in-clutter}，此处予以订正．} 中已经看到，杂波中的运动目标所产生的合成回波在振幅与相位两方面都在变化．为了检测振幅变化，所需的只是一台不限幅的接收机——即具有线性-对数响应的接收机．由于不采用相干参考振荡器，这种方法称为探测运动目标的\gls{noncoherent-method}．地杂波本身即充当参考信号．
+
+在非相干法中，\gls{local-oscillator}无需稳频，因为不必检测相位变化．但是，\gls{transmitter}必须具备与相干法中相同的稳定度，因为如果发射机频率逐脉冲变化，相互重叠的地杂波就会彼此拍频．如 \zcref{tab:mti-stability-requirements} 所示，这一稳定度要求并不严苛．
+
+非相干法的另一大优点是，即使雷达整机安装在运动平台上也照样有效．这是因为该系统仅对振幅涨落敏感，而平台的运动在接收回波中主要引起相位变化．由有限波束宽度引起的一种振幅效应将在后文讨论．
+
+\origpage{657}运用非相干法的最简单方式，是采用 \gls{a-scope}显示，并观察顶部毛糙模糊的回波．这类回波表明在荧光屏所示距离的杂波中存在运动目标．该方案仅在允许极慢扫描时才实用．另一种显示方式，是将 A 型扫描除一小段之外的其余部分全部选通关断，并把输出送入一副耳机．此时，落入“选通门”内的运动目标便会在耳机中产生乐音．
+
+一种更为实用的布置，是将视频输出送入常规对消电路，并在 PPI 上显示运动目标．在飞机上装配此类设备时，道路由于行驶车辆的缘故，会在荧光屏上呈现为彼此交错的点线．
+
+非相干法的缺点在于，只有当目标所在的同一距离与方位处存在地杂波时，运动目标才能被探测到．因此，尽管该方法在杂波开始变得零散断续的距离以内工作良好，但超过这一距离后，运动目标便会在无杂波区中丢失．克服这一困难的一种方案是：近距采用非相干工作，远距采用相干工作．这可以通过在每次扫描起始的所需距离内将相干参考振荡选通关断来实现．由于平台正在运动，在扫描的相干段期间必须对这一运动加以补偿；实现补偿的方法已于上一节中介绍．
+
+\section{有限脉冲包引起的拍频}\label{sec:beating-finite-pulse-packet}
+
+除了扫描与风吹引起的涨落之外，当平台运动时还存在另一种涨落．它源于这样一个事实：由于有限照射区域内径向速度存在展宽，某一瞬时被波束照射的各个杂波散射元并不全都具有相同的多普勒频率．因此，来自杂波的各路信号会彼此拍频，最高拍频可达 $f_1 = 2 \mupDelta v / \lambda$，式中 $\mupDelta v$ 为径向速度的展宽．
+
+设 $v$ 为平台速度，$\theta$ 为方位角．则径向速度为 $v \cos \theta$，由此可得
+\[
+    \mupDelta v = -v \Theta \sin \theta \qquad \text{当 } \theta \gg \Theta,
+\]
+式中 $\Theta$ 为波束宽度．如果拍频用因子 $\cos(2\muppi f_1 t)$ 表示，那么脉冲间振幅的相对变化为 $2\muppi f_1 / f_{\symup{r}}$ 量级，该式也可写作 $4\muppi \mupDelta v / (\lambda f_{\symup{r}})$ 或 $2\muppi \mupDelta v / v_1$，其中 $v_1$ 为 \zcref{sec:mti-target-visibility} 所定义的第一盲速．例如，假设
+\begin{align*}
+    v      & = \qty{480}{km/h},                                    & v_1    & = \qty{1290}{km/h},  \\
+    \Theta & = \qty{2}{\degree} \approx \tfrac{1}{30}\,\unit{rad}, & \theta & = \qty{90}{\degree}.
+\end{align*}
+则 $\mupDelta v = \qty{16}{km/h}$，涨落为 \qty{8}{\percent}．
+
+\origpage{658}当 $\theta = 0$ 时，上述关于 $\mupDelta v$ 的方程不再成立，而应改用
+\[
+    \mupDelta v = \frac{1}{8} v \Theta^2 \qquad \text{当 } \theta = 0.
+\]
+当 $v = \qty{480}{km/h}$ 且同前取 $\Theta = \tfrac{1}{30}\,\unit{rad}$\transnote{原书此处误印为 $\theta_0$，应与上式及前页同例一致写作波束宽度 $\Theta$，此处予以订正．} 时，可得 $\mupDelta v = \tfrac{1}{15}\,\unit{km/h}$，这表明当天线正指前方时，涨落可以忽略不计．
+
+当系统装在飞机上时，除了上述方位效应外，还存在俯角引起的效应．由于波束在铅垂面内通常较宽，被照射杂波区域内的俯角范围受限于脉冲宽度．在这些条件下，径向速度的展宽由下式给出：
+\[
+    \mupDelta v = \frac{\tau v}{2 h} \frac{\sin^3 \phi \cos \theta}{\cos \phi} \qquad \text{当 } \phi \ll \qty{90}{\degree},
+\]
+式中，$\tau$ 为脉冲长度（以 \unit{m} 计），$h$ 为高度，$\phi$ 为俯角，$\theta$ 为方位角．当 $\tau = \qty{300}{m}$（\qty{1}{\micro s}）、$h = \qty{3000}{m}$、$\phi = \qty{45}{\degree}$、$\theta = 0$、$v = \qty{480}{km/h}$ 时，可得 $\mupDelta v = \qty{12}{km/h}$，这与上述方位效应所得的数值大致相当．
+
+对于极大的俯角，该公式变为
+\[
+    \mupDelta v = v \sqrt{\frac{\tau}{h}}, \qquad \phi = \qty{90}{\degree}.
+\]
+当 $v = \qty{480}{km/h}$、$\tau = \qty{300}{m}$、$h = \qty{3000}{m}$ 时，可得 $\mupDelta v \approx \qty{150}{km/h}$，这说明紧邻飞机正下方的杂波中存在着非常剧烈的涨落．
+
+\chapterpart{部件设计}
+
+\gls{radiation-laboratory}所设计的 MTI 系统均工作在 \qty{10}{cm} 和 \qty{3}{cm} 波段．正因如此，尽管 MTI 方法同样适用于工作在较长波长的雷达系统，此处对典型部件的讨论仍将以\gls{microwave}技术术语展开．下文所介绍的部件，均系为说明最新进展、展现技术方案的广度，或补充本套《辐射实验室丛书》其他分册对各部件的详尽论述而选取的．
+
+\section{发射机及其调制器}\label{sec:mti-transmitter}
+
+\zcref{sec:mti-stability-requirements} 中规定的\gls{transmitter}稳定度要求，可以由现有设计的\gls{magnetron}来满足．已成功用于 MTI 试验的 \qty{10}{cm} 波段磁控管有 2J32 型、4J47 型和 706CY 型；在 \qty{3}{cm} 波段则使用过 2J42 型．截至 1946 年积累的大部分经验都来自 2J32 型．采用 2J32 型磁控管并配用硬管\gls{modulator}时，只要避免\gls{amplitude-modulation}，\origpage{659}脉冲内部的\gls{frequency-modulation}就绝不会达到令人难以接受的程度．关于其他型号磁控管在这方面的情况，目前尚无资料．
+
+随着天线扫描而出现的磁控管\gls{frequency-pulling}，对任何型号的电子管都可能带来严重问题．这种牵引既可能由不完善的\gls{rotary-joint}引起，也可能由天线前方的障碍物引起．如果牵引速率远小于 \qty{10}{MHz/s}（参见 \zcref{tab:mti-stability-requirements}），则\gls{ground-clutter}在所有方位角上仍将保持对消．然而，当绝对失谐量过大时，由于动目标具有较高的视频频谱，将会如 \zcref{sec:mti-stability-requirements} 所解释的那样丢失动目标．这种类型的失谐尤为隐蔽而棘手．
+
+在 4J47 型磁控管上，曾观察到用 \qty{60}{Hz} 交流电源为灯丝供电会对发射脉冲产生令人难以接受的调制．这很可能是由灯丝电流的磁场引起的．在 2J32 型上则未发现此类困难，这显然归功于该管灯丝的设计与结构．有三种方法可以避免这种调制：在\gls{prf}较高时，可在系统起动后切断灯丝电流，因为此时阴极温度可依靠电子\gls{back-bombardment}来维持；另一种办法是使脉冲重复频率恰好等于电源频率的整数分之一；由于这两种方法均不能普遍适用，有时就必须采用直流电为磁控管灯丝供电．灯丝交流声调制最终应当纳入电子管的制造技术规范之中．
+
+采用超声延迟线时，要求脉冲重复频率的恒定度达到脉冲宽度的 $\tfrac{1}{50}$．这是 MTI 对调制器提出的最严苛的新要求．硬管设计和\gls{hydrogen-thyratron}设计均已成功满足这一要求．就 1946 年的现状而言，触发火花隙调制器尚不足以胜任 MTI 系统．由于此前在\gls{jitter}问题上投入的精力很少，有理由预期触发火花隙仍可得到大幅改进．至于\gls{rotary-spark-gap}，只有在采用存储管作为延迟元件时方可用于 MTI．
+
+\section{稳定本机振荡器}\label{sec:stable-local-oscillator}
+
+人们研究过两种 \qty{10}{cm} 波段\gls{local-oscillator}管：417 型与 2K28 型\gls{reflex-klystron}．417 型带有内置\gls{resonant-cavity}，因此比采用可拆卸谐振腔的 2K28 型更容易产生\gls{microphonics}．然而，外部谐振腔使 2K28 型的 $Q$ 值较低，从而导致更大的噪声涨落，并且对外部 \qty{60}{Hz} 磁场更为敏感．当两者的灯丝采用交流供电时，都会出现频率调制．
+
+最终选用 2K28 型装入 \zcref{fig:stalo-photo} 所示的本机振荡器部件中．该部件的金属外壳内衬有隔声材料．内部各零件安装在一块金属底板上，该底板又由四个常规设计的圆形剪切式橡胶减振器支承（照片中未见）．
+
+\origpage{660}振荡管轴线竖直安装在一只发黑处理的高导磁率合金（mu-metal）屏蔽罩内，在照片左侧可见．一只单拾取环通过去耦接头连接至两条传输线．一只约翰逊服务公司（Johnson Service Company）TS-270/UP 型可调谐\gls{echo-box}借助一只可旋转的\gls{coupling-loop}耦合至振荡器，该耦合环的操纵杆臂在紧靠振荡器处可见．回波盒晶体电流表有助于进行调谐调整．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/fig16-26.png}
+    \caption{采用 2K28 \glstext{reflex-klystron}并以回波盒稳频的 \qty{10}{cm} 稳定本机振荡器．}
+    \label{fig:stalo-photo}
+\end{figure}
+
+远置电源采用常规的电子稳压方式．振荡器处的一只简单 $RC$ 滤波器将反射极隔离开来．灯丝电源由干片整流器和大电流滤波器供给．
+
+回波盒耦合的最佳值随频率不同及振荡器个体差异而变化．\origpage{661}如果耦合过松，就会导致频率不稳定；如果耦合过紧，则会造成调谐困难，并使本机振荡器的输出功率降低．调谐时必须能够获得实际工作所需\gls{mixer}电流的二至三倍．重新起动一只已正确调谐的振荡器时，可能需要略微上下调节反射极电压，以使回波盒锁定．
+
+R.~V.~庞德（R. V. Pound）\footnote{详见本丛书第 11 卷第 2 章．}研制的一种微波\gls{discriminator}电路，有望克服简单回波盒稳频装置的诸多困难．如下表所列的 \qty{3}{cm} 波段本机振荡器稳定度测量结果表明，这种稳频体制有可能改用于 MTI．
+
+\begin{table}[htbp]
+    \centering
+    \caption{典型本机振荡器稳定度}
+    \label{tab:stalo-stabilities}
+    \small
+    \begin{tabular}{@{}l S[table-format=3.1] S[table-format=4.0]@{}}
+        \toprule
+        所比较振荡器的说明（参见 \zcref{sec:mti-special-test-equipment}） & {\shortstack{$\dfrac{\odif f}{\odif t}$ 的频率平均值 \\ / (\unit{kHz/s})}} & {\shortstack{半功率频带宽度 \\ / \unit{Hz}}} \\
+        \addlinespace[2pt]
+        \midrule
+        两只相同减振安装的 417 型反射速调管（\qty{10}{cm}）， & 79 & 1300 \\
+        无稳频腔 & 61 & 250 \\
+        & 50 & 140 \\
+        \addlinespace[4pt]
+        两只相同的 2K28 型反射速调管（\qty{10}{cm}）， & 168 & 1300 \\
+        无稳频腔，置于安静房间内 & 100 & 250 \\
+        \addlinespace[4pt]
+        同上两管，其中一只稳频 & 137 & 1300 \\
+        & 68 & 250 \\
+        \addlinespace[4pt]
+        同上两管，两只均稳频 & 1.4 & 250 \\
+        & 1.4 & 140 \\
+        \addlinespace[4pt]
+        \begin{tabular}[t]{@{}l@{}}
+            置于安静房间内的另外两只同型稳频管 \\
+            （更具代表性的数值）
+        \end{tabular} & 3 & 250 \\
+        \addlinespace[4pt]
+        两只此类振荡器；其中一只灯丝用 \qty{60}{Hz} 交流供电 & 36 & 250 \\
+        \addlinespace[4pt]
+        两只此类振荡器，在 SCR-584 雷达车内运行 & 10 & \\
+        \addlinespace[4pt]
+        \begin{tabular}[t]{@{}l@{}}
+            两只此类振荡器，经稍加改进减振安装后 \\
+            在 B-17 飞机无线电舱内运行
+        \end{tabular} & 70 & \\
+        \addlinespace[4pt]
+        \begin{tabular}[t]{@{}l@{}}
+            实验室内两只带回波盒稳频的 2K25 型 \\
+            反射速调管（\qty{3}{cm}）
+        \end{tabular} & 20 & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\origpage{662}\zcref{eq:mti-stalo-drift-rate} 给出了本机振荡器允许的频率漂移速率，但该式基于频率以恒定速率变化的假设．绝大多数频率偏移并非如此简单，而更有可能是周期性或随机性的，并叠加有均匀漂移．频率变化率可以用傅里叶谱表示，总相位误差则通过叠加各傅里叶分量的贡献来确定．这些分量对 MTI 性能的危害程度并不相同．与脉冲重复频率或其任意整数倍精确同步的频率调制，根本不会引起任何 MTI 相位误差．特定距离处地杂波的相位虽然会相对无频率调制时的数值偏移一定量，但这种偏移在相继发射的各脉冲之间是恒定的．
+
+业已证明\footnote{S.~Roberts, ``A Method of Rating the Stability of Oscillators for MTI,'' RL Report No.\ 819, Oct.\ 16, 1945．}，在所有调制频率上求平均得到的振荡器频率变化率，可以代替 \zcref{eq:mti-stalo-drift-rate} 中简单的 $\odv{f}/{t}$，作为衡量本机振荡器稳定度的品质因数．\zcref{tab:stalo-stabilities} 列出了本机振荡器稳定度的一些典型数据．
+
+\section{相干振荡器}\label{sec:coherent-oscillator}
+
+射频锁相在 \qty{10}{cm} 波段业已实现，但其在野战勤务中的可行性尚待研究．由于中频锁相相对简便且可靠，过去所有相干微波系统都采用了中频锁相．本节将讨论按照 \zcref{fig:practical-mti-block} 所示方案接收中频锁相脉冲并输出中频参考信号的振荡器．
+
+\emph{锁相脉冲}——如果要求脉冲间锁相的恒定精度达到 \qty{1}{\degree}，则执行锁相的载频\gls{pulse-packet}必须异常纯净，几乎不含随机分量．随机分量可能来自若干源头，其中最常见的是 \gls{tr-switch}．TR 管内的气体电弧放电会产生类噪声振荡，这些振荡可能从信号混频器经由本机振荡器传入锁相脉冲混频器，进而到达相干振荡器．可行的补救措施包括采用松耦合混频器、使用有耗本机振荡器电缆，以及在本机振荡器谐振腔内设置独立的拾取环．
+
+锁相脉冲中产生随机分量的另一原因，是锁相混频器处的射频脉冲幅度过大．如果射频脉冲电平超过本机振荡器电平，就会发生自整流，产生在中频处含有非相干分量的视频脉冲．即使已设法降低了射频脉冲幅度，这一问题仍可能以隐蔽的形式存在．如果锁相混频器前面的衰减器属于简单的“截止波导”型，则发射机产生的谐波频率\origpage{663}可能以极小的损耗通过衰减器进入混频器，从而使其幅度与基波频率相当甚至更大．
+
+引起锁相故障的另一个来源是统计噪声．如果未采用锁相脉冲前置放大器而仅使用简单的电缆耦合电路，就必须注意维持足够的脉冲幅度．
+
+\emph{电路设计}——任何常规类型的自由运行振荡器，只要向其调谐回路注入足够强的载波脉冲，都可以实现锁相．既要求振荡器极其稳定，又要求其能够精确定相，这两项要求之间存在一定程度的矛盾．调和这一矛盾的一种简单办法，是在每次雷达发射之前使振荡器彻底停振，从而使锁相脉冲同时也起到起振脉冲的作用．通过这一过程，先前的所有相位信息都被清除，锁相脉冲只需压倒振荡器调谐回路中存在的统计噪声涨落即可．相干振荡器的停振，可以通过在每次发射脉冲前约 \qty{100}{\micro s} 施加一个偏置“选通脉冲”来实现．该选通脉冲在锁相脉冲之前紧邻时刻、锁相脉冲期间或刚结束且振荡器谐振回路仍在振铃时释放．位于振荡器之前的放大电路带宽可以设计得相当窄，因为脉冲形状并不重要；但这些电路必须足够宽，以容许本机振荡器失谐并保持较高的锁相脉冲噪声比．在靠后的某级放大器中采用略超截止的偏压颇为有利，借此可以抑制任何寄生低电平振荡——这类振荡若持续存在，无论在锁相之前还是之后都可能引入可观的相位误差．将锁相脉冲实际注入振荡器的方式有多种，包括利用振荡管的一只额外\gls{control-grid}．最灵活且应用最广泛的方法，是将一只五极管注入管的屏极跨接在振荡器 $LC$ 回路的全部或一部分两端．
+
+振荡器本身的设计必须格外细致．谐振回路必须具有高 $Q$ 值；输入与输出负载必须减至最小；必须使阴极与地之间的直流和射频阻抗尽可能小，以尽量减小灯丝交流声调制；振荡管必须选用抗微音型电子管；整个电路必须结构刚性良好并采取减振安装；电源纹波不得超过几毫伏．遵循上述预防措施后，在 \qty{30}{MHz} 下即可获得约 \qty{1}{kHz/s} 的自由运行稳定度．一种典型的相干振荡器及其前后级电路示于 \zcref{fig:coho-circuit-30mhz}．
+
+\emph{移相单元}——\zcref{fig:phase-shift-unit-block} 比 \zcref{fig:mti-moving-system}b 的简化图更详细地示出了运动平台 MTI 所需的移相单元结构．对于高达 \qty{640}{km/h} 的雷达站运动速度，\origpage{664}\qty{10}{cm} 波段的\gls{doppler-frequency}将在 \qty{-3500}{Hz} 至 \qty{+3500}{Hz} 之间变化．将该频率叠加到参考信号上的方式如图所示．多普勒振荡器接收转轴角位移输入，并输出与之呈线性关系的频率，其绝对精度为 \qty{2}{Hz}．该振荡器类似于通用无线电公司（General Radio）617-\textit{c} 型内插振荡器．对载波和无用\gls{sideband}的\gls{single-sideband}抑制要求极为苛刻．其中的石英滤波器由贝尔电话实验室设计．在等待后者交付期间，曾采用 $LC$ 滤波器外加一级混频对该电路进行测试，结果表明能够令人满意地对消目标运动．从多普勒振荡器转轴算起，整个电路在 \qty{10}{cm} 波段的绝对精度约为\origpage{665}\qty{0.8}{km/h}．完整电路资料可参阅 V.~A.~奥尔森（V. A. Olson）的一份报告\footnote{V.~A.~Olson, ``A Moving Coho Conversion Unit,'' RL Report No.\ 975, Apr.\ 3, 1946．}．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.84\textwidth}{!}{\input{figures/fig16-27}}
+    \caption{典型的 \qty{30}{MHz} 相干振荡器电路．}
+    \label{fig:coho-circuit-30mhz}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.86\textwidth}{!}{\input{figures/fig16-28}}
+    \caption{移相单元框图．}
+    \label{fig:phase-shift-unit-block}
+\end{figure}
+
+\section{接收机}\label{sec:mti-receiver}
+
+\zcref{sec:mti-receiver-characteristics} 已经讨论过两种类型的\gls{receiver}特性．线性-对数型对于非相干系统是必需的，而限幅型则最适用于相干系统．
+
+\emph{线性-对数特性}——线性-对数特性对小信号呈线性响应，而对大信号则按规定的渐变规律限幅．实现这种响应的一种方法示于 \zcref{fig:linear-log-limiting-circuit}．来自若干相继中频级的输出信号被合并在一起．在低信号电平时，最后一级按常规方式输出线性信号，前面各级的输出可忽略不计．随着信号电平升高，最后一级的输出信号达到饱和电平，无论输入信号再如何增大，它都不能继续上升．此时，前一级输出的信号已变得相当可观，并随输入信号的增大而继续上升．不过，由于最后一级不再提供增益，此时输出信号电平的增长速率变慢．最终倒数第二级也过载，而倒数第三级开始起作用．此类电路的振幅响应曲线可以调整到精确符合线性-对数规律\footnote{该电路及其他 MTI 接收机电路的设计问题见第 23 卷第 22 章．}．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig16-29}}
+    \caption{产生线性-对数响应的电路．}
+    \label{fig:linear-log-limiting-circuit}
+\end{figure}
+
+\emph{限幅接收机}——典型限幅接收机的框图示于 \zcref{fig:typical-mti-receiver-block}．该配置适用于采用 \qty{1}{\micro s} 脉冲宽度与 \qty{30}{MHz} 中频的系统．要求振幅响应在限幅电平以上不出现反转，这并不是普通雷达接收机\origpage{666}通常能满足的条件．可以看出，为获得这种类型的限幅特性，需要增设若干级放大器．相干振荡器电路前文已经介绍．“相干振荡器锁相测试”通道的作用将在 \zcref{sec:mti-special-test-equipment} 中讨论．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.76\textwidth}{!}{\input{figures/fig16-30}}
+    \caption{典型 MTI 接收机框图：中频限幅；平衡检波器；中频 \qty{30}{MHz}；\qty{1}{\micro s} 脉冲．}
+    \label{fig:typical-mti-receiver-block}
+\end{figure}
+
+\zcref{fig:balanced-detector-circuit} 示出了平衡检波器的电路，它以相当高的线性度将输入端的相位变化转换为输出端的振幅变化\footnote{该电路的理论见第 23 卷第 22 章．}．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.82\textwidth}{!}{\input{figures/fig16-31}}
+    \caption{平衡检波器电路．}
+    \label{fig:balanced-detector-circuit}
+\end{figure}
+
+\section{超声延迟线}\label{sec:supersonic-delay-line}
+
+\origpage{667}延迟线的主要组成要素是传输介质和机电换能器．由于所需\gls{bandwidth}的缘故，MTI 延迟线一直工作在 \qty{15}{MHz} 附近的调幅载波频率上．换能器由经光学抛光的 X 切压电石英制成．迄今使用的两种传输介质为水银和熔融石英．延迟线设计中遇到的主要问题已在别处作过详尽论述\footnote{见第 17 卷第 6 章、第 19 卷第 24 章及第 20 卷第 13、14 章．}，此处仅作简要回顾．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.64\textwidth]{figures/fig16-32.png}
+    \caption{可变长度超声水银延迟线．}
+    \label{fig:variable-mercury-delay-line}
+\end{figure}
+
+\emph{液体延迟线}——最简单的延迟线是一根两端装有平行换能器的直管．\gls{mercury-delay-line}的实验室设计已示于 \zcref{fig:lab-supersonic-delay-line}，野战型号则示于 \zcref{fig:variable-mercury-delay-line}．\origpage{668}后一种延迟线的长度可在小范围内调节，以补偿温度变化，或使 MTI 能用于同步多波束系统的多个波束．螺纹及滑动对准表面均位于一段不锈钢波纹管外部，该波纹管的长度为延迟线长度的四分之三．平均延迟时间为 \qty{586}{\micro s}．图中示出该延迟线连同膨胀室和电气端罩一并减振安装在一只隔热箱内．此延迟线设计用于 \qty{30}{MHz}．两片石英之间的平行度保持在 \qty{0.03}{\degree} 以内．
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/fig16-33}
+    \caption{折叠式水银延迟线．}
+    \label{fig:folded-mercury-delay-line}
+\end{figure}
+
+对于低脉冲重复频率系统，直管所需的长度在野战使用中会极为不便．已有若干折叠延迟线的方法获得成功应用，其中一种示于 \zcref{fig:folded-mercury-delay-line}．除了交叉桁架杆件之外，图中还可以看到六根竖直管．其中四根构成信号延迟线，另外两根构成触发脉冲产生线．信号从最近顶角处的端池出发，沿最近的那根竖直管向下传播，经两次反射后沿左侧相邻的管子向上传播，依此类推，共经六次反射后进入最右侧的端池．触发线长度仅为信号线的一半，因而产生二倍频触发脉冲，再经电路进行分频．
+
+这种类型的延迟线制造起来相对容易．主组件的两个端面在焊接后磨平并保证相互平行．由于三块反射块的自准直效应，对关键的信号延迟线而言，平行度公差要求得以放宽．采用热轧钢并经退火处理，确保结构不发生翘曲．角反射块虽然是精密磨削件，但其外形对工具加工车间而言驾轻就熟．这些反射块不用垫片，直接用螺栓紧固在可见壳体下方的主端板上．因此，唯一可能影响对准的垫片位于端池下方．延迟线内部抽除空气；热膨胀则由延迟线侧面圆柱形壳体内的波纹管吸收．线内维持正压，以便任何泄漏均向外发生．该延迟线通常以端池朝下的姿态工作，从而使残余的微小气泡聚集在角反射块\origpage{669}上方，避开声束路径．管子内径为 \qty{9.5}{mm}，总信号延迟为 \qty{1000}{\micro s}，载波频率为 \qty{15}{MHz}，脉冲长度为 \qty{0.5}{\micro s}．
+
+另一种可行但尚未投入野战使用的延迟线方案是水银槽．在大体积水银中振动的石英片会发出“自由空间”声束，其束宽可由衍射理论计算．只要入射角足够大，这种声束入射到水银容器壁上即可发生\gls{specular-reflection}而无明显损耗．人们已制成实验室水银延迟线，它由一只注满水银的浅槽构成，超声束在槽内侧壁之间按各种几何图案反复反射，直至抵达接收石英片．过去提出的这类设计在重量、尺寸或制造便利性方面均不及折叠式延迟线，因此未推进至工程化阶段．
+
+\emph{熔融石英延迟线}——固体介质会带来液体中所不曾遇到的困难．压缩波模式与横波模式之间不受控制的能量转换会引起脉冲失真和多重回波．此类问题可能发生在材料边界处或介质不均匀处．由于固体中的声速约为水银中的 \num{4} 倍，声束发散更大且延迟路径更长．尽管如此，人们已用一块尺寸为 $\qty{6}{cm} \times \qty{17}{cm} \times \qty{18}{cm}$ 的退火熔融石英块制成了性能令人满意的 \qty{420}{\micro s} 延迟线．该延迟线工作在 \qty{15}{MHz}，脉冲长度小于 \qty{1}{\micro s}．它采用了类似于液体延迟槽的内反射路径图案，但利用了熔融石英特有的弹性性质，实现了压缩波模式与横波模式之间受控的能量转换，结果使横波模式中的能量在每经一组三次反射后便可降为零．虽然仍有大量工程工作有待完成，但采用更大尺寸的石英块有望将延迟时间扩展至 \qty{1000}{\micro s} 或 \qty{2000}{\micro s}．
+
+\emph{端池}——石英晶体的各种安装方式，可按晶体背后的背衬是用于吸声还是用于反射来进行分类．寄生回波主要通过两种途径到达接收晶体．如果振动信号\emph{进入}背衬材料，除非采取措施将能量吸收或耗散掉，否则它可能稍后重新传出．另一方面，如果通过在压电石英表面接触失配材料，使能量主要在两端端池表面发生反射，则信号在先经接收石英反射、再经发射石英反射之后，可能第二次返回接收端．
+
+\origpage{670}\zcref{fig:lab-supersonic-delay-line} 所示的端池作为声吸收器效率极高，但在实验室之外却毫无实用价值，因为只要将延迟线竖直放置，缺乏支承的石英片就可能破裂．人们曾尝试过多种在保留水银作为背衬介质的同时从后方支承晶体的方法．设计吸收端池的一种更有前景的方案，是将铅焊在石英上．铅既能与水银形成良好的声学匹配，又能对其接收的超声能量施加强烈衰减．
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.56\textwidth}{!}{\input{figures/fig16-34}}
+    \caption{水银延迟线的反射端池．}
+    \label{fig:reflecting-end-cell}
+\end{figure}
+
+对于延迟时间短于约 \qty{500}{\micro s} 的水银延迟线，优先采用吸收端池．而对于更长的延迟线，采用反射端池可能更为有利，原因有二：首先，水银内部始终存在衰减，因此通过适当选择载波频率和管径，便能将无用回波的幅度抑制到有用信号的 \qty{1}{\percent} 以下；其次，采用吸收端池会带来 \qty{12}{dB} 的损耗（每端 \qty{6}{dB}）．反射端池的结构示于 \zcref{fig:reflecting-end-cell}．石英片直接由钢电极支承，夹留的空气薄膜提供所需的声学失配．
+
+\emph{水银延迟线的设计常数}——假设延迟时间已经给定，由此可按下列公式计算水银柱的长度：
+\begin{equation}
+    D = L(6.858 + 0.00205\,T),
+    \label{eq:mercury-delay-length}
+\end{equation}
+在 \qty{10}{\degreeCelsius} 至 \qty{40}{\degreeCelsius} 之间其估计概然误差为 \qty{0.06}{\percent}，式中 $D$ 为以 \unit{\micro s} 计的延迟时间，$L$ 为以 \unit{cm} 计的长度，$T$ 为以 \unit{\degreeCelsius} 计的温度\transnote{原书此处将该式编号重印为 \num{18}（而前文公式已顺编至 \num{28}）；本重排本采用自然连续编号．}．
+
+除延迟线构型和端池类型外，需要选定的两个参量是载波频率和管径．这两个参量主要通过衰减、带宽和解调进入设计考量．延迟线的总衰减可分为两部分：介质本身引起的衰减，以及与石英晶体将电能转换为声能的效率有关的衰减．
+
+载波频率和管径都会影响延迟介质内部发生的衰减．液体中的自由空间摩擦衰减与频率的平方成正比；在水银中，\qty{10}{MHz} 处的该项衰减约为 \qty{0.043}{dB/cm}．由管壁效应引起的衰减尚不够明晰，但据认为与管径\origpage{671}成反比、与频率的平方根成正比．在 \qty{10}{MHz} 下采用内径 \qty{6.4}{mm} 的管子测得的一个实验值为 \qty{0.04}{dB/cm}．
+
+晶体的换能效率可以用延迟线的\gls{transfer-impedance}来表述，如下式所示：
+\[
+    \frac{V_2}{I_1} = \frac{2 R_1 R_2}{R_k},
+\]
+式中 $I_1$ 为驱动发射晶体的电流，$V_2$ 为接收晶体两端建立的电压，$R_1$ 为并联在发射晶体两端的负载电阻，$R_2$ 为接收晶体的并联负载电阻，$R_k$ 为延迟线\gls{characteristic-impedance}的电气等效值．该式适用于反射端池情形．现在，$R_1$ 与 $R_2$ 取决于所需的带宽，因为每端晶体处的带宽与负载电阻和总电容（包括晶体的静电电容与连接电缆的杂散电容）之积成反比．此处假定采用单调谐耦合电路．
+
+特性阻抗 $R_k$ 与晶体的有效面积以及频率的平方均成反比．在 \qty{10}{MHz} 下，当有效面积为 \qty{6.45}{cm^2} 时，其值为 \qty{22}{k\ohm}．在此面积下，每端晶体处的总电容约为 \qty{50}{pF}，若取 $R_1 = R_2 = \qty{300}{\ohm}$，则每端带宽为 \qty{3.8}{MHz}．这些数值给出的转移阻抗为 \qty{8.6}{\ohm}\transnote{按前式 $2 R_1 R_2 / R_k$ 代入 $R_1 = R_2 = \qty{300}{\ohm}$ 与 $R_k = \qty{22}{k\ohm}$，精确计算结果为 \qty{8.18}{\ohm}；此外，单调谐电路在 $R = \qty{300}{\ohm}$、$C = \qty{50}{pF}$ 下的 \qty{3}{dB} 带宽为 \qty{10.6}{MHz}，原书所给 \qty{3.8}{MHz} 实约对应每端 \qty{0.5}{dB} 平坦带宽．此处保留原书数值．}．不难注意到，上式并未计入晶体本身的固有带宽．这是因为两片晶体串联时的带宽超过载波频率的 $\tfrac{8}{10}$．
+
+可以证明，对于给定带宽，当所选晶体直径使有效晶体电容等于总杂散电容时，转移阻抗达到最大值．
+
+水银延迟线的载波频率范围可在 \num{5} 至 \qty{30}{MHz} 之间，最常用范围为 \num{10} 至 \qty{20}{MHz}．频率的选择取决于延迟线衰减，以及每个脉冲内必须包含足够多的载波周期以保证准确解调这一事实．
+
+前文曾提到，石英-水银组合具有足够的固有带宽．在反射端池中，其响应实际上在等于载波频率 \qty{40}{\percent} 的频率范围内都是平坦的．这为克服此类端池经常遇到的一项实际困难提供了一种简便方法．由于反射端池仅在一侧承载负载，轻微的污渍或浮渣斑点便会使晶体的一部分面积卸载，而电激励却依然存在．发生这种情况时，\gls{passband}会在石英谐振频率处出现尖峰，严重损害对消\origpage{672}质量．只要将工作载波频率选在远离晶体谐振频率但仍处于有载特性平坦段的位置，即可避免这一困难．
+
+\section{延迟线信号电路}\label{sec:delay-line-signal-circuits}
+
+延迟线是一种低阻抗、大衰减器件；在机械结构上又不便将其紧贴真空管电路安装．这些因素叠加在一起，使得延迟过程在电气上代价高昂．关于延迟线信号电路的专题已在另一册书中详加论述\footnote{见本丛书第 20 卷．}，此处予以简要回顾．
+
+\emph{延迟线驱动电路}——为了使信号输出远高于统计噪声电平，通常必须向发射晶体供给相当大的功率．
+
+如果采用来自接收机的中频信号驱动延迟线，就需要进行放大；否则就必须用视频信号去调制某一载波频率．这一问题类似于电视发射机．这里只需相当程度的线性度，响应斜率的变化大致不应超过 \qty{15}{\percent}．真正的困难源于载波频率与视频频率十分接近，以及延迟与未延迟视频信号必须在振幅上对消至 \qty{1}{\percent} 的要求．
+
+在简单调制器中，调制分量是通过频率甄别从已调载波通道中滤除的．如果调制频谱延伸超过载波频率的一半，则载波通带内可能以两种方式产生寄生瞬态分量：调制频谱本身可能含有落入载波通道通带内的分量，或者调制分量与载波边带分量相加产生落入载波通道通带内的分量．此外，视频信号对载波振荡器引起的频率调制也会产生寄生分量．由于载波相位在脉冲间是随机的，载波通带内所有这类分量的合成包络将逐脉冲变化，从而使对消不够完善．这些困难可通过对由隔离振荡器驱动的载波放大器进行平衡调制来避免．常见的做法是对推挽放大级采用并联栅极调制．另一种解决途径是将载波振荡器锁相至发射脉冲触发信号，从而确保每个回波与载波之间具有恒定的相对相位．此时振荡器隔离仍然是必需的，否则强动目标可能会破坏相位相干性．
+
+\emph{双通道放大器}——双通道放大器输入端的信号电平必须足够高，以使其内部产生的统计噪声远小于来自雷达接收机的\origpage{673}统计噪声．延迟线输入功率的高昂代价要求必须悉心保全输出信号．从延迟线到第一级放大器栅极采用短引线，可获得最大的\gls{signal-to-noise-ratio}．如果放大器无法布置在距延迟线约 \qty{10}{cm} 以内，则必须加装前置放大器．采用低噪声输入电路颇为有益，但应尽量避免调校严苛的电路，因为难以维持延迟通道与未延迟通道之间的平衡．
+
+放大器的带宽必须足够宽，以避免严重损害系统分辨力并导致系统信噪比下降\footnote{在相干 MTI 中，\gls{signal-to-noise-ratio}取决于整个系统的总带宽，而非在任何特殊意义上仅取决于检波器之前的带宽．}．此外，延迟通道与未延迟通道的带宽也必须足够宽，以使通道间平衡不致过于苛刻．如果每个分支通道的带宽大致为系统总带宽的两倍，则通带不平衡对脉冲形状的影响就相对较小．
+
+即便这些通道的带宽很宽，仍可能需要对两类不平衡进行近似补偿．未延迟通道的增益较小，通常会导致其带宽更宽，因此应当在低电平级增加对地电容以收窄该通道，使其与另一通道相匹配．第二类不平衡源于延迟线介质中衰减对频率的依赖关系，其中平方律因子通常占主导地位．通过在延迟通道中插入一个调谐在远高于载波频率处的 $LC$ 电路，即可获得补偿．
+
+振幅对消精度达到 \qty{1}{\percent}，意味着两个通道必须具有极高的线性度．对消二极管处的载波电平必须远高于二极管平方律响应区．末级中频放大器必须工作在留足余量的保守状态．如果两个通道的最后两级中频放大器在各方面都完全一致，就能对残余非线性实现一阶校正．
+
+增益调节应当在低电平级进行，以免引入非线性．由于延迟线衰减可能发生变化，延迟通道需要更大的调节范围．如果两个通道采用相同数量的放大电子管，就能对灯丝电压波动引起的\gls{transconductance}变化实现一阶平衡．高跨导五极管常常因受热或振动而出现微小的增益突变．各通道的增益可以通过检测载波电平导出偏压反馈来加以稳定．\origpage{674}一种更为精巧的方法，是测量取样脉冲的对消残余，并据此校正相对通道增益．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/fig16-35.png}
+    \caption{\zcref{fig:folded-mercury-delay-line} 中延迟线的信号电路与机壳：左侧宽底盘为双通道放大器，右侧窄底盘为视频调制振荡器与放大器．}
+    \label{fig:delay-line-signal-chassis}
+\end{figure}
+
+延迟通道与未延迟通道中的回波经检波与对消之后，残余视频信号必须经过放大、整流和限幅，才能送往诸如 PPI 这样的\gls{intensity-modulation}\gls{indicator}．\origpage{675}其中最困难的环节是放大．为了使统计噪声和微弱的动目标信号完全可见，它们到达末级视频整流器时的电平必须足以使该检波器工作在线性区．由于对消检波器处的噪声电平可能比信号峰值低达 \qty{40}{dB}，在对消与整流之间可能需要高达数百倍的增益．由于信号具有双极性且动态范围极宽，这种视频放大相当困难．除非采取专门预防措施，否则强动目标信号可能引出栅极电流，从而使放大器产生偏置以致较弱的动目标信号丢失．信号的双极性使得原本在单极性\gls{video-amplifier}中可用来避免类似故障的\gls{clamp}技术无法应用．通过仔细选择时间常数、栅偏压和屏极负载电阻，可将盲区和\gls{overshoot}充分压低，尽管为此可能需要增加若干级放大电子管\footnote{非阻塞放大器的设计见第 18 卷第 5.8 节与第 10.4 节．}．
+
+在送入 PPI 这类单极性器件之前进行全波整流，大致相当于将脉冲重复频率加倍，因此相应地值得推荐．既可采用晶体整流器，也可采用二极管整流器．限幅可以在整流之前和之后同时进行．
+
+\zcref{fig:delay-line-signal-chassis} 左侧示出了双通道放大器，中间为延迟线箱，右侧为用于驱动延迟线的视频调制振荡器与放大器．
+
+\section{延迟线触发电路}\label{sec:delay-line-trigger-circuits}
+
+为了获得良好的对消效果，雷达发射机的脉冲重复频率必须与超声延迟匹配到脉冲长度的 $\tfrac{1}{50}$ 以内．人们曾研制出自由运行振荡器来产生触发脉冲，以适当恒定的速率触发发射机．但由于水银延迟的温度系数较大，环境温度的正常波动要求每隔 \qty{10}{min} 至 \qty{1}{h} 对此类振荡器进行一次人工重新校准．由于大多数应用都无法容忍如此频繁的人工照管，人们设计出若干自动维持脉冲重复频率与超声延迟之间时间同步的方法．
+
+维持时间同步的做法，是以信号延迟线或辅助延迟线所决定的脉冲重复频率来产生触发脉冲．实现这一目标的方法可分为两类：再生式和负反馈式．再生式方法已在 \zcref{sec:practical-mti-system} 中作过简要介绍．
+
+\emph{\gls{degenerative-trigger-circuit}}——由一只高稳定度振荡器产生发射机触发脉冲，一旦其与延迟线失配，即向振荡器施加校正．这种校正的获取方式如下：在发射脉冲之前数微秒，送往延迟线驱动电路的回波输入被来自稳定振荡器的触发脉冲\origpage{676}去敏．该触发脉冲还同时执行另外三项任务：产生一个沿延迟线传播的取样视频脉冲；驱动一个符合电路，检验前一个取样脉冲从比较放大器到达的时刻；最后在经过适当延迟之后，触发发射机并使回波电路恢复灵敏度．符合电路向振荡器提供可变的直流偏压，使该振荡器的频率始终与取样脉冲所测得的超声延迟时间保持同步．
+
+这种方案的缺点是所需电子管数量较多，且与所有多级反馈电路一样，一旦出现故障便难以分析．其优点在于，只需稍加扩展，便可利用对消后的取样脉冲残余来控制比较放大器其中一个通道的增益．这种自动增益控制（AGC）能同时校正放大器与延迟线的变化．
+
+\emph{\gls{regenerative-trigger-circuit}}——人们提出了三种截然不同的触发脉冲再生方法．它们之间的区别在于，如何将触发放大器中不可避免地损失掉的不足 \qty{1}{\micro s} 的时间在延迟信号通道中补足．补偿延迟必须插入在触发脉冲离开该通道之后、但在对消之前的某一点处．
+
+第一种方法是在载波频率或视频频率下附加所需的延迟．遗憾的是，目前尚无任何电延迟线能够以小于 \qty{1}{\percent} 的失真复现 \qty{1}{\micro s} 脉冲．
+
+第二种方法是在延迟线中增设一只辅助接收晶体，其位置比常规接收晶体略靠近发射晶体．该辅助晶体用于接收触发脉冲．最终的时间微调可在触发电路中完成，既可以通过机械方式实际移动晶体，也可以通过电学方式采用短可变延迟来实现．这种方法的缺点在于触发通道衰减过大、延迟线制造难度增加，以及必须在延迟线发射端将触发脉冲与视频信号混合、同时又在接收端防止二者相互作用，从而丧失了设计灵活性．
+
+第三种触发再生方法已在 \zcref{sec:practical-mti-system} 中叙述过，即采用一条与信号延迟线紧密结合的附加延迟线，如 \zcref{fig:folded-mercury-delay-line} 所示．该延迟线由 \zcref{fig:delay-line-signal-chassis} 所示机箱进行热保温．与三晶体延迟线相比，这种方法允许自由选择延迟线常数与电耦合方式，并由此使电路有所简化．然而，其热补偿效果不如三晶体延迟线．\origpage{677}这条额外的半长延迟线以两倍脉冲重复频率产生触发脉冲，随后由计数分频电路分频后再送往雷达发射机．
+
+\section{专用测试设备}\label{sec:mti-special-test-equipment}
+
+\emph{运行测试}——检查 MTI 系统特有部件所需的最基本附加设备，可以整合在一个 \gls{a-scope}机箱之内．该机箱应当包含视频放大器、展宽与延迟扫描电路、一只电子管电压表，以及通往系统其他部分的开关和固定连接．此外，接收机机箱内应包含 \zcref{fig:typical-mti-receiver-block} 所示的锁相测试通道，双通道放大器中也可装入一只延迟线衰减器．
+
+借助永久连接在\gls{rf-transmission-line}上的整流晶体，配合展宽且相位适当的扫描，可以检查发射脉冲包络是否存在交流声调制和\gls{mode-skipping}．每当更通用的相干振荡器锁相测试显示异常时，即可采用此项测试．
+
+应当对锁相脉冲混频器电流进行监测．这可以通过切换平时用于测量信号混频器电流的电表来实现．
+
+由 \zcref{fig:typical-mti-receiver-block} 可见，锁相测试通道利用一条短辅助超声延迟线对锁相脉冲的取样信号进行延迟，然后将其与接收信号混合．若采用反射端池，延迟线内的多次反射会产生一系列等间距的锁相脉冲回波．这些回波将与参考信号拍频．在展宽的 \gls{a-scope}上观察时，若回波内部出现拍频周期波纹，即表明本机振荡器失谐．由于相干振荡器不太可能发生漂移，因此极少需要检查本机振荡器的调谐是否对应最大接收机响应．
+
+顾名思义，锁相测试通道的主要功能在于揭示原始锁相脉冲的任何不稳定性，或相干振荡器未能正确锁相的故障．
+
+可以在双通道放大器的输入电路中内置衰减器和相应开关，以便测量延迟线衰减．
+
+在雷达运行期间，可以通过在对消之前将一延迟视频脉冲混入信号之中，来检查并调整对消效果．适当选择该延迟量，使测试脉冲落在 PPI 外缘附近的距离位置上，随后即可进行调节以使该视频脉冲达到最佳对消．
+
+由于接收链路中串联有多个增益控制级，因此必须使用直流电子管电压表来检查对消检波器处的载波电平．
+
+\emph{MTI 振荡器稳定度测试}——\zcref{sec:mti-stability-requirements}\transnote{原书此处误印为 \zcref{sec:alternative-coherence-methods}，实际论述本机振荡器自由运行频率稳定度要求的为 \zcref{sec:mti-stability-requirements}，此处予以订正．} 已经表明，对本机振荡器的自由运行频率稳定度提出了极高要求．\origpage{678}对相干振荡器也要求具备类似类型的稳定度．S.~罗伯茨（S. Roberts）\footnote{同前引文．}设计的振荡器稳定度测量装置具备两项功能：第一是定量测定频率变化率；由于精确计算相位误差须以调制频率很小为前提，第二项功能便是检验这一假设的准确度，其做法是改变测量电路的时间常数．
+
+用于测试本机振荡器稳定度的装置框图见 \zcref{fig:oscillator-stability-tester}．将两只振荡器的功率在一只晶体整流器中混频，即可得到 \qty{70}{kHz} 的差频．这两只振荡器之一可作为参考标准，用以与另一只进行比较．混频器的输出信号经放大后送入频率鉴频器电路．加至鉴频器的电压由电子管电压表监测，并始终调至同一数值．鉴频器的输出电压与差频呈线性关系．该鉴频器输出电压被送入由电阻器和电容器组成的\gls{differentiating-circuit}．电阻器两端的平均电压与差频的平均变化率成正比，由电压表测出．耳机有助于辨识可能存在的任何调制的频率．
+
+\begin{figure}[htb]
+    \centering
+    \resizebox{0.76\textwidth}{!}{\input{figures/fig16-36}}
+    \caption{振荡器稳定度测试仪框图．}
+    \label{fig:oscillator-stability-tester}
+\end{figure}
+
+为测量相干振荡器的稳定度，令其处于自由运行状态．将 \zcref{fig:oscillator-stability-tester} 中的\gls{crystal-mixer}换为一只 6SA7 混频管，其第三栅极接至相干振荡器的输出信号，而石英稳频标准振荡器的信号则加至混频管的第一栅极．相干振荡器与标准振荡器之间的差频仍选为 \qty{70}{kHz}．
+
+\origpage{679}\emph{亚杂波可见度测量}——适用于测量大多数 MTI 系统内部性能的亚杂波可见度测试仪框图示于 \zcref{fig:subclutter-visibility-meter}\transnote{原书 \zcref{fig:subclutter-visibility-meter} 左上输入端文字误刻为 ``From locking pulse meter''，按本段正文应为锁相脉冲混频器（locking-pulse mixer），图中已相应订正．}．源自锁相脉冲混频器或独立发生器的中频脉冲经调制、延迟后注入接收机通道；同一脉冲亦用于锁定相干振荡器．延迟脉冲在相位和振幅上均以受控的多普勒频率受到受控程度的调制，从而模拟杂波中的动目标．达到阈值信号可见度所需的最小调制度百分比，即为亚杂波可见度的一种度量．尽管图示的简单调制方案并不能精确复现动目标回波，但就测试目的而言已足够等效．该测试仪不能测量由扫描或风引起的杂波涨落所造成的亚杂波可见度损失；它所测量的仅是 \zcref{eq:mti-subclutter-visibility} 中的物理量 $K_3$．
+
+\begin{figure}[htb]
+    \centering
+    \resizebox{0.74\textwidth}{!}{\input{figures/fig16-37}}
+    \caption{亚杂波可见度测试仪．}
+    \label{fig:subclutter-visibility-meter}
+\end{figure}

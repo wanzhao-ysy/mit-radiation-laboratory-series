@@ -1,0 +1,89 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={
+            draw=black, line width=0.75pt, fill=white,
+            minimum width=2.70cm, minimum height=1.32cm,
+            font=\scriptsize, align=center, inner sep=2pt
+        },
+        midarr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % =========================================================
+    % 12 个功能模块（3 行 × 4 列）
+    % =========================================================
+    % 第 1 行（y = 4.60）
+    \node[blk] (dopp) at (1.55, 4.60) {多普勒振荡器\\\numrange{63}{70}\,\unit{kHz}};
+    \node[blk] (mix1) at (4.95, 4.60) {混频器};
+    \node[blk] (qflt) at (8.35, 4.60) {石英带通滤波器\\\numrange{6496.5}{6503.5}\\\unit{kHz}};
+    \node[blk] (mix2) at (11.90, 4.60) {混频器};
+
+    % 第 2 行（y = 2.55）
+    \node[blk] (nav) at (1.55, 2.55) {导航计算与\\伺服电路};
+    \node[blk] (fosc1) at (4.95, 2.55) {固定振荡器\\\qty{6433.5}{kHz}};
+    \node[blk] (mix3) at (8.35, 2.55) {混频器};
+    \node[blk] (lc1) at (11.90, 2.55) {$LC$ 带通滤波器\\\numrange{23496.5}{23503.5}\\\unit{kHz}};
+
+    % 第 3 行（y = 0.50）
+    \node[blk] (fosc2) at (1.55, 0.50) {固定振荡器\\\qty{66.5}{kHz}};
+    \node[blk] (mix4) at (4.95, 0.50) {混频器};
+    \node[blk] (ssb) at (8.35, 0.50) {单边带滤波器\\\qty{6500}{kHz}};
+    \node[blk] (lc2) at (11.90, 0.50) {$LC$ 带通滤波器\\\numrange{29996.5}{30003.5}\\\unit{kHz}};
+
+    % =========================================================
+    % 信号流向连线（箭头居中，严格复刻原图流向）
+    % =========================================================
+    % 导航计算 -> 多普勒振荡器
+    \draw[wire] (nav.north) -- (dopp.south);
+    \draw[midarr] (nav.north) -- ($(nav.north)!0.60!(dopp.south)$);
+
+    % 多普勒振荡器 -> 混频器 1 -> 石英带通滤波器 -> 混频器 2
+    \draw[wire] (dopp.east) -- (mix1.west);
+    \draw[midarr] (dopp.east) -- ($(dopp.east)!0.60!(mix1.west)$);
+
+    \draw[wire] (mix1.east) -- (qflt.west);
+    \draw[midarr] (mix1.east) -- ($(mix1.east)!0.60!(qflt.west)$);
+
+    \draw[wire] (qflt.east) -- (mix2.west);
+    \draw[midarr] (qflt.east) -- ($(qflt.east)!0.60!(mix2.west)$);
+
+    % 来自 30 MHz 相干振荡器 -> 混频器 2
+    \draw[wire] (14.40, 4.60) -- (mix2.east);
+    \draw[midarr] (14.40, 4.60) -- (13.68, 4.60);
+    \node[lbl, anchor=south] at (14.08, 4.70) {来自 \qty{30}{MHz}\\相干振荡器};
+
+    % 固定振荡器 6433.5 kHz -> 上下两个混频器
+    \draw[wire] (fosc1.north) -- (mix1.south);
+    \draw[midarr] (fosc1.north) -- ($(fosc1.north)!0.60!(mix1.south)$);
+
+    \draw[wire] (fosc1.south) -- (mix4.north);
+    \draw[midarr] (fosc1.south) -- ($(fosc1.south)!0.60!(mix4.north)$);
+
+    % 固定振荡器 66.5 kHz -> 混频器 4 -> 单边带滤波器 -> 混频器 3
+    \draw[wire] (fosc2.east) -- (mix4.west);
+    \draw[midarr] (fosc2.east) -- ($(fosc2.east)!0.60!(mix4.west)$);
+
+    \draw[wire] (mix4.east) -- (ssb.west);
+    \draw[midarr] (mix4.east) -- ($(mix4.east)!0.60!(ssb.west)$);
+
+    \draw[wire] (ssb.north) -- (mix3.south);
+    \draw[midarr] (ssb.north) -- ($(ssb.north)!0.60!(mix3.south)$);
+
+    % 混频器 2 -> LC 带通滤波器 1 -> 混频器 3（右侧上部输入）
+    \draw[wire] (mix2.south) -- (lc1.north);
+    \draw[midarr] (mix2.south) -- ($(mix2.south)!0.60!(lc1.north)$);
+
+    \draw[wire] ($(lc1.west) + (0, 0.24)$) -- ($(mix3.east) + (0, 0.24)$);
+    \draw[midarr] ($(lc1.west) + (0, 0.24)$) -- ($($(lc1.west) + (0, 0.24)$)!0.60!($(mix3.east) + (0, 0.24)$)$);
+
+    % 混频器 3（右侧下部输出）-> 折线向下 -> LC 带通滤波器 2
+    \draw[wire] ($(mix3.east) + (0, -0.20)$) -- (10.12, 2.35) -- (10.12, 0.50) -- (lc2.west);
+    \draw[midarr] (10.12, 2.35) -- (10.12, 1.32);
+
+    % LC 带通滤波器 2 -> 至 MTI 接收机
+    \draw[wire] (lc2.east) -- (14.40, 0.50);
+    \draw[midarr] (lc2.east) -- (13.92, 0.50);
+    \node[lbl, anchor=south] at (14.08, 0.60) {至 MTI\\接收机};
+\end{tikzpicture}

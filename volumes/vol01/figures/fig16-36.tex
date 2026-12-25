@@ -1,0 +1,72 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.70pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.65pt}
+    ]
+    % 原书 Fig. 16.36：振荡器稳定度测试仪框图
+
+    % 路径中段方向箭头辅助宏
+    \newcommand{\midarr}[2]{%
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.6pt]}] #1 -- #2;%
+    }
+
+    % 1. 功能方框
+    \node[blk, minimum width=2.10cm, minimum height=0.98cm] (osc) at (1.10, 4.10) {被测振荡器\\[-1pt]$f$};
+    \node[blk, minimum width=2.10cm, minimum height=0.98cm] (mix) at (1.10, 2.40) {晶体混频器};
+    \node[blk, minimum width=2.10cm, minimum height=0.98cm] (ref) at (1.10, 0.70) {参考振荡器\\[-1pt]$f \pm \qty{70}{kHz}$};
+
+    \node[blk, minimum width=1.85cm, minimum height=0.98cm] (amp) at (3.90, 2.40) {\qty{70}{kHz}\\[-1pt]放大器};
+    \node[blk, minimum width=1.80cm, minimum height=0.98cm] (vtvm) at (5.45, 0.70) {真空管\\[-1pt]电压表};
+    \node[blk, minimum width=1.85cm, minimum height=0.98cm] (disc) at (7.00, 2.40) {鉴频器};
+    \node[blk, minimum width=2.05cm, minimum height=1.42cm] (diff) at (9.75, 2.40) {微分与\\[-1pt]频率加权\\[-1pt]电路};
+    \node[blk, minimum width=1.85cm, minimum height=0.98cm] (rv) at (12.95, 2.40) {整流\\[-1pt]电压表};
+
+    % 2. 节点与连接线
+    \coordinate (j1) at (5.45, 2.40);
+    \coordinate (j2) at (11.40, 2.40);
+
+    \draw[wire] (osc.south) -- (mix.north);
+    \midarr{(1.10, 3.42)}{(1.10, 3.10)}
+
+    \draw[wire] (ref.north) -- (mix.south);
+    \midarr{(1.10, 1.38)}{(1.10, 1.70)}
+
+    \draw[wire] (mix.east) -- (amp.west);
+    \midarr{(2.38, 2.40)}{(2.72, 2.40)}
+
+    \draw[wire] (amp.east) -- (disc.west);
+    \midarr{(4.96, 2.40)}{(5.26, 2.40)}
+    \midarr{(5.60, 2.40)}{(5.90, 2.40)}
+    \fill (j1) circle[radius=1.5pt];
+
+    \draw[wire] (j1) -- (vtvm.north);
+    \midarr{(5.45, 1.92)}{(5.45, 1.60)}
+
+    \draw[wire] (disc.east) -- (diff.west);
+    \midarr{(8.18, 2.40)}{(8.52, 2.40)}
+
+    \draw[wire] (diff.east) -- (rv.west);
+    \midarr{(10.91, 2.40)}{(11.21, 2.40)}
+    \midarr{(11.55, 2.40)}{(11.85, 2.40)}
+    \fill (j2) circle[radius=1.5pt];
+
+    % 3. 监听耳机符号（与原书 Fig. 16.36 符号一致）
+    \draw[wire] (j2) -- (11.40, 1.32);
+    \midarr{(11.40, 1.92)}{(11.40, 1.60)}
+    \draw[wire] (11.40, 1.32) -- (11.08, 0.80);
+    \draw[wire] (11.40, 1.32) -- (11.72, 0.80);
+    \draw[wire] (11.08, 0.72) arc[start angle=180, end angle=360, radius=0.32];
+    \draw[line width=0.65pt, fill=white] (11.08, 0.80) circle[radius=0.14];
+    \draw[line width=0.65pt, fill=white] (11.72, 0.80) circle[radius=0.14];
+\end{tikzpicture}

@@ -1,0 +1,83 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.68pt},
+        arr/.style={
+            line width=0.68pt,
+            -{Stealth[length=4pt, width=2.6pt]}
+        },
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 原书 Fig. 16.11：延迟线电路框图
+
+    % 左侧方框：振荡器与放大器、延迟线
+    \node[blk, minimum width=2.05cm, minimum height=1.10cm] (osc) at (1.40, 2.55) {振荡器\\[-1pt]与放大器};
+    \node[blk, minimum width=2.05cm, minimum height=1.06cm] (dl) at (4.25, 3.38) {延迟线};
+
+    % 双通道放大器虚线外框与标题
+    \draw[line width=0.70pt, densely dashed] (5.82, 0.90) rectangle (12.32, 4.55);
+    \node[font=\footnotesize, anchor=north] at (9.07, 4.48) {双通道放大器};
+
+    % 双通道放大器内部：上下两级载波放大器（下级含斜穿增益调节箭头）
+    \node[blk, minimum width=2.05cm, minimum height=1.06cm] (ca1) at (7.15, 3.38) {载波\\[-1pt]放大器};
+    \draw[line width=0.72pt, fill=white] (6.125, 1.32) rectangle (8.175, 2.38);
+    \draw[arr] (5.94, 1.06) -- (8.02, 2.34);
+    \node[font=\footnotesize, align=center, fill=white, inner sep=1.5pt] at (7.15, 1.85) {载波\\[-1pt]放大器};
+
+    % 两只极性相反的二极管检波器（上管：左板极右阴极；下管：左阴极右板极）
+    % 上二极管（圆心 (8.98, 3.38)，半径 0.36）
+    \draw[line width=0.72pt, fill=white] (8.98, 3.38) circle (0.36);
+    \draw[wire] (8.175, 3.38) -- (8.87, 3.38);
+    \draw[line width=0.80pt] (8.87, 3.22) -- (8.87, 3.54);
+    \draw[line width=0.80pt] (9.18, 3.52) -- (9.09, 3.52) -- (9.09, 3.24) -- (9.18, 3.24);
+    \draw[wire] (9.09, 3.38) -- (9.66, 3.38) -- (9.66, 3.02);
+
+    % 下二极管（圆心 (8.98, 1.85)，半径 0.36）
+    \draw[line width=0.72pt, fill=white] (8.98, 1.85) circle (0.36);
+    \draw[wire] (8.175, 1.85) -- (8.87, 1.85);
+    \draw[line width=0.80pt] (8.78, 1.99) -- (8.87, 1.99) -- (8.87, 1.71) -- (8.78, 1.71);
+    \draw[line width=0.80pt] (9.09, 1.69) -- (9.09, 2.01);
+    \draw[wire] (9.09, 1.85) -- (9.66, 1.85) -- (9.66, 2.22);
+
+    % 竖直相加/相减电阻（锯齿线）及中点抽头至视频放大器与全波整流器
+    \draw[wire]
+    (9.66, 3.02) -- (9.75, 2.95) -- (9.57, 2.84) -- (9.75, 2.73) -- (9.66, 2.62)
+    -- (9.57, 2.51) -- (9.75, 2.40) -- (9.57, 2.29) -- (9.66, 2.22);
+    \fill (9.66, 2.62) circle (0.045);
+
+    \node[blk, minimum width=1.82cm, minimum height=1.18cm] (vid) at (11.13, 2.62) {视频放大器\\[-1pt]与全波\\[-1pt]整流器};
+    \draw[arr] (9.66, 2.62) -- (vid.west);
+
+    % 相减电路指示箭头与标签
+    \draw[arr] (9.52, 1.18) -- (8.98, 1.18) -- (8.98, 1.46);
+    \node[lbl, anchor=west] at (9.58, 1.18) {相减电路};
+
+    % 输入引线与标签（来自 MTI 接收机的视频信号）
+    \draw[arr] (0.58, 0.56) -- (0.05, 0.56) -- (0.05, 2.55) -- (osc.west);
+    \node[lbl, anchor=west] at (0.68, 0.56) {来自 MTI 接收机\\[-1pt]的视频信号};
+
+    % 振荡器与放大器输出分路：上支入延迟线，下支入未延迟载波放大器
+    \draw[wire] (osc.east) -- (2.75, 2.55);
+    \fill (2.75, 2.55) circle (0.05);
+    \draw[arr] (2.75, 2.55) -- (2.75, 3.38) -- (dl.west);
+    \draw[wire] (dl.east) -- (ca1.west);
+    \draw[arr] (5.36, 3.38) -- (5.74, 3.38);
+
+    \draw[wire] (2.75, 2.55) -- (2.75, 1.85) -- (6.125, 1.85);
+    \draw[arr] (5.36, 1.85) -- (5.74, 1.85);
+
+    % 输出引线与标签（输出至 PPI 的 MTI 视频信号）
+    \draw[arr] (vid.east) -- (12.66, 2.62) -- (12.66, 0.56) -- (12.22, 0.56);
+    \node[lbl, anchor=east] at (12.12, 0.56) {输出至 PPI 的 MTI 视频信号};
+\end{tikzpicture}

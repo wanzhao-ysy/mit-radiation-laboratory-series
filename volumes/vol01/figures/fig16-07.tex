@@ -1,0 +1,47 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        lbl/.style={font=\footnotesize, anchor=east}
+    ]
+    % 原书 Fig. 16.7：脉冲间对消（上 4 行为连续 4 次 A 型扫描，下 3 行为相邻相减对消结果）
+    % 4 个固定目标位于 x = 2.40 (+0.34), 3.45 (+0.16), 4.45 (-0.30), 7.35 (+0.28)
+    % 1 个动目标位于 x = 5.80，4 次扫描幅值依次为 +0.11, +0.33, +0.16, -0.19
+    % 相减结果在动目标处精确为 +0.22, -0.17, -0.35，其余固定目标完全对消为零
+
+    % 上半部分：扫描 1 至扫描 4
+    \foreach \idx/\yy/\mv in {1/6.20/0.11, 2/5.25/0.33, 3/4.30/0.16, 4/3.35/-0.19} {
+        \node[lbl] at (1.22, \yy) {扫描 \idx};
+        \draw[line width=0.88pt]
+        (1.40, \yy) -- (2.10, \yy)
+        .. controls (2.25, \yy) and (2.27, {\yy + 0.34}) .. (2.40, {\yy + 0.34})
+        .. controls (2.53, {\yy + 0.34}) and (2.55, \yy) .. (2.70, \yy)
+        -- (3.15, \yy)
+        .. controls (3.30, \yy) and (3.32, {\yy + 0.16}) .. (3.45, {\yy + 0.16})
+        .. controls (3.58, {\yy + 0.16}) and (3.60, \yy) .. (3.75, \yy)
+        -- (4.15, \yy)
+        .. controls (4.30, \yy) and (4.32, {\yy - 0.30}) .. (4.45, {\yy - 0.30})
+        .. controls (4.58, {\yy - 0.30}) and (4.60, \yy) .. (4.75, \yy)
+        -- (5.50, \yy)
+        .. controls (5.65, \yy) and (5.67, {\yy + \mv}) .. (5.80, {\yy + \mv})
+        .. controls (5.93, {\yy + \mv}) and (5.95, \yy) .. (6.10, \yy)
+        -- (7.05, \yy)
+        .. controls (7.20, \yy) and (7.22, {\yy + 0.28}) .. (7.35, {\yy + 0.28})
+        .. controls (7.48, {\yy + 0.28}) and (7.50, \yy) .. (7.65, \yy)
+        -- (8.20, \yy);
+    }
+
+    % 下半部分标题与 3 条对消后波形
+    \node[font=\footnotesize, anchor=west] at (0.18, 2.48) {对消后的信号};
+
+    \foreach \txt/\yy/\dmv in {{2 减 1}/1.90/0.22, {3 减 2}/1.05/-0.17, {4 减 3}/0.20/-0.35} {
+        \node[lbl] at (1.22, \yy) {\txt};
+        \draw[line width=0.88pt]
+        (1.40, \yy) -- (5.50, \yy)
+        .. controls (5.65, \yy) and (5.67, {\yy + \dmv}) .. (5.80, {\yy + \dmv})
+        .. controls (5.93, {\yy + \dmv}) and (5.95, \yy) .. (6.10, \yy)
+        -- (8.20, \yy);
+    }
+\end{tikzpicture}

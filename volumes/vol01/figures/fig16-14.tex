@@ -1,0 +1,139 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            minimum height=0.78cm,
+            align=center,
+            font=\footnotesize,
+            inner sep=2.5pt
+        },
+        wire/.style={line width=0.62pt},
+        arr/.style={line width=0.62pt, -{Stealth[length=4pt, width=2.6pt]}},
+        jdot/.style={fill=black, circle, inner sep=1.15pt},
+        lbl/.style={font=\scriptsize, align=center, inner sep=1.5pt}
+    ]
+    % 原书 Fig. 16.14：射频锁相、射频相加（(a) 发射机锁相，(b) 振荡器锁相）
+    \newcommand{\antenna}[2]{%
+        \draw[line width=0.95pt] (#1, #2) ++(0.28, 0.46)
+        .. controls ++(-0.38, -0.23) and ++(-0.38, 0.23) .. ++(0, -0.92);%
+        \draw[wire] (#1, #2) -- ++(0.30, 0);%
+        \draw[line width=0.76pt] (#1, #2) ++(0.24, -0.13) -- ++(0, 0.26);%
+    }
+
+    % ====================================================================
+    % (a) 发射机射频锁相、射频相加
+    % ====================================================================
+    \begin{scope}[shift={(0, 0)}]
+        \node[blk, minimum width=2.05cm] (mod) at (1.05, 6.60) {调制器};
+        \node[blk, minimum width=2.05cm] (tx) at (1.05, 5.20) {发射机};
+        \node[blk, minimum width=2.05cm] (buf) at (1.05, 3.80) {缓冲器};
+        \node[blk, minimum width=2.05cm] (srfo) at (1.05, 2.25) {稳定射频\\[-1pt]振荡器};
+        \node[blk, minimum width=2.05cm] (lo) at (1.05, 0.85) {本机振荡器};
+
+        \node[blk, minimum width=1.80cm] (tr) at (4.60, 5.20) {TR 开关};
+        \antenna{6.65}{5.20}
+        \node[blk, minimum width=1.80cm] (mix) at (4.60, 2.25) {混频器};
+        \node[blk, minimum width=1.80cm] (rx) at (4.60, 0.85) {接收机};
+
+        % 左列通道
+        \draw[arr] (mod.south) -- (1.05, 5.84);
+        \draw[wire] (1.05, 5.84) -- (tx.north);
+        \draw[arr] (tx.south) -- (1.05, 4.44);
+        \draw[wire] (1.05, 4.44) -- (buf.north);
+        \draw[arr] (buf.south) -- (1.05, 2.96);
+        \draw[wire] (1.05, 2.96) -- (srfo.north);
+        \node[lbl, anchor=west] at (1.18, 3.04) {锁相};
+
+        % 发射机 -> TR 开关 <-> 天线
+        \draw[arr] (tx.east) -- (2.96, 5.20);
+        \draw[wire] (2.96, 5.20) -- (tr.west);
+        \draw[arr] (6.05, 5.20) -- (5.76, 5.20);
+        \draw[wire] (tr.east) -- (5.80, 5.20);
+        \draw[arr] (6.05, 5.20) -- (6.36, 5.20);
+        \draw[wire] (6.32, 5.20) -- (6.65, 5.20);
+
+        % TR 开关 -> 射频相加节点 -> 混频器
+        \draw[arr] (tr.south) -- (4.60, 4.20);
+        \draw[wire] (4.60, 4.20) -- (4.60, 3.70);
+        \node[lbl, anchor=west] at (4.74, 4.28) {回波信号};
+        \node[jdot] at (4.60, 3.70) {};
+        \draw[arr] (4.60, 3.70) -- (4.60, 3.12);
+        \draw[wire] (4.60, 3.12) -- (mix.north);
+
+        % 稳定射频振荡器 -> 射频相加节点（参考信号）
+        \draw[wire] (srfo.east) -- (2.42, 2.25) -- (2.42, 3.70) -- (3.62, 3.70);
+        \draw[arr] (3.35, 3.70) -- (3.65, 3.70);
+        \draw[wire] (3.62, 3.70) -- (4.60, 3.70);
+        \node[lbl, anchor=south] at (3.52, 3.78) {参考信号};
+
+        % 本机振荡器 -> 混频器 -> 接收机 -> 输出
+        \draw[wire] (lo.north) -- (1.05, 1.54) -- (2.25, 1.54);
+        \draw[arr] (1.96, 1.54) -- (2.28, 1.54);
+        \draw[wire] (2.25, 1.54) -- (3.25, 1.54) -- (3.25, 2.25) -- (mix.west);
+
+        \draw[arr] (mix.south) -- (4.60, 1.50);
+        \draw[wire] (4.60, 1.50) -- (rx.north);
+        \draw[arr] (rx.south) -- (4.60, -0.08);
+
+        \node[font=\footnotesize] at (3.30, -0.45) {(a)};
+    \end{scope}
+
+    % ====================================================================
+    % (b) 振荡器射频锁相、射频相加
+    % ====================================================================
+    \begin{scope}[shift={(7.75, 0)}]
+        \node[blk, minimum width=2.05cm] (mod) at (1.05, 6.60) {调制器};
+        \node[blk, minimum width=2.05cm] (tx) at (1.05, 5.20) {发射机};
+        \node[blk, minimum width=2.05cm] (srfo) at (1.05, 3.70) {稳定射频\\[-1pt]振荡器};
+        \node[blk, minimum width=2.05cm] (lo) at (1.05, 2.25) {本机振荡器};
+
+        \node[blk, minimum width=1.80cm] (tr) at (4.60, 5.20) {TR 开关};
+        \antenna{6.65}{5.20}
+        \node[blk, minimum width=1.80cm] (mix) at (4.60, 2.25) {混频器};
+        \node[blk, minimum width=1.80cm] (rx) at (4.60, 0.85) {接收机};
+
+        % 调制器 -> 发射机；稳定射频振荡器 -> 发射机（锁相，向上）
+        \draw[arr] (mod.south) -- (1.05, 5.84);
+        \draw[wire] (1.05, 5.84) -- (tx.north);
+        \draw[arr] (srfo.north) -- (1.05, 4.52);
+        \draw[wire] (1.05, 4.52) -- (tx.south);
+        \node[lbl, anchor=west] at (1.18, 4.46) {锁相};
+
+        % 发射机 -> TR 开关 <-> 天线
+        \draw[arr] (tx.east) -- (2.96, 5.20);
+        \draw[wire] (2.96, 5.20) -- (tr.west);
+        \draw[arr] (6.05, 5.20) -- (5.76, 5.20);
+        \draw[wire] (tr.east) -- (5.80, 5.20);
+        \draw[arr] (6.05, 5.20) -- (6.36, 5.20);
+        \draw[wire] (6.32, 5.20) -- (6.65, 5.20);
+
+        % TR 开关 -> 射频相加节点 -> 混频器
+        \draw[arr] (tr.south) -- (4.60, 4.20);
+        \draw[wire] (4.60, 4.20) -- (4.60, 3.70);
+        \node[lbl, anchor=west] at (4.74, 4.28) {回波信号};
+        \node[jdot] at (4.60, 3.70) {};
+        \draw[arr] (4.60, 3.70) -- (4.60, 3.12);
+        \draw[wire] (4.60, 3.12) -- (mix.north);
+
+        % 稳定射频振荡器 -> 射频相加节点（参考信号）
+        \draw[arr] (srfo.east) -- (3.44, 3.70);
+        \draw[wire] (3.44, 3.70) -- (4.60, 3.70);
+        \node[lbl, anchor=south] at (3.35, 3.78) {参考信号};
+
+        % 本机振荡器 -> 混频器 -> 接收机 -> 输出
+        \draw[arr] (lo.east) -- (2.96, 2.25);
+        \draw[wire] (2.96, 2.25) -- (mix.west);
+
+        \draw[arr] (mix.south) -- (4.60, 1.50);
+        \draw[wire] (4.60, 1.50) -- (rx.north);
+        \draw[arr] (rx.south) -- (4.60, -0.08);
+
+        \node[font=\footnotesize] at (3.30, -0.45) {(b)};
+    \end{scope}
+\end{tikzpicture}

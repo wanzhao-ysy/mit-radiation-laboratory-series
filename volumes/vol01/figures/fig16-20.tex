@@ -1,0 +1,22 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        vec/.style={line width=0.85pt, -{Stealth[length=4pt, width=2.6pt]}}
+    ]
+    % 原书 Fig. 16.20：扩展目标回波的扫描涨落矢量图（R, R', r）
+
+    \coordinate (O) at (0.00, 0.00);
+    \coordinate (P1) at (3.70, 2.82);
+    \coordinate (P2) at (3.24, 3.60);
+
+    \draw[vec] (O) -- (P1);
+    \draw[vec] (O) -- (P2);
+    \draw[vec] (P1) -- (P2);
+
+    \node[anchor=north west, font=\footnotesize] at (1.92, 1.48) {$R$};
+    \node[anchor=south east, font=\footnotesize] at (1.76, 1.96) {$R'$};
+    \node[anchor=west, font=\footnotesize] at (3.54, 3.24) {$r$};
+\end{tikzpicture}

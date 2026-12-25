@@ -1,0 +1,75 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        vec/.style={line width=0.85pt, -{Stealth[length=4pt, width=2.6pt]}},
+        dvec/.style={line width=0.80pt, dash pattern=on 3.5pt off 2.2pt, -{Stealth[length=4pt, width=2.6pt]}}
+    ]
+    % 原书 Fig. 16.18：地杂波的复合特性（(a) 杂波受照射区域，(b) 信号矢量合成与脉冲间增量）
+
+    % ==================== 子图 (a)：杂波受照射区域 ====================
+    \coordinate (V) at (0.00, 0.25);
+    \def\angA{34}
+    \def\angB{60}
+    \def\rIn{2.85}
+    \def\rOut{3.30}
+    \def\rRay{3.82}
+
+    % 夹角弧线与 \theta 标注
+    \draw[line width=0.60pt] ($(V) + (\angA:1.15)$) arc[start angle=\angA, end angle=\angB, radius=1.15];
+    \node[font=\footnotesize] at ($(V) + (47:1.50)$) {$\theta$};
+
+    % 阴影点阵（受照射杂波分辨单元，纯原生 TikZ 点阵裁剪）
+    \begin{scope}
+        \clip ($(V) + (\angA:\rIn)$)
+        arc[start angle=\angA, end angle=\angB, radius=\rIn]
+        -- ($(V) + (\angB:\rOut)$)
+        arc[start angle=\angB, end angle=\angA, radius=\rOut]
+        -- cycle;
+        \foreach \ri in {2.91, 3.01, 3.11, 3.21} {
+            \foreach \ai in {35.5, 38.5, 41.5, 44.5, 47.5, 50.5, 53.5, 56.5, 59.0} {
+                \pgfmathsetmacro{\aoff}{mod(round(\ri*10), 2) * 1.3}
+                \fill[black!85] ($(V) + ({\ai + \aoff}:\ri)$) circle[radius=0.35pt];
+            }
+        }
+    \end{scope}
+
+    % 两条射线与两条同心边界圆弧（圆弧适度伸出射线外侧）
+    \draw[line width=0.75pt] (V) -- ($(V) + (\angA:\rRay)$);
+    \draw[line width=0.75pt] (V) -- ($(V) + (\angB:\rRay)$);
+    \draw[line width=0.75pt] ($(V) + (21:\rIn)$) arc[start angle=21, end angle=71, radius=\rIn];
+    \draw[line width=0.75pt] ($(V) + (21:\rOut)$) arc[start angle=21, end angle=71, radius=\rOut];
+
+    % 径向分辨厚度 \tau/2 标注
+    \node[anchor=north, font=\footnotesize] at ($(V) + (17:3.18)$) {$\dfrac{\tau}{2}$};
+    \node[anchor=north, font=\footnotesize] at (1.55, -0.35) {(a)};
+
+    % ==================== 子图 (b)：信号矢量合成图 ====================
+    \coordinate (O) at (6.50, 0.25);
+    \coordinate (Op) at (5.80, 2.85);
+    \coordinate (A) at (8.65, 3.65);
+    \coordinate (B) at (9.02, 2.98);
+
+    % 实线矢量 R_1, R_2, R
+    \draw[vec] (O) -- (Op);
+    \draw[vec] (Op) -- (A);
+    \draw[vec] (O) -- (A);
+
+    % 虚线矢量 R_2'（抵达 B 不叠箭头以防三箭头碰撞）, R', r
+    \draw[line width=0.80pt, dash pattern=on 3.5pt off 2.2pt] (Op) -- (B);
+    \draw[dvec] (O) -- (B);
+    \draw[dvec] (A) -- (B);
+
+    % 顶点与矢量符号标注
+    \node[anchor=north, font=\footnotesize] at (6.50, 0.16) {$O$};
+    \node[anchor=east, font=\footnotesize] at (5.72, 2.86) {$O'$};
+    \node[anchor=east, font=\footnotesize] at (6.08, 1.56) {$R_1$};
+    \node[anchor=south, font=\footnotesize] at (7.12, 3.32) {$R_2$};
+    \node[anchor=north, font=\footnotesize] at (7.38, 2.94) {$R_2'$};
+    \node[anchor=east, font=\footnotesize] at (7.48, 2.02) {$R$};
+    \node[anchor=west, font=\footnotesize] at (7.94, 1.62) {$R'$};
+    \node[anchor=west, font=\footnotesize] at (8.88, 3.38) {$r$};
+    \node[anchor=north, font=\footnotesize] at (7.25, -0.35) {(b)};
+\end{tikzpicture}

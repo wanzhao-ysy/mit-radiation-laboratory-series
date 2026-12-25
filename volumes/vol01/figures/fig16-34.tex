@@ -1,0 +1,180 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        body/.style={line width=0.78pt},
+        thinl/.style={line width=0.52pt},
+        hatch/.style={line width=0.30pt, black!78},
+        xhatch/.style={line width=0.28pt, black!82},
+        arr/.style={line width=0.58pt, -{Stealth[length=4pt, width=2.6pt]}},
+        lbl/.style={font=\footnotesize, align=center, inner sep=1.5pt}
+    ]
+    % 原书 Fig. 16.34：水银延迟线反射端池轴向剖面图
+    % 轴线 y = 0，左侧为水银柱对接端面 x = 0.00，右侧伸出钢电极杆
+
+    % 1. 主壳体上下对称剖面（+45 deg 剖面线）
+    \foreach \s in {1, -1} {
+        \begin{pgfinterruptboundingbox}
+            \begin{scope}
+                \clip
+                (0.00, \s*1.38) -- (0.00, \s*2.02) -- (2.88, \s*2.02)
+                -- (2.88, \s*1.24) -- (3.74, \s*1.24) -- (3.74, \s*0.66)
+                -- (2.04, \s*0.66) -- (2.04, \s*0.96) -- (0.84, \s*0.96)
+                -- (0.84, \s*1.38) -- cycle;
+                \foreach \i in {-4.60, -4.42, ..., 3.90} {
+                    \draw[hatch] (\i, -2.20) -- (\i + 4.40, 2.20);
+                }
+            \end{scope}
+        \end{pgfinterruptboundingbox}
+        \draw[body]
+        (0.00, \s*1.38) -- (0.00, \s*2.02) -- (2.88, \s*2.02)
+        -- (2.88, \s*1.24) -- (3.74, \s*1.24) -- (3.74, \s*0.66)
+        -- (2.04, \s*0.66) -- (2.04, \s*0.96) -- (0.84, \s*0.96)
+        -- (0.84, \s*1.38) -- cycle;
+    }
+
+    % 左侧对接端面基准线（与水银管端面贴合处）
+    \draw[body] (0.00, -1.38) -- (0.00, 1.38);
+
+    % 2. 夹紧环上下剖面（-45 deg 剖面线，内孔带倒角压紧垫圈与石英片外缘）
+    \foreach \s in {1, -1} {
+        \fill[white]
+        (0.42, \s*1.38) -- (0.84, \s*1.38) -- (0.84, \s*0.54) -- (0.42, \s*0.86) -- cycle;
+        \begin{pgfinterruptboundingbox}
+            \begin{scope}
+                \clip
+                (0.42, \s*1.38) -- (0.84, \s*1.38) -- (0.84, \s*0.54) -- (0.42, \s*0.86) -- cycle;
+                \foreach \i in {-2.80, -2.66, ..., 1.10} {
+                    \draw[hatch] (\i, 1.50) -- (\i + 3.00, -1.50);
+                }
+            \end{scope}
+        \end{pgfinterruptboundingbox}
+        \draw[body]
+        (0.42, \s*1.38) -- (0.84, \s*1.38) -- (0.84, \s*0.54) -- (0.42, \s*0.86) -- cycle;
+    }
+    % 夹紧环内孔后缘可见轮廓线
+    \draw[thinl] (0.42, -0.86) -- (0.42, 0.86);
+
+    % 3. 垫圈上下环剖面（灰底细边，位于夹紧环与石英片之间）
+    \foreach \s in {1, -1} {
+        \fill[black!26] (0.84, \s*0.54) rectangle (0.93, \s*0.96);
+        \draw[line width=0.62pt] (0.84, \s*0.54) rectangle (0.93, \s*0.96);
+    }
+
+    % 4. 石英片（贯穿轴线的完整压电圆片，细密 +45 deg 剖面线）
+    \fill[white] (0.93, -0.96) rectangle (1.07, 0.96);
+    \begin{pgfinterruptboundingbox}
+        \begin{scope}
+            \clip (0.93, -0.96) rectangle (1.07, 0.96);
+            \foreach \yy in {-1.25, -1.14, ..., 1.25} {
+                \draw[hatch] (0.85, \yy - 0.14) -- (1.15, \yy + 0.16);
+            }
+        \end{scope}
+    \end{pgfinterruptboundingbox}
+    \draw[body] (0.93, -0.96) rectangle (1.07, 0.96);
+
+    % 5. 前、后两段绝缘套管（45 deg / 135 deg 交叉网格剖面线）
+    \foreach \s in {1, -1} {
+        % 前段绝缘衬环（包裹钢电极头部外缘）
+        \fill[white] (1.07, \s*0.66) rectangle (2.04, \s*0.96);
+        \begin{pgfinterruptboundingbox}
+            \begin{scope}
+                \clip (1.07, \s*0.66) rectangle (2.04, \s*0.96);
+                \foreach \i in {-1.30, -1.17, ..., 2.20} {
+                    \draw[xhatch] (\i, -1.10) -- (\i + 2.20, 1.10);
+                    \draw[xhatch] (\i, 1.10) -- (\i + 2.20, -1.10);
+                }
+            \end{scope}
+        \end{pgfinterruptboundingbox}
+        \draw[body] (1.07, \s*0.66) rectangle (2.04, \s*0.96);
+
+        % 后段绝缘套管（支撑钢电极杆部）
+        \fill[white] (2.24, \s*0.22) rectangle (3.18, \s*0.66);
+        \begin{pgfinterruptboundingbox}
+            \begin{scope}
+                \clip (2.24, \s*0.22) rectangle (3.18, \s*0.66);
+                \foreach \i in {0.50, 0.63, ..., 3.30} {
+                    \draw[xhatch] (\i, -0.80) -- (\i + 1.60, 0.80);
+                    \draw[xhatch] (\i, 0.80) -- (\i + 1.60, -0.80);
+                }
+            \end{scope}
+        \end{pgfinterruptboundingbox}
+        \draw[body] (2.24, \s*0.22) rectangle (3.18, \s*0.66);
+    }
+    % 前后绝缘套管间腔室阶梯边界线
+    \draw[thinl] (2.04, -0.66) -- (2.04, -0.22) (2.04, 0.22) -- (2.04, 0.66);
+    \draw[thinl] (3.74, -0.66) -- (3.74, -0.22) (3.74, 0.22) -- (3.74, 0.66);
+
+    % 6. 钢电极（实心旋转件不画剖面线：平头端面 + 圆锥过渡段 + 圆柱引出杆）
+    \fill[white]
+    (1.07, 0.66) -- (1.30, 0.66) -- (1.98, 0.22) -- (4.55, 0.22)
+    -- (4.55, -0.22) -- (1.98, -0.22) -- (1.30, -0.66) -- (1.07, -0.66) -- cycle;
+    \draw[body]
+    (1.07, 0.66) -- (1.30, 0.66) -- (1.98, 0.22) -- (4.55, 0.22)
+    -- (4.55, -0.22) -- (1.98, -0.22) -- (1.30, -0.66) -- (1.07, -0.66) -- cycle;
+    \draw[thinl] (1.19, -0.66) -- (1.19, 0.66);
+    \draw[thinl] (1.30, -0.66) -- (1.30, 0.66);
+    \draw[thinl] (1.98, -0.22) -- (1.98, 0.22);
+
+    % 7. 上下两只外侧长安装螺钉（左端带螺纹伸出，右端为一字槽圆头）
+    \foreach \s in {1, -1} {
+        \pgfmathsetmacro{\yc}{\s*1.72}
+        % 螺杆主体（遮白覆盖壳体剖面线）
+        \fill[white]
+        (-0.74, \yc - 0.10) -- (2.88, \yc - 0.10) -- (2.88, \yc + 0.10) -- (-0.74, \yc + 0.10)
+        arc (90:270:0.06 and 0.10) -- cycle;
+        \draw[body]
+        (-0.74, \yc + 0.10) -- (2.88, \yc + 0.10)
+        (-0.74, \yc - 0.10) -- (2.88, \yc - 0.10)
+        (-0.74, \yc + 0.10) arc (90:270:0.06 and 0.10);
+        % 左端伸出段螺纹刻线
+        \foreach \tx in {-0.64, -0.53, -0.42, -0.31, -0.20, -0.09} {
+            \draw[thinl] (\tx, \yc - 0.095) -- (\tx, \yc + 0.095);
+        }
+        % 右端一字槽圆螺钉头
+        \fill[white]
+        (2.88, \yc - 0.18) -- (2.88, \yc + 0.18)
+        arc (90:15:0.24 and 0.18)
+        -- (3.00, \yc + 0.045) -- (3.00, \yc - 0.045)
+        -- (3.112, \yc - 0.045)
+        arc (-15:-90:0.24 and 0.18) -- cycle;
+        \draw[body]
+        (2.88, \yc - 0.18) -- (2.88, \yc + 0.18)
+        arc (90:15:0.24 and 0.18)
+        -- (3.00, \yc + 0.045) -- (3.00, \yc - 0.045)
+        -- (3.112, \yc - 0.045)
+        arc (-15:-90:0.24 and 0.18) -- cycle;
+    }
+
+    % 8. 上下两只夹紧环紧固螺钉（穿过夹紧环旋入主壳体）
+    \foreach \s in {1, -1} {
+        \pgfmathsetmacro{\yc}{\s*1.17}
+        \fill[white]
+        (0.42, \yc - 0.075) -- (1.68, \yc - 0.075) -- (1.82, \yc)
+        -- (1.68, \yc + 0.075) -- (0.42, \yc + 0.075) -- cycle;
+        \draw[line width=0.68pt]
+        (0.42, \yc - 0.075) -- (1.68, \yc - 0.075) -- (1.82, \yc)
+        -- (1.68, \yc + 0.075) -- (0.42, \yc + 0.075) -- cycle;
+        \foreach \tx in {0.54, 0.65, 0.76, 0.87, 0.98, 1.09, 1.20, 1.31, 1.42, 1.53, 1.64} {
+            \draw[thinl] (\tx, \yc - 0.072) -- (\tx, \yc + 0.072);
+        }
+    }
+
+    % 9. 中文引出标注（零交叉、精准指向各部件）
+    \node[lbl, anchor=east] (lblClamp) at (-1.20, 1.02) {夹紧环};
+    \draw[arr] (lblClamp.east) -- (-0.88, 1.02) -- (0.62, 0.90);
+
+    \node[lbl, anchor=east] (lblWash) at (-1.20, 0.02) {垫圈};
+    \draw[arr] (lblWash.east) -- (-0.88, 0.02) -- (0.885, 0.68);
+
+    \node[lbl, anchor=east] (lblQtz) at (-1.20, -0.82) {石英片};
+    \draw[arr] (lblQtz.east) -- (-0.88, -0.82) -- (0.98, -0.10);
+
+    \node[lbl, anchor=west] (lblBush) at (4.18, 2.25) {绝缘套管};
+    \draw[arr] (lblBush.west) -- (3.85, 2.25) -- (2.86, 0.48);
+
+    \node[lbl, anchor=west] (lblElec) at (4.18, -1.75) {钢电极};
+    \draw[arr] (lblElec.west) -- (3.85, -1.75) -- (4.15, -0.24);
+\end{tikzpicture}

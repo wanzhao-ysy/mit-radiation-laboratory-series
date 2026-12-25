@@ -1,0 +1,68 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        midarr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        blk/.style={
+            draw=black, line width=0.75pt, fill=white,
+            minimum width=2.15cm, minimum height=0.88cm,
+            font=\scriptsize, align=center, inner sep=2pt
+        },
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % =========================================================
+    % 1. 顶排：3 级级联中频放大器
+    % =========================================================
+    \node[blk] (if1) at (3.10, 4.30) {中频放大器};
+    \node[blk] (if2) at (6.05, 4.30) {中频放大器};
+    \node[blk] (if3) at (9.00, 4.30) {中频放大器};
+
+    % 中频回波信号输入
+    \draw[wire] (0.20, 4.30) -- (if1.west);
+    \draw[midarr] (0.20, 4.30) -- (1.22, 4.30);
+    \node[lbl, anchor=north] at (1.10, 4.20) {中频回波信号};
+
+    % 级间连线与抽头节点
+    \draw[wire] (if1.east) -- (if2.west);
+    \node[dot] (tap1) at (4.50, 4.30) {};
+    \draw[midarr] (tap1) -- (if2.west);
+
+    \draw[wire] (if2.east) -- (if3.west);
+    \node[dot] (tap2) at (7.45, 4.30) {};
+    \draw[midarr] (tap2) -- (if3.west);
+
+    % 末级输出与参考信号注入节点
+    \node[dot] (tap3) at (10.55, 4.30) {};
+    \draw[wire] (if3.east) -- (tap3);
+    \draw[midarr] (if3.east) -- ($(if3.east)!0.82!(tap3)$);
+
+    \draw[wire] (12.80, 4.30) -- (tap3);
+    \draw[midarr] (12.80, 4.30) -- (11.55, 4.30);
+    \node[lbl, anchor=south] at (11.72, 4.40) {参考信号};
+
+    % =========================================================
+    % 2. 中排检波器与底排视频放大器（与三个抽头节点垂直对齐）
+    % =========================================================
+    \foreach \i/\tx in {1/4.50, 2/7.45, 3/10.55} {
+        \node[blk] (det\i) at (\tx, 2.75) {检波器};
+        \node[blk] (vid\i) at (\tx, 1.35) {视频放大器};
+
+        \draw[wire] (tap\i) -- (det\i.north);
+        \draw[midarr] (tap\i) -- ($(tap\i)!0.58!(det\i.north)$);
+
+        \draw[wire] (det\i.south) -- (vid\i.north);
+        \draw[midarr] (det\i.south) -- ($(det\i.south)!0.60!(vid\i.north)$);
+
+        \draw[wire] (vid\i.south) -- (\tx, 0.35);
+        \draw[midarr] (vid\i.south) -- (\tx, 0.56);
+    }
+
+    % 底部视频输出合路母线
+    \draw[wire] (4.50, 0.35) -- (12.80, 0.35);
+    \node[dot] at (7.45, 0.35) {};
+    \node[dot] at (10.55, 0.35) {};
+    \draw[midarr] (10.55, 0.35) -- (11.95, 0.35);
+    \node[lbl, anchor=north] at (11.10, 0.25) {视频输出信号};
+\end{tikzpicture}

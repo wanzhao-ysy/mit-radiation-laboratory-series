@@ -1,0 +1,111 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.68pt},
+        arr/.style={
+            line width=0.68pt,
+            -{Stealth[length=4pt, width=2.6pt]}
+        },
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 原书 Fig. 16.4：适用于低频的脉冲系统多普勒效应
+
+    % 功能方框
+    \node[blk, minimum width=1.85cm, minimum height=0.78cm] (mod) at (4.45, 5.55) {调制器};
+    \node[blk, minimum width=1.95cm, minimum height=0.88cm] (tx) at (1.05, 4.15) {连续波\\[-1pt]发射机};
+    \node[blk, minimum width=1.85cm, minimum height=0.88cm] (pa) at (4.45, 4.15) {功率\\[-1pt]放大器};
+    \node[blk, minimum width=1.95cm, minimum height=0.80cm] (rx) at (2.75, 2.05) {接收机};
+
+    % 调制器 -> 功率放大器
+    \draw[wire] (mod.south) -- (pa.north);
+    \draw[arr] (4.45, 5.05) -- (4.45, 4.78);
+
+    % 连续波发射机 -> 功率放大器，中间分接至接收机
+    \draw[wire] (tx.east) -- (pa.west);
+    \fill (2.75, 4.15) circle (0.055);
+    \draw[arr] (2.82, 4.15) -- (3.24, 4.15);
+    \node[lbl, anchor=south] at (3.08, 4.22) {$f$};
+
+    \draw[wire] (2.75, 4.15) -- (rx.north);
+    \draw[arr] (2.75, 3.60) -- (2.75, 3.16);
+    \node[lbl, anchor=west] at (2.86, 3.35) {$f$};
+
+    % 功率放大器 -> 发射抛物面天线
+    \draw[wire] (pa.east) -- (7.13, 4.15);
+    \draw[line width=0.80pt]
+    (7.29, 4.72) .. controls (6.71, 4.52) and (6.71, 3.78) .. (7.29, 3.58);
+    \draw[wire] (7.13, 4.01) -- (7.13, 4.29);
+
+    % 接收抛物面天线 -> 接收机
+    \draw[line width=0.80pt]
+    (7.29, 2.62) .. controls (6.71, 2.42) and (6.71, 1.68) .. (7.29, 1.48);
+    \draw[wire] (7.13, 1.91) -- (7.13, 2.19);
+    \draw[wire] (7.13, 2.05) -- (rx.east);
+    \draw[arr] (5.62, 2.05) -- (5.12, 2.05);
+    \node[lbl, anchor=south] at (5.36, 2.12) {$f'$};
+    \node[lbl, anchor=north] at (5.36, 1.97) {脉冲};
+
+    % 接收机下方耳机符号与拍频标注 f_d
+    \draw[wire] (rx.south) -- (2.75, 0.77);
+    \draw[arr] (2.75, 1.48) -- (2.75, 1.10);
+    \node[lbl, anchor=west] at (2.86, 1.24) {$f_{\symup{d}}$};
+    \draw[line width=0.72pt] (2.75, 0.45) circle (0.32);
+    \draw[line width=0.72pt, fill=white] (2.47, 0.31) circle (0.095);
+    \draw[line width=0.72pt, fill=white] (3.03, 0.31) circle (0.095);
+
+    % 发射射频脉冲波包（短波列，频率 f）
+    \begin{scope}[shift={(8.15, 3.92)}, rotate=-14]
+        \draw[line width=0.80pt]
+        plot[domain=0:1.25, samples=140, smooth] (\x, {0.16*sin(2340*(\x/1.25))});
+        \draw[arr] (0.10, 0.34) -- (1.18, 0.34);
+    \end{scope}
+    \node[lbl, anchor=south] at (8.92, 4.18) {$f$};
+
+    % 回波射频脉冲波包（短波列，频率 f' > f）
+    \begin{scope}[shift={(8.15, 2.28)}, rotate=14]
+        \draw[line width=0.80pt]
+        plot[domain=0:1.25, samples=160, smooth] (\x, {0.16*sin(3060*(\x/1.25))});
+        \draw[arr] (1.18, -0.34) -- (0.10, -0.34);
+    \end{scope}
+    \node[lbl, anchor=north] at (8.92, 2.02) {$f'$};
+
+    % 目标飞机（机头向左）及速度箭头 v
+    \begin{scope}[shift={(10.65, 3.10)}]
+        \draw[line width=0.72pt, fill=white]
+        (-0.18, 0.05) -- (-0.12, 0.44) .. controls (-0.06, 0.48) and (0.02, 0.46) .. (0.04, 0.42)
+        -- (0.04, -0.42) .. controls (0.02, -0.46) and (-0.06, -0.48) .. (-0.12, -0.44)
+        -- (-0.18, -0.05) -- cycle;
+        \draw[line width=0.72pt, fill=white]
+        (0.27, 0.03) -- (0.31, 0.19) .. controls (0.35, 0.21) and (0.39, 0.19) .. (0.39, 0.16)
+        -- (0.39, -0.16) .. controls (0.39, -0.19) and (0.35, -0.21) .. (0.31, -0.19)
+        -- (0.27, -0.03) -- cycle;
+        \draw[line width=0.72pt, fill=white]
+        (-0.46, 0.00) .. controls (-0.46, 0.06) and (-0.28, 0.07) .. (-0.02, 0.06)
+        -- (0.44, 0.035) .. controls (0.49, 0.02) and (0.49, -0.02) .. (0.44, -0.035)
+        -- (-0.02, -0.06) .. controls (-0.28, -0.07) and (-0.46, -0.06) .. (-0.46, 0.00) -- cycle;
+        \draw[arr] (0.45, 0.68) -- (-0.08, 0.68);
+        \node[lbl, anchor=north] at (0.22, 0.64) {$v$};
+    \end{scope}
+
+    % 底部脉冲拍频波形（零基线、虚线正弦包络与等间隔窄脉冲）
+    \draw[wire] (3.92, 0.66) -- (7.30, 0.66);
+    \draw[line width=0.68pt, densely dashed]
+    plot[domain=4.00:7.20, samples=140, smooth] (\x, {0.66 + 0.34*sin(720*((\x - 4.00)/3.20))});
+    \foreach \k in {0,...,11} {
+        \pgfmathsetmacro{\px}{4.00 + (0.5 + \k)*3.20/12.0}
+        \pgfmathsetmacro{\ph}{0.34*sin(30 + 60*\k)}
+        \draw[line width=0.82pt]
+        (\px - 0.045, 0.66) -- (\px - 0.030, {0.66 + \ph}) -- (\px + 0.030, {0.66 + \ph}) -- (\px + 0.045, 0.66);
+    }
+\end{tikzpicture}

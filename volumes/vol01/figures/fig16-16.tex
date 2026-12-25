@@ -1,0 +1,184 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            minimum height=0.80cm,
+            align=center,
+            font=\footnotesize,
+            inner sep=2.5pt
+        },
+        wire/.style={line width=0.62pt},
+        arr/.style={line width=0.62pt, -{Stealth[length=4pt, width=2.6pt]}},
+        jdot/.style={fill=black, circle, inner sep=1.15pt},
+        lbl/.style={font=\scriptsize, align=center, inner sep=1.5pt}
+    ]
+    % 原书 Fig. 16.16：中频锁相、射频相加（(a) 发射机锁相，(b) 振荡器锁相）
+    \newcommand{\antenna}[2]{%
+        \draw[line width=0.95pt] (#1, #2) ++(0.30, 0.48)
+        .. controls ++(-0.40, -0.24) and ++(-0.40, 0.24) .. ++(0, -0.96);%
+        \draw[wire] (#1, #2) -- ++(0.32, 0);%
+        \draw[line width=0.76pt] (#1, #2) ++(0.26, -0.14) -- ++(0, 0.28);%
+    }
+
+    % ====================================================================
+    % (a) 发射机中频锁相、射频相加
+    % ====================================================================
+    \begin{scope}[shift={(0, 7.45)}]
+        \node[blk, minimum width=2.05cm] (mod) at (1.05, 4.65) {调制器};
+        \node[blk, minimum width=2.25cm] (tx) at (4.10, 4.65) {发射机};
+        \node[blk, minimum width=2.05cm] (tr) at (9.65, 4.65) {TR 开关};
+        \antenna{13.15}{4.65}
+
+        \node[blk, minimum width=2.05cm] (mix1) at (1.05, 2.75) {混频器};
+        \node[blk, minimum width=2.25cm] (stalo) at (4.10, 2.75) {稳定本机\\[-1pt]振荡器};
+        \node[blk, minimum width=2.05cm] (mix3) at (7.35, 2.75) {混频器};
+        \node[blk, minimum width=2.05cm] (mix4) at (11.75, 2.75) {混频器};
+
+        \node[blk, minimum width=2.25cm] (coho) at (4.10, 0.90) {相干中频\\[-1pt]振荡器};
+        \node[blk, minimum width=2.05cm] (lo) at (7.35, 0.90) {本机振荡器};
+        \node[blk, minimum width=2.05cm] (rx) at (11.75, 0.90) {接收机};
+
+        % 顶行主通道
+        \draw[arr] (mod.east) -- (2.58, 4.65);
+        \draw[wire] (2.58, 4.65) -- (tx.west);
+        \draw[arr] (tx.east) -- (7.02, 4.65);
+        \draw[wire] (7.02, 4.65) -- (tr.west);
+        \draw[arr] (11.88, 4.65) -- (11.46, 4.65);
+        \draw[wire] (tr.east) -- (11.50, 4.65);
+        \draw[arr] (11.88, 4.65) -- (12.42, 4.65);
+        \draw[wire] (12.38, 4.65) -- (13.15, 4.65);
+
+        % 发射机取样 -> 左混频器
+        \draw[wire] (tx.south) -- (4.10, 3.72) -- (2.54, 3.72);
+        \draw[arr] (2.82, 3.72) -- (2.50, 3.72);
+        \draw[wire] (2.54, 3.72) -- (1.05, 3.72) -- (mix1.north);
+
+        % 稳定本机振荡器 -> 左混频器、中混频器
+        \draw[arr] (stalo.west) -- (2.46, 2.75);
+        \draw[wire] (2.46, 2.75) -- (mix1.east);
+        \draw[arr] (stalo.east) -- (5.84, 2.75);
+        \draw[wire] (5.84, 2.75) -- (mix3.west);
+
+        % 左混频器 -> 相干中频振荡器（锁相）；相干中频振荡器 -> 中混频器
+        \draw[wire] (mix1.south) -- (1.05, 0.90) -- (2.10, 0.90);
+        \draw[arr] (1.84, 0.90) -- (2.14, 0.90);
+        \draw[wire] (2.10, 0.90) -- (coho.west);
+        \node[lbl, anchor=south] at (2.00, 0.98) {锁相};
+
+        \draw[wire] (coho.north) -- (4.10, 1.84) -- (5.80, 1.84);
+        \draw[arr] (5.52, 1.84) -- (5.84, 1.84);
+        \draw[wire] (5.80, 1.84) -- (7.35, 1.84) -- (mix3.south);
+
+        % 射频相加节点（TR 开关回波信号 + 中混频器参考信号 -> 右混频器）
+        \draw[arr] (tr.south) -- (9.65, 3.92);
+        \draw[wire] (9.65, 3.92) -- (9.65, 3.62);
+        \node[lbl, anchor=west] at (9.80, 3.94) {回波信号};
+        \node[jdot] at (9.65, 3.62) {};
+
+        \draw[wire] (mix3.east) -- (9.65, 2.75) -- (9.65, 3.24);
+        \draw[arr] (9.65, 2.98) -- (9.65, 3.28);
+        \draw[wire] (9.65, 3.24) -- (9.65, 3.62);
+        \node[lbl, anchor=east] at (9.50, 3.32) {参考信号};
+
+        \draw[wire] (9.65, 3.62) -- (10.78, 3.62);
+        \draw[arr] (10.50, 3.62) -- (10.82, 3.62);
+        \draw[wire] (10.78, 3.62) -- (11.75, 3.62) -- (mix4.north);
+
+        % 本机振荡器 -> 右混频器 -> 接收机 -> 输出
+        \draw[wire] (lo.east) -- (10.05, 0.90) -- (10.05, 1.92);
+        \draw[arr] (10.05, 1.66) -- (10.05, 1.96);
+        \draw[wire] (10.05, 1.92) -- (10.05, 2.75) -- (mix4.west);
+
+        \draw[arr] (mix4.south) -- (11.75, 1.78);
+        \draw[wire] (11.75, 1.78) -- (rx.north);
+        \draw[arr] (rx.south) -- (11.75, -0.02);
+
+        \node[font=\footnotesize] at (6.80, -0.18) {(a)};
+    \end{scope}
+
+    % ====================================================================
+    % (b) 振荡器中频锁相、射频相加
+    % ====================================================================
+    \begin{scope}[shift={(0, 0)}]
+        \node[blk, minimum width=2.25cm] (pa) at (4.10, 6.05) {功率放大器};
+        \node[blk, minimum width=2.05cm] (tr) at (7.35, 6.05) {TR 开关};
+        \antenna{13.15}{6.05}
+
+        \node[blk, minimum width=2.05cm] (mix1) at (1.05, 4.25) {混频器};
+        \node[blk, minimum width=2.25cm] (stalo) at (4.10, 4.25) {稳定本机\\[-1pt]振荡器};
+        \node[blk, minimum width=2.05cm] (mix3) at (7.35, 4.25) {混频器};
+
+        \node[blk, minimum width=2.05cm] (iftx) at (1.05, 2.50) {中频发射机};
+        \node[blk, minimum width=2.25cm] (mod) at (4.10, 2.50) {调制器};
+        \node[blk, minimum width=2.05cm] (lo) at (7.35, 2.50) {本机振荡器};
+        \node[blk, minimum width=2.05cm] (mix4) at (11.75, 2.50) {混频器};
+
+        \node[blk, minimum width=2.05cm] (coho) at (1.05, 0.80) {相干中频\\[-1pt]振荡器};
+        \node[blk, minimum width=2.05cm] (rx) at (11.75, 0.80) {接收机};
+
+        % 相干中频振荡器 -> 中频发射机（锁相，向上）；调制器 -> 中频发射机（向左）
+        \draw[arr] (coho.north) -- (1.05, 1.72);
+        \draw[wire] (1.05, 1.72) -- (iftx.south);
+        \node[lbl, anchor=west] at (1.18, 1.65) {锁相};
+
+        \draw[arr] (mod.west) -- (2.46, 2.50);
+        \draw[wire] (2.46, 2.50) -- (iftx.east);
+
+        % 中频发射机 -> 左混频器 <- 稳定本机振荡器；左混频器 -> 功率放大器 -> TR 开关 <-> 天线
+        \draw[arr] (iftx.north) -- (1.05, 3.45);
+        \draw[wire] (1.05, 3.45) -- (mix1.south);
+
+        \draw[arr] (stalo.west) -- (2.46, 4.25);
+        \draw[wire] (2.46, 4.25) -- (mix1.east);
+
+        \draw[wire] (mix1.north) -- (1.05, 5.15) -- (2.64, 5.15);
+        \draw[arr] (2.38, 5.15) -- (2.68, 5.15);
+        \draw[wire] (2.64, 5.15) -- (4.10, 5.15) -- (pa.south);
+
+        \draw[arr] (pa.east) -- (5.84, 6.05);
+        \draw[wire] (5.84, 6.05) -- (tr.west);
+
+        \draw[arr] (10.72, 6.05) -- (10.18, 6.05);
+        \draw[wire] (tr.east) -- (10.22, 6.05);
+        \draw[arr] (10.72, 6.05) -- (11.38, 6.05);
+        \draw[wire] (11.34, 6.05) -- (13.15, 6.05);
+
+        % 稳定本机振荡器 -> 中混频器；相干中频振荡器 -> 中混频器
+        \draw[arr] (stalo.east) -- (5.84, 4.25);
+        \draw[wire] (5.84, 4.25) -- (mix3.west);
+
+        \draw[wire] (coho.east) -- (4.00, 0.80);
+        \draw[arr] (3.72, 0.80) -- (4.04, 0.80);
+        \draw[wire] (4.00, 0.80) -- (5.75, 0.80) -- (5.75, 3.35) -- (7.35, 3.35) -- (mix3.south);
+
+        % 射频相加节点（TR 开关回波信号 + 中混频器参考信号 -> 右混频器）
+        \draw[wire] (tr.south) -- (7.35, 5.15) -- (9.65, 5.15);
+        \draw[arr] (9.38, 5.15) -- (9.70, 5.15);
+        \draw[wire] (9.65, 5.15) -- (11.75, 5.15) -- (11.75, 4.25);
+        \node[lbl, anchor=south] at (9.55, 5.23) {回波信号};
+
+        \draw[arr] (mix3.east) -- (10.15, 4.25);
+        \draw[wire] (10.15, 4.25) -- (11.75, 4.25);
+        \node[lbl, anchor=south] at (10.05, 4.33) {参考信号};
+        \node[jdot] at (11.75, 4.25) {};
+
+        \draw[arr] (11.75, 4.25) -- (11.75, 3.52);
+        \draw[wire] (11.75, 3.52) -- (mix4.north);
+
+        % 本机振荡器 -> 右混频器 -> 接收机 -> 输出
+        \draw[arr] (lo.east) -- (9.62, 2.50);
+        \draw[wire] (9.62, 2.50) -- (mix4.west);
+
+        \draw[arr] (mix4.south) -- (11.75, 1.60);
+        \draw[wire] (11.75, 1.60) -- (rx.north);
+        \draw[arr] (rx.south) -- (11.75, -0.10);
+
+        \node[font=\footnotesize] at (6.80, -0.35) {(b)};
+    \end{scope}
+\end{tikzpicture}

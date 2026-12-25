@@ -1,0 +1,116 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.70pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.65pt}
+    ]
+    % 原书 Fig. 16.37：亚杂波可见度测试仪框图（左上输入端按 p. 679 正文订正为锁相脉冲混频器）
+
+    \newcommand{\midarr}[2]{%
+        \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.6pt]}] #1 -- #2;%
+    }
+
+    % 1. 可调器件斜向穿过箭头（先于白底框绘制，自然露出左下尾端与右上箭头）
+    \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.6pt]}] (0.30, 5.16) -- (2.05, 6.56);
+    \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.6pt]}] (3.24, 5.16) -- (4.92, 6.56);
+    \draw[line width=0.65pt, -{Stealth[length=4pt, width=2.6pt]}] (12.42, 3.10) -- (14.12, 4.54);
+
+    % 2. 功能方框
+    \node[blk, minimum width=1.90cm, minimum height=0.98cm] (dop) at (1.15, 5.85) {多普勒\\[-1pt]振荡器};
+    \node[blk, minimum width=1.75cm, minimum height=0.98cm] (att1) at (4.05, 5.85) {衰减器};
+
+    \node[blk, minimum width=1.90cm, minimum height=1.00cm] (p30) at (1.15, 1.65) {\qty{30}{MHz}\\[-1pt]脉冲振荡器};
+    \node[blk, minimum width=1.90cm, minimum height=1.00cm] (coho) at (4.05, 1.65) {相干振荡器};
+
+    \node[blk, minimum width=1.85cm, minimum height=0.98cm] (mod) at (7.10, 4.72) {调制器};
+    \node[blk, minimum width=1.85cm, minimum height=0.98cm] (ps90) at (7.10, 2.75) {\qty{90}{\degree}\\[-1pt]移相器};
+
+    \node[blk, minimum width=1.90cm, minimum height=1.00cm] (dly) at (10.60, 3.81) {\qty{50}{\micro s}\\[-1pt]延迟线};
+    \node[blk, minimum width=1.90cm, minimum height=1.00cm] (vtvm) at (10.60, 1.65) {真空管\\[-1pt]电压表};
+
+    \node[blk, minimum width=1.75cm, minimum height=1.00cm] (att2) at (13.25, 3.81) {衰减器};
+    \node[blk, minimum width=1.75cm, minimum height=1.00cm] (match) at (13.25, 1.65) {匹配网络};
+
+    % 3. 上部多普勒调制支路连线
+    \draw[wire] (dop.east) -- (att1.west);
+    \midarr{(2.48, 5.85)}{(2.82, 5.85)}
+
+    \draw[wire] (att1.east) -- (7.10, 5.85) -- (mod.north);
+    \midarr{(5.78, 5.85)}{(6.12, 5.85)}
+
+    % 4. 左侧单刀双掷选择开关与输入端
+    \coordinate (swTop) at (1.15, 4.06);
+    \coordinate (swBot) at (1.15, 3.56);
+    \coordinate (swPiv) at (2.00, 3.81);
+
+    \draw[wire] (0.20, 4.46) -- (1.15, 4.46) -- (swTop);
+    \midarr{(0.46, 4.46)}{(0.80, 4.46)}
+    \node[anchor=south west, font=\footnotesize] at (0.20, 4.50) {来自锁相脉冲混频器};
+
+    \draw[wire] (p30.north) -- (swBot);
+
+    % 开关触点与拨刀（拨向下方 30 MHz 脉冲振荡器触点，与原图一致）
+    \draw[line width=0.65pt, -{Stealth[length=3.4pt, width=2.2pt]}] (swPiv) -- ($(swBot) + (0.055, 0.016)$);
+    \draw[line width=0.60pt, fill=white] (swTop) circle[radius=0.06];
+    \draw[line width=0.60pt, fill=white] (swBot) circle[radius=0.06];
+    \draw[line width=0.60pt, fill=white] (swPiv) circle[radius=0.06];
+
+    % 5. 中部主干、相干振荡器分支与并行调制/移相支路
+    \coordinate (jCoho) at (4.05, 3.81);
+    \coordinate (jSplit) at (5.60, 3.81);
+    \coordinate (jSum) at (8.60, 3.81);
+    \coordinate (jVtvm) at (9.10, 3.81);
+
+    \draw[wire] ($(swPiv) + (0.06, 0)$) -- (jSplit);
+    \fill (jCoho) circle[radius=1.5pt];
+    \fill (jSplit) circle[radius=1.5pt];
+
+    \draw[wire] (jCoho) -- (coho.north);
+    \midarr{(4.05, 3.16)}{(4.05, 2.82)}
+
+    % 相干振荡器右侧输出引线
+    \draw[wire] (coho.east) -- (5.80, 1.65);
+    \midarr{(5.22, 1.65)}{(5.56, 1.65)}
+
+    % 分路进入调制器与 90° 移相器
+    \draw[wire] (jSplit) -- (5.60, 4.72) -- (mod.west);
+    \midarr{(5.60, 4.10)}{(5.60, 4.44)}
+
+    \draw[wire] (jSplit) -- (5.60, 2.75) -- (ps90.west);
+    \midarr{(5.60, 3.44)}{(5.60, 3.10)}
+
+    % 汇合后送入延迟线与真空管电压表
+    \draw[wire] (mod.east) -- (8.60, 4.72) -- (jSum);
+    \midarr{(8.60, 4.44)}{(8.60, 4.10)}
+
+    \draw[wire] (ps90.east) -- (8.60, 2.75) -- (jSum);
+    \midarr{(8.60, 3.10)}{(8.60, 3.44)}
+
+    \draw[wire] (jSum) -- (dly.west);
+    \fill (jSum) circle[radius=1.5pt];
+    \fill (jVtvm) circle[radius=1.5pt];
+
+    \draw[wire] (jVtvm) -- (9.10, 1.65) -- (vtvm.west);
+    \midarr{(9.10, 2.95)}{(9.10, 2.61)}
+
+    % 6. 右侧衰减器、匹配网络与接收机输出端
+    \draw[wire] (dly.east) -- (att2.west);
+    \midarr{(11.82, 3.81)}{(12.16, 3.81)}
+
+    \draw[wire] (att2.south) -- (match.north);
+    \midarr{(13.25, 2.90)}{(13.25, 2.56)}
+
+    \draw[wire] (match.south) -- (13.25, 0.45);
+    \midarr{(13.25, 0.94)}{(13.25, 0.60)}
+    \node[anchor=north, font=\footnotesize] at (13.25, 0.40) {至接收机};
+\end{tikzpicture}

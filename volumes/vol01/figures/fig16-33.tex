@@ -1,0 +1,66 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            align=center,
+            inner sep=1pt,
+            text=black
+        }
+    ]
+    % 720 DPI 单通道灰度历史照片底图（1475 x 2083，0.60\textwidth 下有效打印 DPI 约 405）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=0.60\textwidth]{figures/fig16-33.png}%
+    };
+
+    % 在归一化 [0,1]x[0,1] 坐标系中用无边框纯白遮罩精确覆盖原书全部 9 处英文标注，
+    % 保留或重绘清晰现代引线并换标规范中文部件说明，不遮挡金属延迟线主体
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 1. End assemblies for trigger lines -> 触发线端部组件
+        \fill[white] (0.429, 0.962) rectangle (0.945, 0.999);
+        \node[lbl, anchor=west] at (0.448, 0.980) {触发线端部组件};
+
+        % 2. End assemblies / for signal line -> 信号线端部组件
+        \fill[white] (0.603, 0.901) rectangle (0.866, 0.959);
+        \node[lbl] at (0.734, 0.930) {信号线\\端部组件};
+
+        % 3. Shims -> 垫片
+        \fill[white] (0.014, 0.786) rectangle (0.132, 0.824);
+        \node[lbl, anchor=east] at (0.129, 0.805) {垫片};
+
+        % 4. Reflector / cover -> 反射器盖罩
+        \fill[white] (0.018, 0.606) rectangle (0.171, 0.664);
+        \node[lbl] at (0.095, 0.635) {反射器\\盖罩};
+
+        % 5. Pressure / bellows -> 压力波纹管
+        \fill[white] (0.016, 0.530) rectangle (0.165, 0.588);
+        \node[lbl] at (0.092, 0.559) {压力\\波纹管};
+
+        % 6. Vertical tubes / contain / mercury -> 垂直管内装水银（重绘现代细箭头）
+        \fill[white] (0.015, 0.430) rectangle (0.252, 0.517);
+        \node[lbl] (vt) at (0.120, 0.474) {垂直管\\内装水银};
+        \draw[black, line width=0.55pt, -{Stealth[length=3.2pt, width=2.0pt]}]
+        (0.194, 0.474) -- (0.264, 0.465);
+
+        % 7. Criss-crossed / tubes are / for support -> 交叉管用于支撑（续接原引线至交叉斜管）
+        \fill[white] (0.014, 0.328) rectangle (0.236, 0.419);
+        \node[lbl] (cc) at (0.118, 0.377) {交叉管\\用于支撑};
+        \draw[black, line width=0.55pt] (0.192, 0.376) -- (0.237, 0.370);
+
+        % 8. Bleeder screw / for reflector -> 反射器排气螺钉
+        \fill[white] (0.012, 0.000) rectangle (0.242, 0.060);
+        \node[lbl] at (0.125, 0.031) {反射器\\排气螺钉};
+
+        % 9. Reflector / covers -> 反射器盖罩
+        \fill[white] (0.806, 0.362) rectangle (0.960, 0.420);
+        \node[lbl] at (0.883, 0.391) {反射器\\盖罩};
+    \end{scope}
+\end{tikzpicture}

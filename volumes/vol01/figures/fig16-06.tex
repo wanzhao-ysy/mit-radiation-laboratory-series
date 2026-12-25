@@ -1,0 +1,80 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        dblk/.style={
+            draw,
+            line width=0.72pt,
+            densely dashed,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.68pt},
+        dwire/.style={line width=0.68pt, densely dashed},
+        arr/.style={
+            line width=0.68pt,
+            -{Stealth[length=4pt, width=2.6pt]}
+        },
+        darr/.style={
+            line width=0.68pt,
+            densely dashed,
+            -{Stealth[length=4pt, width=2.6pt]}
+        },
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 原书 Fig. 16.6：微波多普勒系统（虚线标示常规雷达新增的 MTI 附加部分）
+
+    % 常规雷达实线方框
+    \node[blk, minimum width=2.25cm, minimum height=0.72cm] (mod) at (1.20, 5.60) {调制器};
+    \node[blk, minimum width=2.25cm, minimum height=0.72cm] (tx) at (4.95, 5.60) {发射机};
+    \node[blk, minimum width=2.25cm, minimum height=0.72cm] (tr) at (4.95, 4.10) {TR 开关};
+    \node[blk, minimum width=2.25cm, minimum height=0.72cm] (rx) at (4.95, 2.20) {接收机};
+    \node[blk, minimum width=2.25cm, minimum height=0.72cm] (asc) at (4.95, 0.65) {A 型显示器};
+
+    % 新增参考振荡器虚线方框
+    \node[dblk, minimum width=2.25cm, minimum height=0.82cm] (ref) at (1.20, 3.15) {参考\\[-1pt]振荡器};
+
+    % 实线主信号通路
+    \draw[wire] (mod.east) -- (tx.west);
+    \draw[arr] (2.78, 5.60) -- (3.28, 5.60);
+
+    \draw[wire] (tx.south) -- (tr.north);
+    \draw[arr] (4.95, 4.92) -- (4.95, 4.62);
+
+    \draw[wire] (tr.south) -- (rx.north);
+    \draw[arr] (4.95, 3.36) -- (4.95, 2.96);
+    \node[lbl, anchor=west] at (5.10, 3.15) {信号};
+
+    \draw[wire] (rx.south) -- (asc.north);
+    \draw[arr] (4.95, 1.56) -- (4.95, 1.24);
+
+    % TR 开关至抛物面天线的双向射频馈线
+    \draw[wire] (tr.east) -- (7.81, 4.10);
+    \draw[arr] (6.80, 4.10) -- (6.40, 4.10);
+    \draw[arr] (6.92, 4.10) -- (7.32, 4.10);
+    \draw[line width=0.80pt]
+    (7.97, 4.62) .. controls (7.43, 4.42) and (7.43, 3.78) .. (7.97, 3.58);
+    \draw[wire] (7.81, 3.96) -- (7.81, 4.24);
+
+    % 虚线锁相脉冲通路：发射机输出分接 -> 参考振荡器
+    \draw[dwire] (4.95, 4.96) -- (1.20, 4.96) -- (ref.north);
+    \draw[darr] (1.20, 4.56) -- (1.20, 4.04);
+    \node[lbl, anchor=west] at (1.36, 4.26) {锁相\\[-1pt]脉冲};
+
+    % 虚线连续波参考信号通路：参考振荡器 -> 接收机
+    \draw[dwire] (ref.south) -- (1.20, 2.20) -- (rx.west);
+    \draw[darr] (2.25, 2.20) -- (2.78, 2.20);
+    \node[lbl, anchor=north] at (2.46, 2.06) {连续波参考信号};
+\end{tikzpicture}

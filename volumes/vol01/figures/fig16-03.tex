@@ -1,0 +1,99 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.68pt},
+        arr/.style={
+            line width=0.68pt,
+            -{Stealth[length=4pt, width=2.6pt]}
+        },
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 原书 Fig. 16.3：连续波系统中的多普勒效应
+
+    % 功能方框：连续波发射机与接收机
+    \node[blk, minimum width=1.95cm, minimum height=0.92cm] (tx) at (1.05, 4.25) {连续波\\[-1pt]发射机};
+    \node[blk, minimum width=1.95cm, minimum height=0.82cm] (rx) at (2.45, 2.05) {接收机};
+
+    % 发射机至发射天线主馈线及送往接收机的参考分支
+    \draw[wire] (tx.east) -- (5.58, 4.25);
+    \draw[arr] (3.42, 4.25) -- (3.92, 4.25);
+    \node[lbl, anchor=south] at (3.72, 4.32) {$f$};
+
+    \fill (2.45, 4.25) circle (0.055);
+    \draw[wire] (2.45, 4.25) -- (rx.north);
+    \draw[arr] (2.45, 3.65) -- (2.45, 3.20);
+    \node[lbl, anchor=west] at (2.56, 3.40) {$f$};
+
+    % 发射抛物面天线（开口向右）
+    \draw[line width=0.80pt]
+    (5.74, 4.82) .. controls (5.16, 4.62) and (5.16, 3.88) .. (5.74, 3.68);
+    \draw[wire] (5.58, 4.11) -- (5.58, 4.39);
+
+    % 接收抛物面天线与至接收机馈线
+    \draw[line width=0.80pt]
+    (5.74, 2.62) .. controls (5.16, 2.42) and (5.16, 1.68) .. (5.74, 1.48);
+    \draw[wire] (5.58, 1.91) -- (5.58, 2.19);
+    \draw[wire] (5.58, 2.05) -- (rx.east);
+    \draw[arr] (4.76, 2.05) -- (4.26, 2.05);
+    \node[lbl, anchor=south] at (4.50, 2.13) {$f'$};
+
+    % 接收机下方耳机符号
+    \draw[wire] (rx.south) -- (2.45, 0.80);
+    \draw[arr] (2.45, 1.48) -- (2.45, 1.12);
+    \draw[line width=0.72pt] (2.45, 0.48) circle (0.32);
+    \draw[line width=0.72pt, fill=white] (2.17, 0.34) circle (0.095);
+    \draw[line width=0.72pt, fill=white] (2.73, 0.34) circle (0.095);
+
+    % 上支发射连续波（频率 f，18 周）
+    \begin{scope}[shift={(5.68, 4.21)}, rotate=-10.28]
+        \draw[line width=0.78pt]
+        plot[domain=0:5.30, samples=260, smooth] (\x, {0.16*sin(6480*(\x/5.30))});
+        \draw[arr] (2.72, 0.34) -- (3.78, 0.34);
+    \end{scope}
+    \node[lbl, anchor=south] at (8.92, 4.02) {$f$};
+
+    % 下支回波连续波（频率 f' > f，23 周）
+    \begin{scope}[shift={(5.68, 2.09)}, rotate=10.28]
+        \draw[line width=0.78pt]
+        plot[domain=0:5.30, samples=300, smooth] (\x, {0.16*sin(8280*(\x/5.30))});
+        \draw[arr] (3.78, -0.34) -- (2.72, -0.34);
+    \end{scope}
+    \node[lbl, anchor=north] at (8.92, 2.28) {$f'$};
+
+    % 右侧迎面飞来的目标飞机（机头向左）及速度箭头 v
+    \begin{scope}[shift={(11.55, 3.15)}]
+        % 主机翼与尾翼
+        \draw[line width=0.72pt, fill=white]
+        (-0.18, 0.05) -- (-0.12, 0.44) .. controls (-0.06, 0.48) and (0.02, 0.46) .. (0.04, 0.42)
+        -- (0.04, -0.42) .. controls (0.02, -0.46) and (-0.06, -0.48) .. (-0.12, -0.44)
+        -- (-0.18, -0.05) -- cycle;
+        \draw[line width=0.72pt, fill=white]
+        (0.27, 0.03) -- (0.31, 0.19) .. controls (0.35, 0.21) and (0.39, 0.19) .. (0.39, 0.16)
+        -- (0.39, -0.16) .. controls (0.39, -0.19) and (0.35, -0.21) .. (0.31, -0.19)
+        -- (0.27, -0.03) -- cycle;
+        % 机身轮廓
+        \draw[line width=0.72pt, fill=white]
+        (-0.46, 0.00) .. controls (-0.46, 0.06) and (-0.28, 0.07) .. (-0.02, 0.06)
+        -- (0.44, 0.035) .. controls (0.49, 0.02) and (0.49, -0.02) .. (0.44, -0.035)
+        -- (-0.02, -0.06) .. controls (-0.28, -0.07) and (-0.46, -0.06) .. (-0.46, 0.00) -- cycle;
+        % 速度箭头与标签 v
+        \draw[arr] (0.45, 0.68) -- (-0.08, 0.68);
+        \node[lbl, anchor=north] at (0.22, 0.64) {$v$};
+    \end{scope}
+
+    % 底部多普勒拍频正弦波与公式标注
+    \draw[line width=0.88pt]
+    plot[domain=3.95:6.35, samples=120, smooth] (\x, {0.72 + 0.14*sin(720*((\x - 3.95)/2.40))});
+    \node[font=\footnotesize, anchor=west] at (6.46, 0.72) {$f_{\symup{d}} = f' - f$};
+\end{tikzpicture}

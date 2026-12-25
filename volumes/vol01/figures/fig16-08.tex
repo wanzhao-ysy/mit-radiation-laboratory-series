@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.68pt},
+        arr/.style={
+            line width=0.68pt,
+            -{Stealth[length=4pt, width=2.6pt]}
+        }
+    ]
+    % 原书 Fig. 16.8：利用延迟线对消脉冲间相位恒定的信号
+
+    % 2 x 2 功能方框
+    \node[blk, minimum width=2.25cm, minimum height=0.92cm] (dl) at (1.20, 2.85) {超声\\[-1pt]延迟线};
+    \node[blk, minimum width=2.25cm, minimum height=0.92cm] (sub) at (5.55, 2.85) {相减\\[-1pt]电路};
+    \node[blk, minimum width=2.25cm, minimum height=0.84cm] (rx) at (1.20, 0.55) {接收机};
+    \node[blk, minimum width=2.25cm, minimum height=0.84cm] (ppi) at (5.55, 0.55) {PPI};
+
+    % 接收机 -> 超声延迟线（延迟通道）
+    \draw[wire] (rx.north) -- (dl.south);
+    \draw[arr] (1.20, 1.80) -- (1.20, 2.22);
+
+    % 未延迟旁路通道 -> 相减电路底部左侧
+    \draw[wire] (1.20, 1.72) -- (4.88, 1.72) -- (4.88, 2.39);
+    \draw[arr] (2.92, 1.72) -- (3.44, 1.72);
+
+    % 超声延迟线 -> 相减电路
+    \draw[wire] (dl.east) -- (sub.west);
+    \draw[arr] (3.12, 2.85) -- (3.62, 2.85);
+
+    % 相减电路 -> PPI
+    \draw[wire] (sub.south) -- (ppi.north);
+    \draw[arr] (5.55, 1.94) -- (5.55, 1.48);
+\end{tikzpicture}

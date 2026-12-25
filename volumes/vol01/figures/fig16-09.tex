@@ -1,0 +1,95 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.68pt},
+        arr/.style={
+            line width=0.68pt,
+            -{Stealth[length=4pt, width=2.6pt]}
+        },
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 原书 Fig. 16.9：实用 MTI 系统框图
+
+    % 第 1 列（左）：发射机、调制器、触发脉冲发生器
+    \node[blk, minimum width=2.00cm, minimum height=0.84cm] (tx) at (1.05, 4.40) {发射机};
+    \node[blk, minimum width=2.00cm, minimum height=0.88cm] (mod) at (1.05, 2.60) {调制器};
+    \node[blk, minimum width=2.00cm, minimum height=0.88cm] (trg) at (1.05, 0.70) {触发脉冲\\[-1pt]发生器};
+
+    % 第 2 列：锁相混频器、相干中频振荡器
+    \node[blk, minimum width=2.00cm, minimum height=0.88cm] (mix1) at (3.85, 2.60) {混频器};
+    \node[blk, minimum width=2.00cm, minimum height=0.88cm] (coho) at (3.85, 0.70) {相干中频\\[-1pt]振荡器};
+
+    % 第 3 列（中）：稳定本机振荡器
+    \node[blk, minimum width=2.00cm, minimum height=0.88cm] (stalo) at (6.50, 2.60) {稳定本机\\[-1pt]振荡器};
+
+    % 第 4 列：TR 开关、接收混频器、接收机
+    \node[blk, minimum width=2.00cm, minimum height=0.84cm] (tr) at (9.15, 4.40) {TR 开关};
+    \node[blk, minimum width=2.00cm, minimum height=0.88cm] (mix2) at (9.15, 2.60) {混频器};
+    \node[blk, minimum width=2.00cm, minimum height=0.88cm] (rx) at (9.15, 0.70) {接收机};
+
+    % 第 5 列（右）：PPI、对消电路
+    \node[blk, minimum width=1.85cm, minimum height=0.88cm] (ppi) at (11.75, 2.60) {PPI};
+    \node[blk, minimum width=1.85cm, minimum height=0.88cm] (can) at (11.75, 0.70) {对消电路};
+
+    % 触发脉冲发生器 -> 调制器 -> 发射机
+    \draw[wire] (trg.north) -- (mod.south);
+    \draw[arr] (1.05, 1.46) -- (1.05, 1.86);
+    \draw[wire] (mod.north) -- (tx.south);
+    \draw[arr] (1.05, 3.34) -- (1.05, 3.74);
+
+    % 发射机 -> TR 开关，及射频锁相脉冲分支至第 2 列混频器
+    \draw[wire] (tx.east) -- (tr.west);
+    \draw[arr] (6.15, 4.40) -- (6.65, 4.40);
+    \draw[wire] (3.85, 4.40) -- (mix1.north);
+    \draw[arr] (3.85, 3.92) -- (3.85, 3.52);
+    \node[lbl, anchor=west] at (4.00, 3.68) {射频\\[-1pt]锁相脉冲};
+
+    % TR 开关 <-> 抛物面天线
+    \draw[wire] (tr.east) -- (12.00, 4.40);
+    \draw[arr] (10.92, 4.40) -- (10.50, 4.40);
+    \draw[arr] (11.04, 4.40) -- (11.46, 4.40);
+    \draw[line width=0.80pt]
+    (12.16, 4.94) .. controls (11.60, 4.74) and (11.60, 4.06) .. (12.16, 3.86);
+    \draw[wire] (12.00, 4.26) -- (12.00, 4.54);
+
+    % TR 开关 -> 接收混频器 -> 接收机
+    \draw[wire] (tr.south) -- (mix2.north);
+    \draw[arr] (9.15, 3.68) -- (9.15, 3.32);
+    \node[lbl, anchor=west] at (9.30, 3.51) {射频信号};
+
+    \draw[wire] (mix2.south) -- (rx.north);
+    \draw[arr] (9.15, 1.84) -- (9.15, 1.44);
+    \node[lbl, anchor=west] at (9.30, 1.65) {中频信号};
+
+    % 稳定本机振荡器 -> 左右两混频器
+    \draw[wire] (stalo.west) -- (mix1.east);
+    \draw[arr] (5.34, 2.60) -- (4.98, 2.60);
+    \draw[wire] (stalo.east) -- (mix2.west);
+    \draw[arr] (7.66, 2.60) -- (8.02, 2.60);
+
+    % 锁相混频器 -> 相干中频振荡器 -> 接收机
+    \draw[wire] (mix1.south) -- (coho.north);
+    \draw[arr] (3.85, 1.84) -- (3.85, 1.44);
+    \node[lbl, anchor=west] at (4.00, 1.65) {锁相脉冲};
+
+    \draw[wire] (coho.east) -- (rx.west);
+    \draw[arr] (6.26, 0.70) -- (6.74, 0.70);
+    \node[lbl, anchor=south] at (6.50, 0.80) {连续波参考信号};
+
+    % 接收机 -> 对消电路 -> PPI
+    \draw[wire] (rx.east) -- (can.west);
+    \draw[arr] (10.30, 0.70) -- (10.70, 0.70);
+    \draw[wire] (can.north) -- (ppi.south);
+    \draw[arr] (11.75, 1.46) -- (11.75, 1.86);
+\end{tikzpicture}

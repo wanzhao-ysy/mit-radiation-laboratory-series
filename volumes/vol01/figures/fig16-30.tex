@@ -1,0 +1,216 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dbox/.style={draw=black, line width=0.70pt, dash pattern=on 4.5pt off 2.5pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        midarr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.70pt},
+        vararr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.65pt},
+        tube/.style={
+            draw=black, line width=0.75pt, fill=white, circle,
+            minimum size=0.84cm, inner sep=0pt, font=\scriptsize
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.18);
+            \draw[wire] (-0.20, -0.18) -- (0.20, -0.18);
+            \draw[wire] (-0.13, -0.26) -- (0.13, -0.26);
+            \draw[wire] (-0.06, -0.34) -- (0.06, -0.34);
+        },
+        xtal/.pic={
+            \draw[wire, fill=white] (-0.15, 0.18) -- (0.15, 0.18) -- (0, -0.12) -- cycle;
+            \draw[line width=0.95pt] (-0.16, -0.12) -- (0.16, -0.12);
+        }
+    ]
+    % =========================================================
+    % 1. 顶部：远端前置放大器（含低噪声放大器）与信号混频器
+    % =========================================================
+    \draw[dbox] (1.75, 12.65) rectangle (7.45, 15.72);
+    \node[lbl] at (4.60, 12.92) {远端前置放大器};
+    \node[lbl, anchor=south] at (6.05, 14.84) {低噪声\\放大器};
+
+    % 4 只可变增益 6AK5 的斜穿箭头（先绘箭头，再覆白底电子管圆圈）
+    \foreach \vx/\vy in {2.55/15.02, 3.90/15.02, 2.55/13.62, 3.90/13.62} {
+        \draw[vararr] ({\vx - 0.52}, {\vy - 0.52}) -- ({\vx + 0.56}, {\vy + 0.56});
+    }
+
+    % 远端前置放大器内部 6 只 6AK5
+    \node[tube] (p_u1) at (2.55, 15.02) {6AK5};
+    \node[tube] (p_u2) at (3.90, 15.02) {6AK5};
+    \node[tube] (p_l1) at (2.55, 13.62) {6AK5};
+    \node[tube] (p_l2) at (3.90, 13.62) {6AK5};
+    \node[tube] (lna2) at (5.35, 14.32) {6AK5};
+    \node[tube] (lna1) at (6.75, 14.32) {6AK5};
+
+    % 信号混频器（右上）
+    \draw[wire] (9.65, 13.88) -- (9.65, 14.32) -- (lna1.east);
+    \draw[midarr] (9.65, 14.32) -- (8.32, 14.32);
+    \pic at (9.65, 13.70) {xtal};
+    \draw[wire] (9.65, 13.58) -- (9.65, 13.44);
+    \pic at (9.65, 13.44) {gnd};
+    \node[lbl, anchor=west] at (9.94, 13.70) {信号\\混频器};
+
+    % 前置放大器内部连线与支路分配
+    \draw[wire] (lna1.west) -- (lna2.east);
+    \draw[midarr] (lna1.west) -- ($(lna1.west)!0.65!(lna2.east)$);
+
+    \node[dot] (psplit) at (4.62, 14.32) {};
+    \draw[wire] (lna2.west) -- (psplit);
+    \draw[midarr] (lna2.west) -- ($(lna2.west)!0.82!(psplit)$);
+
+    % 上支路：至常规接收机
+    \draw[wire] (psplit) -- (4.62, 15.02) -- (p_u2.east);
+    \draw[midarr] (psplit) -- (4.62, 14.78);
+    \draw[wire] (p_u2.west) -- (p_u1.east);
+    \draw[midarr] (p_u2.west) -- ($(p_u2.west)!0.65!(p_u1.east)$);
+    \draw[wire] (p_u1.west) -- (0.95, 15.02);
+    \draw[midarr] (p_u1.west) -- (1.30, 15.02);
+    \node[lbl, anchor=east] at (0.88, 15.02) {至常规\\接收机};
+
+    % 下支路：中频回波信号下送
+    \draw[wire] (psplit) -- (4.62, 13.62) -- (p_l2.east);
+    \draw[midarr] (psplit) -- (4.62, 13.86);
+    \draw[wire] (p_l2.west) -- (p_l1.east);
+    \draw[midarr] (p_l2.west) -- ($(p_l2.west)!0.65!(p_l1.east)$);
+
+    % =========================================================
+    % 2. 限幅级虚线框（5 只 6AC7）
+    % =========================================================
+    \draw[dbox] (3.15, 10.42) rectangle (10.35, 12.22);
+    \node[lbl] at (6.75, 10.72) {限幅级};
+
+    \foreach \i/\lx in {1/3.85, 2/5.30, 3/6.75, 4/8.20, 5/9.65} {
+        \node[tube] (lim\i) at (\lx, 11.48) {6AC7};
+    }
+    \foreach \i/\j in {1/2, 2/3, 3/4, 4/5} {
+        \draw[wire] (lim\i.east) -- (lim\j.west);
+        \draw[midarr] (lim\i.east) -- ($(lim\i.east)!0.65!(lim\j.west)$);
+    }
+
+    % =========================================================
+    % 3. 中频主干 3 只 6AC7、平衡检波器 6AL5 与视频阴极跟随器 6AG7
+    % =========================================================
+    \node[tube] (if1) at (0.85, 9.20) {6AC7};
+    \node[tube] (if2) at (2.40, 9.20) {6AC7};
+    \node[tube] (if3) at (3.85, 9.20) {6AC7};
+
+    % 远端前置放大器下送中频回波信号
+    \draw[wire] (p_l1.west) -- (0.85, 13.62) -- (if1.north);
+    \draw[midarr] (0.85, 13.62) -- (0.85, 11.35);
+    \node[lbl, anchor=west] at (1.06, 11.45) {中频回波\\信号};
+
+    % 主干级间连线及向上进入限幅级
+    \draw[wire] (if1.east) -- (if2.west);
+    \node[dot] (ifdot) at (1.62, 9.20) {};
+    \draw[midarr] (ifdot) -- (if2.west);
+    \draw[wire] (if2.east) -- (if3.west);
+    \draw[midarr] (if2.east) -- ($(if2.east)!0.65!(if3.west)$);
+    \draw[wire] (if3.north) -- (lim1.south);
+    \draw[midarr] (if3.north) -- (3.85, 10.16);
+
+    % 平衡检波器与视频阴极跟随器
+    \node[tube] (det) at (9.65, 9.20) {6AL5};
+    \node[lbl, anchor=east] at (9.08, 9.20) {平衡\\检波器};
+    \node[tube] (vcf) at (11.05, 9.20) {6AG7};
+    \node[lbl, anchor=north] at (11.05, 8.66) {视频阴极\\跟随器};
+
+    \draw[wire] (lim5.south) -- (det.north);
+    \draw[midarr] (lim5.south) -- (9.65, 10.02);
+    \draw[wire] (det.east) -- (vcf.west);
+    \draw[midarr] (det.east) -- ($(det.east)!0.65!(vcf.west)$);
+    \draw[wire] (vcf.east) -- (12.25, 9.20);
+    \draw[midarr] (vcf.east) -- (12.25, 9.20);
+
+    % =========================================================
+    % 4. 相干振荡器锁相测试通道（含 20 μs 超声延迟线）
+    % =========================================================
+    \draw[dbox] (3.15, 5.88) rectangle (8.75, 8.12);
+    \node[lbl] at (5.95, 7.78) {超声延迟线};
+    \node[lbl] at (5.95, 6.20) {相干振荡器锁相测试};
+
+    \node[tube] (lt1) at (4.05, 6.95) {6AC7};
+    \node[draw=black, line width=0.75pt, fill=white, minimum width=1.42cm, minimum height=0.84cm, font=\scriptsize, align=center] (dly) at (5.95, 6.95) {\qty{20}{\micro s}\\延迟};
+    \node[tube] (lt2) at (7.85, 6.95) {6AC7};
+
+    \draw[wire] (lt1.east) -- (dly.west);
+    \draw[midarr] (lt1.east) -- ($(lt1.east)!0.65!(dly.west)$);
+    \draw[wire] (dly.east) -- (lt2.west);
+    \draw[midarr] (dly.east) -- ($(dly.east)!0.65!(lt2.west)$);
+
+    % 锁相测试输出上送至中频主干节点
+    \draw[wire] (lt2.north) -- (7.85, 8.46) -- (1.62, 8.46) -- (ifdot);
+    \draw[midarr] (1.62, 8.46) -- (1.62, 8.92);
+
+    % =========================================================
+    % 5. 锁相脉冲混频器、减振安装段与参考输出 6AG7
+    % =========================================================
+    \draw[dbox] (3.15, 2.94) rectangle (8.75, 5.48);
+    \node[lbl] at (5.95, 3.22) {减振安装段};
+
+    \node[tube] (lp1) at (0.85, 4.25) {6AC7};
+    \node[tube] (lp2) at (2.40, 4.25) {6AC7};
+    \node[tube] (inj) at (4.05, 4.25) {6AC7};
+    \node[tube] (coho) at (5.95, 4.25) {6SJ7};
+    \node[tube] (amp) at (7.85, 4.25) {6AC7};
+    \node[tube] (buf) at (9.65, 4.25) {6AG7};
+
+    \node[lbl, anchor=south] at (4.05, 4.78) {注入级};
+    \node[lbl, anchor=south] at (5.95, 4.78) {相干振荡器};
+    \node[lbl, anchor=south] at (7.85, 4.78) {放大器};
+
+    % 锁相脉冲混频器（左下）
+    \draw[wire] (0.85, 2.94) -- (lp1.south);
+    \draw[midarr] (0.85, 2.94) -- (0.85, 3.52);
+    \pic at (0.85, 2.76) {xtal};
+    \draw[wire] (0.85, 2.64) -- (0.85, 2.50);
+    \pic at (0.85, 2.50) {gnd};
+    \node[lbl] at (1.72, 2.74) {锁相脉冲\\混频器};
+
+    % 锁相脉冲主链与向锁相测试通道分支
+    \draw[wire] (lp1.east) -- (lp2.west);
+    \node[dot] (lpdot) at (1.62, 4.25) {};
+    \draw[wire] (lpdot) -- (1.62, 6.95) -- (lt1.west);
+    \draw[midarr] (lpdot) -- (1.62, 5.82);
+
+    \draw[wire] (lp2.east) -- (inj.west);
+    \draw[midarr] (lp2.east) -- ($(lp2.east)!0.78!(inj.west)$);
+    \draw[wire] (inj.east) -- (coho.west);
+    \draw[midarr] (inj.east) -- ($(inj.east)!0.65!(coho.west)$);
+    \draw[wire] (coho.east) -- (amp.west);
+    \draw[midarr] (coho.east) -- ($(coho.east)!0.65!(amp.west)$);
+    \draw[wire] (amp.east) -- (buf.west);
+    \draw[midarr] (amp.east) -- ($(amp.east)!0.78!(buf.west)$);
+
+    % 参考信号上送至平衡检波器 6AL5
+    \draw[wire] (buf.north) -- (det.south);
+    \draw[midarr] (buf.north) -- ($(buf.north)!0.52!(det.south)$);
+
+    % =========================================================
+    % 6. 底部：相干振荡器选通系统（开关级、多谐振荡器、缓冲级）
+    % =========================================================
+    \draw[dbox] (3.15, 0.25) rectangle (8.75, 2.54);
+    \node[lbl] at (5.95, 0.56) {相干振荡器选通系统};
+
+    \node[tube] (sw) at (4.05, 1.48) {6SN7};
+    \node[tube] (mv) at (5.95, 1.48) {6SN7};
+    \node[tube] (gbf) at (7.85, 1.48) {6AC7};
+
+    \node[lbl, anchor=south] at (4.05, 2.00) {开关级};
+    \node[lbl, anchor=south] at (5.95, 2.00) {多谐振荡器};
+    \node[lbl, anchor=south] at (7.85, 2.00) {缓冲级};
+
+    % 触发脉冲输入与自右向左链式连线
+    \draw[wire] (10.30, 1.48) -- (gbf.east);
+    \draw[midarr] (10.30, 1.48) -- (9.18, 1.48);
+    \node[lbl, anchor=west] at (10.38, 1.48) {触发脉冲};
+
+    \draw[wire] (gbf.west) -- (mv.east);
+    \draw[midarr] (gbf.west) -- ($(gbf.west)!0.65!(mv.east)$);
+    \draw[wire] (mv.west) -- (sw.east);
+    \draw[midarr] (mv.west) -- ($(mv.west)!0.65!(sw.east)$);
+
+    % 开关级输出送至相干振荡器 6SJ7 底部
+    \draw[wire] (sw.west) -- (2.52, 1.48) -- (2.52, 3.55) -- (5.95, 3.55) -- (coho.south);
+    \draw[midarr] (2.52, 1.48) -- (2.52, 2.68);
+\end{tikzpicture}

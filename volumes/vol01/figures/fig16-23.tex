@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        vec/.style={line width=0.85pt, -{Stealth[length=4pt, width=2.6pt]}}
+    ]
+    % 原书 Fig. 16.23：杂波中的运动目标矢量合成图（R, R+s, R+s', s, s', r）
+
+    \coordinate (O) at (0.00, 0.00);
+    \coordinate (C) at (4.65, 4.15);
+    \coordinate (P1) at ($(C) + (62:1.25)$);
+    \coordinate (P2) at ($(C) + (-24:1.25)$);
+
+    % 运动目标矢量旋转轨迹虚线圆
+    \draw[line width=0.75pt, dash pattern=on 4pt off 2.8pt] (C) circle[radius=1.25];
+
+    % 原点实心点
+    \fill (O) circle[radius=1.8pt];
+
+    % 各矢量与沿线斜排标注
+    \draw[vec] (O) -- (P1)
+    node[pos=0.52, sloped, above=2pt, font=\footnotesize] {$R + s$};
+    \draw[vec] (O) -- (C)
+    node[pos=0.52, sloped, below=2pt, font=\footnotesize] {$R$};
+    \draw[vec] (O) -- (P2)
+    node[pos=0.52, sloped, below=2pt, font=\footnotesize] {$R + s'$};
+
+    \draw[vec] (C) -- (P1);
+    \draw[vec] (C) -- (P2);
+    \draw[vec] (P1) -- (P2);
+
+    % 圆内矢量标注 s, s', r
+    \node[anchor=west, font=\footnotesize] at ($(C)!0.48!(P1) + (0.06, -0.02)$) {$s$};
+    \node[anchor=north, font=\footnotesize] at ($(C)!0.46!(P2) + (-0.06, -0.04)$) {$s'$};
+    \node[anchor=west, font=\footnotesize, inner sep=1pt] at ($(P1)!0.44!(P2) + (0.02, 0.04)$) {$r$};
+\end{tikzpicture}

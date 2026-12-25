@@ -1,0 +1,55 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\footnotesize,
+            inner sep=3pt
+        },
+        wire/.style={line width=0.68pt},
+        arr/.style={
+            line width=0.68pt,
+            -{Stealth[length=4pt, width=2.6pt]}
+        }
+    ]
+    % 原书 Fig. 16.12：触发脉冲发生器
+
+    % 上行三个方框：15 MHz 谐振电路、触发延迟线、15 MHz 放大器
+    \node[blk, minimum width=2.30cm, minimum height=1.02cm] (res) at (1.75, 2.40) {\qty{15}{MHz}\\[-1pt]谐振电路};
+    \node[blk, minimum width=2.30cm, minimum height=1.02cm] (tdl) at (4.65, 2.40) {触发\\[-1pt]延迟线};
+    \node[blk, minimum width=2.30cm, minimum height=1.02cm] (amp) at (7.55, 2.40) {\qty{15}{MHz}\\[-1pt]放大器};
+
+    % 下行三个方框：间歇振荡器、视频放大器、检波器
+    \node[blk, minimum width=2.30cm, minimum height=1.02cm] (bo) at (1.75, 0.72) {间歇\\[-1pt]振荡器};
+    \node[blk, minimum width=2.30cm, minimum height=1.02cm] (va) at (4.65, 0.72) {视频\\[-1pt]放大器};
+    \node[blk, minimum width=2.30cm, minimum height=1.02cm] (det) at (7.55, 0.72) {检波器};
+
+    % 顺时针闭环信号连线
+    \draw[wire] (bo.north) -- (res.south);
+    \draw[arr] (1.75, 1.38) -- (1.75, 1.72);
+
+    \draw[wire] (res.east) -- (tdl.west);
+    \draw[arr] (3.04, 2.40) -- (3.38, 2.40);
+
+    \draw[wire] (tdl.east) -- (amp.west);
+    \draw[arr] (5.94, 2.40) -- (6.28, 2.40);
+
+    \draw[wire] (amp.south) -- (det.north);
+    \draw[arr] (7.55, 1.74) -- (7.55, 1.40);
+
+    \draw[wire] (det.west) -- (va.east);
+    \draw[arr] (6.26, 0.72) -- (5.92, 0.72);
+
+    \draw[wire] (va.west) -- (bo.east);
+    \draw[arr] (3.36, 0.72) -- (3.02, 0.72);
+
+    % 左侧引出至系统的触发脉冲输出
+    \draw[arr] (bo.west) -- (0.12, 0.72) -- (0.12, 3.38) -- (0.76, 3.38);
+    \node[font=\footnotesize, anchor=west] at (0.84, 3.38) {送往系统的触发脉冲};
+\end{tikzpicture}

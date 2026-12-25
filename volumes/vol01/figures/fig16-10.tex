@@ -1,0 +1,94 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        hatch/.style={line width=0.30pt, black!80},
+        wall/.style={line width=0.80pt},
+        wire/.style={line width=0.62pt},
+        arr/.style={line width=0.58pt, -{Stealth[length=4pt, width=2.6pt]}},
+        lbl/.style={font=\footnotesize, align=center, inner sep=1.5pt}
+    ]
+    % 原书 Fig. 16.10：实验室型超声延迟线（水银管 + 两端 X 切石英片 + 斜背水银端池）
+    % 水银管内部纵向范围 y = 0.00..1.40，中央断开区间 x = -0.38..+0.38
+
+    % 1. 水银填充区域（极浅灰底，区分水银与空气/石英）
+    \fill[black!5]
+    (-4.25, 1.40) -- (-2.28, 1.40) -- (-2.28, 0.00) -- (-3.35, 0.00) -- cycle;
+    \fill[black!5]
+    (-2.02, 1.40) -- (-0.38, 1.40) -- (-0.43, 1.18) -- (-0.34, 0.94)
+    -- (-0.42, 0.70) -- (-0.35, 0.46) -- (-0.41, 0.22) -- (-0.38, 0.00)
+    -- (-2.02, 0.00) -- cycle;
+    \fill[black!5]
+    (2.02, 1.40) -- (0.38, 1.40) -- (0.33, 1.18) -- (0.42, 0.94)
+    -- (0.34, 0.70) -- (0.41, 0.46) -- (0.35, 0.22) -- (0.38, 0.00)
+    -- (2.02, 0.00) -- cycle;
+    \fill[black!5]
+    (4.25, 1.40) -- (2.28, 1.40) -- (2.28, 0.00) -- (3.35, 0.00) -- cycle;
+
+    % 2. 左右两片 X 切石英片（纯白底 + -45 deg 剖面线）
+    \foreach \xl/\xr in {-2.28/-2.02, 2.02/2.28} {
+        \fill[white] (\xl, 0.00) rectangle (\xr, 1.40);
+        \begin{pgfinterruptboundingbox}
+            \begin{scope}
+                \clip (\xl, 0.00) rectangle (\xr, 1.40);
+                \foreach \yy in {-0.30, -0.14, ..., 1.70} {
+                    \draw[hatch] (\xl - 0.12, \yy + 0.36) -- (\xr + 0.12, \yy - 0.14);
+                }
+            \end{scope}
+        \end{pgfinterruptboundingbox}
+        \draw[wall] (\xl, 0.00) rectangle (\xr, 1.40);
+    }
+
+    % 3. 钢质水银管壁、斜背吸收端池外壳与中央折断线
+    \draw[wall]
+    (-0.38, 1.40) -- (-4.25, 1.40) -- (-3.35, 0.00) -- (-0.38, 0.00);
+    \draw[wall]
+    (0.38, 1.40) -- (4.25, 1.40) -- (3.35, 0.00) -- (0.38, 0.00);
+    \draw[line width=0.65pt]
+    (-0.38, 1.40) -- (-0.43, 1.18) -- (-0.34, 0.94) -- (-0.42, 0.70)
+    -- (-0.35, 0.46) -- (-0.41, 0.22) -- (-0.38, 0.00);
+    \draw[line width=0.65pt]
+    (0.38, 1.40) -- (0.33, 1.18) -- (0.42, 0.94) -- (0.34, 0.70)
+    -- (0.41, 0.46) -- (0.35, 0.22) -- (0.38, 0.00);
+
+    % 4. 左右端池浸入电极黑点及输入/输出耦合线圈（C1 连续光滑参数螺旋线）
+    \fill (-2.64, 1.06) circle[radius=0.065];
+    \draw[wire] (-2.64, 1.06) .. controls (-2.64, 1.48) and (-2.69, 1.69) .. (-2.84, 1.93);
+    \begin{scope}[shift={(-2.84, 1.93)}, rotate=122]
+        \draw[wire, variable=\t, domain=0:1440, samples=160, smooth]
+        plot ({0.00062*\t + 0.115*sin(\t)}, {0.13*(cos(\t) - 1)});
+        \draw[wire] (0.8928, 0) -- (1.12, 0);
+    \end{scope}
+    \node[lbl, anchor=south] at (-3.56, 3.00) {输入};
+
+    \fill (2.64, 1.06) circle[radius=0.065];
+    \draw[wire] (2.64, 1.06) .. controls (2.64, 1.48) and (2.69, 1.69) .. (2.84, 1.93);
+    \begin{scope}[shift={(2.84, 1.93)}, rotate=58]
+        \draw[wire, variable=\t, domain=0:1440, samples=160, smooth]
+        plot ({0.00062*\t + 0.115*sin(\t)}, {0.13*(1 - cos(\t))});
+        \draw[wire] (0.8928, 0) -- (1.12, 0);
+    \end{scope}
+    \node[lbl, anchor=south] at (3.56, 3.00) {输出};
+
+    % 5. 延迟长度尺寸界线与标注
+    \draw[line width=0.58pt, dash pattern=on 3.2pt off 2.2pt]
+    (-2.02, 1.40) -- (-2.02, 2.66);
+    \draw[line width=0.58pt, dash pattern=on 3.2pt off 2.2pt]
+    (2.02, 1.40) -- (2.02, 2.66);
+    \draw[arr] (-1.08, 2.30) -- (-2.02, 2.30);
+    \draw[arr] (1.08, 2.30) -- (2.02, 2.30);
+    \node[lbl] at (0.00, 2.30) {延迟长度\\[-1pt]\qty{6.93}{\micro s/cm}};
+
+    % 6. 下方石英片与两端水银端池中文引出标注
+    \node[lbl] (qtz) at (0.00, -0.78) {\qty{15}{MHz} X 切石英片，\\[-1pt]直径 \qty{25.4}{mm}};
+    \draw[arr] (-1.75, -0.68) -- (-2.55, -0.68) -- (-2.15, -0.02);
+    \draw[arr] (1.75, -0.68) -- (2.55, -0.68) -- (2.15, -0.02);
+
+    \node[lbl] (cellL) at (-3.10, -1.62) {水银端池};
+    \draw[arr] (cellL.west) -- (-4.05, -1.62) -- (-3.80, 0.68);
+
+    \node[lbl] (cellR) at (3.10, -1.62) {水银端池};
+    \draw[arr] (cellR.east) -- (4.05, -1.62) -- (3.80, 0.68);
+\end{tikzpicture}

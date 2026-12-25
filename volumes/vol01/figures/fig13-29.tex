@@ -1,0 +1,118 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        dwire/.style={line width=0.62pt, dash pattern=on 3.2pt off 2.2pt},
+        wave/.style={line width=0.80pt},
+        dot/.style={fill=black, circle, inner sep=1.12pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=2.4pt, width=1.5pt]}, line width=0.52pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.15);
+            \draw[wire] (-0.21, -0.15) -- (0.21, -0.15);
+            \draw[wire] (-0.13, -0.23) -- (0.13, -0.23);
+            \draw[wire] (-0.06, -0.31) -- (0.06, -0.31);
+        },
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.05)
+            -- (0.10, -0.11) -- (-0.10, -0.21) -- (0.10, -0.31)
+            -- (-0.10, -0.41) -- (0.10, -0.51) -- (-0.10, -0.61)
+            -- (0, -0.66) -- (0, -0.72);
+        },
+        vCap/.pic={
+            \draw[line width=0.94pt] (-0.18, 0) -- (0.18, 0);
+            \draw[line width=0.94pt] (-0.18, -0.14) .. controls (-0.05, -0.09) and (0.05, -0.09) .. (0.18, -0.14);
+        }
+    ]
+    % =========================================================================
+    % 左侧基本锯齿波发生电路
+    % =========================================================================
+    \draw[arr] (0.85, 4.78) -- (0.85, 5.42);
+    \node[lbl, anchor=west] at (0.98, 5.26) {$E$};
+    \pic at (0.85, 4.78) {vRes};
+    \node[lbl, anchor=west] at (1.00, 4.42) {$R$};
+    \draw[wire] (0.85, 4.06) -- (0.85, 2.88);
+    \node[dot] at (0.85, 3.46) {};
+
+    % 开关 S 与接地支路电阻 R_g
+    \node[dot] at (0.85, 2.88) {};
+    \node[dot] at (0.85, 2.34) {};
+    \draw[-{Stealth[length=3.2pt, width=1.9pt]}, line width=0.76pt] (0.85, 2.34) -- (1.08, 2.84);
+    \node[lbl, anchor=east] at (0.68, 2.60) {$S$};
+    \draw[wire] (0.85, 2.34) -- (0.85, 2.18);
+    \pic at (0.85, 2.18) {vRes};
+    \node[lbl, anchor=west] at (1.00, 1.82) {$R_g$};
+    \draw[wire] (0.85, 1.46) -- (0.85, 1.00);
+    \node[dot] at (0.85, 1.00) {};
+    \pic at (0.85, 1.00) {gnd};
+
+    % 电容 C 与输出节点 X
+    \draw[wire] (0.85, 3.46) -- (2.66, 3.46);
+    \node[dot] at (2.32, 3.46) {};
+    \node[lbl, anchor=south] at (2.52, 3.52) {$X$};
+    \draw[wire] (2.32, 3.46) -- (2.32, 2.74);
+    \pic at (2.32, 2.74) {vCap};
+    \node[lbl, anchor=west] at (2.52, 2.68) {$C$};
+    \draw[wire] (2.32, 2.637) -- (2.32, 1.00) -- (0.85, 1.00);
+
+    % =========================================================================
+    % 右侧三组同步波形
+    % =========================================================================
+    % --- (1) 钳位信号 ---
+    \node[lbl] at (3.62, 5.00) {(1) 钳位\\信号};
+    \draw[wave] (4.68, 5.26) -- (4.98, 5.26) -- (4.98, 4.78) -- (5.92, 4.78)
+    -- (5.92, 5.26) -- (6.84, 5.26) -- (6.84, 4.78) -- (7.78, 4.78)
+    -- (7.78, 5.26) -- (8.20, 5.26);
+    \draw[sarr] (5.30, 5.06) -- (4.98, 5.06);
+    \draw[sarr] (5.60, 5.06) -- (5.92, 5.06);
+    \node[lbl] at (5.45, 5.06) {$T$};
+    \draw[line width=0.50pt] (4.98, 4.44) -- (4.98, 4.66);
+    \draw[line width=0.50pt] (5.92, 4.44) -- (5.92, 4.66);
+    \draw[line width=0.50pt] (6.84, 4.44) -- (6.84, 4.66);
+    \draw[{Stealth[length=2.2pt, width=1.4pt]}-{Stealth[length=2.2pt, width=1.4pt]}, line width=0.52pt]
+    (4.98, 4.55) -- (5.92, 4.55);
+    \node[lbl, fill=white, inner sep=1pt] at (5.45, 4.55) {断开};
+    \draw[{Stealth[length=2.2pt, width=1.4pt]}-{Stealth[length=2.2pt, width=1.4pt]}, line width=0.52pt]
+    (5.92, 4.55) -- (6.84, 4.55);
+    \node[lbl, fill=white, inner sep=1pt] at (6.38, 4.55) {闭合};
+
+    % --- (2) RC ≈ T 时的 V_X ---
+    \node[lbl] at (3.62, 3.12) {(2) $RC \approx T$\\时的 $V_X$};
+    \draw[dwire] (4.62, 3.85) -- (8.92, 3.85);
+    \draw[dwire] (4.62, 2.40) -- (8.92, 2.40);
+    \node[lbl, anchor=north] at (4.72, 2.34) {地};
+    \draw[dwire, -{Stealth[length=3.0pt, width=1.8pt]}] (4.68, 3.32) -- (4.68, 3.85);
+    \draw[dwire, -{Stealth[length=3.0pt, width=1.8pt]}] (4.68, 2.92) -- (4.68, 2.40);
+    \node[lbl] at (4.68, 3.12) {$E$};
+
+    % 第一周期与第二周期充电曲线及渐近虚线
+    \draw[wave] (4.76, 2.49) -- (4.98, 2.49);
+    \draw[wave] plot[domain=4.98:5.92, samples=24] (\x, {2.49 + 1.36*(1 - exp(-(\x - 4.98)/1.00))});
+    \draw[dwire] plot[domain=5.92:8.75, samples=30] (\x, {2.49 + 1.36*(1 - exp(-(\x - 4.98)/1.00))});
+    \draw[wave] (5.92, 3.318) -- (5.92, 2.66)
+    .. controls (5.92, 2.52) and (5.97, 2.49) .. (6.10, 2.49) -- (6.84, 2.49);
+    \draw[wave] plot[domain=6.84:7.78, samples=24] (\x, {2.49 + 1.36*(1 - exp(-(\x - 6.84)/1.00))});
+    \draw[dwire] plot[domain=7.78:8.92, samples=20] (\x, {2.49 + 1.36*(1 - exp(-(\x - 6.84)/1.00))});
+    \draw[wave] (7.78, 3.318) -- (7.78, 2.66)
+    .. controls (7.78, 2.52) and (7.83, 2.49) .. (7.96, 2.49) -- (8.36, 2.49);
+
+    % --- (3) RC >> T 时的 V_X ---
+    \node[lbl] at (3.62, 1.08) {(3) $RC \gg T$\\时的 $V_X$};
+    \draw[dwire] (4.62, 1.80) -- (8.92, 1.80);
+    \draw[dwire] (4.62, 0.35) -- (8.92, 0.35);
+    \draw[dwire, -{Stealth[length=3.0pt, width=1.8pt]}] (4.68, 1.28) -- (4.68, 1.80);
+    \draw[dwire, -{Stealth[length=3.0pt, width=1.8pt]}] (4.68, 0.88) -- (4.68, 0.35);
+    \node[lbl] at (4.68, 1.08) {$E$};
+
+    \draw[wave] (4.76, 0.42) -- (4.98, 0.42);
+    \draw[wave] plot[domain=4.98:5.92, samples=16] (\x, {0.42 + 1.38*(1 - exp(-(\x - 4.98)/4.00))});
+    \draw[dwire] plot[domain=5.92:8.92, samples=24] (\x, {0.42 + 1.38*(1 - exp(-(\x - 4.98)/4.00))});
+    \draw[wave] (5.92, 0.709) -- (5.92, 0.49)
+    .. controls (5.92, 0.43) and (5.96, 0.42) .. (6.06, 0.42) -- (6.84, 0.42);
+    \draw[wave] plot[domain=6.84:7.78, samples=16] (\x, {0.42 + 1.38*(1 - exp(-(\x - 6.84)/4.00))});
+    \draw[dwire] plot[domain=7.78:8.92, samples=16] (\x, {0.42 + 1.38*(1 - exp(-(\x - 6.84)/4.00))});
+    \draw[wave] (7.78, 0.709) -- (7.78, 0.49)
+    .. controls (7.78, 0.43) and (7.82, 0.42) .. (7.92, 0.42) -- (8.36, 0.42);
+\end{tikzpicture}

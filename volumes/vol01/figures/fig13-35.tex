@@ -1,0 +1,35 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 抛物面天线与虚线机械转轴
+    \draw[wire] (1.18, 4.38) .. controls (1.46, 4.08) and (1.46, 3.60) .. (1.18, 3.30);
+    \draw[wire] (1.14, 3.84) -- (1.72, 3.84);
+    \draw[wire] (1.24, 3.96) -- (1.24, 3.72);
+    \draw[wire, dash pattern=on 3.2pt off 2.2pt] (1.72, 3.84) -- (1.72, 2.98);
+
+    % 数据发送器与替代发送器
+    \node[blk, minimum width=2.30cm, minimum height=0.86cm] (data) at (1.72, 2.55) {数据\\发送器};
+    \node[blk, minimum width=2.30cm, minimum height=0.86cm] (sub) at (1.72, 1.25) {替代\\发送器};
+
+    % 操纵员控制旋钮/手柄
+    \draw[wire] (1.72, 0.82) -- (1.72, 0.42);
+    \draw[line width=1.40pt] (1.34, 0.42) -- (2.10, 0.42);
+    \node[lbl, anchor=west] at (2.22, 0.42) {操纵员控制};
+
+    % 单刀双掷切换开关
+    \draw[wire] (data.east) -- (4.10, 2.55);
+    \draw[wire] (sub.east) -- (4.18, 1.25) -- (4.18, 1.88);
+    \draw[wire, fill=white] (4.18, 2.55) circle (0.08);
+    \draw[wire, fill=white] (4.18, 1.96) circle (0.08);
+    \draw[wire, fill=white] (4.92, 2.34) circle (0.08);
+    \draw[wire] (4.26, 2.53) -- (4.84, 2.36);
+
+    % 显示电路
+    \node[blk, minimum width=2.25cm, minimum height=0.86cm] (disp) at (6.95, 2.34) {显示\\电路};
+    \draw[wire] (5.00, 2.34) -- (disp.west);
+\end{tikzpicture}

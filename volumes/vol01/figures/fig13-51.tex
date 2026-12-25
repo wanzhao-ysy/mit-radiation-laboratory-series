@@ -1,0 +1,114 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        dot/.style={fill=black, circle, inner sep=1.05pt},
+        sarr/.style={-{Stealth[length=3.0pt, width=1.8pt]}, line width=0.60pt},
+        lbl/.style={font=\scriptsize, align=center},
+        hRes/.pic={
+            \draw[wire] (0, 0) -- (0.04, 0)
+            -- (0.09, 0.08) -- (0.17, -0.08) -- (0.25, 0.08)
+            -- (0.33, -0.08) -- (0.41, 0.08) -- (0.49, -0.08)
+            -- (0.54, 0) -- (0.58, 0);
+        },
+        vCap/.pic={
+            \draw[line width=0.88pt] (-0.16, 0) -- (0.16, 0);
+            \draw[line width=0.88pt] (-0.16, -0.11) .. controls (-0.04, -0.07) and (0.04, -0.07) .. (0.16, -0.11);
+        },
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.14);
+            \draw[wire] (-0.18, -0.14) -- (0.18, -0.14);
+            \draw[wire] (-0.11, -0.21) -- (0.11, -0.21);
+            \draw[wire] (-0.05, -0.28) -- (0.05, -0.28);
+        },
+        clampSw/.pic={
+            % 双向钳位开关符号（上/下空心触点 + 倾斜箭头闸刀）
+            \draw[wire] (0, 0) -- (0, -0.14);
+            \draw[wire, fill=white] (0, -0.20) circle (0.06);
+            \draw[wire, fill=white] (0, -0.62) circle (0.06);
+            \draw[sarr] (0.03, -0.57) -- (0.26, -0.22);
+            \draw[wire] (0, -0.68) -- (0, -0.80);
+            \pic at (0, -0.80) {gnd};
+        }
+    ]
+    % =========================================================
+    % 1. 左侧四路正余弦输入、RC 积分网络与双向钳位开关
+    % =========================================================
+    % 通道 1: +sin theta
+    \draw[wire] (0.55, 6.45) -- (1.42, 6.45);
+    \node[lbl, anchor=south west] at (0.55, 6.50) {$+\sin\theta$};
+    \pic at (1.42, 6.45) {hRes};
+    \draw[wire] (2.00, 6.45) -- (4.20, 6.45) -- (4.20, 6.18) -- (4.85, 6.18);
+    \node[dot] at (2.88, 6.45) {};
+    \draw[wire] (2.88, 6.45) -- (2.88, 6.08);
+    \pic at (2.88, 6.08) {vCap};
+    \draw[wire] (2.88, 5.97) -- (2.88, 5.75);
+    \pic at (2.88, 5.75) {gnd};
+    \node[dot] at (3.68, 6.45) {};
+    \pic at (3.68, 6.45) {clampSw};
+
+    % 通道 2: -sin theta
+    \draw[wire] (0.55, 5.10) -- (1.42, 5.10);
+    \node[lbl, anchor=south west] at (0.55, 5.15) {$-\sin\theta$};
+    \pic at (1.42, 5.10) {hRes};
+    \draw[wire] (2.00, 5.10) -- (4.20, 5.10) -- (4.20, 5.42) -- (4.85, 5.42);
+    \node[dot] at (2.88, 5.10) {};
+    \draw[wire] (2.88, 5.10) -- (2.88, 4.73);
+    \pic at (2.88, 4.73) {vCap};
+    \draw[wire] (2.88, 4.62) -- (2.88, 4.40);
+    \pic at (2.88, 4.40) {gnd};
+    \node[dot] at (3.68, 5.10) {};
+    \pic at (3.68, 5.10) {clampSw};
+
+    % 通道 3: +cos theta
+    \draw[wire] (0.55, 3.05) -- (1.42, 3.05);
+    \node[lbl, anchor=south west] at (0.55, 3.10) {$+\cos\theta$};
+    \pic at (1.42, 3.05) {hRes};
+    \draw[wire] (2.00, 3.05) -- (4.20, 3.05) -- (4.20, 2.78) -- (4.85, 2.78);
+    \node[dot] at (2.88, 3.05) {};
+    \draw[wire] (2.88, 3.05) -- (2.88, 2.68);
+    \pic at (2.88, 2.68) {vCap};
+    \draw[wire] (2.88, 2.57) -- (2.88, 2.35);
+    \pic at (2.88, 2.35) {gnd};
+    \node[dot] at (3.68, 3.05) {};
+    \pic at (3.68, 3.05) {clampSw};
+
+    % 通道 4: -cos theta
+    \draw[wire] (0.55, 1.70) -- (1.42, 1.70);
+    \node[lbl, anchor=south west] at (0.55, 1.75) {$-\cos\theta$};
+    \pic at (1.42, 1.70) {hRes};
+    \draw[wire] (2.00, 1.70) -- (4.20, 1.70) -- (4.20, 2.02) -- (4.85, 2.02);
+    \node[dot] at (2.88, 1.70) {};
+    \draw[wire] (2.88, 1.70) -- (2.88, 1.33);
+    \pic at (2.88, 1.33) {vCap};
+    \draw[wire] (2.88, 1.22) -- (2.88, 1.00);
+    \pic at (2.88, 1.00) {gnd};
+    \node[dot] at (3.68, 1.70) {};
+    \pic at (3.68, 1.70) {clampSw};
+
+    % =========================================================
+    % 2. 右侧：两路推挽放大器与正交偏转线圈 CRT
+    % =========================================================
+    \node[blk, minimum width=1.80cm, minimum height=1.22cm] (pp1) at (5.75, 5.80) {推挽\\放大器};
+    \node[blk, minimum width=1.80cm, minimum height=1.22cm] (pp2) at (5.75, 2.40) {推挽\\放大器};
+
+    % 上推挽输出至垂直偏转线圈
+    \draw[wire] (6.65, 6.18) -- (7.28, 6.18) -- (7.28, 6.08);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] (7.28, {6.08 - 0.18*\k}) arc (90:270:0.10 and 0.09);
+    }
+    \draw[wire] (7.28, 5.54) -- (7.28, 5.42) -- (6.65, 5.42);
+
+    % 下推挽输出至水平偏转线圈
+    \draw[wire] (6.65, 2.78) -- (7.68, 2.78) -- (7.68, 4.98) -- (7.78, 4.98);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] ({7.78 + 0.18*\k}, 4.98) arc (180:360:0.09 and 0.10);
+    }
+    \draw[wire] (8.32, 4.98) -- (8.42, 4.98) -- (8.42, 2.02) -- (6.65, 2.02);
+
+    % CRT 圆形管面
+    \draw[wire] (8.05, 5.80) circle (0.58);
+    \node[lbl] at (8.05, 5.80) {CRT};
+\end{tikzpicture}

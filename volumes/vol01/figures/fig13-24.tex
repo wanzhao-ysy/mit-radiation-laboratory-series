@@ -1,0 +1,110 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        wave/.style={line width=0.82pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.74pt},
+        sarr/.style={-{Stealth[length=2.4pt, width=1.5pt]}, line width=0.52pt},
+        lbl/.style={font=\scriptsize, align=center},
+        sublbl/.style={font=\footnotesize},
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.05)
+            -- (0.10, -0.11) -- (-0.10, -0.21) -- (0.10, -0.31)
+            -- (-0.10, -0.41) -- (0.10, -0.51) -- (-0.10, -0.61)
+            -- (0, -0.66) -- (0, -0.72);
+        },
+        hCap/.pic={
+            \draw[line width=0.94pt] (0, -0.18) -- (0, 0.18);
+            \draw[line width=0.94pt] (0.14, -0.18) .. controls (0.09, -0.05) and (0.09, 0.05) .. (0.14, 0.18);
+        },
+        triodeL/.pic={
+            \draw[wire] (0, 0) circle (0.50);
+            \draw[line width=1.04pt] (-0.22, 0.24) -- (0.22, 0.24);
+            \draw[wire] (0, 0.24) -- (0, 0.50);
+            \draw[wire, dash pattern=on 2.5pt off 1.8pt] (-0.28, 0.00) -- (0.28, 0.00);
+            \draw[wire] (0.20, -0.28) -- (0.20, -0.20) -- (-0.20, -0.20) -- (-0.20, -0.50);
+        }
+    ]
+    % =========================================================================
+    % (a) 正向三极管钳位器（E_X >= E_0）
+    % =========================================================================
+    \draw[wire] (0.65, 2.38) -- (1.85, 2.38);
+    \pic at (1.85, 2.38) {hCap};
+    \draw[wire] (1.953, 2.38) -- (3.52, 2.38);
+    \node[lbl, anchor=north] at (1.91, 2.12) {$C$};
+    \node[lbl] at (1.35, 1.42) {$R_g C \gg T$};
+
+    % 负开关脉冲（宽 T）
+    \draw[wave] (0.45, 3.44) -- (0.72, 3.44) -- (0.72, 2.68) -- (1.22, 2.68)
+    -- (1.22, 3.44) -- (1.50, 3.44);
+    \draw[line width=0.52pt] (0.72, 3.52) -- (0.72, 3.78);
+    \draw[line width=0.52pt] (1.22, 3.52) -- (1.22, 3.78);
+    \draw[sarr] (0.86, 3.65) -- (0.72, 3.65);
+    \draw[sarr] (1.08, 3.65) -- (1.22, 3.65);
+    \node[lbl] at (0.97, 3.65) {$T$};
+
+    % 栅极电阻 R_g 接 +
+    \node[dot] at (2.72, 2.38) {};
+    \draw[wire] (2.72, 2.38) -- (2.72, 2.82);
+    \pic at (2.72, 3.54) {vRes};
+    \draw[arr] (2.72, 3.54) -- (2.72, 4.30);
+    \node[lbl, anchor=east] at (2.60, 4.16) {$+$};
+    \node[lbl, anchor=east] at (2.56, 3.18) {$R_g$};
+
+    % 三极管、屏极负载 R >> R_p、输出 X 与阴极 E_0
+    \pic at (3.80, 2.38) {triodeL};
+    \draw[wire] (3.80, 2.88) -- (3.80, 3.48);
+    \node[dot] at (3.80, 3.22) {};
+    \pic at (3.80, 4.20) {vRes};
+    \draw[arr] (3.80, 4.20) -- (3.80, 4.86);
+    \node[lbl, anchor=west] at (3.92, 4.72) {$+$};
+    \node[lbl, anchor=west] at (3.98, 3.84) {$R \gg R_p$};
+    \draw[arr] (3.80, 3.22) -- (5.55, 3.22);
+    \node[lbl, anchor=south] at (5.38, 3.28) {$X$};
+
+    \draw[arr] (3.60, 1.88) -- (3.60, 1.04);
+    \node[lbl, anchor=west] at (3.74, 1.20) {$E_0$};
+    \node[sublbl] at (3.10, 0.25) {(a) $E_X \geqslant E_0$};
+
+    % =========================================================================
+    % (b) 负向三极管钳位器（E_X <= E_0）
+    % =========================================================================
+    \draw[wire] (6.85, 2.68) -- (7.95, 2.68);
+    \pic at (7.95, 2.68) {hCap};
+    \draw[wire] (8.053, 2.68) -- (9.87, 2.68);
+    \node[lbl, anchor=south] at (8.01, 2.94) {$C$};
+    \node[lbl] at (7.70, 2.20) {$R_g C \gg T$};
+
+    % 负开关脉冲（宽 T）
+    \draw[wave] (6.65, 3.74) -- (6.92, 3.74) -- (6.92, 2.98) -- (7.42, 2.98)
+    -- (7.42, 3.74) -- (7.70, 3.74);
+    \draw[line width=0.52pt] (6.92, 3.82) -- (6.92, 4.08);
+    \draw[line width=0.52pt] (7.42, 3.82) -- (7.42, 4.08);
+    \draw[sarr] (7.06, 3.95) -- (6.92, 3.95);
+    \draw[sarr] (7.28, 3.95) -- (7.42, 3.95);
+    \node[lbl] at (7.17, 3.95) {$T$};
+
+    % 栅极电阻 R_g 接至屏极电位 E_0
+    \node[dot] at (8.85, 2.68) {};
+    \draw[wire] (8.85, 2.68) -- (8.85, 3.00);
+    \pic at (8.85, 3.72) {vRes};
+    \draw[wire] (8.85, 3.72) -- (8.85, 3.96) -- (10.15, 3.96);
+    \node[lbl, anchor=south] at (9.48, 4.02) {$R_g$};
+
+    % 三极管、屏极接 E_0、阴极输出 X 与电阻 R >> 1/g_m
+    \pic at (10.15, 2.68) {triodeL};
+    \draw[arr] (10.15, 3.18) -- (10.15, 4.66);
+    \node[dot] at (10.15, 3.96) {};
+    \node[lbl, anchor=west] at (10.28, 4.50) {$E_0$};
+
+    \draw[wire] (9.95, 2.18) -- (9.95, 1.70);
+    \node[dot] at (9.95, 1.90) {};
+    \pic at (9.95, 1.70) {vRes};
+    \draw[arr] (9.95, 0.98) -- (9.95, 0.56);
+    \node[lbl, anchor=west] at (10.16, 1.34) {$R \gg \dfrac{1}{g_m}$};
+    \draw[arr] (9.95, 1.90) -- (11.85, 1.90);
+    \node[lbl, anchor=south] at (11.68, 1.96) {$X$};
+    \node[sublbl] at (9.25, 0.25) {(b) $E_X \leqslant E_0$};
+\end{tikzpicture}

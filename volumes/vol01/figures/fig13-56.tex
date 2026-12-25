@@ -1,0 +1,45 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        circ/.style={draw, circle, line width=0.72pt, fill=white, minimum size=1.44cm, font=\scriptsize, align=center, inner sep=1pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.68pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % 第一排：三级中频放大器
+    \node[circ] (if1) at (1.95, 4.95) {中频\\放大器};
+    \node[circ] (if2) at (4.75, 4.95) {中频\\放大器};
+    \node[circ] (if3) at (7.55, 4.95) {中频\\放大器};
+
+    % 第二排：三级检波器（向右错开半级）
+    \node[circ] (det1) at (3.35, 3.10) {检波器};
+    \node[circ] (det2) at (6.15, 3.10) {检波器};
+    \node[circ] (det3) at (8.95, 3.10) {检波器};
+
+    % 第三排：三级视频放大器
+    \node[circ] (vid1) at (3.35, 1.25) {视频\\放大器};
+    \node[circ] (vid2) at (6.15, 1.25) {视频\\放大器};
+    \node[circ] (vid3) at (8.95, 1.25) {视频\\放大器};
+
+    % 信号级联与分路箭头
+    \draw[arr] (0.55, 4.95) -- (if1.west);
+    \draw[arr] (if1.east) -- (if2.west);
+    \draw[arr] (if2.east) -- (if3.west);
+
+    \draw[arr] (3.35, 4.95) -- (det1.north);
+    \draw[arr] (6.15, 4.95) -- (det2.north);
+    \draw[arr] (if3.east) -- (8.95, 4.95) -- (det3.north);
+
+    % 检波器直连视频放大器
+    \draw[wire] (det1.south) -- (vid1.north);
+    \draw[wire] (det2.south) -- (vid2.north);
+    \draw[wire] (det3.south) -- (vid3.north);
+
+    % 视频放大器汇入底部输出母线
+    \draw[arr] (vid1.south) -- (3.35, 0.22);
+    \draw[arr] (vid2.south) -- (6.15, 0.22);
+    \draw[arr] (vid3.south) -- (8.95, 0.22);
+    \draw[arr] (3.35, 0.22) -- (9.88, 0.22);
+    \node[lbl, anchor=west] at (9.94, 0.22) {视频};
+\end{tikzpicture}

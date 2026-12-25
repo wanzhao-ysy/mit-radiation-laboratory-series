@@ -1,0 +1,108 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.68pt},
+        sarr/.style={-{Stealth[length=3.0pt, width=1.8pt]}, line width=0.60pt},
+        dot/.style={fill=black, circle, inner sep=1.05pt},
+        lbl/.style={font=\scriptsize, align=left}
+    ]
+    % =========================================================
+    % 1. 上半部：连续波振荡器与三级分频框图
+    % =========================================================
+    \node[blk, minimum width=1.50cm, minimum height=1.05cm] (osc) at (1.15, 8.75) {振荡器};
+    \node[blk, minimum width=1.50cm, minimum height=1.05cm] (amp) at (3.15, 8.75) {放大器};
+    \node[blk, minimum width=1.55cm, minimum height=1.05cm] (bo) at (5.20, 8.75) {间歇\\振荡器};
+    \node[blk, minimum width=1.45cm, minimum height=1.05cm] (sc1) at (7.22, 8.75) {分频电路\\$\div n_1$};
+    \node[blk, minimum width=1.45cm, minimum height=1.05cm] (sc2) at (9.18, 8.75) {分频电路\\$\div n_2$};
+    \node[blk, minimum width=1.45cm, minimum height=1.05cm] (sc3) at (11.14, 8.75) {分频电路\\$\div n_3$};
+
+    \draw[arr] (osc.east) -- (amp.west) node[midway, above, font=\scriptsize] {$a$};
+    \draw[arr] (amp.east) -- (bo.west) node[midway, above, font=\scriptsize] {$b$};
+    \draw[arr] (bo.east) -- (sc1.west) node[midway, above, font=\scriptsize] {$c$};
+    \draw[arr] (sc1.east) -- (sc2.west) node[midway, above, font=\scriptsize] {$d$};
+    \draw[arr] (sc2.east) -- (sc3.west) node[midway, above, font=\scriptsize] {$e$};
+    \draw[arr] (sc3.east) -- (12.82, 8.75) node[midway, above, font=\scriptsize] {$f$};
+    \node[font=\scriptsize, anchor=north] at (12.42, 8.70) {触发脉冲};
+
+    % 三路标记选择开关
+    \node[dot] at (6.24, 8.75) {};
+    \node[dot] at (8.20, 8.75) {};
+    \node[dot] at (10.16, 8.75) {};
+    \draw[sarr] (6.24, 8.75) -- (6.24, 7.12) -- (10.64, 7.12);
+    \draw[wire] (10.64, 7.12) -- (11.02, 7.12);
+    \draw[sarr] (8.20, 8.75) -- (8.20, 7.42) -- (10.64, 7.42);
+    \draw[wire] (10.64, 7.42) -- (11.02, 7.42);
+    \draw[sarr] (10.16, 8.75) -- (10.16, 7.72) -- (10.64, 7.72);
+    \draw[wire] (10.64, 7.72) -- (11.02, 7.72);
+
+    \draw[wire, fill=white] (11.10, 7.12) circle (0.075);
+    \draw[wire, fill=white] (11.10, 7.42) circle (0.075);
+    \draw[wire, fill=white] (11.10, 7.72) circle (0.075);
+    \draw[wire, fill=white] (11.68, 7.42) circle (0.075);
+    \draw[wire] (11.16, 7.16) -- (11.61, 7.39);
+    \draw[wire] (11.755, 7.42) -- (12.78, 7.42);
+    \node[font=\scriptsize, anchor=south] at (12.32, 7.48) {（标记）};
+
+    % =========================================================
+    % 2. 下半部：波形图 a-f（SI 整洁等效：1 km / 5 km / 20 km 标记）
+    % =========================================================
+    % a. 正弦波（15 个完整周期）
+    \node[lbl, anchor=west] at (0.15, 6.00) {$a$. 正弦波};
+    \draw[wire, domain=3.20:12.20, samples=260]
+    plot (\x, {6.00 + 0.24*sin(deg(10.47198*(\x - 3.20)))});
+
+    % b. 方波（与正弦波同周期，15.5 个周期）
+    \node[lbl, anchor=west] at (0.15, 4.92) {$b$. 方波};
+    \draw[wire] (2.95, 4.72) -- (3.20, 4.72);
+    \foreach \k in {0,...,14} {
+        \pgfmathsetmacro{\sx}{3.20 + 0.60*\k}
+        \draw[wire] (\sx, 4.72) -- (\sx, 5.14) -- ({\sx + 0.30}, 5.14) -- ({\sx + 0.30}, 4.72) -- ({\sx + 0.60}, 4.72);
+    }
+    \draw[wire] (12.20, 4.72) -- (12.20, 5.14) -- (12.50, 5.14) -- (12.50, 4.72) -- (12.62, 4.72);
+
+    % c. 1 km 标记（对齐方波周期）
+    \node[lbl, anchor=west] at (0.15, 4.10) {$c$. \qty{1}{km} 标记};
+    \draw[wire] (2.95, 3.98) -- (12.70, 3.98);
+    \foreach \k in {0,...,14} {
+        \pgfmathsetmacro{\px}{3.20 + 0.60*\k}
+        \draw[wire] (\px, 3.98) -- (\px, 4.28);
+    }
+
+    % c. 1 km 标记（压缩比例：间距 0.06，对应 d 间距 0.30 的 1/5）
+    \node[lbl, anchor=west] at (0.15, 2.98) {$c$. \qty{1}{km} 标记\\（压缩比例）};
+    \draw[wire] (2.95, 2.84) -- (12.90, 2.84);
+    \foreach \k in {0,...,35} {
+        \pgfmathsetmacro{\px}{3.20 + 0.06*\k}
+        \draw[line width=0.52pt] (\px, 2.84) -- (\px, 3.16);
+    }
+    \draw[wire, dash pattern=on 4.5pt off 3.5pt] (5.52, 3.00) -- (11.42, 3.00);
+    \foreach \k in {0,...,15} {
+        \pgfmathsetmacro{\px}{11.60 + 0.06*\k}
+        \draw[line width=0.52pt] (\px, 2.84) -- (\px, 3.16);
+    }
+
+    % d. 5 km 标记（n_1 = 5，间距 0.30，共 32 个脉冲）
+    \node[lbl, anchor=west] at (0.15, 2.15) {$d$. \qty{5}{km} 标记};
+    \draw[wire] (2.95, 2.02) -- (12.90, 2.02);
+    \foreach \k in {0,...,31} {
+        \pgfmathsetmacro{\px}{3.20 + 0.30*\k}
+        \draw[wire] (\px, 2.02) -- (\px, 2.32);
+    }
+
+    % e. 20 km 标记（n_2 = 4，间距 1.20，对齐 d 的第 2, 6, 10, ..., 30 脉冲）
+    \node[lbl, anchor=west] at (0.15, 1.35) {$e$. \qty{20}{km} 标记};
+    \draw[wire] (2.95, 1.22) -- (12.90, 1.22);
+    \foreach \k in {0,...,7} {
+        \pgfmathsetmacro{\px}{3.80 + 1.20*\k}
+        \draw[wire] (\px, 1.22) -- (\px, 1.52);
+    }
+
+    % f. 触发脉冲（n_3 = 5，对齐 e 的第 2 与第 7 脉冲）
+    \node[lbl, anchor=west] at (0.15, 0.55) {$f$. 触发脉冲};
+    \draw[wire] (2.95, 0.42) -- (12.90, 0.42);
+    \draw[wire] (5.00, 0.42) -- (5.00, 0.72);
+    \draw[wire] (11.00, 0.42) -- (11.00, 0.72);
+\end{tikzpicture}

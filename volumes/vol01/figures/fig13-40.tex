@@ -1,0 +1,98 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.68pt},
+        dot/.style={fill=black, circle, inner sep=1.05pt},
+        lbl/.style={font=\scriptsize, align=left}
+    ]
+    % =========================================================
+    % 1. 上半部：步进扫描延迟框图
+    % =========================================================
+    \node[blk, minimum width=1.80cm, minimum height=0.80cm] (cd) at (2.40, 6.80) {粗延迟};
+    \node[blk, minimum width=1.80cm, minimum height=0.90cm] (rwg) at (5.45, 6.80) {矩形波\\发生器};
+    \node[blk, minimum width=1.55cm, minimum height=0.80cm] (coin) at (8.45, 6.80) {符合\\电路};
+    \node[blk, dash pattern=on 4pt off 2.5pt, minimum width=1.70cm, minimum height=0.80cm] (id) at (11.35, 6.80) {内插\\延迟};
+
+    % 输入与级间连线
+    \draw[arr] (0.20, 6.80) -- (cd.west);
+    \node[font=\scriptsize, align=center, anchor=south] at (0.80, 6.84) {调制器};
+    \node[font=\scriptsize, align=center, anchor=north] at (0.80, 6.76) {脉冲};
+
+    % 步进控制旋钮
+    \draw[wire] (2.40, 6.40) -- (2.40, 5.84);
+    \draw[line width=1.15pt] (2.06, 5.84) -- (2.74, 5.84);
+    \node[font=\scriptsize, align=center, anchor=east] at (1.96, 5.84) {步进\\控制};
+
+    \draw[arr] (cd.east) -- (rwg.west);
+    \node[font=\scriptsize, align=center, anchor=north] at (3.92, 6.72) {区间\\选择脉冲};
+
+    \draw[arr] (rwg.east) -- (coin.west);
+    \node[font=\scriptsize, align=center, anchor=north] at (7.02, 6.72) {脉冲\\选择门};
+
+    % 顶部定时脉冲输入
+    \draw[arr] (4.10, 7.62) -- (8.45, 7.62) -- (coin.north);
+    \node[font=\scriptsize, anchor=south] at (6.28, 7.66) {定时脉冲};
+
+    % 符合电路输出至延迟扫描触发脉冲与虚线内插延迟
+    \draw[wire] (coin.east) -- (9.85, 6.80);
+    \node[dot] at (9.85, 6.80) {};
+    \draw[arr, dash pattern=on 4pt off 2.5pt] (9.85, 6.80) -- (id.west);
+    \draw[arr, dash pattern=on 4pt off 2.5pt] (id.east) -- (13.30, 6.80);
+    \node[font=\scriptsize, align=center, anchor=south] at (12.75, 6.84) {内插};
+    \node[font=\scriptsize, align=center, anchor=north] at (12.75, 6.76) {标记};
+
+    \draw[arr] (9.85, 6.80) -- (9.85, 5.92) -- (10.75, 5.92);
+    \node[font=\scriptsize, align=center, anchor=west] at (10.82, 5.92) {延迟扫描\\触发脉冲};
+
+    % =========================================================
+    % 2. 下半部：七组对齐波形
+    % =========================================================
+    % 1) 调制器脉冲（周期 3.20，位于 3.35, 6.55, 9.75）
+    \node[lbl, anchor=west] at (0.15, 4.78) {调制器脉冲};
+    \draw[wire] (2.95, 4.65) -- (10.95, 4.65);
+    \foreach \x in {3.35, 6.55, 9.75} {
+        \draw[wire] (\x, 4.65) -- (\x, 4.96);
+    }
+
+    % 2) 定时脉冲（间距 0.40，每调制周期 8 间隔）
+    \node[lbl, anchor=west] at (0.15, 4.18) {定时脉冲};
+    \draw[wire] (2.95, 4.05) -- (10.95, 4.05);
+    \foreach \k in {0,...,18} {
+        \pgfmathsetmacro{\tx}{3.35 + 0.40*\k}
+        \draw[wire] (\tx, 4.05) -- (\tx, 4.35);
+    }
+
+    % 3) 区间选择脉冲（略超前于第 5 个定时脉冲：4.85, 8.05）
+    \node[lbl, anchor=west] at (0.15, 3.55) {区间选择脉冲};
+    \draw[wire] (2.95, 3.42) -- (10.95, 3.42);
+    \foreach \x in {4.85, 8.05} {
+        \draw[wire] (\x, 3.42) -- (\x, 3.72);
+    }
+
+    % 4) 脉冲选择门（框选第 5 个定时脉冲 4.95 与 8.15）
+    \node[lbl, anchor=west] at (0.15, 2.95) {脉冲选择门};
+    \draw[wire] (2.95, 2.82) -- (4.85, 2.82) -- (4.85, 3.10) -- (5.25, 3.10) -- (5.25, 2.82)
+    -- (8.05, 2.82) -- (8.05, 3.10) -- (8.45, 3.10) -- (8.45, 2.82) -- (10.95, 2.82);
+
+    % 5) 延迟扫描触发脉冲（精确对齐被框选的定时脉冲 4.95 与 8.15）
+    \node[lbl, anchor=west] at (0.15, 2.15) {延迟扫描触发脉冲};
+    \draw[wire] (2.95, 2.02) -- (10.95, 2.02);
+    \foreach \x in {4.95, 8.15} {
+        \draw[wire] (\x, 2.02) -- (\x, 2.34);
+    }
+
+    % 6) 延迟扫描（长度为 2 个定时步长 = 0.80）
+    \node[lbl, anchor=west] at (0.15, 1.30) {延迟扫描};
+    \draw[wire] (2.95, 1.12) -- (4.95, 1.12) -- (5.75, 1.56) -- (5.75, 1.12)
+    -- (8.15, 1.12) -- (8.95, 1.56) -- (8.95, 1.12) -- (12.90, 1.12);
+
+    % 7) 内插标记（位于延迟扫描中段）
+    \node[lbl, anchor=west] at (0.15, 0.55) {内插标记};
+    \draw[wire] (2.95, 0.42) -- (12.90, 0.42);
+    \foreach \x in {5.42, 8.62} {
+        \draw[wire] (\x, 0.42) -- (\x, 0.74);
+    }
+\end{tikzpicture}

@@ -1,0 +1,272 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        dwire/.style={line width=0.62pt, dash pattern=on 2.2pt off 1.6pt},
+        wave/.style={line width=0.80pt},
+        dot/.style={fill=black, circle, inner sep=1.10pt},
+        swdot/.style={draw=black, line width=0.72pt, fill=white, circle, inner sep=1.35pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=2.4pt, width=1.5pt]}, line width=0.52pt},
+        lbl/.style={font=\scriptsize, align=center},
+        sublbl/.style={font=\footnotesize},
+        vResS/.pic={
+            \draw[wire] (0, 0) -- (0, -0.04)
+            -- (0.085, -0.09) -- (-0.085, -0.17) -- (0.085, -0.25)
+            -- (-0.085, -0.33) -- (0.085, -0.41) -- (-0.085, -0.49)
+            -- (0, -0.53) -- (0, -0.58);
+        },
+        hResS/.pic={
+            \draw[wire] (0, 0) -- (0.04, 0)
+            -- (0.09, 0.085) -- (0.17, -0.085) -- (0.25, 0.085)
+            -- (0.33, -0.085) -- (0.41, 0.085) -- (0.49, -0.085)
+            -- (0.53, 0) -- (0.58, 0);
+        },
+        hCap/.pic={
+            \draw[line width=0.92pt] (0, -0.16) -- (0, 0.16);
+            \draw[line width=0.92pt] (0.13, -0.16) .. controls (0.085, -0.05) and (0.085, 0.05) .. (0.13, 0.16);
+        },
+        strayCap/.pic={
+            \draw[dwire] (0, 0) -- (0, -0.58);
+            \draw[dwire, line width=0.80pt] (-0.14, -0.58) -- (0.14, -0.58);
+            \draw[dwire, line width=0.80pt] (-0.14, -0.71) .. controls (-0.04, -0.66) and (0.04, -0.66) .. (0.14, -0.71);
+            \draw[dwire] (0, -0.68) -- (0, -1.08);
+            \draw[dwire] (-0.19, -1.08) -- (0.19, -1.08);
+            \draw[dwire] (-0.12, -1.16) -- (0.12, -1.16);
+            \draw[dwire] (-0.06, -1.24) -- (0.06, -1.24);
+        },
+        diodeR/.pic={
+            \draw[wire] (0, 0) circle (0.46);
+            \draw[line width=1.02pt] (-0.21, 0.21) -- (0.21, 0.21);
+            \draw[wire] (0, 0.21) -- (0, 0.46);
+            \draw[wire] (-0.19, -0.24) -- (-0.19, -0.16) -- (0.19, -0.16) -- (0.19, -0.46);
+        },
+        triodeR/.pic={
+            \draw[wire] (0, 0) circle (0.48);
+            \draw[line width=1.02pt] (-0.21, 0.23) -- (0.21, 0.23);
+            \draw[wire] (0, 0.23) -- (0, 0.48);
+            \draw[wire, dash pattern=on 2.4pt off 1.7pt] (-0.27, 0.00) -- (0.27, 0.00);
+            \draw[wire] (-0.19, -0.27) -- (-0.19, -0.19) -- (0.19, -0.19) -- (0.19, -0.48);
+        }
+    ]
+    % =========================================================================
+    % (a) 开关单二极管（上：E_X >= E_0，下：E_X <= E_0）
+    % =========================================================================
+    % --- (a) 上图 ---
+    \pic at (2.25, 7.60) {diodeR};
+    \node[lbl, anchor=west] at (2.56, 7.06) {$V_1$};
+    \draw[wire] (2.25, 8.06) -- (2.25, 8.66);
+    \node[dot] at (2.25, 8.48) {};
+    \pic at (2.25, 9.24) {vResS};
+    \draw[arr] (2.25, 9.24) -- (2.25, 9.80);
+    \node[lbl, anchor=west] at (2.36, 9.65) {$+$};
+    \node[lbl, anchor=west] at (2.38, 8.95) {$R$};
+    \draw[arr] (2.25, 8.48) -- (3.85, 8.48);
+    \node[lbl, anchor=south] at (3.70, 8.54) {$X$};
+    \node[dot] at (3.15, 8.48) {};
+    \pic at (3.15, 8.48) {strayCap};
+
+    % (a) 上图阴极开关输入与正脉冲波形
+    \draw[arr] (2.44, 7.14) -- (2.44, 6.72) -- (0.35, 6.72);
+    \draw[wave] (0.45, 6.94) -- (0.68, 6.94) -- (0.68, 7.56) -- (1.06, 7.56)
+    -- (1.06, 6.94) -- (1.24, 6.94);
+    \node[lbl, anchor=east] at (0.42, 7.08) {$E_0$};
+    \draw[line width=0.52pt] (0.68, 7.64) -- (0.68, 7.90);
+    \draw[line width=0.52pt] (1.06, 7.64) -- (1.06, 7.90);
+    \draw[sarr] (0.80, 7.77) -- (0.68, 7.77);
+    \draw[sarr] (0.94, 7.77) -- (1.06, 7.77);
+    \node[lbl, anchor=south] at (0.87, 7.76) {$T$};
+    \draw[line width=0.52pt] (1.12, 7.56) -- (1.30, 7.56);
+    \draw[line width=0.52pt] (1.12, 6.94) -- (1.30, 6.94);
+    \draw[sarr] (1.22, 7.36) -- (1.22, 7.56);
+    \draw[sarr] (1.22, 7.14) -- (1.22, 6.94);
+    \node[lbl, anchor=west] at (1.24, 7.25) {$> A$};
+    \node[lbl] at (2.25, 6.12) {$E_X \geqslant E_0$};
+
+    % --- (a) 下图 ---
+    \pic at (2.25, 3.00) {diodeR};
+    \node[lbl, anchor=east] at (1.92, 2.48) {$V_1$};
+    \draw[arr] (2.25, 3.46) -- (2.25, 3.88) -- (0.35, 3.88);
+    \draw[wave] (0.45, 4.70) -- (0.68, 4.70) -- (0.68, 4.08) -- (1.06, 4.08)
+    -- (1.06, 4.70) -- (1.24, 4.70);
+    \node[lbl, anchor=east] at (0.42, 4.46) {$E_0$};
+    \draw[line width=0.52pt] (0.68, 4.76) -- (0.68, 5.02);
+    \draw[line width=0.52pt] (1.06, 4.76) -- (1.06, 5.02);
+    \draw[sarr] (0.80, 4.89) -- (0.68, 4.89);
+    \draw[sarr] (0.94, 4.89) -- (1.06, 4.89);
+    \node[lbl, anchor=south] at (0.87, 4.88) {$T$};
+    \draw[line width=0.52pt] (1.12, 4.70) -- (1.30, 4.70);
+    \draw[line width=0.52pt] (1.12, 4.08) -- (1.30, 4.08);
+    \draw[sarr] (1.22, 4.50) -- (1.22, 4.70);
+    \draw[sarr] (1.22, 4.28) -- (1.22, 4.08);
+    \node[lbl, anchor=west] at (1.24, 4.39) {$> A$};
+
+    \draw[wire] (2.44, 2.54) -- (2.44, 1.96);
+    \node[dot] at (2.44, 2.12) {};
+    \pic at (2.44, 1.96) {vResS};
+    \draw[arr] (2.44, 1.38) -- (2.44, 0.86);
+    \node[lbl, anchor=west] at (2.56, 1.00) {$-$};
+    \node[lbl, anchor=east] at (2.30, 1.67) {$R$};
+    \draw[arr] (2.44, 2.12) -- (3.85, 2.12);
+    \node[lbl, anchor=south] at (3.70, 2.18) {$X$};
+    \node[dot] at (3.20, 2.12) {};
+    \pic at (3.20, 2.12) {strayCap};
+    \node[lbl] at (1.00, 1.56) {$E_X \leqslant E_0$};
+    \node[sublbl] at (2.10, 0.25) {(a)};
+
+    % =========================================================================
+    % (b) 双二极管钳位器（上：E_X >= E_0，下：E_X <= E_0）
+    % =========================================================================
+    % --- (b) 上图 ---
+    \pic at (6.15, 7.60) {diodeR};
+    \node[lbl, anchor=east] at (5.84, 8.12) {$V_2$};
+    \pic at (7.38, 7.60) {diodeR};
+    \node[lbl, anchor=east] at (7.06, 8.12) {$V_1$};
+
+    \draw[arr] (6.15, 8.06) -- (6.15, 9.25);
+    \node[lbl, anchor=west] at (6.26, 9.08) {$E_0$};
+
+    \draw[wire] (7.38, 8.06) -- (7.38, 8.66);
+    \node[dot] at (7.38, 8.48) {};
+    \pic at (7.38, 9.24) {vResS};
+    \draw[arr] (7.38, 9.24) -- (7.38, 9.80);
+    \node[lbl, anchor=west] at (7.49, 9.65) {$+$};
+    \node[lbl, anchor=west] at (7.52, 8.95) {$R$};
+    \draw[arr] (7.38, 8.48) -- (8.95, 8.48);
+    \node[lbl, anchor=south] at (8.80, 8.54) {$X$};
+    \node[dot] at (8.28, 8.48) {};
+    \pic at (8.28, 8.48) {strayCap};
+
+    % (b) 上图底部阴极耦合母线
+    \draw[wire] (4.45, 6.72) -- (5.62, 6.72);
+    \pic at (5.62, 6.72) {hCap};
+    \draw[wire] (5.715, 6.72) -- (7.57, 6.72) -- (7.57, 7.14);
+    \draw[wire] (6.34, 7.14) -- (6.34, 6.54);
+    \node[dot] at (6.34, 6.72) {};
+    \pic at (6.34, 6.54) {vResS};
+    \draw[arr] (6.34, 5.96) -- (6.34, 5.46);
+    \node[lbl, anchor=west] at (6.45, 5.58) {$-$};
+    \node[lbl, anchor=west] at (6.48, 6.25) {$R_1$};
+
+    \draw[wave] (4.30, 6.94) -- (4.50, 6.94) -- (4.50, 7.56) -- (4.86, 7.56)
+    -- (4.86, 6.94) -- (5.04, 6.94);
+    \draw[line width=0.52pt] (4.50, 7.64) -- (4.50, 7.90);
+    \draw[line width=0.52pt] (4.86, 7.64) -- (4.86, 7.90);
+    \draw[sarr] (4.62, 7.77) -- (4.50, 7.77);
+    \draw[sarr] (4.74, 7.77) -- (4.86, 7.77);
+    \node[lbl, anchor=south] at (4.68, 7.76) {$T$};
+    \draw[line width=0.52pt] (4.92, 7.56) -- (5.10, 7.56);
+    \draw[line width=0.52pt] (4.92, 6.94) -- (5.10, 6.94);
+    \draw[sarr] (5.02, 7.36) -- (5.02, 7.56);
+    \draw[sarr] (5.02, 7.14) -- (5.02, 6.94);
+    \node[lbl, anchor=west] at (5.04, 7.25) {$> A$};
+    \node[lbl] at (7.48, 5.82) {$E_X \geqslant E_0$};
+
+    % --- (b) 下图 ---
+    \pic at (6.15, 2.85) {diodeR};
+    \node[lbl, anchor=west] at (6.52, 2.40) {$V_2$};
+    \pic at (7.45, 2.85) {diodeR};
+    \node[lbl, anchor=west] at (7.80, 2.40) {$V_1$};
+
+    \draw[wire] (4.45, 3.72) -- (5.60, 3.72);
+    \pic at (5.60, 3.72) {hCap};
+    \draw[wire] (5.695, 3.72) -- (7.45, 3.72);
+    \node[dot] at (6.15, 3.72) {};
+    \draw[wire] (6.15, 3.72) -- (6.15, 3.31);
+    \node[dot] at (7.45, 3.72) {};
+    \draw[wire] (7.45, 3.72) -- (7.45, 3.31);
+    \draw[wire] (7.45, 3.72) -- (7.45, 3.90);
+    \pic at (7.45, 4.48) {vResS};
+    \draw[arr] (7.45, 4.48) -- (7.45, 4.98);
+    \node[lbl, anchor=west] at (7.56, 4.84) {$+$};
+    \node[lbl, anchor=west] at (7.59, 4.19) {$R_1$};
+
+    \draw[wave] (4.48, 4.54) -- (4.70, 4.54) -- (4.70, 3.92) -- (5.06, 3.92)
+    -- (5.06, 4.54) -- (5.24, 4.54);
+    \draw[line width=0.52pt] (4.70, 4.60) -- (4.70, 4.86);
+    \draw[line width=0.52pt] (5.06, 4.60) -- (5.06, 4.86);
+    \draw[sarr] (4.82, 4.73) -- (4.70, 4.73);
+    \draw[sarr] (4.94, 4.73) -- (5.06, 4.73);
+    \node[lbl, anchor=south] at (4.88, 4.72) {$T$};
+    \draw[line width=0.52pt] (5.12, 4.54) -- (5.30, 4.54);
+    \draw[line width=0.52pt] (5.12, 3.92) -- (5.30, 3.92);
+    \draw[sarr] (5.22, 4.34) -- (5.22, 4.54);
+    \draw[sarr] (5.22, 4.12) -- (5.22, 3.92);
+    \node[lbl, anchor=west] at (5.24, 4.23) {$> A$};
+
+    \draw[arr] (6.34, 2.39) -- (6.34, 1.52);
+    \node[lbl, anchor=west] at (6.46, 1.66) {$E_0$};
+
+    \draw[wire] (7.64, 2.39) -- (7.64, 1.86);
+    \node[dot] at (7.64, 2.02) {};
+    \pic at (7.64, 1.86) {vResS};
+    \draw[arr] (7.64, 1.28) -- (7.64, 0.80);
+    \node[lbl, anchor=west] at (7.75, 0.92) {$-$};
+    \node[lbl, anchor=east] at (7.50, 1.57) {$R$};
+    \draw[arr] (7.64, 2.02) -- (9.05, 2.02);
+    \node[lbl, anchor=south] at (8.90, 2.08) {$X$};
+    \node[dot] at (8.40, 2.02) {};
+    \pic at (8.40, 2.02) {strayCap};
+    \node[lbl] at (5.22, 2.05) {$E_X \leqslant E_0$};
+    \node[sublbl] at (6.75, 0.25) {(b)};
+
+    % =========================================================================
+    % (c) 阴极跟随器开关的二极管（E_X >= E_0）
+    % =========================================================================
+    \draw[wire] (9.65, 6.20) -- (10.35, 6.20);
+    \node[swdot] at (9.65, 6.20) {};
+    \node[dot] at (9.95, 6.20) {};
+    \pic at (10.35, 6.20) {hCap};
+    \draw[wire] (10.445, 6.20) -- (11.28, 6.20);
+    \node[dot] at (10.95, 6.20) {};
+
+    % 并联加速支路 R_2 与偏置电阻 R_3
+    \draw[wire] (9.95, 6.20) -- (9.95, 5.18) -- (10.16, 5.18);
+    \pic at (10.16, 5.18) {hResS};
+    \draw[wire] (10.74, 5.18) -- (10.95, 5.18);
+    \node[lbl, anchor=north] at (10.45, 5.04) {$R_2$};
+    \node[dot] at (10.95, 5.18) {};
+    \draw[wire] (10.95, 6.20) -- (10.95, 4.94);
+    \pic at (10.95, 4.94) {vResS};
+    \draw[arr] (10.95, 4.36) -- (10.95, 3.84);
+    \node[lbl, anchor=west] at (11.09, 4.65) {$R_3$};
+
+    % (c) 正开关脉冲
+    \draw[wave] (9.95, 6.54) -- (10.18, 6.54) -- (10.18, 7.16) -- (10.56, 7.16)
+    -- (10.56, 6.54) -- (10.78, 6.54);
+    \draw[line width=0.52pt] (10.18, 7.24) -- (10.18, 7.50);
+    \draw[line width=0.52pt] (10.56, 7.24) -- (10.56, 7.50);
+    \draw[sarr] (10.30, 7.37) -- (10.18, 7.37);
+    \draw[sarr] (10.44, 7.37) -- (10.56, 7.37);
+    \node[lbl, anchor=south] at (10.37, 7.36) {$T$};
+
+    % 阴极跟随三极管 V_2 与钳位二极管 V_1
+    \pic at (11.55, 6.20) {triodeR};
+    \node[lbl] at (11.38, 5.44) {$V_2$};
+    \draw[arr] (11.55, 6.68) -- (11.55, 7.98);
+    \node[lbl, anchor=west] at (11.66, 7.82) {$+$};
+
+    \draw[wire] (11.74, 5.72) -- (11.74, 5.18);
+    \node[dot] at (11.74, 5.46) {};
+    \pic at (11.74, 5.18) {vResS};
+    \draw[arr] (11.74, 4.60) -- (11.74, 4.02);
+    \node[lbl, anchor=west] at (11.88, 4.89) {$R_1$};
+    \node[lbl, anchor=west] at (11.86, 4.14) {$E_0$};
+
+    \pic at (12.75, 6.20) {diodeR};
+    \node[lbl, anchor=east] at (12.44, 6.72) {$V_1$};
+    \draw[wire] (11.74, 5.46) -- (12.94, 5.46) -- (12.94, 5.74);
+
+    \draw[wire] (12.75, 6.66) -- (12.75, 7.26);
+    \node[dot] at (12.75, 7.12) {};
+    \pic at (12.75, 7.84) {vResS};
+    \draw[arr] (12.75, 7.84) -- (12.75, 8.38);
+    \node[lbl, anchor=west] at (12.86, 8.24) {$+$};
+    \node[lbl, anchor=east] at (12.61, 7.55) {$R$};
+    \draw[arr] (12.75, 7.12) -- (14.12, 7.12);
+    \node[lbl, anchor=south] at (13.52, 7.20) {$E_X \geqslant E_0$};
+    \node[dot] at (13.52, 7.12) {};
+    \pic at (13.52, 7.12) {strayCap};
+    \node[sublbl] at (11.65, 3.22) {(c)};
+\end{tikzpicture}

@@ -1,0 +1,233 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.68pt},
+        darr/.style={{Stealth[length=3.0pt, width=1.8pt]}-{Stealth[length=3.0pt, width=1.8pt]}, line width=0.58pt},
+        sarr/.style={-{Stealth[length=3.1pt, width=1.8pt]}, line width=0.60pt},
+        dot/.style={fill=black, circle, inner sep=1.08pt},
+        lbl/.style={font=\scriptsize, align=center},
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.05)
+            -- (0.085, -0.10) -- (-0.085, -0.18) -- (0.085, -0.26)
+            -- (-0.085, -0.34) -- (0.085, -0.42) -- (-0.085, -0.50)
+            -- (0, -0.55) -- (0, -0.60);
+        },
+        hRes/.pic={
+            \draw[wire] (0, 0) -- (0.05, 0)
+            -- (0.10, 0.085) -- (0.18, -0.085) -- (0.26, 0.085)
+            -- (0.34, -0.085) -- (0.42, 0.085) -- (0.50, -0.085)
+            -- (0.55, 0) -- (0.60, 0);
+        },
+        vCap/.pic={
+            \draw[line width=0.90pt] (-0.16, 0) -- (0.16, 0);
+            \draw[line width=0.90pt] (-0.16, -0.11) .. controls (-0.04, -0.07) and (0.04, -0.07) .. (0.16, -0.11);
+        },
+        hCap/.pic={
+            \draw[line width=0.90pt] (0, -0.16) -- (0, 0.16);
+            \draw[line width=0.90pt] (0.11, -0.16) .. controls (0.07, -0.04) and (0.07, 0.04) .. (0.11, 0.16);
+        },
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.16);
+            \draw[wire] (-0.20, -0.16) -- (0.20, -0.16);
+            \draw[wire] (-0.12, -0.24) -- (0.12, -0.24);
+            \draw[wire] (-0.05, -0.32) -- (0.05, -0.32);
+        },
+        triL/.pic={
+            \draw[wire] (0, 0.52) arc (90:270:0.52);
+            \draw[line width=1.00pt] (-0.23, 0.24) -- (0.23, 0.24);
+            \draw[wire] (0, 0.24) -- (0, 0.52);
+            \draw[wire, dash pattern=on 2.3pt off 1.7pt] (-0.26, 0.00) -- (0.26, 0.00);
+            \draw[wire] (-0.22, -0.28) -- (-0.22, -0.21) -- (0.22, -0.21) -- (0.22, -0.28);
+            \draw[wire] (0, -0.21) -- (0, -0.52);
+        },
+        triR/.pic={
+            \draw[wire] (0, 0.52) arc (90:-90:0.52);
+            \draw[line width=1.00pt] (-0.23, 0.24) -- (0.23, 0.24);
+            \draw[wire] (0, 0.24) -- (0, 0.52);
+            \draw[wire, dash pattern=on 2.3pt off 1.7pt] (-0.26, 0.00) -- (0.26, 0.00);
+            \draw[wire] (-0.22, -0.28) -- (-0.22, -0.21) -- (0.22, -0.21) -- (0.22, -0.28);
+            \draw[wire] (0, -0.21) -- (0, -0.52);
+        }
+    ]
+    % =========================================================
+    % 1. 上排：水平（距离）扫描通道
+    % =========================================================
+    \node[blk, minimum width=1.90cm, minimum height=1.12cm] (delay) at (2.80, 7.65) {延迟电路};
+    \node[blk, minimum width=1.90cm, minimum height=1.12cm] (ff1) at (5.65, 7.65) {单稳态\\触发器};
+    \node[blk, minimum width=1.90cm, minimum height=1.12cm] (saw1) at (8.55, 7.65) {锯齿波\\发生器};
+    \node[blk, minimum width=1.90cm, minimum height=1.12cm] (ps1) at (11.45, 7.65) {分相器};
+    \node[blk, minimum width=1.90cm, minimum height=1.12cm] (amp1) at (14.35, 7.65) {放大器};
+
+    % 触发脉冲输入与支路
+    \draw[arr] (0.35, 7.65) -- (delay.west);
+    \node[lbl, anchor=south] at (0.85, 7.70) {触发脉冲};
+    \node[dot] at (1.42, 7.65) {};
+
+    \draw[arr] (delay.east) -- (ff1.west);
+    \draw[arr] (ff1.east) -- (saw1.west);
+    \draw[arr] (saw1.east) -- (ps1.west);
+
+    % 分相器至推挽放大器（双线带箭头）
+    \draw[arr] (12.40, 7.90) -- (13.40, 7.90);
+    \draw[arr] (12.40, 7.40) -- (13.40, 7.40);
+
+    % 上方波形示意 1：负向矩形门波
+    \draw[wire] (5.92, 9.52) -- (6.10, 9.52);
+    \foreach \k in {0,...,3} {
+        \pgfmathsetmacro{\sx}{6.10 + 0.48*\k}
+        \draw[wire] (\sx, 9.52) -- (\sx, 9.08) -- ({\sx + 0.28}, 9.08) -- ({\sx + 0.28}, 9.52) -- ({\sx + 0.48}, 9.52);
+    }
+    \draw[arr] (7.10, 8.90) -- (7.10, 7.96);
+
+    % 上方波形示意 2：线性锯齿波
+    \draw[wire] (8.72, 9.08) -- (8.88, 9.08);
+    \foreach \k in {0,...,3} {
+        \pgfmathsetmacro{\sx}{8.88 + 0.48*\k}
+        \draw[wire] (\sx, 9.08) -- ({\sx + 0.36}, 9.52) -- ({\sx + 0.36}, 9.08) -- ({\sx + 0.48}, 9.08);
+    }
+    \draw[arr] (10.00, 8.90) -- (10.00, 7.96);
+
+    % 上排放大器输出至 CRT 水平偏转线圈（管面上方）
+    \draw[wire] (15.30, 7.90) -- (16.70, 7.90) -- (16.70, 4.50);
+    \draw[wire] (15.30, 7.40) -- (16.04, 7.40) -- (16.04, 4.50);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] ({16.04 + 0.22*\k}, 4.50) arc (180:360:0.11 and 0.13);
+    }
+
+    % =========================================================
+    % 2. 中部单稳态触发器（驱动竖直扫描钳位管）
+    % =========================================================
+    \node[blk, minimum width=1.90cm, minimum height=1.10cm] (ff2) at (4.18, 6.08) {单稳态\\触发器};
+    \draw[arr] (1.42, 7.65) -- (1.42, 6.38) -- (3.23, 6.38);
+
+    % 单稳态触发器经耦合电容接至钳位管栅极
+    \draw[wire] (ff2.east) -- (7.80, 6.08) -- (7.80, 5.42);
+    \pic at (7.80, 5.42) {vCap};
+    \draw[wire] (7.80, 5.31) -- (7.80, 3.60);
+    \node[dot] at (7.80, 3.60) {};
+
+    % =========================================================
+    % 3. 下排：俯仰调制振荡器、V1 检波、调制锯齿波发生器与竖直通道
+    % =========================================================
+    % 振荡器与俯仰联动可变电容
+    \node[blk, minimum width=1.85cm, minimum height=1.15cm] (osc) at (1.08, 3.60) {振荡器};
+    \draw[wire] (osc.east) -- (2.38, 3.60);
+    \pic at (2.38, 3.60) {hCap};
+    \draw[sarr] (2.68, 3.36) -- (2.18, 3.86);
+    \draw[wire] (2.49, 3.60) -- (4.86, 3.60);
+
+    % 抛物面俯仰天线与虚线机械连杆
+    \draw[wire] (1.76, 5.95) .. controls (2.06, 5.62) and (2.06, 5.10) .. (1.76, 4.78);
+    \draw[wire] (1.98, 5.36) -- (2.44, 5.36);
+    \draw[wire, dash pattern=on 3.2pt off 2.2pt] (2.44, 5.36) -- (2.44, 3.82);
+
+    % 分压电容接地与栅漏电阻接负压
+    \node[dot] at (3.08, 3.60) {};
+    \draw[wire] (3.08, 3.60) -- (3.08, 1.80);
+    \pic at (3.08, 1.80) {vCap};
+    \draw[wire] (3.08, 1.69) -- (3.08, 1.15);
+    \pic at (3.08, 1.15) {gnd};
+
+    \node[dot] at (3.98, 3.60) {};
+    \draw[wire] (3.98, 3.60) -- (3.98, 1.98);
+    \pic at (3.98, 1.98) {vRes};
+    \draw[arr] (3.98, 1.38) -- (3.98, 0.65);
+    \node[lbl, anchor=west] at (4.06, 0.72) {$-$};
+
+    % 波形示意 3：俯仰调制高频载波（周期 T）
+    \begin{scope}[shift={(2.75, 4.18)}]
+        \draw[line width=0.58pt, domain=0:0.88, samples=90]
+        plot (\x, {0.36*(\x/0.88)*(0.5 + 0.5*sin(deg(46*\x)))});
+        \draw[line width=0.58pt, domain=0:0.88, samples=90]
+        plot ({0.88 + \x}, {0.36*(\x/0.88)*(0.5 + 0.5*sin(deg(46*\x)))});
+        \draw[darr] (0.04, 0.52) -- (0.86, 0.52) node[midway, above, font=\scriptsize] {$T$};
+    \end{scope}
+
+    % V1 阴极跟随器峰值检波管
+    \pic at (5.12, 3.60) {triL};
+    \node[lbl, anchor=east] at (5.02, 4.46) {$V_1$};
+    \draw[arr] (5.12, 4.12) -- (5.12, 4.92);
+    \node[lbl, anchor=west] at (5.20, 4.78) {$+$};
+
+    % V1 阴极负荷电阻与滤波电容
+    \draw[wire] (5.12, 3.08) -- (5.12, 1.98);
+    \node[dot] at (5.12, 2.38) {};
+    \pic at (5.12, 1.98) {vRes};
+    \draw[arr] (5.12, 1.38) -- (5.12, 0.65);
+    \node[lbl, anchor=west] at (5.20, 0.72) {$-$};
+
+    \draw[wire] (5.12, 2.38) -- (6.36, 2.38);
+    \node[dot] at (6.36, 2.38) {};
+    \draw[wire] (6.36, 2.38) -- (6.36, 1.80);
+    \pic at (6.36, 1.80) {vCap};
+    \draw[wire] (6.36, 1.69) -- (6.36, 1.15);
+    \pic at (6.36, 1.15) {gnd};
+
+    % 波形示意 4：解调后的俯仰锯齿包络（周期 T）
+    \begin{scope}[shift={(5.46, 2.52)}]
+        \draw[wire] (0.00, 0.00) .. controls (0.14, 0.04) and (0.28, 0.16) .. (0.38, 0.36) -- (0.38, 0.00)
+        .. controls (0.52, 0.04) and (0.66, 0.16) .. (0.76, 0.36) -- (0.76, 0.00);
+        \draw[darr] (0.38, 0.48) -- (0.78, 0.48) node[midway, above, font=\scriptsize] {$T$};
+    \end{scope}
+
+    % 调制锯齿波充电电阻与钳位三极管
+    \draw[wire] (6.36, 2.38) -- (6.36, 4.76) -- (6.92, 4.76);
+    \pic at (6.92, 4.76) {hRes};
+    \draw[wire] (7.52, 4.76) -- (10.85, 4.76) -- (10.85, 4.22);
+
+    % 钳位三极管（右半圆）
+    \pic at (8.55, 3.60) {triR};
+    \draw[wire] (8.55, 4.12) -- (8.55, 4.76);
+    \node[dot] at (8.55, 4.76) {};
+
+    % 钳位管栅极正偏电阻
+    \draw[wire] (8.29, 3.60) -- (7.52, 3.60);
+    \pic at (6.92, 3.60) {hRes};
+    \draw[wire] (6.92, 3.60) -- (6.68, 3.60);
+    \node[lbl, anchor=south] at (6.72, 3.68) {$+$};
+
+    % 钳位管阴极接地与积分电容
+    \draw[wire] (8.55, 3.08) -- (8.55, 1.15);
+    \node[dot] at (8.55, 2.38) {};
+    \pic at (8.55, 1.15) {gnd};
+
+    \draw[wire] (8.55, 2.38) -- (9.46, 2.38) -- (9.46, 3.92);
+    \pic at (9.46, 4.03) {vCap};
+    \draw[wire] (9.46, 4.03) -- (9.46, 4.76);
+    \node[dot] at (9.46, 4.76) {};
+
+    % 波形示意 5：受俯仰调制的距离锯齿脉冲列（两扫描周期 T）
+    \begin{scope}[shift={(8.52, 5.05)}]
+        \foreach \rep in {0, 1} {
+            \pgfmathsetmacro{\ox}{1.12*\rep}
+            \draw[wire] (\ox, 0.00) -- ({\ox + 0.14}, 0.00)
+            -- ({\ox + 0.24}, 0.12) -- ({\ox + 0.26}, 0.00)
+            -- ({\ox + 0.44}, 0.00) -- ({\ox + 0.56}, 0.28) -- ({\ox + 0.58}, 0.00)
+            -- ({\ox + 0.72}, 0.00) -- ({\ox + 0.84}, 0.50) -- ({\ox + 0.86}, 0.00)
+            -- ({\ox + 0.96}, 0.00) -- ({\ox + 1.08}, 0.78) -- ({\ox + 1.12}, 0.00);
+        }
+        \draw[darr] (0.04, 0.92) -- (1.14, 0.92) node[midway, above, font=\scriptsize] {$T$};
+    \end{scope}
+
+    % 下排分相器、推挽放大器与 CRT 垂直偏转线圈（管面左侧）
+    \node[blk, minimum width=1.90cm, minimum height=1.15cm] (ps2) at (10.85, 3.60) {分相器};
+    \node[blk, minimum width=1.90cm, minimum height=1.15cm] (amp2) at (13.75, 3.60) {放大器};
+    \draw[arr] (11.80, 3.88) -- (12.80, 3.88);
+    \draw[arr] (11.80, 3.32) -- (12.80, 3.32);
+
+    \draw[wire] (14.70, 3.92) -- (15.46, 3.92);
+    \draw[wire] (14.70, 3.28) -- (15.46, 3.28);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] (15.46, {3.92 - 0.213*\k}) arc (90:270:0.11 and 0.106);
+    }
+
+    % CRT 圆形管面
+    \draw[wire] (16.36, 3.60) circle (0.60);
+    \node[lbl] at (16.36, 3.60) {CRT};
+
+    % 图内说明
+    \node[lbl, anchor=west] at (10.65, 2.15) {$T = \text{扫描周期}$};
+\end{tikzpicture}

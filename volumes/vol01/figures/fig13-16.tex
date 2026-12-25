@@ -1,0 +1,87 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        dot/.style={fill=black, circle, inner sep=1.12pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.72pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.15);
+            \draw[wire] (-0.19, -0.15) -- (0.19, -0.15);
+            \draw[wire] (-0.12, -0.22) -- (0.12, -0.22);
+            \draw[wire] (-0.05, -0.29) -- (0.05, -0.29);
+        },
+        vResS/.pic={
+            \draw[wire] (0, 0) -- (0, -0.04)
+            -- (0.085, -0.09) -- (-0.085, -0.17) -- (0.085, -0.25)
+            -- (-0.085, -0.33) -- (0.085, -0.41) -- (-0.085, -0.49)
+            -- (0, -0.53) -- (0, -0.58);
+        },
+        hCap/.pic={
+            \draw[line width=0.95pt] (0, -0.15) -- (0, 0.15);
+            \draw[line width=0.95pt] (0.12, -0.15) .. controls (0.08, -0.04) and (0.08, 0.04) .. (0.12, 0.15);
+        },
+        triode/.pic={
+            \draw[wire] (0, 0) circle (0.58);
+            \draw[line width=1.05pt] (-0.26, 0.25) -- (0.26, 0.25);
+            \draw[wire] (0, 0.25) -- (0, 0.58);
+            \draw[wire, dash pattern=on 2.6pt off 1.8pt] (-0.32, 0.00) -- (0.32, 0.00);
+            \draw[wire] (-0.26, -0.28) -- (-0.26, -0.20) -- (0.26, -0.20) -- (0.26, -0.28);
+        }
+    ]
+    % 顶部电源母线 E_pp
+    \draw[wire] (1.00, 4.95) -- (6.20, 4.95);
+    \draw[arr] (1.00, 4.95) -- (1.00, 5.50);
+    \node[lbl, anchor=south] at (1.00, 5.52) {$E_{pp}$};
+    \node[dot] at (1.00, 4.95) {};
+    \node[dot] at (2.55, 4.95) {};
+    \node[dot] at (4.85, 4.95) {};
+
+    % 左侧 V1 栅极分压偏置网络
+    \draw[wire] (1.00, 4.95) -- (1.00, 4.66);
+    \pic at (1.00, 4.66) {vResS};
+    \draw[wire] (1.00, 4.08) -- (1.00, 1.78);
+    \node[dot] at (1.00, 2.75) {};
+    \pic at (1.00, 1.78) {vResS};
+    \draw[wire] (1.00, 1.20) -- (1.00, 0.90);
+    \pic at (1.00, 0.90) {gnd};
+
+    % 三极管 V1
+    \pic at (2.55, 2.75) {triode};
+    \node[lbl, anchor=east] at (1.92, 2.12) {$V_1$};
+    \draw[wire] (1.00, 2.75) -- (2.23, 2.75);
+
+    % V1 屏极电阻
+    \draw[wire] (2.55, 4.95) -- (2.55, 4.66);
+    \pic at (2.55, 4.66) {vResS};
+    \draw[wire] (2.55, 4.08) -- (2.55, 3.33);
+    \node[dot] at (2.55, 3.80) {};
+
+    % 耦合电容 C 与 V2 栅极电阻
+    \draw[wire] (2.55, 3.80) -- (3.64, 3.80);
+    \pic at (3.64, 3.80) {hCap};
+    \node[lbl, anchor=south] at (3.70, 3.98) {$C$};
+    \draw[wire] (3.76, 3.80) -- (4.85, 3.80);
+    \node[dot] at (4.85, 3.80) {};
+
+    \draw[wire] (4.85, 4.95) -- (4.85, 4.66);
+    \pic at (4.85, 4.66) {vResS};
+    \draw[wire] (4.85, 4.08) -- (4.85, 2.75) -- (5.88, 2.75);
+
+    % 三极管 V2 与屏极电阻
+    \pic at (6.20, 2.75) {triode};
+    \node[lbl, anchor=east] at (5.56, 2.18) {$V_2$};
+    \draw[wire] (6.20, 4.95) -- (6.20, 4.66);
+    \pic at (6.20, 4.66) {vResS};
+    \draw[wire] (6.20, 4.08) -- (6.20, 3.33);
+
+    % 公共阴极耦合电阻 R_k
+    \draw[wire] (2.29, 2.55) -- (2.29, 2.02) -- (6.46, 2.02);
+    \draw[wire] (6.46, 2.55) -- (6.46, 1.78);
+    \node[dot] at (6.46, 2.02) {};
+    \pic at (6.46, 1.78) {vResS};
+    \node[lbl, anchor=east] at (6.30, 1.49) {$R_k$};
+    \draw[wire] (6.46, 1.20) -- (6.46, 0.90);
+    \pic at (6.46, 0.90) {gnd};
+\end{tikzpicture}

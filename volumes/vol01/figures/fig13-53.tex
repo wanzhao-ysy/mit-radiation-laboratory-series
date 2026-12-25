@@ -1,0 +1,88 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=2.5pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.68pt},
+        dot/.style={fill=black, circle, inner sep=1.08pt},
+        lbl/.style={font=\scriptsize, align=center}
+    ]
+    % =========================================================
+    % 1. 上排：机械转发器、差动齿轮、电位计、锯齿波发生器与放大器
+    % =========================================================
+    \draw[arr, dash pattern=on 3.5pt off 2.2pt] (0.85, 5.45) -- (1.72, 5.45);
+    \node[lbl, align=left, anchor=south west] at (0.05, 5.55) {来自\\机械转发器};
+
+    % 差动齿轮（矩形内画对角交叉线）
+    \draw[wire] (1.72, 4.98) rectangle (3.40, 5.92);
+    \draw[wire] (1.72, 4.98) -- (3.40, 5.92);
+    \draw[wire] (1.72, 5.92) -- (3.40, 4.98);
+    \node[lbl, anchor=south] at (2.56, 6.00) {差动齿轮};
+
+    % 扇区控制旋钮
+    \draw[wire] (2.56, 4.98) -- (2.56, 4.62);
+    \draw[line width=1.15pt] (2.22, 4.62) -- (2.90, 4.62);
+    \node[lbl, anchor=north] at (2.56, 4.54) {扇区控制};
+
+    % 电位计、锯齿波发生器与上放大器
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (pot) at (5.30, 5.45) {电位计};
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (saw1) at (8.10, 5.45) {锯齿波\\发生器};
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (amp1) at (10.90, 5.45) {放大器};
+
+    \draw[wire] (3.40, 5.45) -- (pot.west);
+    \draw[arr] (pot.east) -- (saw1.west);
+    \node[dot] at (6.72, 5.45) {};
+    \draw[arr] (saw1.east) -- (amp1.west);
+
+    % =========================================================
+    % 2. 中排：触发输入、延迟电路、单稳态触发器与中放大器
+    % =========================================================
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (dly) at (2.56, 3.20) {延迟\\电路};
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (ff1) at (5.30, 3.20) {单稳态\\触发器};
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (amp2) at (10.90, 3.60) {放大器};
+
+    % 触发输入支路至延迟电路与中单稳态触发器
+    \draw[arr] (0.58, 3.20) -- (dly.west);
+    \node[dot] at (1.24, 3.20) {};
+    \draw[arr] (1.24, 3.20) -- (1.24, 4.02) -- (3.96, 4.02) -- (3.96, 3.20) -- (ff1.west);
+
+    % 电位计输出支路下接中放大器
+    \draw[arr] (6.72, 5.45) -- (6.72, 3.60) -- (amp2.west);
+
+    % 中单稳态触发器上接上锯齿波发生器
+    \draw[arr] (ff1.east) -- (8.10, 3.20) -- (saw1.south);
+
+    % =========================================================
+    % 3. 下排：单稳态触发器、锯齿波发生器、分相器与下放大器
+    % =========================================================
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (ff2) at (2.56, 0.90) {单稳态\\触发器};
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (saw2) at (5.30, 0.90) {锯齿波\\发生器};
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (ps) at (8.10, 0.90) {分相器};
+    \node[blk, minimum width=1.70cm, minimum height=0.96cm] (amp3) at (10.90, 0.90) {放大器};
+
+    \draw[arr] (dly.south) -- (ff2.north);
+    \draw[arr] (ff2.east) -- (saw2.west);
+    \draw[arr] (saw2.east) -- (ps.west);
+    \draw[arr] (ps.east) -- (amp3.west);
+
+    % =========================================================
+    % 4. 右侧：CRT 与正交偏转线圈
+    % =========================================================
+    \draw[wire] (13.28, 4.52) circle (0.56);
+    \node[lbl] at (13.28, 4.52) {CRT};
+
+    % 垂直偏转线圈（左侧，由上、中放大器驱动）
+    \draw[wire] (amp1.east) -- (12.42, 5.45) -- (12.42, 4.82);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] (12.42, {4.82 - 0.20*\k}) arc (90:270:0.11 and 0.10);
+    }
+    \draw[wire] (12.42, 4.22) -- (12.42, 3.60) -- (amp2.east);
+
+    % 水平偏转线圈（下方，由下放大器双端驱动）
+    \draw[wire] (11.75, 1.16) -- (12.85, 1.16) -- (12.85, 3.74);
+    \foreach \k in {0, 1, 2} {
+        \draw[wire] ({12.85 + 0.28*\k}, 3.74) arc (180:360:0.14 and 0.13);
+    }
+    \draw[wire] (13.69, 3.74) -- (13.69, 0.64) -- (11.75, 0.64);
+\end{tikzpicture}

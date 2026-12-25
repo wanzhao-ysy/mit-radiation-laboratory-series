@@ -1,0 +1,148 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        wave/.style={line width=0.80pt},
+        dot/.style={fill=black, circle, inner sep=1.12pt},
+        swdot/.style={draw=black, line width=0.72pt, fill=white, circle, inner sep=1.35pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=2.8pt, width=1.7pt]}, line width=0.56pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.15);
+            \draw[wire] (-0.22, -0.15) -- (0.22, -0.15);
+            \draw[wire] (-0.14, -0.23) -- (0.14, -0.23);
+            \draw[wire] (-0.07, -0.31) -- (0.07, -0.31);
+        },
+        vResS/.pic={
+            \draw[wire] (0, 0) -- (0, -0.04)
+            -- (0.09, -0.10) -- (-0.09, -0.19) -- (0.09, -0.28)
+            -- (-0.09, -0.37) -- (0.09, -0.46) -- (-0.09, -0.55)
+            -- (0, -0.59) -- (0, -0.64);
+        },
+        hCap/.pic={
+            \draw[line width=0.94pt] (0, -0.17) -- (0, 0.17);
+            \draw[line width=0.94pt] (0.14, -0.17) .. controls (0.09, -0.05) and (0.09, 0.05) .. (0.14, 0.17);
+        },
+        vCap/.pic={
+            \draw[line width=0.94pt] (-0.17, 0) -- (0.17, 0);
+            \draw[line width=0.94pt] (-0.17, -0.14) .. controls (-0.05, -0.09) and (0.05, -0.09) .. (0.17, -0.14);
+        },
+        diodeL/.pic={
+            \draw[wire] (0, 0) circle (0.50);
+            \draw[line width=1.04pt] (-0.22, 0.22) -- (0.22, 0.22);
+            \draw[wire] (0, 0.22) -- (0, 0.50);
+            \draw[wire] (0.20, -0.28) -- (0.20, -0.20) -- (-0.20, -0.20) -- (-0.20, -0.50);
+        },
+        triodeL/.pic={
+            \draw[wire] (0, 0) circle (0.50);
+            \draw[line width=1.04pt] (-0.22, 0.24) -- (0.22, 0.24);
+            \draw[wire] (0, 0.24) -- (0, 0.50);
+            \draw[wire, dash pattern=on 2.5pt off 1.8pt] (-0.28, 0.00) -- (0.28, 0.00);
+            \draw[wire] (0.20, -0.28) -- (0.20, -0.20) -- (-0.20, -0.20) -- (-0.20, -0.50);
+        }
+    ]
+    % =========================================================================
+    % 下半部：自举锯齿波主体（左钳位三极管 + 充电 RC + 右阴极跟随器）
+    % =========================================================================
+    % 底部接地母线
+    \draw[wire] (2.45, 0.76) -- (6.20, 0.76);
+    \node[dot] at (4.45, 0.76) {};
+    \pic at (4.45, 0.76) {gnd};
+
+    % 左侧钳位三极管与输入电路
+    \draw[arr] (0.25, 2.25) -- (0.78, 2.25);
+    \draw[wire] (0.72, 2.25) -- (1.16, 2.25);
+    \pic at (1.16, 2.25) {hCap};
+    \draw[wire] (1.263, 2.25) -- (2.37, 2.25);
+    \draw[wave] (0.20, 2.86) -- (0.38, 2.86) -- (0.38, 2.48) -- (0.64, 2.48)
+    -- (0.64, 2.86) -- (0.82, 2.86);
+
+    \node[dot] at (1.82, 2.25) {};
+    \draw[wire] (1.82, 2.25) -- (1.82, 2.66);
+    \pic at (1.82, 3.30) {vResS};
+    \draw[arr] (1.82, 3.30) -- (1.82, 3.92);
+    \node[lbl, anchor=east] at (1.70, 3.78) {$+$};
+
+    \pic at (2.65, 2.25) {triodeL};
+    \draw[wire] (2.45, 1.75) -- (2.45, 0.76);
+
+    % 充电电阻 R、节点 X 与接地电容
+    \draw[wire] (2.65, 2.75) -- (2.65, 3.28);
+    \node[dot] at (2.65, 3.05) {};
+    \pic at (2.65, 3.92) {vResS};
+    \node[lbl, anchor=west] at (2.80, 3.60) {$R$};
+    \draw[wire] (2.65, 3.92) -- (2.65, 4.30);
+
+    \draw[wire] (2.65, 3.05) -- (6.12, 3.05);
+    \node[dot] at (4.45, 3.05) {};
+    \node[lbl, anchor=south west] at (4.46, 3.10) {$X$};
+    \draw[wire] (4.45, 3.05) -- (4.45, 1.94);
+    \pic at (4.45, 1.94) {vCap};
+    \draw[wire] (4.45, 1.837) -- (4.45, 0.76);
+
+    % 右侧阴极跟随三极管、阴极电阻 R_C 与自举反馈电容 C_1
+    \pic at (6.40, 3.05) {triodeL};
+    \draw[arr] (6.40, 3.55) -- (6.40, 4.38);
+    \node[lbl, anchor=west] at (6.52, 4.24) {$+$};
+
+    \draw[wire] (6.20, 2.55) -- (6.20, 1.78);
+    \node[dot] at (6.20, 2.16) {};
+    \pic at (6.20, 1.78) {vResS};
+    \draw[wire] (6.20, 1.14) -- (6.20, 0.76);
+    \node[lbl, anchor=west] at (6.36, 1.44) {$R_C$};
+    \node[lbl, anchor=west] at (6.36, 2.08) {$\dfrac{1}{g_m} \ll R_1$ 和 $R_C$};
+
+    \draw[wire] (6.20, 2.16) -- (5.32, 2.16) -- (5.32, 4.30) -- (4.163, 4.30);
+    \pic at (4.06, 4.30) {hCap};
+    \draw[wire] (2.65, 4.30) -- (4.06, 4.30);
+    \node[lbl, anchor=north] at (4.11, 4.06) {$C_1$};
+
+    % =========================================================================
+    % 上半部：三种替代馈电方式与三掷选择开关（枢轴 Y）
+    % =========================================================================
+    % 开关臂（由 Y 指向左触点）
+    \draw[arr] (2.65, 4.30) -- (1.96, 5.08);
+    \node[swdot] at (2.65, 4.30) {};
+    \node[lbl, anchor=south west] at (2.74, 4.36) {$Y$};
+
+    % 方案 1（左）：电阻 R_1 接 +E_1
+    \draw[wire] (1.90, 5.15) -- (0.95, 5.15) -- (0.95, 6.18);
+    \node[swdot] at (1.90, 5.15) {};
+    \pic at (0.95, 6.82) {vResS};
+    \node[lbl, anchor=west] at (1.10, 6.50) {$R_1$};
+    \draw[arr] (0.95, 6.82) -- (0.95, 7.52);
+    \node[lbl, anchor=east] at (0.82, 7.38) {$+$};
+    \node[lbl, anchor=west] at (1.08, 7.38) {$E_1$};
+    \node[lbl] at (0.82, 4.54) {$E \cong \dfrac{R E_1}{R + R_1}$};
+    \draw[sarr] (1.56, 4.66) .. controls (1.76, 4.74) and (1.82, 4.88) .. (1.85, 5.04);
+
+    % 方案 2（中）：二极管接 +E_1
+    \draw[wire] (2.85, 5.45) -- (2.85, 5.98);
+    \node[swdot] at (2.85, 5.45) {};
+    \pic at (3.05, 6.48) {diodeL};
+    \draw[arr] (3.05, 6.98) -- (3.05, 7.52);
+    \node[lbl, anchor=east] at (2.92, 7.38) {$+$};
+    \node[lbl, anchor=west] at (3.18, 7.38) {$E_1$};
+    \node[lbl, anchor=west] at (3.44, 5.62) {$E = E_1$};
+    \draw[sarr] (3.42, 5.56) .. controls (3.22, 5.46) and (3.10, 5.45) .. (2.96, 5.45);
+
+    % 方案 3（右）：阴极跟随三极管配电位计分压 E_1
+    \draw[wire] (3.75, 5.15) -- (4.85, 5.15) -- (4.85, 5.98);
+    \node[swdot] at (3.75, 5.15) {};
+    \pic at (5.05, 6.48) {triodeL};
+    \draw[arr] (5.05, 6.98) -- (5.05, 7.52);
+    \node[lbl, anchor=west] at (5.18, 7.38) {$> E_1$};
+
+    \draw[arr] (5.33, 6.48) -- (6.26, 6.48);
+    \pic at (6.36, 6.80) {vResS};
+    \draw[arr] (6.36, 6.80) -- (6.36, 7.52);
+    \node[lbl, anchor=west] at (6.48, 7.38) {$+$};
+    \draw[arr] (6.36, 6.16) -- (6.36, 5.68);
+    \node[lbl] at (5.88, 5.84) {$E_1$};
+    \draw[sarr] (5.96, 6.02) .. controls (6.06, 6.18) and (6.10, 6.30) .. (6.10, 6.44);
+
+    \node[lbl, anchor=west] at (5.02, 5.02) {$E \cong E_1$};
+    \draw[sarr] (4.98, 4.98) .. controls (4.62, 4.86) and (4.22, 5.04) .. (3.86, 5.12);
+\end{tikzpicture}

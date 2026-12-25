@@ -1,0 +1,125 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        wave/.style={line width=0.80pt},
+        dot/.style={fill=black, circle, inner sep=1.12pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=2.2pt, width=1.4pt]}, line width=0.50pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.14);
+            \draw[wire] (-0.20, -0.14) -- (0.20, -0.14);
+            \draw[wire] (-0.13, -0.21) -- (0.13, -0.21);
+            \draw[wire] (-0.06, -0.28) -- (0.06, -0.28);
+        },
+        vResS/.pic={
+            \draw[wire] (0, 0) -- (0, -0.04)
+            -- (0.085, -0.09) -- (-0.085, -0.17) -- (0.085, -0.25)
+            -- (-0.085, -0.33) -- (0.085, -0.41) -- (-0.085, -0.49)
+            -- (0, -0.53) -- (0, -0.58);
+        },
+        vCap/.pic={
+            \draw[line width=0.92pt] (-0.16, 0) -- (0.16, 0);
+            \draw[line width=0.92pt] (-0.16, -0.13) .. controls (-0.05, -0.085) and (0.05, -0.085) .. (0.16, -0.13);
+        },
+        pentL/.pic={
+            \draw[wire] (0, 0) circle (0.56);
+            \draw[line width=1.04pt] (-0.22, 0.30) -- (0.22, 0.30);
+            \draw[wire] (0, 0.30) -- (0, 0.56);
+            \draw[wire, dash pattern=on 2.4pt off 1.7pt] (-0.29, 0.16) -- (0.29, 0.16);
+            \draw[wire, dash pattern=on 2.4pt off 1.7pt] (-0.29, 0.02) -- (0.29, 0.02);
+            \draw[wire, dash pattern=on 2.4pt off 1.7pt] (-0.29, -0.12) -- (0.29, -0.12);
+            \draw[wire] (0.20, -0.34) -- (0.20, -0.26) -- (-0.20, -0.26) -- (-0.20, -0.56);
+        },
+        pentR/.pic={
+            \draw[wire] (0, 0) circle (0.56);
+            \draw[line width=1.04pt] (-0.22, 0.30) -- (0.22, 0.30);
+            \draw[wire] (0, 0.30) -- (0, 0.56);
+            \draw[wire, dash pattern=on 2.4pt off 1.7pt] (-0.29, 0.16) -- (0.29, 0.16);
+            \draw[wire, dash pattern=on 2.4pt off 1.7pt] (-0.29, 0.02) -- (0.29, 0.02);
+            \draw[wire, dash pattern=on 2.4pt off 1.7pt] (-0.29, -0.12) -- (0.29, -0.12);
+            \draw[wire] (-0.20, -0.34) -- (-0.20, -0.26) -- (0.20, -0.26) -- (0.20, -0.56);
+        }
+    ]
+    % 顶部公共屏极母线、负载电阻与输出端
+    \draw[arr] (2.95, 4.44) -- (7.88, 4.44);
+    \node[lbl, anchor=south] at (7.22, 4.50) {输出};
+    \node[dot] at (4.10, 4.44) {};
+    \draw[wire] (4.10, 4.44) -- (4.10, 4.60);
+    \pic at (4.10, 5.18) {vResS};
+    \draw[arr] (4.10, 5.18) -- (4.10, 5.74);
+    \node[lbl, anchor=west] at (4.22, 5.58) {$+$};
+
+    % 左五极管 V_1 与右五极管 V_2
+    \pic at (2.95, 2.95) {pentL};
+    \draw[wire] (2.95, 3.51) -- (2.95, 4.44);
+    \node[lbl, anchor=south west] at (3.32, 3.54) {$V_1$};
+
+    \pic at (5.25, 2.95) {pentR};
+    \draw[wire] (5.25, 3.51) -- (5.25, 4.44);
+    \node[dot] at (5.25, 4.44) {};
+    \node[lbl, anchor=south east] at (4.88, 3.54) {$V_2$};
+
+    % V_1 阴极偏压电阻、抑制栅连接与旁路电容
+    \draw[wire] (2.75, 2.39) -- (2.75, 1.48);
+    \pic at (2.75, 1.48) {vResS};
+    \draw[wire] (2.75, 0.90) -- (2.75, 0.65);
+    \pic at (2.75, 0.65) {gnd};
+    \draw[wire] (3.24, 3.11) -- (3.78, 3.11) -- (3.78, 1.38);
+    \pic at (3.78, 1.38) {vCap};
+    \draw[wire] (3.78, 1.285) -- (3.78, 0.65);
+    \pic at (3.78, 0.65) {gnd};
+    \draw[wire] (2.75, 1.72) -- (3.78, 1.72);
+    \node[dot] at (2.75, 1.72) {};
+    \node[dot] at (3.78, 1.72) {};
+
+    % V_2 阴极偏压电阻、抑制栅连接与旁路电容
+    \draw[wire] (5.45, 2.39) -- (5.45, 1.48);
+    \pic at (5.45, 1.48) {vResS};
+    \draw[wire] (5.45, 0.90) -- (5.45, 0.65);
+    \pic at (5.45, 0.65) {gnd};
+    \draw[wire] (4.96, 3.11) -- (4.42, 3.11) -- (4.42, 1.38);
+    \pic at (4.42, 1.38) {vCap};
+    \draw[wire] (4.42, 1.285) -- (4.42, 0.65);
+    \pic at (4.42, 0.65) {gnd};
+    \draw[wire] (4.42, 1.72) -- (5.45, 1.72);
+    \node[dot] at (4.42, 1.72) {};
+    \node[dot] at (5.45, 1.72) {};
+
+    % 左侧 V_1 帘栅极与互补开关方波（1 高，2 低）
+    \draw[wire] (0.35, 2.97) -- (2.66, 2.97);
+    \draw[wave] (0.35, 3.22) -- (0.55, 3.22) -- (0.55, 3.84) -- (1.05, 3.84)
+    -- (1.05, 3.22) -- (1.92, 3.22) -- (1.92, 3.84) -- (2.14, 3.84);
+    \draw[line width=0.50pt] (0.55, 3.92) -- (0.55, 4.16);
+    \draw[line width=0.50pt] (1.05, 3.92) -- (1.05, 4.16);
+    \draw[line width=0.50pt] (1.92, 3.92) -- (1.92, 4.16);
+    \draw[sarr] (0.68, 4.04) -- (0.55, 4.04);
+    \draw[sarr] (0.92, 4.04) -- (1.05, 4.04);
+    \node[lbl, anchor=south] at (0.80, 4.00) {1};
+    \draw[sarr] (1.32, 4.04) -- (1.05, 4.04);
+    \draw[sarr] (1.65, 4.04) -- (1.92, 4.04);
+    \node[lbl, anchor=south] at (1.485, 4.00) {2};
+
+    % 右侧 V_2 帘栅极与互补开关方波（1 低，2 高）
+    \draw[wire] (5.54, 2.97) -- (7.85, 2.97);
+    \draw[wave] (6.06, 3.84) -- (6.28, 3.84) -- (6.28, 3.22) -- (6.78, 3.22)
+    -- (6.78, 3.84) -- (7.65, 3.84) -- (7.65, 3.22) -- (7.85, 3.22);
+    \draw[line width=0.50pt] (6.28, 3.92) -- (6.28, 4.16);
+    \draw[line width=0.50pt] (6.78, 3.92) -- (6.78, 4.16);
+    \draw[line width=0.50pt] (7.65, 3.92) -- (7.65, 4.16);
+    \draw[sarr] (6.41, 4.04) -- (6.28, 4.04);
+    \draw[sarr] (6.65, 4.04) -- (6.78, 4.04);
+    \node[lbl, anchor=south] at (6.53, 4.00) {1};
+    \draw[sarr] (7.05, 4.04) -- (6.78, 4.04);
+    \draw[sarr] (7.38, 4.04) -- (7.65, 4.04);
+    \node[lbl, anchor=south] at (7.215, 4.00) {2};
+
+    % 左右控制栅极输入引线与信号标注
+    \draw[wire] (2.66, 2.83) -- (2.28, 2.83) -- (1.62, 1.38) -- (0.35, 1.38);
+    \node[lbl] at (0.98, 2.12) {$+$ 来自源 1\\的信号};
+
+    \draw[wire] (5.54, 2.83) -- (5.92, 2.83) -- (6.58, 1.38) -- (7.85, 1.38);
+    \node[lbl] at (7.22, 2.12) {$+$ 来自源 2\\的信号};
+\end{tikzpicture}

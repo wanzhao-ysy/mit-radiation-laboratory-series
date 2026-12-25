@@ -1,0 +1,157 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        dline/.style={line width=0.60pt, dash pattern=on 3.2pt off 2.2pt},
+        blk/.style={draw, line width=0.76pt, fill=white, font=\scriptsize, align=center, inner sep=3.2pt},
+        dot/.style={fill=black, circle, inner sep=1.12pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.68pt},
+        lbl/.style={font=\scriptsize, align=center},
+        coil3/.pic={
+            \foreach \k in {0, 1, 2} {
+                \draw[wire] ({0.15*\k}, 0) arc (180:0:0.075 and 0.090);
+            }
+        },
+        coil3b/.pic={
+            \foreach \k in {0, 1, 2} {
+                \draw[wire] ({0.15*\k}, 0) arc (180:360:0.075 and 0.090);
+            }
+        }
+    ]
+    % =========================================================================
+    % 1. 天线与发送机（Transmitter）
+    % =========================================================================
+    \draw[wire] (0.72, 5.26) .. controls (1.02, 5.02) and (1.02, 4.56) .. (0.72, 4.32);
+    \draw[wire] (0.94, 4.79) -- (1.28, 4.79);
+    \node[lbl, anchor=west] at (1.16, 5.14) {天线};
+    \draw[dline] (1.28, 4.79) -- (1.28, 2.74);
+
+    % 发送机转子（倾角 30 deg，中心 (1.28, 2.74)）
+    \coordinate (TR1) at (1.085, 2.627);
+    \coordinate (TR2) at (1.475, 2.853);
+    \pic[rotate=30] at (TR1) {coil3};
+
+    % 发送机三相 Y 形定子（星点 (2.52, 3.35)）
+    \coordinate (TS0) at (2.52, 3.35);
+    \coordinate (TS1) at ($(TS0) + (150:0.72)$);
+    \coordinate (TS2) at ($(TS0) + (30:0.72)$);
+    \coordinate (TS3) at ($(TS0) + (-90:0.72)$);
+    \draw[wire] (TS0) -- ++(150:0.13);
+    \pic[rotate=150] at ($(TS0) + (150:0.13)$) {coil3};
+    \draw[wire] ($(TS0) + (150:0.58)$) -- (TS1);
+    \draw[wire] (TS0) -- ++(30:0.13);
+    \pic[rotate=30] at ($(TS0) + (30:0.13)$) {coil3b};
+    \draw[wire] ($(TS0) + (30:0.58)$) -- (TS2);
+    \draw[wire] (TS0) -- ++(-90:0.13);
+    \pic[rotate=-90] at ($(TS0) + (-90:0.13)$) {coil3};
+    \draw[wire] ($(TS0) + (-90:0.58)$) -- (TS3);
+    \node[lbl, anchor=north] at (2.72, 2.34) {发送机};
+
+    % =========================================================================
+    % 2. 罗盘与差动器（Compass + Differential）
+    % =========================================================================
+    \node[blk, minimum width=1.18cm, minimum height=0.52cm] (comp) at (6.88, 5.18) {罗盘};
+    \draw[dline] (comp.south) -- (6.88, 2.98);
+
+    % 差动器左半：三相 Y 形定子（星点 (5.58, 3.35)）
+    \coordinate (DS0) at (5.58, 3.35);
+    \coordinate (DS1) at ($(DS0) + (150:0.72)$);
+    \coordinate (DS2) at ($(DS0) + (30:0.72)$);
+    \coordinate (DS3) at ($(DS0) + (-90:0.72)$);
+    \draw[wire] (DS0) -- ++(150:0.13);
+    \pic[rotate=150] at ($(DS0) + (150:0.13)$) {coil3};
+    \draw[wire] ($(DS0) + (150:0.58)$) -- (DS1);
+    \draw[wire] (DS0) -- ++(30:0.13);
+    \pic[rotate=30] at ($(DS0) + (30:0.13)$) {coil3b};
+    \draw[wire] ($(DS0) + (30:0.58)$) -- (DS2);
+    \draw[wire] (DS0) -- ++(-90:0.13);
+    \pic[rotate=-90] at ($(DS0) + (-90:0.13)$) {coil3};
+    \draw[wire] ($(DS0) + (-90:0.58)$) -- (DS3);
+
+    % 差动器右半：三相 Y 形转子（星点 (6.88, 2.98)）
+    \coordinate (DR0) at (6.88, 2.98);
+    \coordinate (DR1) at ($(DR0) + (150:0.68)$);
+    \coordinate (DR2) at ($(DR0) + (30:0.68)$);
+    \coordinate (DR3) at ($(DR0) + (-90:0.68)$);
+    \draw[wire] (DR0) -- ++(150:0.11);
+    \pic[rotate=150] at ($(DR0) + (150:0.11)$) {coil3};
+    \draw[wire] ($(DR0) + (150:0.56)$) -- (DR1);
+    \draw[wire] (DR0) -- ++(30:0.11);
+    \pic[rotate=30] at ($(DR0) + (30:0.11)$) {coil3b};
+    \draw[wire] ($(DR0) + (30:0.56)$) -- (DR2);
+    \draw[wire] (DR0) -- ++(-90:0.11);
+    \pic[rotate=-90] at ($(DR0) + (-90:0.11)$) {coil3};
+    \draw[wire] ($(DR0) + (-90:0.56)$) -- (DR3);
+    \node[lbl, anchor=north] at (6.15, 2.02) {差动器};
+
+    % =========================================================================
+    % 3. 转发器（Repeater）与伺服反馈回路
+    % =========================================================================
+    % 转发器三相 Y 形定子（星点 (9.42, 3.35)）
+    \coordinate (RS0) at (9.42, 3.35);
+    \coordinate (RS1) at ($(RS0) + (150:0.72)$);
+    \coordinate (RS2) at ($(RS0) + (30:0.72)$);
+    \coordinate (RS3) at ($(RS0) + (-90:0.72)$);
+    \draw[wire] (RS0) -- ++(150:0.13);
+    \pic[rotate=150] at ($(RS0) + (150:0.13)$) {coil3};
+    \draw[wire] ($(RS0) + (150:0.58)$) -- (RS1);
+    \draw[wire] (RS0) -- ++(30:0.13);
+    \pic[rotate=30] at ($(RS0) + (30:0.13)$) {coil3b};
+    \draw[wire] ($(RS0) + (30:0.58)$) -- (RS2);
+    \draw[wire] (RS0) -- ++(-90:0.13);
+    \pic[rotate=-90] at ($(RS0) + (-90:0.13)$) {coil3};
+    \draw[wire] ($(RS0) + (-90:0.58)$) -- (RS3);
+    \node[lbl, anchor=north] at (9.32, 2.18) {转发器};
+
+    % 转发器转子（正交取向 -60 deg，垂直于 +30 deg 发送机转子，中心对齐转发器轴 x=10.56）
+    \coordinate (RR1) at (10.448, 3.245);
+    \coordinate (RR2) at ($(RR1) + (-60:0.45)$);
+    \pic[rotate=-60] at (RR1) {coil3b};
+
+    % 放大器、电动机、齿轮方框
+    \node[blk, minimum width=1.42cm, minimum height=0.82cm] (amp) at (11.98, 3.05) {放大器};
+    \node[blk, minimum width=1.08cm, minimum height=0.58cm] (mot) at (11.98, 1.24) {电动机};
+    \node[blk, minimum width=1.02cm, minimum height=0.58cm] (gear) at (10.56, 1.24) {齿轮};
+
+    % 转发器转子 -> 放大器
+    \draw[wire] (RR1) -- (amp.west |- RR1);
+    \draw[wire] (RR2) -- (amp.west |- RR2);
+
+    % 放大器 -> 电动机（两根竖直控制引线）
+    \draw[wire] (11.78, 2.64) -- (11.78, 1.53);
+    \draw[wire] (12.18, 2.64) -- (12.18, 1.53);
+
+    % 电动机 -> 齿轮（水平虚线轴）-> 转发器轴与输出箭头（竖直虚线轴）
+    \draw[dline] (mot.west) -- (gear.east);
+    \draw[dline] (gear.north) -- (10.56, 5.10);
+    \draw[arr] (10.56, 4.30) -- (10.56, 4.72);
+    \node[lbl, anchor=west] at (10.68, 4.54) {输出};
+    \node[lbl, anchor=south] at (10.56, 5.14) {转发器轴};
+
+    % =========================================================================
+    % 4. 三相定子与差动器联络线
+    % =========================================================================
+    % 发送机定子 -> 差动器定子
+    \draw[wire] (TS1) -- ++(-0.18, 0) -- ++(0, 1.24) -| (4.68, 3.71) -- (DS1);
+    \draw[wire] (TS2) -- ++(0.18, 0) -- ++(0, 0.78) -| (6.36, 3.71) -- (DS2);
+    \draw[wire] (TS3) -- ++(0, -0.18) -| (DS3);
+
+    % 差动器转子 -> 转发器定子
+    \draw[wire] (DR1) -- ++(0, 0.22) -- (7.58, 4.46) -- (8.54, 4.46) |- (RS1);
+    \draw[wire] (DR2) -- ++(0.14, 0) -- ++(0, 0.78) -| (10.22, 3.71) -- (RS2);
+    \draw[wire] (DR3) -- ++(0, -0.12) -| (RS3);
+
+    % =========================================================================
+    % 5. 底部交流电源母线（馈至发送机转子与伺服电动机励磁参考）
+    % =========================================================================
+    \draw[wire] (-0.20, 0.64) -- (11.78, 0.64) -- (11.78, 0.95);
+    \draw[wire] (-0.20, 0.30) -- (12.18, 0.30) -- (12.18, 0.95);
+    \node[lbl, anchor=north west] at (-0.20, 0.24) {交流电源线};
+
+    % 发送机转子引出至交流电源母线（带实心节点）
+    \draw[wire] (TR2) -- (1.68, 2.853) -- (1.68, 0.64);
+    \node[dot] at (1.68, 0.64) {};
+    \draw[wire] (TR1) -- (0.88, 2.627) -- (0.88, 0.30);
+    \node[dot] at (0.88, 0.30) {};
+\end{tikzpicture}

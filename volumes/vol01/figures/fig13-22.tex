@@ -1,0 +1,56 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.76pt},
+        dwire/.style={line width=0.68pt, dash pattern=on 3.2pt off 2.2pt},
+        wave/.style={line width=0.84pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.2pt]}, line width=0.74pt},
+        darr/.style={{Stealth[length=2.8pt, width=1.7pt]}-{Stealth[length=2.8pt, width=1.7pt]}, line width=0.58pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.16);
+            \draw[wire] (-0.22, -0.16) -- (0.22, -0.16);
+            \draw[wire] (-0.14, -0.24) -- (0.14, -0.24);
+            \draw[wire] (-0.07, -0.32) -- (0.07, -0.32);
+        },
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.05)
+            -- (0.10, -0.11) -- (-0.10, -0.21) -- (0.10, -0.31)
+            -- (-0.10, -0.41) -- (0.10, -0.51) -- (-0.10, -0.61)
+            -- (0, -0.66) -- (0, -0.72);
+        }
+    ]
+    % 上部波形：左侧输入锯齿波，右侧削去底部的锯齿波
+    \draw[wave] (0.20, 2.48) -- (0.50, 2.48) -- (1.40, 3.58) -- (1.40, 2.48)
+    -- (1.90, 2.48) -- (2.80, 3.58) -- (2.80, 2.48) -- (3.12, 2.48);
+
+    \draw[dwire] (3.26, 2.48) -- (5.98, 2.48);
+    \draw[wave] (3.26, 2.86) -- (3.61, 2.86) -- (4.20, 3.58) -- (4.20, 2.86)
+    -- (5.01, 2.86) -- (5.60, 3.58) -- (5.60, 2.86) -- (5.92, 2.86);
+    \draw[darr] (6.00, 2.48) -- (6.00, 2.86);
+    \node[lbl, anchor=west] at (6.06, 2.67) {$E_0$};
+
+    % 下部电路：偏置二极管底部削波电路
+    % 输入端与源阻抗接地支路
+    \draw[wire] (0.45, 1.48) -- (2.76, 1.48);
+    \node[dot] at (1.35, 1.48) {};
+    \draw[wire] (1.35, 1.48) -- (1.35, 1.24);
+    \pic at (1.35, 1.24) {vRes};
+    \pic at (1.35, 0.52) {gnd};
+    \node[lbl, anchor=west] at (1.58, 0.62) {$Z_n < Z_L$};
+
+    % 水平二极管（左侧屏极，右侧阴极）
+    \draw[wire] (3.00, 1.48) circle (0.50);
+    \draw[line width=1.05pt] (2.76, 1.24) -- (2.76, 1.72);
+    \draw[wire] (3.30, 1.24) -- (3.22, 1.24) -- (3.22, 1.72) -- (5.60, 1.72);
+
+    % 输出负载 Z_L 与偏置电位 E_0
+    \node[dot] at (4.85, 1.72) {};
+    \draw[wire] (4.85, 1.72) -- (4.85, 1.24);
+    \draw[wire] (4.35, 0.52) rectangle (5.35, 1.24);
+    \node[lbl] at (4.85, 0.88) {$Z_L$};
+    \draw[arr] (4.85, 0.52) -- (4.85, 0.06);
+    \node[lbl, anchor=west] at (4.96, 0.22) {$E_0$};
+\end{tikzpicture}

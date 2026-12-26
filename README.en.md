@@ -2,47 +2,80 @@
 
 [中文](./README.md) | English
 
-Chinese translation and modern `LuaLaTeX` re-typesetting of the 28-volume *MIT Radiation Laboratory Series* (Louis N. Ridenour, Editor-in-Chief, McGraw-Hill, 1947–1953).
+A Chinese translation, full SI-unit conversion, and modern `LuaLaTeX` vector re-typesetting of the 28-volume *MIT Radiation Laboratory Series* (Louis N. Ridenour, Editor-in-Chief, McGraw-Hill, 1947–1953).
 
-## Overview
+## Progress
 
-- **Translation & Editorial Notes**: Volume-by-volume Chinese translation based on the original 1947–1953 editions, preserving original page anchors and editorial errata notes.
-- **Typesetting Engine**: Built natively on `LuaLaTeX` with the `ctexbook` document class in an understated academic monograph layout.
-- **Body Fonts**: Chinese text is set in the open-source CTeX `yinshui` font family; English (Latin) text is set in `New Computer Modern`.
-- **Mathematics**: Native OpenType mathematical typesetting via `unicode-math` using `New Computer Modern Math`.
-- **SI Units**: Physical quantities, equations, and numerical tables are systematically rewritten in the International System of Units (SI) and formatted with `siunitx`.
-- **Cross-References & Index**: Full table of contents and PDF bookmarks, semantic hyperlinks across chapters, equations, figures, and tables via `zref-clever`, and automated back-of-book index generation via `imakeidx` and `upmendex`.
-- **Vector Illustrations**: Circuit schematics, system block diagrams, and data plots are redrawn as scalable vector graphics.
+| Vol. | Title | Status | Highlights |
+| :---: | :--- | :---: | :--- |
+| 00 | Board of Editors, Series Contents & Foreword | Completed | 5 pp. (`vol00.pdf`) |
+| 01 | **Radar System Engineering** (*雷达系统工程*) | **Completed** | 17 chapters, 536 pp.: 300+ pure B&W TikZ vectors, 165 cleaned grayscale photos, 33 SI tables, 573 indexed terms (`vol01.pdf`) |
+| 02 | Radar Aids to Navigation (*雷达助航设备*) | Up Next | Planned |
 
-## Volumes
+<details>
+<summary>Show all 28 planned volumes (1 / 28 completed)</summary>
 
-| Vol. | Title | Chinese Title | Editor(s) / Author(s) | Status |
-| :---: | :--- | :--- | :--- | :---: |
-| 1 | *Radar System Engineering* | 雷达系统工程 | Louis N. Ridenour | Completed |
-| 2 | *Radar Aids to Navigation* | 雷达助航设备 | John S. Hall | Planned |
-| 3 | *Radar Beacons* | 雷达信标 | Arthur Roberts | Planned |
-| 4 | *LORAN: Long Range Navigation* | 罗兰远距导航系统 | J. A. Pierce, A. A. McKenzie, R. H. Woodward | Planned |
-| 5 | *Pulse Generators* | 脉冲发生器 | G. N. Glasoe, J. V. Lebacqz | Planned |
-| 6 | *Microwave Magnetrons* | 微波磁控管 | George B. Collins | Planned |
-| 7 | *Klystrons and Microwave Triodes* | 速调管与微波三极管 | Donald R. Hamilton, Julian K. Knipp, J. B. Horner Kuper | Planned |
-| 8 | *Principles of Microwave Circuits* | 微波电路原理 | C. G. Montgomery, R. H. Dicke, E. M. Purcell | Planned |
-| 9 | *Microwave Transmission Circuits* | 微波传输电路 | George L. Ragan | Planned |
-| 10 | *Waveguide Handbook* | 波导手册 | N. Marcuvitz | Planned |
-| 11 | *Technique of Microwave Measurements* | 微波测量技术 | Carol G. Montgomery | Planned |
-| 12 | *Microwave Antenna Theory and Design* | 微波天线理论与设计 | Samuel Silver | Planned |
-| 13 | *Propagation of Short Radio Waves* | 短无线电波的传播 | Donald E. Kerr | Planned |
-| 14 | *Microwave Duplexers* | 微波双工器 | Louis D. Smullin, Carol G. Montgomery | Planned |
-| 15 | *Crystal Rectifiers* | 晶体整流器 | Henry C. Torrey, Charles A. Whitmer | Planned |
-| 16 | *Microwave Mixers* | 微波混频器 | Robert V. Pound | Planned |
-| 17 | *Components Handbook* | 元器件手册 | John F. Blackburn | Planned |
-| 18 | *Vacuum Tube Amplifiers* | 真空管放大器 | George E. Valley, Jr., Henry Wallman | Planned |
-| 19 | *Waveforms* | 波形电路 | Britton Chance, Vernon Hughes, Edward F. MacNichol, Jr., David Sayre, Frederic C. Williams | Planned |
-| 20 | *Electronic Time Measurements* | 电子时间测量 | Britton Chance, Robert I. Hulsizer, Edward F. MacNichol, Jr., Frederic C. Williams | Planned |
-| 21 | *Electronic Instruments* | 电子仪器 | Ivan A. Greenwood, Jr., J. Vance Holdam, Jr., Duncan Macrae, Jr. | Planned |
-| 22 | *Cathode Ray Tube Displays* | 阴极射线管显示器 | Theodore Soller, Merle A. Starr, George E. Valley, Jr. | Planned |
-| 23 | *Microwave Receivers* | 微波接收机 | S. N. Van Voorhis | Planned |
-| 24 | *Threshold Signals* | 阈信号 | James L. Lawson, George E. Uhlenbeck | Planned |
-| 25 | *Theory of Servomechanisms* | 伺服机构理论 | Hubert M. James, Nathaniel B. Nichols, Ralph S. Phillips | Planned |
-| 26 | *Radar Scanners and Radomes* | 雷达扫描器与雷达罩 | W. M. Cady, M. B. Karelitz, Louis A. Turner | Planned |
-| 27 | *Computing Mechanisms and Linkages* | 计算机构与连杆机构 | Antonín Svoboda | Planned |
-| 28 | *Index* | 总索引 | Keith Henney | Planned |
+1. **Radar System Engineering** — 雷达系统工程 *(Completed)*
+2. Radar Aids to Navigation — 雷达助航设备
+3. Radar Beacons — 雷达信标
+4. LORAN: Long Range Navigation — 罗兰远距导航系统
+5. Pulse Generators — 脉冲发生器
+6. Microwave Magnetrons — 微波磁控管
+7. Klystrons and Microwave Triodes — 速调管与微波三极管
+8. Principles of Microwave Circuits — 微波电路原理
+9. Microwave Transmission Circuits — 微波传输电路
+10. Waveguide Handbook — 波导手册
+11. Technique of Microwave Measurements — 微波测量技术
+12. Microwave Antenna Theory and Design — 微波天线理论与设计
+13. Propagation of Short Radio Waves — 短无线电波的传播
+14. Microwave Duplexers — 微波双工器
+15. Crystal Rectifiers — 晶体整流器
+16. Microwave Mixers — 微波混频器
+17. Components Handbook — 元器件手册
+18. Vacuum Tube Amplifiers — 真空管放大器
+19. Waveforms — 波形电路
+20. Electronic Time Measurements — 电子时间测量
+21. Electronic Instruments — 电子仪器
+22. Cathode Ray Tube Displays — 阴极射线管显示器
+23. Microwave Receivers — 微波接收机
+24. Threshold Signals — 阈信号
+25. Theory of Servomechanisms — 伺服机构理论
+26. Radar Scanners and Radomes — 雷达扫描器与雷达罩
+27. Computing Mechanisms and Linkages — 计算机构与连杆机构
+28. Index — 总索引
+
+</details>
+
+## Editorial & Typesetting Standards
+
+- **1:1 Source Fidelity**: Translated page-by-page from the 1947–1953 originals with margin page anchors (`[p. N]` / `[pp. M–N]`) and separate translator notes for verified original errata.
+- **Full SI Conversion**: CGS/Gaussian electromagnetic equations are rewritten in rationalized SI; numerical tables, worked examples, data curves, and photographed inch scales are consistently converted to SI (`siunitx`).
+- **Crisp B&W Vector Graphics**: Schematics, block diagrams, data plots, and technical line drawings are redrawn in pure black-and-white native `TikZ`; historical scope and hardware photographs are preserved as cleaned single-channel grayscale plates with localized Chinese callouts.
+- **Native Academic Typography**: Built with `LuaLaTeX` and `ctexbook` (`yinshui` CJK fonts + `New Computer Modern` + `unicode-math`), featuring full chapter/part/section TOC and PDF bookmarks, `zref-clever` cross-references, and automated `upmendex` Pinyin indexing.
+
+## Building Locally
+
+Prerequisites: `TeX Live` (`LuaLaTeX`, `latexmk`, `upmendex`, and CTeX `yinshui` fonts), `just`, `uv` (Python ≥ 3.13), and `badness` (LaTeX formatter).
+
+```bash
+uv sync                 # Install helper script dependencies
+just build 01           # Build Volume 01 -> build/vol01.pdf
+just build-all          # Build all available volumes -> build/volXX.pdf
+just bundle             # Merge into omnibus PDF -> build/mit-radiation-laboratory-series.pdf
+just check 01 --strict  # Run format, log, index, and cross-reference checks
+```
+
+## Repository Layout
+
+```text
+common/    Shared style (radlab.sty), global glossary (terms.tex), foreword & emblem
+volumes/   Per-volume LaTeX sources (vol00/, vol01/, ...) and vector/grayscale figures
+scripts/   Punctuation normalizer (fmt_tex.py), gate checker (check.py), bundler (bundle.py)
+build/     Compiled PDFs and isolated intermediates (gitignored)
+```
+
+> Original 1947–1953 reference scans are kept strictly local for verification and are not tracked in this repository.
+
+## License
+
+The Chinese translation, LaTeX sources, and build scripts are released under the [MIT License](./LICENSE).

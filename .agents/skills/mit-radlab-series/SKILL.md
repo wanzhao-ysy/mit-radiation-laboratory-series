@@ -21,7 +21,7 @@ description: >-
   2. **历史照片与复杂立体机械/电子管图**：遇到荧光屏实拍照片、实验现场照片或极复杂的三维剖面图，必须先单独列出清单请用户确认保留裁图还是重绘，严禁擅自用简笔画替代或略过．
   3. **派发 Subagent 的模型选型**：不在本规范写死模型名称；每次派发 subagent 前先向用户确认编写与审核模型（**禁止静默使用 `inherit`**）．
   4. **新增宏包 / TikZ 库 / Python 依赖**：修改 `common/radlab.sty` 引入新宏包或新 TikZ 库，或执行 `uv add` 修改 `pyproject.toml` 前，必须先向用户评估确认．
-  5. **Git 提交、推送与仓库可见性**：仅在用户明确指示时执行 `git commit` / `git push`（提交信息遵循 `feat:` / `fix:` / `chore:` Conventional Commits；仓库严格保持 `private`）．
+  5. **Git 提交、推送与仓库可见性**：仅在用户明确指示时执行 `git commit` / `git push`（提交信息遵循 `feat:` / `fix:` / `chore:` Conventional Commits）；未经用户明确指示，严禁变更仓库可见性．
 - **多 Agent 译审与动态语义分块 SOP**：
   1. **预渲染正向扫描页与大章轻量摸底（避免上下文图像雪崩）**：原版 PDF 无内置 TOC 书签，先定位起止页（如第 1 卷扫描页码 = 原书阿拉伯页码 + 18），用 `uv run python` 将本章扫描页按 250 DPI 预渲染为 PNG（`>150k` 上下文会话严禁在主会话直接批量读图）：
 

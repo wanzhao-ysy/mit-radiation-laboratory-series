@@ -18,7 +18,7 @@
 
 | 卷号 | 中文书名 | 原版书名 | 主编 / 著者 | 状态 |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | 雷达系统工程 | *Radar System Engineering* | 路易斯·里德努尔（Louis N. Ridenour） | 进行中 |
+| 1 | 雷达系统工程 | *Radar System Engineering* | 路易斯·里德努尔（Louis N. Ridenour） | 已完成 |
 | 2 | 雷达助航设备 | *Radar Aids to Navigation* | 约翰·霍尔（John S. Hall） | 待开始 |
 | 3 | 雷达信标 | *Radar Beacons* | 亚瑟·罗伯茨（Arthur Roberts） | 待开始 |
 | 4 | 罗兰远距导航系统 | *LORAN: Long Range Navigation* | 约翰·皮尔斯（J. A. Pierce）、亚历山大·麦肯齐（A. A. McKenzie）、理查德·伍德沃德（R. H. Woodward） | 待开始 |
@@ -43,6 +43,6 @@
 | 23 | 微波接收机 | *Microwave Receivers* | 斯坦利·范沃里斯（S. N. Van Voorhis） | 待开始 |
 | 24 | 阈信号 | *Threshold Signals* | 詹姆斯·劳森（James L. Lawson）、乔治·乌伦贝克（George E. Uhlenbeck） | 待开始 |
 | 25 | 伺服机构理论 | *Theory of Servomechanisms* | 休伯特·詹姆斯（Hubert M. James）、纳撒尼尔·尼科尔斯（Nathaniel B. Nichols）、拉尔夫·菲利普斯（Ralph S. Phillips） | 待开始 |
-| 26 | 雷达扫描器与天线罩 | *Radar Scanners and Radomes* | 威洛比·卡迪（W. M. Cady）、迈克尔·卡雷利茨（M. B. Karelitz）、路易斯·特纳（Louis A. Turner） | 待开始 |
+| 26 | 雷达扫描器与雷达罩 | *Radar Scanners and Radomes* | 威洛比·卡迪（W. M. Cady）、迈克尔·卡雷利茨（M. B. Karelitz）、路易斯·特纳（Louis A. Turner） | 待开始 |
 | 27 | 计算机构与连杆机构 | *Computing Mechanisms and Linkages* | 安东宁·斯沃博达（Antonín Svoboda） | 待开始 |
 | 28 | 总索引 | *Index* | 基思·亨尼（Keith Henney） | 待开始 |

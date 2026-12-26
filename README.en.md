@@ -18,7 +18,7 @@ Chinese translation and modern `LuaLaTeX` re-typesetting of the 28-volume *MIT R
 
 | Vol. | Title | Chinese Title | Editor(s) / Author(s) | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | *Radar System Engineering* | 雷达系统工程 | Louis N. Ridenour | In Progress |
+| 1 | *Radar System Engineering* | 雷达系统工程 | Louis N. Ridenour | Completed |
 | 2 | *Radar Aids to Navigation* | 雷达助航设备 | John S. Hall | Planned |
 | 3 | *Radar Beacons* | 雷达信标 | Arthur Roberts | Planned |
 | 4 | *LORAN: Long Range Navigation* | 罗兰远距导航系统 | J. A. Pierce, A. A. McKenzie, R. H. Woodward | Planned |
@@ -43,6 +43,6 @@ Chinese translation and modern `LuaLaTeX` re-typesetting of the 28-volume *MIT R
 | 23 | *Microwave Receivers* | 微波接收机 | S. N. Van Voorhis | Planned |
 | 24 | *Threshold Signals* | 阈信号 | James L. Lawson, George E. Uhlenbeck | Planned |
 | 25 | *Theory of Servomechanisms* | 伺服机构理论 | Hubert M. James, Nathaniel B. Nichols, Ralph S. Phillips | Planned |
-| 26 | *Radar Scanners and Radomes* | 雷达扫描器与天线罩 | W. M. Cady, M. B. Karelitz, Louis A. Turner | Planned |
+| 26 | *Radar Scanners and Radomes* | 雷达扫描器与雷达罩 | W. M. Cady, M. B. Karelitz, Louis A. Turner | Planned |
 | 27 | *Computing Mechanisms and Linkages* | 计算机构与连杆机构 | Antonín Svoboda | Planned |
 | 28 | *Index* | 总索引 | Keith Henney | Planned |

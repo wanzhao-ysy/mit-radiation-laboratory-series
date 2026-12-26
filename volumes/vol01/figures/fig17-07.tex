@@ -1,0 +1,132 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        mech/.style={line width=0.72pt, dash pattern=on 3.2pt off 2.2pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        blk/.style={
+            draw=black, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=2.5pt,
+            minimum width=2.00cm, minimum height=0.88cm
+        },
+        circ/.style={
+            draw=black, line width=0.72pt, fill=white, circle,
+            align=center, font=\scriptsize, inner sep=1pt,
+            minimum size=1.78cm
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        sublbl/.style={font=\footnotesize}
+    ]
+    % =========================================================
+    % (a) 发射站框图（y = 8.15 .. 12.80）
+    % =========================================================
+    % 扫描器抛物面天线与机械连接
+    \draw[line width=0.88pt] (2.42, 12.22) .. controls (2.70, 12.02) and (2.70, 11.62) .. (2.42, 11.42);
+    \draw[wire] (2.50, 11.90) -- (2.50, 11.74);
+    \draw[mech] (2.50, 11.82) -- (3.08, 11.82);
+
+    % 移相器、倍频器与滤波器、振荡器、混合器、调制振荡器 f1
+    \node[circ] (ps-tx) at (3.98, 11.82) {移相器};
+    \node[blk] (mult-tx) at (3.98, 9.75) {倍频器与\\滤波器};
+    \node[blk] (osc-tx) at (6.72, 9.75) {振荡器};
+    \node[blk] (mix-tx) at (6.72, 11.82) {混合器};
+    \node[blk] (mosc-tx) at (9.52, 11.82) {调制振荡器\\$f_1$};
+
+    % (a) 信号连线
+    \draw[wire] (mult-tx.north) -- (ps-tx.south);
+    \draw[arr] (mult-tx.north) -- ($(mult-tx.north)!0.62!(ps-tx.south)$);
+    \node[lbl, anchor=east] at (3.85, 10.58) {$nf_0$};
+
+    \draw[wire] (osc-tx.west) -- (mult-tx.east);
+    \node[lbl, anchor=north] at (5.35, 9.68) {$f_0$};
+    \node[dot] at (5.35, 9.75) {};
+    \draw[wire] (5.35, 9.75) -- (5.35, 11.58) -- ($(mix-tx.west) + (0, -0.24)$);
+    \draw[arr] (5.35, 9.75) -- (5.35, 10.78);
+
+    \draw[wire] (ps-tx.east) -- (mix-tx.west);
+    \draw[arr] (ps-tx.east) -- ($(ps-tx.east)!0.60!(mix-tx.west)$);
+
+    \draw[wire] (mix-tx.east) -- (mosc-tx.west);
+    \draw[arr] (mix-tx.east) -- ($(mix-tx.east)!0.60!(mosc-tx.west)$);
+
+    \draw[arr] (mosc-tx.south) -- (9.52, 10.65);
+    \node[lbl, anchor=north] at (9.52, 10.56) {至发射机};
+
+    \node[sublbl] at (6.65, 8.35) {(a)};
+
+    % =========================================================
+    % (b) 接收站框图（y = 0.25 .. 7.65）
+    % =========================================================
+    % 顶部一行：滤波器（左）、滤波器（中）、解调器
+    \node[blk] (flt-v) at (3.25, 6.45) {滤波器};
+    \node[blk] (flt-f1) at (6.05, 6.45) {滤波器};
+    \node[blk] (dem) at (11.55, 6.45) {解调器};
+
+    % 来自接收机输入与分路
+    \draw[wire] (4.65, 7.12) -- (4.65, 6.45);
+    \draw[arr] (4.65, 7.12) -- (4.65, 6.66);
+    \node[lbl, anchor=south] at (4.65, 7.16) {来自接收机};
+    \node[dot] at (4.65, 6.45) {};
+    \draw[wire] (flt-v.east) -- (flt-f1.west);
+
+    % 视频与触发脉冲输出
+    \draw[arr] (flt-v.west) -- (1.42, 6.45);
+    \node[lbl, anchor=north] at (1.55, 6.36) {视频与\\触发脉冲};
+
+    % f1（已调）-> 解调器
+    \draw[wire] (flt-f1.east) -- (dem.west);
+    \draw[arr] (flt-f1.east) -- ($(flt-f1.east)!0.52!(dem.west)$);
+    \node[lbl, anchor=south] at (8.72, 6.54) {$f_1$（已调）};
+
+    % 中间一行：数据发送器（圆）、倍频器与滤波器、音频滤波器（左/右）
+    \node[circ] (dt-rx) at (3.25, 4.18) {数据发送器};
+    \node[blk] (mult-rx) at (6.05, 4.18) {倍频器与\\滤波器};
+    \node[blk] (af1) at (8.80, 4.18) {音频滤波器};
+    \node[blk] (af2) at (11.55, 4.18) {音频滤波器};
+
+    % 底部一行：扫描变换器、移相器（圆）、相位比较器
+    \node[blk] (sconv) at (3.25, 1.92) {扫描变换器};
+    \node[circ] (ps-rx) at (6.05, 1.92) {移相器};
+    \node[blk] (pcomp) at (8.80, 1.92) {相位比较器};
+
+    % 解调器输出分至两只音频滤波器
+    \draw[wire] (dem.south) -- (af2.north);
+    \draw[arr] (dem.south) -- (11.55, 5.45);
+    \node[dot] at (11.55, 5.20) {};
+    \draw[wire] (11.55, 5.20) -- (8.80, 5.20) -- (af1.north);
+    \draw[arr] (11.55, 5.20) -- (10.02, 5.20);
+
+    % 左音频滤波器 -> 倍频器与滤波器 -> 移相器
+    \draw[wire] (af1.west) -- (mult-rx.east);
+    \draw[arr] (af1.west) -- ($(af1.west)!0.60!(mult-rx.east)$);
+    \node[lbl, anchor=south] at (7.42, 4.26) {$f_0$};
+
+    \draw[wire] (mult-rx.south) -- (ps-rx.north);
+    \draw[arr] (mult-rx.south) -- ($(mult-rx.south)!0.65!(ps-rx.north)$);
+    \node[lbl, anchor=east] at (5.92, 3.25) {$nf_0$};
+
+    % 右音频滤波器 -> 相位比较器
+    \draw[wire] (af2.south) -- (11.55, 1.92) -- (pcomp.east);
+    \draw[arr] (11.55, 1.92) -- (10.48, 1.92);
+    \node[lbl, anchor=south] at (10.62, 2.00) {$nf_0$};
+
+    % 移相器 -> 相位比较器 -> 扫描变换器反馈线
+    \draw[wire] (ps-rx.east) -- (pcomp.west);
+    \draw[arr] (ps-rx.east) -- ($(ps-rx.east)!0.62!(pcomp.west)$);
+
+    \draw[wire] (pcomp.south) -- (8.80, 0.78) -- (3.25, 0.78) -- (sconv.south);
+
+    % 扫描变换器 -> 移相器 & 数据发送器（虚线机械轴）
+    \draw[mech] (sconv.east) -- (ps-rx.west);
+    \draw[arr] (4.30, 1.92) -- (4.72, 1.92);
+    \node[dot] at (4.88, 1.92) {};
+    \draw[mech] (4.88, 1.92) -- (4.88, 2.84) -- (3.25, 2.84) -- (dt-rx.south);
+
+    % 数据发送器输出：至显示器
+    \draw[arr] (dt-rx.west) -- (1.42, 4.18);
+    \node[lbl, anchor=east] at (1.35, 4.18) {至\\显示器};
+
+    \node[sublbl] at (6.65, 0.25) {(b)};
+\end{tikzpicture}

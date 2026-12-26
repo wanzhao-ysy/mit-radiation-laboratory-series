@@ -1,0 +1,244 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dwire/.style={line width=0.72pt, dash pattern=on 3.2pt off 2.2pt},
+        wave/.style={line width=0.74pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.2pt, width=1.9pt]}, line width=0.62pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=3pt, minimum width=1.88cm, minimum height=0.80cm},
+        dblk/.style={draw, line width=0.72pt, dash pattern=on 3.8pt off 2.4pt, fill=white, font=\scriptsize, align=center, inner sep=3pt, minimum width=1.88cm, minimum height=0.80cm},
+        lbl/.style={font=\scriptsize, align=center},
+        dish/.pic={
+            \draw[wire] (-0.28, 0.54) .. controls (0.06, 0.24) and (0.06, -0.24) .. (-0.28, -0.54);
+            \draw[wire] (-0.16, 0.15) -- (-0.16, -0.15);
+            \draw[wire] (-0.16, 0) -- (0.02, 0);
+        },
+        ant3/.pic={
+            \draw[wire] (0, 0) -- (0, 0.72);
+            \draw[wire] (-0.28, 0.44) -- (0.28, 0.44);
+            \draw[wire] (-0.28, 0.44) -- (-0.28, 0.72);
+            \draw[wire] (0.28, 0.44) -- (0.28, 0.72);
+        }
+    ]
+    % =========================================================
+    % 1. 上部：发射站框图
+    % =========================================================
+    % 扫描天线与机械联动虚线轴
+    \pic at (0.50, 15.86) {dish};
+    \draw[wire] (0.50, 15.86) -- (1.40, 15.86);
+    \draw[dwire] (1.40, 15.86) -- (1.40, 13.06);
+    \node[draw, line width=0.72pt, fill=white, minimum width=0.66cm, minimum height=0.42cm] (ang) at (1.40, 14.84) {};
+
+    % 混频器与视频开关（虚线框）
+    \node[blk] (mix) at (5.05, 14.84) {混合器};
+    \node[dblk] (vsw) at (12.25, 14.84) {视频开关};
+
+    % 角度标记 -> 混频器；视频信号 -> 混频器
+    \draw[wire] (ang.east) -- (mix.west);
+    \draw[arr] (2.82, 14.84) -- (3.25, 14.84);
+    \node[lbl, anchor=south] at (2.92, 14.92) {角度标记};
+
+    \draw[wire] (3.25, 15.84) -- (5.05, 15.84) -- (mix.north);
+    \draw[arr] (5.05, 15.72) -- (5.05, 15.42);
+    \node[lbl, anchor=south] at (4.12, 15.92) {视频信号};
+
+    % 发射站下排四框
+    \node[blk] (sig) at (1.40, 12.66) {信号发生器};
+    \node[blk] (pg) at (5.05, 12.66) {脉冲发生器};
+    \node[blk] (cod) at (8.70, 12.66) {编码器\\\zcref{fig:triple-pulse-coder}};
+    \node[dblk] (ff1) at (12.25, 12.66) {单稳态触发器};
+
+    % 下排连线 A, B, D 及至调制器
+    \draw[wire] (sig.east) -- (pg.west);
+    \draw[arr] (3.00, 12.66) -- (3.44, 12.66);
+    \node[lbl, anchor=north] at (3.22, 12.56) {$A$};
+
+    \draw[wire] (pg.east) -- (cod.west);
+    \draw[arr] (6.65, 12.66) -- (7.09, 12.66);
+    \node[lbl, anchor=north] at (6.87, 12.56) {$B$};
+
+    \draw[wire] (cod.east) -- (ff1.west);
+    \node[dot] at (10.48, 12.66) {};
+    \node[lbl, anchor=south] at (10.48, 12.74) {$D$};
+    \draw[wire] (10.48, 12.66) -- (10.48, 11.78) -- (6.05, 11.78);
+    \draw[arr] (6.60, 11.78) -- (6.05, 11.78);
+    \node[lbl, anchor=north] at (8.45, 11.70) {至调制器};
+
+    % 混频器 -> 视频开关；编码器 C -> 视频开关；单稳态触发器 E -> 视频开关
+    \draw[wire] (mix.east) -- (vsw.west);
+    \draw[wire] (cod.north) -- (8.70, 14.62) -- (11.31, 14.62);
+    \node[lbl, anchor=west] at (8.80, 14.34) {$C$};
+
+    \draw[wire] (ff1.north) -- (vsw.south);
+    \draw[arr] (12.25, 13.56) -- (12.25, 14.02);
+    \node[lbl, anchor=west] at (12.34, 13.78) {$E$};
+
+    % 视频开关输出 F 至发射机
+    \draw[wire] (vsw.north) -- (12.25, 15.86) -- (9.15, 15.86);
+    \draw[arr] (9.75, 15.86) -- (9.15, 15.86);
+    \node[lbl, anchor=south] at (10.35, 15.92) {$F$};
+    \node[lbl, anchor=north] at (10.35, 15.78) {至发射机};
+
+    % =========================================================
+    % 2. 中部：接收站框图
+    % =========================================================
+    % 接收站上排三框与接收天线
+    \node[dblk] (rsw) at (1.40, 10.20) {开关};
+    \node[blk] (rrx) at (4.22, 10.20) {接收机};
+    \draw[wire] (rrx.east) -- (5.58, 10.20);
+    \pic at (5.58, 10.20) {ant3};
+    \node[dblk] (ff2) at (7.05, 10.20) {单稳态触发器};
+
+    % 接收机 -> 节点 G -> 开关 / 视频至显示器
+    \draw[wire] (rrx.west) -- (rsw.east);
+    \draw[arr] (3.24, 10.20) -- (2.86, 10.20);
+    \node[dot] at (2.80, 10.20) {};
+    \node[lbl, anchor=north] at (2.80, 10.08) {$G$};
+    \draw[wire] (2.80, 10.20) -- (2.80, 10.98) -- (0.72, 10.98);
+    \draw[arr] (1.30, 10.98) -- (0.72, 10.98);
+    \node[lbl, anchor=south] at (1.76, 11.04) {视频至显示器};
+
+    % 接收站中排四框
+    \node[blk] (scl) at (4.22, 8.66) {分频电路};
+    \node[blk] (sqw) at (7.05, 8.66) {方波发生器};
+    \node[blk] (af) at (9.88, 8.66) {音频滤波器};
+    \node[blk, minimum width=1.74cm] (amp) at (12.46, 8.66) {放大器};
+
+    % 接收站下排三框
+    \node[blk] (dec) at (1.40, 7.38) {脉冲解码器};
+    \node[blk] (dtx) at (9.88, 7.38) {数据发送器};
+    \node[blk, minimum width=1.74cm] (mot) at (12.46, 7.38) {电动机与\\齿轮};
+
+    % 开关 H -> 脉冲解码器；单稳态触发器 M -> 开关
+    \draw[wire] (1.02, 9.80) -- (1.02, 7.78);
+    \draw[arr] (1.02, 8.88) -- (1.02, 8.42);
+    \node[lbl, anchor=east] at (0.94, 9.36) {$H$};
+
+    \draw[wire] (ff2.south) -- (7.05, 9.54) -- (1.76, 9.54) -- (1.76, 9.80);
+    \node[lbl, anchor=south] at (5.58, 9.58) {$M$};
+
+    % 脉冲解码器输出 I -> 分频电路 / 单稳态触发器 / 显示器触发
+    \draw[wire] (1.76, 7.78) -- (1.76, 9.34) -- (8.44, 9.34) -- (8.44, 10.98) -- (9.78, 10.98);
+    \draw[wire] (ff2.east) -- (8.44, 10.20);
+    \node[dot] at (8.44, 10.20) {};
+    \draw[arr] (9.20, 10.98) -- (9.78, 10.98);
+    \node[lbl, anchor=west] at (9.86, 10.98) {显示器触发};
+
+    \node[dot] at (1.76, 8.66) {};
+    \draw[wire] (1.76, 8.66) -- (scl.west);
+    \draw[arr] (2.48, 8.66) -- (2.90, 8.66);
+    \node[lbl, anchor=north] at (2.88, 8.56) {$I$};
+
+    \draw[wire] (scl.east) -- (sqw.west);
+    \draw[arr] (5.42, 8.66) -- (5.84, 8.66);
+    \node[lbl, anchor=north] at (5.64, 8.56) {$J$};
+
+    \draw[wire] (sqw.east) -- (af.west);
+    \draw[arr] (8.25, 8.66) -- (8.67, 8.66);
+    \node[lbl, anchor=north] at (8.47, 8.56) {$K$};
+
+    \draw[wire] (af.east) -- (amp.west);
+    \draw[arr] (11.00, 8.66) -- (11.40, 8.66);
+    \node[lbl, anchor=north] at (11.20, 8.56) {$L$};
+
+    % 放大器 -> 电动机与齿轮 -> 旋转虚线轴 -> 数据发射机 -> 至显示器
+    \draw[wire] (amp.south) -- (mot.north);
+    \draw[dwire] (mot.west) -- (dtx.east);
+    \draw[sarr] (11.12, 7.56) arc (105:-210:0.18 and 0.16);
+    \draw[wire] (dtx.west) -- (6.62, 7.38);
+    \draw[arr] (7.22, 7.38) -- (6.62, 7.38);
+    \node[lbl, anchor=south] at (7.72, 7.45) {至显示器};
+
+    % =========================================================
+    % 3. 下部：十路对齐波形（慢时间标度 + 展开时间标度）
+    % =========================================================
+    % --- 慢时间标度（16 周期：x = 4.50..12.90，单周期 0.525 cm） ---
+    \node[lbl] at (8.70, 6.54) {慢时间标度};
+
+    % A 处波形（f = PRF）
+    \node[lbl, anchor=east] at (3.92, 5.96) {$A$ 处波形\\$f = \text{PRF}$};
+    \draw[wave, domain=4.50:12.90, samples=260, smooth]
+    plot (\x, {5.96 - 0.22*cos(deg(2*pi*(\x - 4.50)/0.525))});
+
+    % B 与 I 处波形（每周期 1 个脉冲，共 17 个）
+    \node[lbl, anchor=east] at (3.92, 5.32) {$B$ 与 $I$ 处波形};
+    \draw[wave] (4.20, 5.26) -- (13.20, 5.26);
+    \foreach \k in {0, 1, ..., 16} {
+        \draw[wave] ({4.50 + 0.525*\k}, 5.26) -- ({4.50 + 0.525*\k}, 5.50);
+    }
+
+    % J 处波形（4:1 分频，f ≈ 120 Hz，5 个脉冲）
+    \node[lbl, anchor=east] at (3.92, 4.66) {$J$ 处波形\\$f \approx \qty{120}{Hz}$};
+    \draw[wave] (4.20, 4.62) -- (13.20, 4.62);
+    \foreach \k in {0, 4, 8, 12, 16} {
+        \draw[wave] ({4.50 + 0.525*\k}, 4.62) -- ({4.50 + 0.525*\k}, 4.86);
+    }
+
+    % K 处波形（二分频对称方波）
+    \node[lbl, anchor=east] at (3.92, 4.02) {$K$ 处波形};
+    \draw[wave] (4.20, 3.90) -- (6.60, 3.90) -- (6.60, 4.26)
+    -- (8.70, 4.26) -- (8.70, 3.90)
+    -- (10.80, 3.90) -- (10.80, 4.26)
+    -- (12.90, 4.26) -- (12.90, 3.90) -- (13.20, 3.90);
+
+    % L 处波形（基波正弦，f ≈ 60 Hz，与 K 同相）
+    \node[lbl, anchor=east] at (3.92, 3.28) {$L$ 处波形\\$f \approx \qty{60}{Hz}$};
+    \draw[wave, domain=4.20:13.20, samples=160, smooth]
+    plot (\x, {3.28 - 0.22*sin(deg(2*pi*(\x - 4.50)/4.20))});
+
+    % --- 展开时间标度 ---
+    \node[lbl] at (8.70, 2.74) {展开时间标度};
+    \node[lbl, anchor=west] at (0.72, 2.54) {各点波形：};
+
+    % B（第 1 组 5.56，第 2 组 11.38）
+    \node[lbl, anchor=east] at (3.92, 2.34) {$B$};
+    \draw[wave] (4.20, 2.30) -- (13.20, 2.30);
+    \foreach \xp in {5.56, 11.38} {
+        \draw[wave] (\xp, 2.30) -- (\xp, 2.54);
+    }
+
+    % C 与 H（三脉冲编码：间隔比 1:2）
+    \node[lbl, anchor=east] at (3.92, 1.86) {$C$ 与 $H$};
+    \draw[wave] (4.20, 1.82) -- (13.20, 1.82);
+    \foreach \xp in {5.56, 5.66, 5.86, 11.38, 11.48, 11.68} {
+        \draw[wave] (\xp, 1.82) -- (\xp, 2.06);
+    }
+
+    % D 与 I（对齐第 3 个编码脉冲）
+    \node[lbl, anchor=east] at (3.92, 1.38) {$D$ 与 $I$};
+    \draw[wave] (4.20, 1.34) -- (13.20, 1.34);
+    \foreach \xp in {5.86, 11.68} {
+        \draw[wave] (\xp, 1.34) -- (\xp, 1.58);
+    }
+
+    % E 与 M（视频选通方波：第 3 脉冲处打开，下一组前关闭）
+    \node[lbl, anchor=east] at (3.92, 0.94) {$E$ 与 $M$};
+    \draw[wave] (4.20, 0.86) -- (5.86, 0.86) -- (5.86, 1.14)
+    -- (9.68, 1.14) -- (9.68, 0.86)
+    -- (11.68, 0.86) -- (11.68, 1.14) -- (13.20, 1.14);
+
+    % F 与 G（三脉冲编码 + 选通窗内视频信号）
+    \node[lbl, anchor=east] at (3.92, 0.42) {$F$ 与 $G$};
+    \draw[wave] (4.20, 0.38) -- (5.86, 0.38);
+    \draw[wave] (9.68, 0.38) -- (11.68, 0.38);
+    \foreach \xp in {5.56, 5.66, 5.86, 11.38, 11.48, 11.68} {
+        \draw[wave] (\xp, 0.38) -- (\xp, 0.62);
+    }
+    % 选通窗内模拟视频回波起伏
+    \draw[wave] (5.86, 0.38)
+    \foreach \x in {5.92,5.98,...,9.64} {
+        -- (\x, {0.40 + 0.055*abs(sin(\x*480)) + 0.045*abs(cos(\x*930))})
+    } -- (9.68, 0.38);
+    \draw[wave] (11.68, 0.38)
+    \foreach \x in {11.74,11.80,...,13.16} {
+        -- (\x, {0.40 + 0.055*abs(sin(\x*520)) + 0.045*abs(cos(\x*890))})
+    } -- (13.20, 0.38);
+
+    % 底部视频区间双箭头标注
+    \draw[arr] (7.28, 0.08) -- (5.88, 0.08);
+    \node[lbl] at (7.77, 0.08) {视频};
+    \draw[arr] (8.26, 0.08) -- (9.66, 0.08);
+\end{tikzpicture}

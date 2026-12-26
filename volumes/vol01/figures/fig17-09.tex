@@ -1,0 +1,109 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.2pt, width=1.9pt]}, line width=0.62pt},
+        blk/.style={draw, line width=0.72pt, fill=white, align=center, font=\scriptsize, inner sep=3pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.18);
+            \draw[wire] (-0.20, -0.18) -- (0.20, -0.18);
+            \draw[wire] (-0.13, -0.26) -- (0.13, -0.26);
+            \draw[wire] (-0.06, -0.34) -- (0.06, -0.34);
+        },
+        forkant/.pic={
+            \draw[wire] (-0.52, 0.58) -- (-0.52, 0) -- (0.52, 0) -- (0.52, 0.58);
+            \draw[wire] (0, 0) -- (0, 0.58);
+        }
+    ]
+    % =========================================================
+    % 1. 上半部：发射端（扫描器同步机、发射机主体与天线）
+    % =========================================================
+    % 抛物面扫描器、馈源与虚线转轴
+    \draw[wire] (0.82, 9.18) .. controls (1.16, 8.70) and (1.16, 8.20) .. (0.82, 7.72);
+    \draw[wire] (0.76, 8.60) -- (0.76, 8.30);
+    \draw[wire] (0.76, 8.45) -- (1.45, 8.45) -- (1.45, 8.18);
+    \draw[wire, dash pattern=on 3.2pt off 2.2pt] (1.45, 8.18) -- (1.45, 6.26);
+    \draw[sarr] (1.32, 7.42) arc (125:-125:0.18 and 0.13);
+    \node[lbl, anchor=east] at (1.18, 7.28) {$\theta$};
+
+    % 交流电源电压 (f_0) 馈线与基准电压支路
+    \node[lbl, anchor=west] at (2.10, 9.02) {交流电源电压 ($f_0$)};
+    \draw[wire] (1.96, 9.00) -- (1.96, 6.32);
+    \node[dot] at (1.96, 7.70) {};
+    \draw[wire] (1.96, 7.70) -- (6.20, 7.70);
+    \draw[arr] (3.55, 7.70) -- (4.05, 7.70);
+    \node[lbl, anchor=south] at (3.65, 7.78) {$A \sin 2\muppi f_0 t$};
+
+    % 同步机斜置转子绕组（左下方接地）
+    \begin{scope}[shift={(1.96, 6.32)}, rotate=-135]
+        \draw[wire] (0, 0) -- (0.06, 0);
+        \foreach \k in {0, 1, 2, 3} {
+            \draw[wire] ({0.06 + 0.16*\k}, 0) arc (180:0:0.08 and 0.095);
+        }
+        \draw[wire] (0.70, 0) -- (0.76, 0);
+    \end{scope}
+    \draw[wire] (1.422, 5.782) -- (0.72, 5.782) -- (0.72, 5.10);
+    \pic at (0.72, 5.10) {gnd};
+
+    % 同步机竖直定子绕组（余弦分量）
+    \draw[wire] (3.15, 6.50) -- (3.15, 6.44);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (3.15, {6.44 - 0.16*\k}) arc (90:270:0.095 and 0.08);
+    }
+    \draw[wire] (3.15, 5.80) -- (3.15, 5.02) -- (1.58, 5.02);
+    \draw[wire] (3.15, 6.50) -- (6.20, 6.50);
+    \draw[arr] (4.35, 6.50) -- (4.85, 6.50);
+    \node[lbl, anchor=south] at (4.55, 6.58) {$A \cos\theta \sin 2\muppi f_0 t$};
+
+    % 同步机水平定子绕组（正弦分量）与公共地线
+    \draw[wire] (1.58, 5.50) -- (1.84, 5.50);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] ({1.84 + 0.16*\k}, 5.50) arc (180:0:0.08 and 0.095);
+    }
+    \draw[wire] (2.48, 5.50) -- (6.20, 5.50);
+    \draw[arr] (4.35, 5.50) -- (4.85, 5.50);
+    \node[lbl, anchor=south] at (4.55, 5.58) {$A \sin\theta \sin 2\muppi f_0 t$};
+    \draw[wire] (1.58, 5.50) -- (1.58, 4.92);
+    \node[dot] at (1.58, 5.02) {};
+    \pic at (1.58, 4.92) {gnd};
+
+    % 振荡器、混频器与发射机主体
+    \node[blk, minimum width=2.25cm, minimum height=2.80cm] (tx) at (7.325, 6.60) {振荡器、\\混频器\\与发射机\\主体};
+
+    % 底部视频信号与触发脉冲输入
+    \draw[wire] (4.35, 4.68) -- (7.325, 4.68) -- (7.325, 5.20);
+    \draw[arr] (5.45, 4.68) -- (5.95, 4.68);
+    \node[lbl, anchor=north] at (5.80, 4.58) {视频信号\\与触发脉冲};
+
+    % 发射天线
+    \draw[wire] (tx.east) -- (9.55, 6.60) -- (9.55, 8.70);
+    \pic at (9.55, 8.70) {forkant};
+
+    % =========================================================
+    % 2. 下半部：接收端（天线、接收机、滤波器与分离输出）
+    % =========================================================
+    \pic at (1.28, 2.72) {forkant};
+    \draw[wire] (1.28, 2.72) -- (1.28, 1.62) -- (1.88, 1.62);
+
+    \node[blk, minimum width=2.05cm, minimum height=1.48cm] (rx) at (2.905, 1.62) {接收机};
+    \draw[wire] (rx.east) -- (4.65, 1.62);
+    \node[blk, minimum width=2.05cm, minimum height=1.48cm] (flt) at (5.675, 1.62) {滤波器};
+
+    % 三路连续波输出（忠实保留原书 1947 第三行印作 B sin θ cos 2π f_0 t，详见勘误汇报）
+    \draw[arr] (6.70, 2.16) -- (10.35, 2.16);
+    \node[lbl, anchor=south] at (8.45, 2.22) {$B \sin 2\muppi f_0 t$};
+
+    \draw[arr] (6.70, 1.60) -- (10.35, 1.60);
+    \node[lbl, anchor=south] at (8.45, 1.66) {$B \cos\theta \sin 2\muppi f_0 t$};
+
+    \draw[arr] (6.70, 1.04) -- (10.35, 1.04);
+    \node[lbl, anchor=south] at (8.45, 1.10) {$B \sin\theta \sin 2\muppi f_0 t$};
+
+    % 视频信号输出
+    \draw[arr] (5.675, 0.88) -- (5.675, 0.36) -- (10.35, 0.36);
+    \node[lbl, anchor=south] at (8.10, 0.42) {视频信号};
+\end{tikzpicture}

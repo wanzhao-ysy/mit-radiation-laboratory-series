@@ -1,0 +1,185 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.64pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\scriptsize,
+            inner sep=3pt
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.05)
+            -- (0.10, -0.11) -- (-0.10, -0.21) -- (0.10, -0.31)
+            -- (-0.10, -0.41) -- (0.10, -0.51) -- (-0.10, -0.61)
+            -- (0, -0.66) -- (0, -0.72);
+        },
+        hCap/.pic={
+            \draw[line width=0.92pt] (0, -0.18) -- (0, 0.18);
+            \draw[line width=0.92pt] (0.14, -0.18) .. controls (0.09, -0.06) and (0.09, 0.06) .. (0.14, 0.18);
+        }
+    ]
+    % 原书 Fig. 17.19：点对点微波中继设备框图（上：发射机；下：接收机）
+
+    % =========================================================
+    % 上部：发射机
+    % =========================================================
+    \node[blk, minimum width=2.25cm, minimum height=0.86cm] (tref) at (3.85, 13.15) {反射极\\[-1pt]控制电压};
+    \node[blk, minimum width=2.25cm, minimum height=0.86cm] (tdc) at (7.45, 13.15) {直流\\[-1pt]放大器};
+    \node[blk, minimum width=2.25cm, minimum height=0.86cm] (tdisc) at (7.45, 11.15) {微波\\[-1pt]鉴频器};
+
+    % 直流放大器 -> 反射极控制电压（向左）
+    \draw[wire] (tdc.west) -- (tref.east);
+    \draw[arr] (5.84, 13.15) -- (5.46, 13.15);
+
+    % 微波鉴频器 -> 直流放大器（对称双折线向上）
+    \draw[wire] (6.80, 11.58) -- (6.80, 12.00) -- (7.12, 12.00) -- (7.12, 12.72);
+    \draw[arr] (7.12, 12.22) -- (7.12, 12.50);
+    \draw[wire] (8.10, 11.58) -- (8.10, 12.00) -- (7.78, 12.00) -- (7.78, 12.72);
+    \draw[arr] (7.78, 12.22) -- (7.78, 12.50);
+
+    % 发射机参考腔（圆）
+    \draw[wire] (tdisc.east) -- (9.22, 11.15);
+    \draw[wire, fill=white] (9.60, 11.15) circle (0.38);
+    \node[lbl, anchor=west] at (10.08, 11.15) {参考腔};
+
+    % 信号调制输入（经隔直电容送至 2K39 反射极；反射极控制电压经串接电阻馈入）
+    \draw[wire] (0.35, 10.65) -- (1.82, 10.65);
+    \draw[arr] (0.85, 10.65) -- (1.25, 10.65);
+    \node[lbl, anchor=south] at (1.05, 10.74) {信号};
+    \pic at (1.82, 10.65) {hCap};
+    \draw[wire] (1.96, 10.65) -- (3.44, 10.65);
+
+    \node[dot] at (2.75, 10.65) {};
+    \draw[wire] (2.75, 10.65) -- (2.75, 11.52) -- (3.85, 11.52) -- (3.85, 11.74);
+    \pic at (3.85, 12.46) {vRes};
+    \draw[wire] (3.85, 12.46) -- (tref.south);
+
+    % 2K39 反射速调管振荡器（圆心 (3.85, 10.65)，半径 0.62）
+    \draw[wire, fill=white] (3.85, 10.65) circle (0.62);
+    % 左：反射极板
+    \draw[line width=0.98pt] (3.44, 10.45) -- (3.44, 10.85);
+    % 中：谐振腔与虚线栅网盒
+    \draw[line width=0.66pt] (3.58, 10.22) -- (3.58, 11.08);
+    \draw[line width=0.62pt, dash pattern=on 2.5pt off 1.7pt] (3.70, 10.30) rectangle (4.02, 11.00);
+    % 右：阴极袖筒与引线
+    \draw[line width=0.82pt] (4.30, 10.47) -- (4.18, 10.47) -- (4.18, 10.83) -- (4.30, 10.83);
+    \draw[wire] (4.24, 10.65) -- (4.68, 10.65);
+    \node[lbl, anchor=west] at (4.48, 11.42) {2K39\\[-1pt]振荡器};
+
+    % 2K39 下部同轴耦合环与主波导（双壁）
+    \draw[wire] (3.74, 10.04) -- (3.74, 9.48) -- (3.18, 9.48) -- (3.18, 9.26) -- (10.52, 9.26);
+    \draw[wire] (3.96, 10.04) -- (3.96, 9.48) -- (7.28, 9.48);
+    % 腔内耦合小环
+    \draw[line width=0.62pt] (3.81, 9.48) -- (3.81, 10.34) arc (180:0:0.045) -- (3.90, 9.48);
+
+    % 10 dB 定向耦合器（双壁自微波鉴频器向下并向右平滑弯曲汇入主波导）
+    \draw[wire] (7.34, 10.72) -- (7.34, 9.94) .. controls (7.34, 9.66) and (7.50, 9.48) .. (7.76, 9.40);
+    \draw[wire] (7.56, 10.72) -- (7.56, 9.94) .. controls (7.56, 9.64) and (7.76, 9.48) .. (8.08, 9.48) -- (10.52, 9.48);
+
+    % 分支波导可变衰减器斜箭头
+    \draw[sarr] (7.08, 10.00) -- (7.82, 10.28);
+    \node[lbl, anchor=west] at (7.92, 10.14) {衰减器};
+
+    % 10 dB 定向耦合器指示箭头与标注
+    \draw[sarr] (7.98, 8.92) -- (7.64, 9.42);
+    \node[lbl, anchor=north] at (8.18, 8.88) {\qty{10}{dB} 定向\\[-1pt]耦合器};
+
+    % 发射抛物面天线（开口向右）
+    \draw[line width=0.84pt] (10.70, 9.96) .. controls (10.36, 9.72) and (10.36, 9.02) .. (10.70, 8.78);
+    \draw[wire] (10.52, 9.22) -- (10.52, 9.52);
+    \node[lbl, anchor=north] at (10.56, 8.70) {天线};
+
+    \node[font=\footnotesize] at (5.68, 8.66) {发射机};
+
+    % =========================================================
+    % 下部：接收机
+    % =========================================================
+    % 参考腔（左上圆）
+    \draw[wire, fill=white] (1.15, 6.25) circle (0.38);
+    \node[lbl, anchor=south] at (1.15, 6.72) {参考腔};
+    \draw[wire] (1.53, 6.25) -- (2.25, 6.25);
+
+    % AFC 稳频支路方框
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rdisc) at (3.30, 6.25) {微波\\[-1pt]鉴频器};
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rdc) at (6.20, 6.25) {直流放大器};
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rlo) at (3.30, 4.55) {本机振荡器\\[-1pt]2K39};
+
+    % 微波鉴频器 -> 直流放大器（双线向右）
+    \draw[wire] (4.35, 6.38) -- (5.15, 6.38);
+    \draw[arr] (4.58, 6.38) -- (4.92, 6.38);
+    \draw[wire] (4.35, 6.12) -- (5.15, 6.12);
+    \draw[arr] (4.58, 6.12) -- (4.92, 6.12);
+
+    % 直流放大器 -> 本机振荡器 2K39（向下折向左）
+    \draw[wire] (rdc.south) -- (6.20, 4.55) -- (rlo.east);
+    \draw[arr] (5.45, 4.55) -- (5.10, 4.55);
+
+    % 本机振荡器 2K39 -> 微波鉴频器（向上）
+    \draw[wire] (rlo.north) -- (rdisc.south);
+    \draw[arr] (3.30, 5.24) -- (3.30, 5.56);
+
+    % 接收主信号链方框
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rmix) at (3.30, 2.20) {混频器};
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rif) at (6.15, 2.20) {中频放大器};
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (ragc) at (9.00, 2.20) {自动增益\\[-1pt]控制};
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rlim) at (9.00, 4.55) {限幅器};
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rifd) at (11.85, 4.55) {中频\\[-1pt]鉴频器};
+    \node[blk, minimum width=2.10cm, minimum height=0.84cm] (rvid) at (11.85, 2.20) {视频\\[-1pt]放大器};
+
+    % 本机振荡器 -> 可变衰减器 -> 混频器
+    \draw[wire] (rlo.south) -- (3.30, 3.60);
+    \draw[arr] (3.30, 4.02) -- (3.30, 3.74);
+    \draw[wire, fill=white] (3.16, 3.12) rectangle (3.44, 3.60);
+    \draw[sarr] (3.00, 3.04) -- (3.62, 3.68);
+    \node[lbl, anchor=west] at (3.66, 3.36) {衰减器};
+    \draw[wire] (3.30, 3.12) -- (rmix.north);
+
+    % 接收抛物面天线（开口向左）
+    \draw[line width=0.84pt] (0.58, 2.80) .. controls (0.92, 2.56) and (0.92, 1.84) .. (0.58, 1.60);
+    \draw[wire] (0.64, 2.20) -- (rmix.west);
+    \draw[wire] (0.72, 2.06) -- (0.72, 2.34);
+    \node[lbl, anchor=south] at (0.76, 2.90) {天线};
+
+    % 混频器 -> 中频放大器（向右）
+    \draw[wire] (rmix.east) -- (rif.west);
+    \draw[arr] (4.56, 2.20) -- (4.90, 2.20);
+
+    % 中频放大器顶出分两路：向上入限幅器，向下入自动增益控制
+    \draw[wire] (rif.north) -- (6.15, 3.40) -- (9.00, 3.40);
+    \node[dot] at (9.00, 3.40) {};
+    \draw[wire] (9.00, 3.40) -- (rlim.south);
+    \draw[arr] (9.00, 3.64) -- (9.00, 3.94);
+    \draw[wire] (9.00, 3.40) -- (ragc.north);
+    \draw[arr] (9.00, 3.16) -- (9.00, 2.86);
+
+    % 自动增益控制 -> 中频放大器（反馈向左）
+    \draw[wire] (ragc.west) -- (rif.east);
+    \draw[arr] (7.74, 2.20) -- (7.40, 2.20);
+
+    % 手动增益控制（自下向上馈入自动增益控制）
+    \draw[wire] (9.22, 1.18) -- (9.00, 1.18) -- (ragc.south);
+    \draw[arr] (9.00, 1.32) -- (9.00, 1.62);
+    \node[lbl, anchor=west] at (9.28, 1.18) {手动增益控制};
+
+    % 限幅器 -> 中频鉴频器 -> 视频放大器 -> 信号输出
+    \draw[wire] (rlim.east) -- (rifd.west);
+    \draw[arr] (10.26, 4.55) -- (10.60, 4.55);
+
+    \draw[wire] (rifd.south) -- (rvid.north);
+    \draw[arr] (11.85, 3.55) -- (11.85, 3.22);
+
+    \draw[arr] (rvid.south) -- (11.85, 0.96);
+    \node[lbl, anchor=north] at (11.85, 0.88) {信号};
+
+    \node[font=\footnotesize] at (6.95, 0.72) {接收机};
+\end{tikzpicture}

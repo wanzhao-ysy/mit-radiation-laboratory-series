@@ -1,0 +1,412 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.10pt},
+        arr/.style={-{Stealth[length=3.6pt, width=2.1pt]}, line width=0.68pt},
+        sarr/.style={-{Stealth[length=3.0pt, width=1.8pt]}, line width=0.62pt},
+        blk/.style={draw, line width=0.70pt, fill=white, align=center, font=\scriptsize, inner sep=1.8pt},
+        lbl/.style={font=\scriptsize, align=center, inner sep=1.2pt},
+        gndS/.pic={
+            \draw[wire] (0, 0) -- (0, -0.12);
+            \draw[wire] (-0.14, -0.12) -- (0.14, -0.12);
+            \draw[wire] (-0.09, -0.18) -- (0.09, -0.18);
+            \draw[wire] (-0.04, -0.24) -- (0.04, -0.24);
+        },
+        vCapS/.pic={
+            \draw[line width=0.88pt] (-0.14, 0) -- (0.14, 0);
+            \draw[line width=0.88pt] (-0.14, -0.12) .. controls (-0.05, -0.075) and (0.05, -0.075) .. (0.14, -0.12);
+            \draw[wire] (0, -0.086) -- (0, -0.12);
+        }
+    ]
+    % =========================================================
+    % 1. 顶部：分析器（Analyzer）与扫描变换器（Scan converter）
+    % =========================================================
+    % 分析器 L 形虚线外框
+    \draw[wire, dash pattern=on 4.2pt off 2.6pt]
+    (0.32, 19.50) -- (14.64, 19.50) -- (14.64, 11.10) -- (5.52, 11.10)
+    -- (5.52, 13.78) -- (0.32, 13.78) -- cycle;
+    \node[lbl] at (10.30, 11.38) {分析器};
+
+    % --- 第 1 排：脉冲分选顺序链（9 个方框，y = 18.02）---
+    \node[blk, minimum width=0.92cm, minimum height=0.86cm] (dec) at (0.94, 18.02) {解码器};
+    \node[blk, minimum width=0.90cm, minimum height=0.86cm] (msw) at (2.30, 18.02) {主开关};
+    \node[blk, minimum width=1.04cm, minimum height=0.94cm] (ff1) at (3.92, 18.02) {单稳态\\触发器\\\qty{600}{\micro s}};
+    \node[blk, minimum width=0.96cm, minimum height=0.86cm] (ssw) at (5.56, 18.02) {正弦脉\\冲开关};
+    \node[blk, minimum width=1.04cm, minimum height=0.94cm] (ff2) at (7.30, 18.02) {单稳态\\触发器\\\qty{600}{\micro s}};
+    \node[blk, minimum width=0.96cm, minimum height=0.86cm] (csw) at (8.94, 18.02) {余弦脉\\冲开关};
+    \node[blk, minimum width=1.00cm, minimum height=0.94cm] (ff3) at (10.68, 18.02) {单稳态\\触发器\\\qty{40}{\micro s}};
+    \node[blk, minimum width=1.04cm, minimum height=0.86cm] (modsw) at (12.34, 18.02) {调制器\\脉冲开关};
+    \node[blk, minimum width=1.10cm, minimum height=0.94cm] (ff4) at (13.94, 18.02) {单稳态\\触发器\\\qty{2500}{\micro s}};
+
+    % 第 1 排横向主链连线
+    \draw[sarr] (0.04, 18.02) -- (dec.west);
+    \draw[sarr] (dec.east) -- (msw.west);
+    \node[lbl, anchor=south] at (1.68, 18.06) {1};
+
+    \draw[sarr] (msw.east) -- (ff1.west);
+    \node[lbl, anchor=north] at (3.06, 17.94) {$H$};
+    \node[dot] at (3.08, 18.02) {};
+
+    \draw[sarr] (ff1.east) -- (ssw.west);
+    \node[lbl, anchor=south] at (4.58, 18.06) {$+$};
+    \node[lbl, anchor=north] at (4.76, 17.94) {$I$};
+    \node[lbl, anchor=south] at (4.96, 18.06) {2};
+
+    \draw[sarr] (ssw.east) -- (ff2.west);
+    \node[lbl, anchor=south] at (6.41, 18.08) {正弦\\脉冲};
+
+    \draw[sarr] (ff2.east) -- (csw.west);
+    \node[lbl, anchor=south] at (7.96, 18.06) {$+$};
+    \node[lbl, anchor=north] at (8.14, 17.94) {$K$};
+    \node[lbl, anchor=south] at (8.34, 18.06) {2};
+
+    \draw[sarr] (csw.east) -- (ff3.west);
+    \node[lbl, anchor=south] at (9.80, 18.08) {余弦\\脉冲};
+
+    \draw[sarr] (ff3.east) -- (modsw.west);
+    \node[lbl, anchor=north] at (11.34, 17.94) {$+$};
+    \node[lbl, anchor=north] at (11.58, 17.94) {$M$};
+    \node[lbl, anchor=south] at (11.68, 18.06) {2};
+
+    \draw[sarr] (modsw.east) -- (ff4.west);
+
+    % 顶部 H 脉冲分配母线（送至 3 个开关的 1 栅）与主开关遮蔽反馈 N
+    \draw[wire] (3.08, 18.02) -- (3.08, 18.88) -- (12.34, 18.88);
+    \node[dot] at (5.56, 18.88) {};
+    \draw[sarr] (5.56, 18.88) -- (ssw.north);
+    \node[lbl, anchor=west] at (5.64, 18.66) {1};
+    \node[dot] at (8.94, 18.88) {};
+    \draw[sarr] (8.94, 18.88) -- (csw.north);
+    \draw[sarr] (12.34, 18.88) -- (modsw.north);
+
+    % 触发脉冲输出（右侧）与 2500 μs 反馈母线 N
+    \node[dot] at (13.12, 18.02) {};
+    \draw[arr] (13.12, 18.02) -- (13.12, 18.92) -- (15.58, 18.92);
+    \node[lbl, anchor=south] at (15.10, 18.98) {触发脉冲};
+
+    \draw[wire] (ff4.north) -- (13.94, 19.28) -- (2.30, 19.28);
+    \draw[sarr] (2.30, 19.28) -- (msw.north);
+    \node[lbl, anchor=east] at (2.22, 18.66) {2};
+    \node[lbl, anchor=west] at (14.04, 18.70) {$N$};
+
+    % --- 第 2 排：正弦再生追踪环路（y = 15.86）---
+    \node[blk, minimum width=1.02cm, minimum height=0.84cm] (saw) at (1.06, 15.86) {锯齿波\\发生器};
+    \node[blk, minimum width=0.96cm, minimum height=0.84cm] (bdio) at (2.44, 15.86) {偏置\\二极管};
+    \node[blk, minimum width=0.94cm, minimum height=0.84cm] (amp1) at (3.78, 15.86) {放大器};
+    \node[blk, minimum width=0.98cm, minimum height=0.84cm] (lkov) at (5.52, 15.86) {闭锁\\电路};
+    \node[blk, minimum width=1.02cm, minimum height=0.84cm] (ff5) at (7.38, 15.86) {单稳态\\触发器};
+    \node[blk, minimum width=0.98cm, minimum height=0.84cm] (cmp) at (8.96, 15.86) {比较\\电路};
+    \node[blk, minimum width=0.98cm, minimum height=0.84cm] (cf1) at (10.52, 15.86) {阴极\\跟随器};
+    \node[blk, minimum width=0.96cm, minimum height=0.84cm] (mod) at (11.96, 15.86) {调制器};
+    \node[blk, minimum width=0.94cm, minimum height=0.84cm] (amp2) at (13.26, 15.86) {放大器};
+
+    % 第 1 排至第 2 排控制连线
+    \draw[wire] (ff1.south) -- (3.92, 16.66) -- (1.06, 16.66);
+    \draw[sarr] (1.06, 16.66) -- (saw.north);
+
+    \draw[sarr] (saw.east) -- (bdio.west);
+    \draw[sarr] (bdio.east) -- (amp1.west);
+    \draw[sarr] (amp1.east) -- (lkov.west);
+
+    % 闭锁电路 -> 正弦开关 3 栅 (J)
+    \draw[sarr] (5.56, 16.28) -- (ssw.south);
+    \node[lbl, anchor=east] at (5.48, 17.34) {3};
+    \node[lbl, anchor=west] at (5.64, 17.34) {$J$};
+
+    % 闭锁电路 -> 延迟线 -> 单稳态触发器
+    \draw[wire] (lkov.east) -- (6.18, 15.86);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] ({6.18 + 0.12*\k}, 15.86) arc (180:0:0.06 and 0.075);
+    }
+    \draw[wire] (6.66, 15.86) -- (ff5.west);
+    \draw[wire] (6.16, 15.70) -- (6.68, 15.70);
+    \draw[wire] (6.42, 15.70) -- (6.42, 15.60);
+    \pic at (6.42, 15.60) {gndS};
+
+    % 单稳态触发器 -> 双线至比较电路
+    \draw[sarr] (7.89, 16.04) -- (8.47, 16.04);
+    \draw[sarr] (7.89, 15.68) -- (8.47, 15.68);
+
+    % 正弦脉冲 -> 比较电路顶部
+    \node[dot] at (6.41, 18.02) {};
+    \draw[wire] (6.41, 18.02) -- (6.41, 16.86) -- (8.96, 16.86);
+    \draw[sarr] (8.96, 16.86) -- (cmp.north);
+
+    % 比较电路 -> 积分电容 -> 阴极跟随器 -> 调制器 -> 放大器
+    \draw[wire] (cmp.east) -- (cf1.west);
+    \node[dot] at (9.74, 15.86) {};
+    \draw[wire] (9.74, 15.86) -- (9.74, 15.54);
+    \pic at (9.74, 15.54) {vCapS};
+    \draw[wire] (9.74, 15.42) -- (9.74, 15.32);
+    \pic at (9.74, 15.32) {gndS};
+
+    \draw[sarr] (cf1.east) -- (mod.west);
+    \draw[sarr] (mod.east) -- (amp2.west);
+
+    % A + B sin θ（需要时）输出
+    \node[dot] at (11.24, 15.86) {};
+    \draw[arr] (11.24, 15.86) -- (11.24, 14.94) -- (16.18, 14.94);
+    \node[lbl, anchor=south west, fill=white, inner sep=1pt] at (14.74, 15.00) {$A + B\sin\theta$};
+    \node[lbl, anchor=north west, fill=white, inner sep=1pt] at (14.74, 14.86) {（需要时）};
+
+    % --- 第 3 排：相敏检波器与反馈阴极跟随器（y = 14.34）---
+    \node[blk, minimum width=1.02cm, minimum height=0.80cm] (cf2) at (1.10, 14.34) {阴极\\跟随器};
+    \node[blk, minimum width=1.18cm, minimum height=0.80cm] (psd) at (2.68, 14.34) {相敏\\检波器};
+
+    \draw[sarr] (psd.west) -- (cf2.east);
+    \draw[wire] (cf2.north) -- (1.10, 15.08) -- (2.44, 15.08);
+    \draw[sarr] (2.44, 15.08) -- (bdio.south);
+
+    % 60 Hz 基准母线与放大器交流输出反馈
+    \draw[wire] (12.68, 14.52) -- (3.27, 14.52);
+    \draw[sarr] (3.85, 14.52) -- (3.27, 14.52);
+    \node[lbl, anchor=south] at (12.38, 14.56) {\qty{60}{Hz}};
+    \node[dot] at (11.96, 14.52) {};
+    \draw[sarr] (11.96, 14.52) -- (mod.south);
+
+    \draw[wire] (amp2.south) -- (13.26, 14.16) -- (3.27, 14.16);
+    \draw[sarr] (3.85, 14.16) -- (3.27, 14.16);
+
+    % --- 第 4 排：余弦电路（右侧分析器内）与 3 条顶部连接母线 ---
+    \node[blk, minimum width=1.45cm, minimum height=1.36cm] (cosc) at (6.72, 12.24) {余弦\\电路};
+
+    % 线路 1：第 2 只 600 μs 单稳态触发器 -> 余弦电路
+    \draw[wire] (ff2.south) -- (7.30, 17.04) -- (13.94, 17.04) -- (13.94, 12.74) -- (7.445, 12.74);
+    \draw[sarr] (8.10, 12.74) -- (7.445, 12.74);
+
+    % 线路 2：余弦电路 -> 余弦脉冲开关 3 栅 (L)
+    \draw[wire] (7.445, 12.40) -- (14.16, 12.40) -- (14.16, 17.18) -- (8.94, 17.18);
+    \draw[sarr] (7.445, 12.40) -- (8.10, 12.40);
+    \draw[sarr] (8.94, 17.18) -- (csw.south);
+    \node[lbl, anchor=east] at (8.86, 17.34) {$L$};
+    \node[lbl, anchor=west] at (9.02, 17.34) {3};
+
+    % 线路 3：余弦脉冲输出 -> 余弦电路
+    \node[dot] at (9.80, 18.02) {};
+    \draw[wire] (9.80, 18.02) -- (9.80, 17.32) -- (14.38, 17.32) -- (14.38, 12.06) -- (7.445, 12.06);
+    \draw[sarr] (8.10, 12.06) -- (7.445, 12.06);
+
+    % 线路 4：A + B cos θ（需要时）输出
+    \draw[arr] (7.445, 11.72) -- (16.18, 11.72);
+    \node[lbl, anchor=south west, fill=white, inner sep=1pt] at (14.74, 11.78) {$A + B\cos\theta$};
+    \node[lbl, anchor=north west, fill=white, inner sep=1pt] at (14.74, 11.64) {（需要时）};
+
+    % --- 左下：扫描变换器（Scan converter）---
+    \draw[wire, dash pattern=on 4.2pt off 2.6pt] (0.32, 10.62) rectangle (4.98, 13.56);
+    \node[lbl] at (3.68, 10.86) {扫描变换器};
+
+    \node[blk, minimum width=1.28cm, minimum height=0.56cm] (scAmp) at (1.24, 13.08) {放大器};
+    \node[blk, minimum width=1.28cm, minimum height=0.56cm] (scMot) at (1.24, 12.26) {电动机};
+    \node[blk, minimum width=1.28cm, minimum height=0.64cm] (scDat) at (1.24, 11.34) {数据\\发送器};
+
+    \draw[sarr] (scAmp.south) -- (scMot.north);
+    \draw[wire, dash pattern=on 3.0pt off 2.0pt] (scMot.south) -- (scDat.north);
+
+    % 扫描变换器内同步机（竖直定子接正弦放大器反馈，水平定子接余弦电路）
+    \node[dot] at (3.92, 14.16) {};
+    \draw[wire] (3.92, 14.16) -- (3.92, 12.74);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (3.92, {12.74 - 0.135*\k}) arc (90:-90:0.08 and 0.0675);
+    }
+    \draw[wire] (3.92, 12.20) -- (3.92, 11.50);
+    \node[dot] at (3.92, 11.66) {};
+    \pic at (3.92, 11.50) {gndS};
+
+    % 水平定子绕组（来自余弦电路左输出）
+    \draw[wire] (cosc.west) -- (4.58, 12.24) -- (4.58, 11.20) -- (2.74, 11.20) -- (2.74, 11.66) -- (2.88, 11.66);
+    \draw[sarr] (5.55, 12.24) -- (5.05, 12.24);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] ({2.88 + 0.135*\k}, 11.66) arc (180:0:0.0675 and 0.08);
+    }
+    \draw[wire] (3.42, 11.66) -- (3.92, 11.66);
+
+    % 斜置转子绕组
+    \begin{scope}[shift={(3.92, 11.66)}, rotate=135]
+        \draw[wire] (0, 0) -- (0.34, 0);
+        \foreach \k in {0, 1, 2, 3} {
+            \draw[wire] ({0.34 + 0.135*\k}, 0) arc (180:0:0.0675 and 0.08);
+        }
+        \draw[wire] (0.88, 0) -- (1.14, 0);
+    \end{scope}
+    \draw[wire] (3.114, 12.466) -- (2.50, 13.08) -- (scAmp.east);
+    \draw[wire, dash pattern=on 3.0pt off 2.0pt] (scMot.east) -- (3.32, 12.26);
+
+    % 角度数据输出线
+    \draw[arr] (scDat.south) -- (1.24, 10.22) -- (14.62, 10.22);
+    \node[lbl, anchor=south] at (13.95, 10.28) {角度数据};
+
+    % =========================================================
+    % 2. 中部：同步器（Synchronizer，y = 6.2 .. 9.8）
+    % =========================================================
+    % 基准脉冲 300 Hz 馈线
+    \draw[wire] (0.58, 9.52) -- (4.70, 9.52);
+    \draw[sarr] (4.70, 9.52) -- (4.70, 9.04);
+    \node[lbl, anchor=south] at (2.82, 9.56) {基本脉冲 \qty{300}{Hz}};
+    \node[dot] at (1.98, 9.52) {};
+    \draw[sarr] (1.98, 9.52) -- (1.98, 9.04);
+
+    % 同步器方框
+    \node[blk, minimum width=1.56cm, minimum height=0.86cm] (vdel1) at (1.98, 8.60) {可变延迟\\电路};
+    \node[blk, minimum width=1.46cm, minimum height=0.86cm] (coder) at (4.70, 8.60) {三脉冲\\编码器};
+    \node[blk, minimum width=1.46cm, minimum height=0.86cm] (sw) at (9.86, 8.60) {开关};
+
+    \node[blk, minimum width=1.56cm, minimum height=0.86cm] (vdel2) at (1.98, 7.12) {可变延迟\\电路};
+    \node[blk, minimum width=1.46cm, minimum height=0.86cm] (fdelA) at (4.70, 7.12) {固定延迟 (a)\\\qty{30}{\micro s}};
+    \node[blk, minimum width=1.74cm, minimum height=0.86cm] (fdelB) at (7.48, 7.12) {固定延迟 (b)\\（等于编码时间）};
+    \node[blk, minimum width=1.46cm, minimum height=0.86cm] (ff6) at (9.86, 7.12) {单稳态\\触发器\\\qty{2500}{\micro s}};
+
+    % sin θ 与 cos θ 输入
+    \draw[sarr] (0.50, 8.60) -- (vdel1.west);
+    \node[lbl, anchor=south] at (0.84, 8.66) {$\sin\theta$};
+    \draw[sarr] (0.50, 7.12) -- (vdel2.west);
+    \node[lbl, anchor=south] at (0.84, 7.18) {$\cos\theta$};
+
+    % A (正弦脉冲) 与 B (余弦脉冲)
+    \draw[sarr] (vdel1.east) -- (coder.west);
+    \node[lbl, anchor=south] at (3.38, 8.66) {正弦\\脉冲};
+    \node[lbl, anchor=north] at (2.98, 8.54) {$A$};
+    \node[dot] at (3.20, 8.60) {};
+    \draw[wire] (3.20, 8.60) -- (3.20, 7.90) -- (1.98, 7.90);
+    \draw[sarr] (1.98, 7.90) -- (vdel2.north);
+
+    \draw[sarr] (vdel2.east) -- (fdelA.west);
+    \node[lbl, anchor=south] at (3.20, 7.18) {余弦\\脉冲};
+    \node[lbl, anchor=north] at (2.98, 7.06) {$B$};
+    \node[dot] at (3.62, 7.12) {};
+    \draw[sarr] (3.62, 7.12) -- (3.62, 8.38) -- (3.97, 8.38);
+
+    % C 与单刀双掷开关 X / Y
+    \draw[wire] (fdelA.east) -- (fdelB.west);
+    \node[lbl, anchor=north] at (5.66, 7.06) {$C$};
+    \node[dot] at (6.04, 7.12) {};
+    \draw[wire] (6.04, 7.12) -- (6.04, 7.36);
+    \draw[wire, fill=white] (6.04, 7.36) circle (0.045);
+    \draw[wire] (6.01, 7.40) -- (5.84, 7.69);
+    \draw[wire, fill=white] (5.82, 7.72) circle (0.055);
+    \draw[wire, fill=white] (6.24, 7.72) circle (0.055);
+    \node[lbl, anchor=south] at (5.82, 7.80) {$X$};
+    \node[lbl, anchor=south] at (6.24, 7.80) {$Y$};
+    \draw[wire] (5.765, 7.72) -- (4.70, 7.72);
+    \draw[sarr] (4.70, 7.72) -- (coder.south);
+
+    % D (编码脉冲)、视频信号 Z、开关与输出 G / D
+    \draw[sarr] (coder.east) -- (sw.west);
+    \node[lbl, anchor=south] at (5.70, 8.66) {$D$};
+    \node[lbl, anchor=south] at (7.05, 8.66) {编码脉冲};
+
+    \node[dot] at (7.30, 8.60) {};
+    \draw[arr] (7.30, 8.60) -- (7.30, 7.82) -- (13.85, 7.82);
+    \node[lbl, anchor=south] at (12.60, 7.88) {仅脉冲};
+    \node[lbl, anchor=north] at (12.60, 7.76) {$D$（需要时）};
+
+    \draw[wire] (6.52, 9.36) -- (9.86, 9.36);
+    \draw[sarr] (9.86, 9.36) -- (sw.north);
+    \node[lbl, anchor=south] at (7.86, 9.40) {视频信号};
+    % 忠实保留原书 1947 开关上方标号 Z（详见勘误汇报）
+    \node[lbl, anchor=west] at (9.96, 9.20) {$Z$};
+
+    \draw[arr] (sw.east) -- (13.85, 8.60);
+    \node[lbl, anchor=south] at (12.22, 8.98) {$G$};
+    \node[lbl, anchor=south] at (12.22, 8.64) {视频+脉冲};
+    \node[lbl, anchor=north] at (12.22, 8.54) {至发射机};
+
+    % E (调制器触发) 与 2500 μs 开关控制
+    \draw[sarr] (fdelB.east) -- (ff6.west);
+    \node[lbl, anchor=south] at (8.72, 7.18) {$E$};
+    \node[dot] at (8.74, 7.12) {};
+    \draw[arr] (8.74, 7.12) -- (8.74, 6.44) -- (13.85, 6.44);
+    \node[lbl, anchor=south] at (12.60, 6.50) {至调制器};
+
+    \draw[wire] (ff6.north) -- (sw.south);
+
+    \node[lbl] at (5.35, 6.32) {同步器};
+
+    % =========================================================
+    % 3. 底部：发射端与接收端对齐波形
+    % =========================================================
+    % --- 左列：发射端 ---
+    \node[lbl] at (5.00, 5.74) {发射端};
+
+    % 展宽标度 6 轨：tb=3.55, ts=4.65, tc=6.20, tp=6.72, tm=6.92
+    \node[lbl, anchor=east] at (2.64, 5.32) {基本脉冲};
+    \draw[wire] (2.74, 5.26) -- (3.55, 5.26) -- (3.55, 5.52) -- (3.55, 5.26) -- (7.36, 5.26);
+
+    \node[lbl, anchor=east] at (2.64, 4.80) {$A$—正弦脉冲};
+    \draw[wire] (2.74, 4.74) -- (4.65, 4.74) -- (4.65, 5.00) -- (4.65, 4.74) -- (7.36, 4.74);
+
+    \node[lbl, anchor=east] at (2.64, 4.28) {$B$—余弦脉冲};
+    \draw[wire] (2.74, 4.22) -- (6.20, 4.22) -- (6.20, 4.48) -- (6.20, 4.22) -- (7.36, 4.22);
+
+    \node[lbl, anchor=east] at (2.64, 3.76) {$C$—预调制器脉冲};
+    \draw[wire] (2.74, 3.70) -- (6.72, 3.70) -- (6.72, 3.96) -- (6.72, 3.70) -- (7.36, 3.70);
+
+    \node[lbl, anchor=east] at (2.64, 3.24) {$D$—编码脉冲};
+    \draw[wire] (2.74, 3.18) -- (7.36, 3.18);
+    \foreach \cx in {3.55, 4.65, 6.20, 6.72} {
+        \fill[black] (\cx, 3.18) rectangle ({\cx + 0.045}, 3.44);
+        \fill[black] ({\cx + 0.075}, 3.18) rectangle ({\cx + 0.120}, 3.44);
+        \fill[black] ({\cx + 0.150}, 3.18) rectangle ({\cx + 0.195}, 3.44);
+    }
+
+    \node[lbl, anchor=east] at (2.64, 2.72) {$E$—调制器脉冲};
+    \draw[wire] (2.74, 2.66) -- (6.92, 2.66) -- (6.92, 2.92) -- (6.92, 2.66) -- (7.36, 2.66);
+
+    % 压缩时间标度 3 轨
+    \node[lbl] at (5.05, 2.24) {（压缩时间标度）};
+
+    \node[lbl, anchor=east] at (2.64, 1.80) {脉冲（未示\\出编码）};
+    \draw[wire] (2.74, 1.72) -- (7.36, 1.72);
+    \foreach \px in {3.50, 3.72, 4.02, 4.18, 5.78, 6.02, 6.30, 6.46} {
+        \draw[wire] (\px, 1.72) -- (\px, 1.98);
+    }
+
+    \node[lbl, anchor=east] at (2.64, 1.12) {$F$—开关\\波形};
+    \draw[wire] (2.74, 1.24) -- (3.36, 1.24) -- (3.36, 0.98) -- (4.18, 0.98) -- (4.18, 1.24)
+    -- (5.64, 1.24) -- (5.64, 0.98) -- (6.46, 0.98) -- (6.46, 1.24) -- (7.36, 1.24);
+
+    \node[lbl, anchor=east] at (2.64, 0.44) {$G$—送往\\发射机的信号};
+    \draw[wire] (2.74, 0.34) -- (7.36, 0.34);
+    \foreach \px in {3.50, 3.72, 4.02, 4.18, 5.78, 6.02, 6.30, 6.46} {
+        \draw[wire] (\px, 0.34) -- (\px, 0.60);
+    }
+    \draw[line width=0.58pt]
+    (4.24, 0.34) -- (4.30, 0.56) -- (4.36, 0.36) -- (4.42, 0.48) -- (4.48, 0.35)
+    -- (4.55, 0.62) -- (4.62, 0.36) -- (4.68, 0.52) -- (4.76, 0.35) -- (4.84, 0.46)
+    -- (4.92, 0.35) -- (5.00, 0.58) -- (5.08, 0.36) -- (5.16, 0.48) -- (5.24, 0.35)
+    -- (5.32, 0.54) -- (5.40, 0.36) -- (5.48, 0.44) -- (5.56, 0.34);
+    \draw[line width=0.58pt]
+    (6.52, 0.34) -- (6.58, 0.54) -- (6.65, 0.36) -- (6.72, 0.60) -- (6.79, 0.35)
+    -- (6.86, 0.48) -- (6.94, 0.35) -- (7.02, 0.56) -- (7.10, 0.36) -- (7.18, 0.46)
+    -- (7.26, 0.34);
+
+    % --- 右列：接收端（展宽时间标度）---
+    \node[lbl] at (13.05, 5.74) {接收端（展宽时间标度）};
+
+    % 关键时刻：tb=11.48, ts=12.58, tc=14.08, tm=14.72
+    \node[lbl, anchor=east] at (10.64, 5.24) {$H$—解码\\脉冲};
+    \draw[wire] (10.76, 5.18) -- (15.46, 5.18);
+    \foreach \px/\pl in {11.48/{基本}, 12.58/{正弦}, 14.08/{余弦}, 14.72/{调制}} {
+        \draw[wire] (\px, 5.18) -- (\px, 5.46);
+        \node[lbl, anchor=north] at (\px, 5.12) {\pl};
+    }
+
+    \node[lbl, anchor=east] at (10.64, 4.38) {$I$—正弦开关\\波形};
+    \draw[wire] (10.76, 4.28) -- (11.48, 4.28) -- (11.48, 4.54) -- (13.48, 4.54) -- (13.48, 4.28) -- (15.46, 4.28);
+
+    \node[lbl, anchor=east] at (10.64, 3.58) {$J$—\qty{25}{\micro s} 脉冲};
+    \draw[wire] (10.76, 3.48) -- (12.48, 3.48) -- (12.48, 3.74) -- (12.68, 3.74) -- (12.68, 3.48) -- (15.46, 3.48);
+
+    \node[lbl, anchor=east] at (10.64, 2.78) {$K$—余弦开关\\波形};
+    \draw[wire] (10.76, 2.68) -- (12.58, 2.68) -- (12.58, 2.94) -- (14.52, 2.94) -- (14.52, 2.68) -- (15.46, 2.68);
+
+    \node[lbl, anchor=east] at (10.64, 1.98) {$L$—\qty{25}{\micro s} 脉冲};
+    \draw[wire] (10.76, 1.88) -- (13.98, 1.88) -- (13.98, 2.14) -- (14.18, 2.14) -- (14.18, 1.88) -- (15.46, 1.88);
+
+    \node[lbl, anchor=east] at (10.64, 1.18) {$M$—调制器\\开关波形};
+    \draw[wire] (10.76, 1.08) -- (14.08, 1.08) -- (14.08, 1.34) -- (15.02, 1.34) -- (15.02, 1.08) -- (15.46, 1.08);
+
+    \node[lbl, anchor=east] at (10.64, 0.38) {$N$—主开关\\波形};
+    \draw[wire] (10.76, 0.56) -- (14.72, 0.56) -- (14.72, 0.30) -- (15.46, 0.30);
+\end{tikzpicture}

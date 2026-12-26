@@ -1,0 +1,337 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        blk/.style={
+            draw, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=2.5pt
+        },
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.3pt]}, line width=0.72pt},
+        dashbox/.style={line width=0.68pt, dash pattern=on 5.0pt off 3.2pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        lbl/.style={font=\scriptsize, align=center},
+        llbl/.style={font=\scriptsize, align=left},
+        sec/.style={font=\scriptsize, fill=white, inner sep=2pt}
+    ]
+    % 原书 Fig. 17.20（第二部分，p. 729）：地面至地面雷达中继系统总框图
+    % 注：左下角解码器两方框已按 Gate #1 订正原书“1A, V1B”“3100/μ sec”与“图 16.3”误印
+
+    % =========================================================
+    % 1. 信号切换与混合 #1（y = 16.58 .. 20.88）
+    % =========================================================
+    \draw[dashbox] (0.20, 16.58) rectangle (10.75, 20.88);
+    \node[sec] at (5.48, 16.58) {信号切换与混合 \#1};
+
+    \node[blk, minimum width=1.95cm, minimum height=1.14cm] (vm1a) at (5.15, 19.50) {视频\\[-1pt]混合器};
+    \node[blk, minimum width=1.95cm, minimum height=1.14cm] (vm1b) at (5.15, 17.64) {视频\\[-1pt]混合器};
+    \node[blk, minimum width=2.25cm, minimum height=1.14cm] (ff80) at (9.15, 19.50) {\qty{80}{km}\\[-1pt]单稳态触发器};
+    \node[blk, minimum width=2.25cm, minimum height=1.14cm] (vsw1) at (9.15, 17.64) {视频\\[-1pt]开关};
+
+    % 左侧 7 路输入线与标注
+    \draw[wire] (0.20, 20.36) -- (7.45, 20.36) -- (7.45, 19.50) -- (ff80.west);
+    \draw[arr] (2.40, 20.36) -- (3.00, 20.36);
+    \node[llbl, anchor=south west] at (0.32, 20.38) {调制器脉冲};
+
+    \foreach \y/\txt in {19.90/{下波束视频}, 19.50/{下波束角标记}, 19.10/{距离标记}} {
+        \draw[wire] (0.20, \y) -- (vm1a.west |- 0, \y);
+        \draw[arr] (3.10, \y) -- (3.65, \y);
+        \node[llbl, anchor=south west] at (0.32, {\y + 0.01}) {\txt};
+    }
+    \foreach \y/\txt in {18.04/{MTI 视频}, 17.64/{上波束角标记}, 17.24/{距离标记}} {
+        \draw[wire] (0.20, \y) -- (vm1b.west |- 0, \y);
+        \draw[arr] (3.10, \y) -- (3.65, \y);
+        \node[llbl, anchor=south west] at (0.32, {\y + 0.01}) {\txt};
+    }
+
+    % 内部连线（A 与双视频输入）
+    \draw[wire] (ff80.south) -- (vsw1.north);
+    \draw[arr] (9.15, 18.78) -- (9.15, 18.36);
+    \node[lbl, anchor=east] at (9.06, 18.58) {$A$};
+
+    \draw[wire] (vm1a.east) -- (6.95, 19.50) -- (6.95, 17.84) -- (vsw1.west |- 0, 17.84);
+    \draw[arr] (6.95, 18.88) -- (6.95, 18.42);
+    \draw[wire] (vm1b.east |- 0, 17.44) -- (vsw1.west |- 0, 17.44);
+    \draw[arr] (6.95, 17.44) -- (7.55, 17.44);
+
+    % 发射机 #1
+    \node[blk, minimum width=1.88cm, minimum height=0.98cm] (tx1) at (12.65, 17.64) {发射机\\[-1pt]\#1};
+    \draw[wire] (vsw1.east) -- (tx1.west);
+    \draw[arr] (10.95, 17.64) -- (11.45, 17.64);
+    \node[lbl, anchor=south] at (11.20, 17.70) {$B$};
+
+    % =========================================================
+    % 2. 脉冲编码器（y = 12.22 .. 16.14）
+    % =========================================================
+    \draw[dashbox] (0.20, 12.22) rectangle (10.75, 16.14);
+    \node[sec] at (5.48, 12.22) {脉冲编码器};
+
+    \node[blk, minimum width=1.95cm, minimum height=0.94cm] (cod3) at (5.00, 14.88) {三脉冲\\[-1pt]编码器};
+    \node[blk, minimum width=2.25cm, minimum height=0.94cm] (azt) at (9.15, 14.88) {方位脉冲\\[-1pt]定时器};
+    \node[blk, minimum width=1.92cm, minimum height=0.90cm] (sc3) at (1.58, 13.24) {三分频电路};
+    \node[blk, minimum width=1.95cm, minimum height=0.90cm] (d16t) at (5.00, 13.24) {\qty{16}{\micro s}\\[-1pt]延迟};
+    \node[blk, minimum width=2.25cm, minimum height=0.90cm] (bo) at (9.15, 13.24) {间歇\\[-1pt]振荡器};
+
+    % 左侧输入：来自扫描器的交流信号与调制器脉冲
+    \draw[wire] (0.20, 15.60) -- (9.15, 15.60) -- (azt.north);
+    \draw[arr] (3.45, 15.60) -- (4.00, 15.60);
+    \node[llbl, anchor=south west] at (0.32, 15.62) {来自扫描器的交流信号};
+
+    \draw[wire] (0.20, 14.88) -- (cod3.west);
+    \draw[arr] (2.60, 14.88) -- (3.15, 14.88);
+    \node[llbl, anchor=south west] at (0.32, 14.90) {调制器脉冲};
+
+    % 三脉冲编码器两路输出：第 3 脉冲（分支 D）与 3 脉冲（C）
+    \draw[wire] (cod3.east |- 0, 15.04) -- (azt.west |- 0, 15.04);
+    \draw[arr] (6.95, 15.04) -- (7.50, 15.04);
+    \node[lbl, anchor=south] at (7.02, 15.08) {第 3 脉冲};
+
+    \node[dot] at (6.52, 15.04) {};
+    \draw[wire] (6.52, 15.04) -- (6.52, 14.00) -- (1.58, 14.00) -- (sc3.north);
+    \draw[arr] (3.50, 14.00) -- (2.95, 14.00);
+    \node[lbl, anchor=west] at (6.58, 14.32) {$D$};
+    \node[lbl, anchor=south] at (1.92, 14.02) {$D$};
+
+    \draw[wire] (cod3.east |- 0, 14.70) -- (7.38, 14.70) -- (7.38, 14.00) -- (8.68, 14.00) -- (8.68, 13.69);
+    \draw[arr] (7.38, 14.58) -- (7.38, 14.16);
+    \node[lbl, anchor=south] at (8.05, 14.02) {3 脉冲};
+    \node[lbl, anchor=south] at (8.94, 13.74) {$C$};
+
+    % 方位脉冲定时器 -> 间歇振荡器（G）
+    \draw[wire] (9.65, 14.41) -- (9.65, 13.69);
+    \draw[arr] (9.65, 14.28) -- (9.65, 13.88);
+    \node[lbl, anchor=west] at (9.70, 14.06) {$G$};
+
+    % 三分频电路 -> 16 us 延迟（E）与向下支路送往闭锁电路
+    \draw[wire] (sc3.east) -- (d16t.west);
+    \draw[arr] (3.45, 13.24) -- (3.85, 13.24);
+    \node[lbl, anchor=south] at (2.90, 13.28) {$E$};
+
+    \node[dot] at (3.24, 13.24) {};
+    \draw[wire] (3.24, 13.24) -- (3.24, 11.84) -- (4.65, 11.84) -- (4.65, 11.03);
+    \draw[arr] (3.70, 11.84) -- (4.20, 11.84);
+
+    % 16 us 延迟 -> 间歇振荡器（F）
+    \draw[wire] (d16t.east) -- (bo.west);
+    \draw[arr] (6.80, 13.24) -- (7.35, 13.24);
+    \node[lbl, anchor=south] at (6.26, 13.28) {$F$};
+
+    % 间歇振荡器 -> 视频开关 b（H）
+    \draw[wire] (9.50, 12.79) -- (9.50, 11.03);
+    \draw[arr] (9.50, 12.06) -- (9.50, 11.68);
+    \node[lbl, anchor=west] at (9.56, 12.48) {$H$};
+
+    % 发射双工器与天线
+    \node[blk, minimum width=1.88cm, minimum height=0.96cm] (dup1) at (12.65, 13.38) {双工器};
+    \draw[wire] (tx1.south) -- (dup1.north);
+    \draw[arr] (12.65, 15.80) -- (12.65, 15.20);
+    % 天线符号（右出向上三叉）
+    \draw[wire] (dup1.east) -- (14.08, 13.38) -- (14.08, 14.02);
+    \draw[wire] (13.84, 14.02) -- (13.84, 13.72) -- (14.32, 13.72) -- (14.32, 14.02);
+
+    % =========================================================
+    % 3. 信号切换与混合 #2（y = 7.36 .. 11.56）
+    % =========================================================
+    \draw[dashbox] (0.20, 7.36) rectangle (10.75, 11.56);
+    \node[sec] at (5.48, 7.36) {信号切换与混合 \#2};
+
+    \node[blk, minimum width=1.85cm, minimum height=0.90cm] (lo2) at (4.65, 10.58) {闭锁电路};
+    \node[blk, minimum width=1.75cm, minimum height=0.90cm] (vsw2a) at (7.05, 10.58) {视频\\[-1pt]开关 $a$};
+    \node[blk, minimum width=1.85cm, minimum height=0.90cm] (vsw2b) at (9.50, 10.58) {视频\\[-1pt]开关 $b$};
+    \node[blk, minimum width=1.85cm, minimum height=0.90cm] (d30) at (4.65, 8.94) {\qty{30}{\micro s}\\[-1pt]延迟};
+    \node[blk, minimum width=1.75cm, minimum height=0.90cm] (ff2) at (7.05, 8.94) {单稳态\\[-1pt]触发器};
+    \node[blk, minimum width=1.85cm, minimum height=0.90cm] (vm2) at (9.50, 8.94) {视频\\[-1pt]混合器};
+
+    % 左侧 5 路输入
+    \draw[wire] (0.20, 10.58) -- (lo2.west);
+    \draw[arr] (2.40, 10.58) -- (2.95, 10.58);
+    \node[llbl, anchor=south west] at (0.32, 10.60) {调制器脉冲};
+
+    \node[dot] at (3.24, 10.58) {};
+    \draw[wire] (3.24, 10.58) -- (3.24, 8.94) -- (d30.west);
+    \draw[arr] (3.24, 9.86) -- (3.24, 9.38);
+
+    \draw[wire] (0.20, 9.90) -- (6.72, 9.90) -- (6.72, 10.13);
+    \draw[arr] (5.80, 9.90) -- (6.30, 9.90);
+    \node[llbl, anchor=south west] at (0.32, 9.92) {上波束视频};
+
+    \draw[wire] (0.20, 9.60) -- (7.38, 9.60) -- (7.38, 10.13);
+    \draw[arr] (6.45, 9.60) -- (6.95, 9.60);
+    \node[llbl, anchor=north west] at (0.32, 9.58) {信标视频};
+
+    \draw[wire] (0.20, 8.12) -- (9.16, 8.12) -- (9.16, 8.49);
+    \draw[arr] (8.10, 8.12) -- (8.65, 8.12);
+    \node[llbl, anchor=south west] at (0.32, 8.14) {距离标记};
+
+    \draw[wire] (0.20, 7.66) -- (9.84, 7.66) -- (9.84, 8.49);
+    \draw[arr] (8.75, 7.66) -- (9.30, 7.66);
+    \node[llbl, anchor=south west] at (0.32, 7.68) {上波束角标记};
+
+    % 内部连线（I, J, K, L）
+    \draw[wire] (lo2.east) -- (vsw2a.west);
+    \draw[arr] (5.68, 10.58) -- (6.06, 10.58);
+    \node[lbl, anchor=south] at (5.87, 10.62) {$I$};
+
+    \draw[wire] (vsw2a.east |- 0, 10.74) -- (vsw2b.west |- 0, 10.74);
+    \draw[arr] (8.02, 10.74) -- (8.45, 10.74);
+
+    \draw[wire] (d30.east) -- (ff2.west);
+    \draw[arr] (5.68, 8.94) -- (6.06, 8.94);
+    \node[lbl, anchor=south] at (5.87, 8.98) {$J$};
+
+    \draw[wire] (ff2.east) -- (8.24, 8.94) -- (8.24, 10.38) -- (vsw2b.west |- 0, 10.38);
+    \draw[arr] (8.24, 9.54) -- (8.24, 10.05);
+    \node[lbl, anchor=west] at (8.28, 9.76) {$K$};
+
+    \draw[wire] (vsw2b.south) -- (vm2.north);
+    \draw[arr] (9.50, 9.98) -- (9.50, 9.60);
+    \node[lbl, anchor=east] at (9.42, 9.78) {$L$};
+
+    % 发射机 #2 -> 双工器
+    \node[blk, minimum width=1.88cm, minimum height=0.98cm] (tx2) at (12.65, 8.94) {发射机\\[-1pt]\#2};
+    \draw[wire] (vm2.east) -- (tx2.west);
+    \draw[arr] (10.95, 8.94) -- (11.45, 8.94);
+    \draw[wire] (tx2.north) -- (dup1.south);
+    \draw[arr] (12.65, 10.78) -- (12.65, 11.38);
+
+    % =========================================================
+    % 4. 接收射频级（接收机 #2、双工器、接收机 #1）
+    % =========================================================
+    \node[blk, minimum width=1.90cm, minimum height=0.88cm] (rx2) at (1.90, 6.18) {接收机\\[-1pt]\#2};
+    \node[blk, minimum width=1.90cm, minimum height=0.88cm] (dup2) at (4.52, 6.18) {双工器};
+    \node[blk, minimum width=1.90cm, minimum height=0.88cm] (rx1) at (7.14, 6.18) {接收机\\[-1pt]\#1};
+
+    \draw[wire] (dup2.west) -- (rx2.east);
+    \draw[arr] (3.35, 6.18) -- (2.96, 6.18);
+    \draw[wire] (dup2.east) -- (rx1.west);
+    \draw[arr] (5.68, 6.18) -- (6.08, 6.18);
+
+    % 接收天线（双工器右上出向上三叉）
+    \draw[wire] (5.47, 6.40) -- (5.84, 6.40) -- (5.84, 7.04);
+    \draw[wire] (5.62, 7.04) -- (5.62, 6.76) -- (6.06, 6.76) -- (6.06, 7.04);
+
+    % 接收机 #1 输出花括号与说明
+    \draw[wire] (rx1.east) -- (8.72, 6.18);
+    \draw[arr] (8.20, 6.18) -- (8.62, 6.18);
+    % 左花括号（x = 8.92，y = 5.56 .. 6.80）
+    \draw[wire]
+    (8.98, 6.80) .. controls (8.82, 6.80) and (8.86, 6.66) .. (8.86, 6.50)
+    .. controls (8.86, 6.32) and (8.86, 6.22) .. (8.74, 6.18)
+    .. controls (8.86, 6.14) and (8.86, 6.04) .. (8.86, 5.86)
+    .. controls (8.86, 5.70) and (8.82, 5.56) .. (8.98, 5.56);
+    \node[lbl, align=left] at (10.76, 6.18) {前 \qty{80}{km} 为 MTI 视频，\\其后为下波束视频；\\全程包含标记};
+    % 右花括号（x = 12.64，y = 5.56 .. 6.80）
+    \draw[wire]
+    (12.58, 6.80) .. controls (12.74, 6.80) and (12.70, 6.66) .. (12.70, 6.50)
+    .. controls (12.70, 6.32) and (12.70, 6.22) .. (12.82, 6.18)
+    .. controls (12.70, 6.14) and (12.70, 6.04) .. (12.70, 5.86)
+    .. controls (12.70, 5.70) and (12.74, 5.56) .. (12.58, 5.56);
+    \node[lbl] at (13.48, 6.18) {送往\\[-1pt]显示器};
+
+    % =========================================================
+    % 5. 解码器虚线框（y = 0.15 .. 5.45）
+    % =========================================================
+    \draw[dashbox] (0.20, 0.15) rectangle (11.20, 5.45);
+    \node[sec] at (5.70, 0.15) {解码器};
+
+    % 第一排
+    \node[blk, minimum width=1.90cm, minimum height=0.90cm] (dec) at (1.90, 4.66) {解码器};
+    \node[blk, minimum width=2.02cm, minimum height=0.90cm] (azc) at (4.52, 4.66) {方位脉冲\\[-1pt]变换器};
+    \node[blk, minimum width=1.94cm, minimum height=0.90cm] (mot) at (7.16, 4.66) {电动机};
+    \node[blk, minimum width=2.00cm, minimum height=0.90cm] (dtx) at (9.84, 4.66) {数据\\[-1pt]发送器};
+
+    % 第二排（已按 Gate #1 订正管号与图号）
+    \node[blk, minimum width=1.90cm, minimum height=1.08cm] (sw16) at (1.90, 2.68) {开关\\[-1pt]$V_{1a}, V_{1b}$\\[-1pt]\zcref{fig:interference-blanker-decoder}};
+    \node[blk, minimum width=2.34cm, minimum height=1.08cm] (ff31) at (4.52, 2.68) {\qty{3100}{\micro s}\\[-1pt]单稳态触发器\\[-1pt]$V_{5b}, V_6$（\zcref{fig:interference-blanker-decoder}）};
+    \node[blk, minimum width=1.94cm, minimum height=1.08cm] (d16r) at (7.16, 2.68) {\qty{16}{\micro s}\\[-1pt]延迟};
+    \node[blk, minimum width=2.00cm, minimum height=1.08cm] (coinc) at (9.84, 2.68) {符合\\[-1pt]电路};
+
+    % 第三排
+    \node[blk, minimum width=1.94cm, minimum height=0.86cm] (lo4) at (7.16, 1.08) {闭锁电路};
+    \node[blk, minimum width=2.00cm, minimum height=0.86cm] (vsw4) at (9.84, 1.08) {视频\\[-1pt]开关};
+
+    % 接收机 #2 输入干线（至开关与底部视频开关）
+    \draw[wire] (rx2.west) -- (0.46, 6.18) -- (0.46, 0.44) -- (9.84, 0.44) -- (vsw4.south);
+    \node[dot] at (0.46, 2.68) {};
+    \draw[wire] (0.46, 2.68) -- (sw16.west);
+    \draw[arr] (0.56, 2.68) -- (0.86, 2.68);
+    \draw[arr] (4.80, 0.44) -- (5.45, 0.44);
+
+    % 开关 -> 解码器（L）及 L 水平支路（至方位脉冲变换器与符合电路）
+    \draw[wire] (sw16.north) -- (dec.south);
+    \draw[arr] (1.90, 3.66) -- (1.90, 4.02);
+    \node[lbl, anchor=east] at (1.82, 3.82) {$L$};
+
+    \node[dot] at (1.90, 3.52) {};
+    \draw[wire] (1.90, 3.52) -- (9.46, 3.52) -- (9.46, 3.22);
+    \draw[arr] (8.60, 3.52) -- (9.16, 3.52);
+
+    \node[dot] at (4.52, 3.52) {};
+    \draw[wire] (4.52, 3.52) -- (azc.south);
+    \draw[arr] (4.52, 3.66) -- (4.52, 4.06);
+
+    % 解码器 -> 方位脉冲变换器（M）及触发脉冲母线（至 16 us 延迟、符合电路与输出）
+    \draw[wire] (dec.east) -- (azc.west);
+    \draw[arr] (3.06, 4.66) -- (3.44, 4.66);
+    \node[lbl, anchor=south] at (3.16, 4.72) {$M$};
+
+    \node[dot] at (3.08, 4.66) {};
+    \draw[wire] (3.08, 4.66) -- (3.08, 3.85) -- (13.06, 3.85);
+    \draw[arr] (12.40, 3.85) -- (13.08, 3.85);
+    \node[lbl, anchor=south] at (12.16, 3.90) {触发脉冲};
+
+    \node[dot] at (7.16, 3.85) {};
+    \draw[wire] (7.16, 3.85) -- (d16r.north);
+    \draw[arr] (7.16, 3.74) -- (7.16, 3.36);
+
+    \node[dot] at (10.22, 3.85) {};
+    \draw[wire] (10.22, 3.85) -- (10.22, 3.22);
+    \draw[arr] (10.22, 3.74) -- (10.22, 3.36);
+
+    % 第一排横向连线与方位数据输出
+    \draw[wire] (azc.east) -- (mot.west);
+    \draw[arr] (5.66, 4.66) -- (6.06, 4.66);
+    \draw[wire] (mot.east) -- (dtx.west);
+    \draw[arr] (8.28, 4.66) -- (8.70, 4.66);
+    \draw[wire] (dtx.east) -- (13.06, 4.66);
+    \draw[arr] (12.40, 4.66) -- (13.08, 4.66);
+    \node[lbl, anchor=south] at (12.16, 4.71) {方位数据};
+
+    % 第二排向左反馈（16 us 延迟 -> 3100 us 单稳态触发器 -> 开关）与向右（N -> 符合电路）
+    \draw[wire] (d16r.west) -- (ff31.east);
+    \draw[arr] (6.10, 2.68) -- (5.76, 2.68);
+    \draw[wire] (ff31.west) -- (sw16.east);
+    \draw[arr] (3.28, 2.68) -- (2.94, 2.68);
+
+    \draw[wire] (d16r.east) -- (coinc.west);
+    \draw[arr] (8.24, 2.68) -- (8.72, 2.68);
+    \node[lbl, anchor=south] at (8.48, 2.74) {$N$};
+
+    % 符合电路 -> 闭锁电路（O）-> 视频开关（P）
+    \draw[wire] (coinc.south) -- (9.84, 1.82) -- (7.16, 1.82) -- (lo4.north);
+    \draw[arr] (8.76, 1.82) -- (8.24, 1.82);
+    \node[lbl, anchor=south] at (8.50, 1.86) {$O$};
+
+    \draw[wire] (lo4.east) -- (vsw4.west);
+    \draw[arr] (8.24, 1.08) -- (8.72, 1.08);
+    \node[lbl, anchor=south] at (8.48, 1.13) {$P$};
+
+    % 视频开关两路输出：上波束视频与信标视频
+    \draw[wire] (vsw4.east |- 0, 1.28) -- (13.06, 1.28);
+    \draw[arr] (12.40, 1.28) -- (13.08, 1.28);
+    \node[lbl, anchor=south] at (12.16, 1.31) {上波束视频};
+
+    \draw[wire] (vsw4.east |- 0, 0.84) -- (13.06, 0.84);
+    \draw[arr] (12.40, 0.84) -- (13.08, 0.84);
+    \node[lbl, anchor=south] at (12.16, 0.86) {信标视频};
+
+    % 右侧总输出花括号：送往显示器（y = 0.76 .. 4.78）
+    \draw[wire]
+    (13.20, 4.78) .. controls (13.38, 4.78) and (13.34, 4.62) .. (13.34, 4.35)
+    -- (13.34, 3.05)
+    .. controls (13.34, 2.86) and (13.38, 2.80) .. (13.48, 2.77)
+    .. controls (13.38, 2.74) and (13.34, 2.68) .. (13.34, 2.49)
+    -- (13.34, 1.19)
+    .. controls (13.34, 0.92) and (13.38, 0.76) .. (13.20, 0.76);
+    \node[lbl] at (14.02, 2.77) {送往\\[-1pt]显示器};
+\end{tikzpicture}

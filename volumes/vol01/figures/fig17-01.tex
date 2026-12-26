@@ -1,0 +1,90 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dwire/.style={line width=0.72pt, dash pattern=on 3.2pt off 2.2pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        blk/.style={draw, line width=0.72pt, fill=white, font=\scriptsize, align=center, inner sep=3pt, minimum height=0.76cm},
+        lbl/.style={font=\scriptsize, align=center},
+        dish/.pic={
+            \draw[wire] (-0.28, 0.54) .. controls (0.06, 0.24) and (0.06, -0.24) .. (-0.28, -0.54);
+            \draw[wire] (-0.16, 0.15) -- (-0.16, -0.15);
+            \draw[wire] (-0.16, 0) -- (0.02, 0);
+        },
+        ant3/.pic={
+            \draw[wire] (0, 0) -- (0, 0.72);
+            \draw[wire] (-0.28, 0.44) -- (0.28, 0.44);
+            \draw[wire] (-0.28, 0.44) -- (-0.28, 0.72);
+            \draw[wire] (0.28, 0.44) -- (0.28, 0.72);
+        }
+    ]
+    % =========================================================
+    % 上部：雷达站
+    % =========================================================
+    % 雷达抛物面天线及机械联动虚线轴
+    \pic at (0.55, 7.62) {dish};
+    \draw[wire] (0.55, 7.62) -- (2.00, 7.62);
+    \draw[dwire] (2.00, 7.62) -- (2.00, 7.04);
+
+    % 雷达站各功能框
+    \node[blk, minimum width=2.15cm, minimum height=0.82cm] (pos1) at (2.00, 6.63) {位置数据\\发送器};
+    \node[blk, minimum width=2.15cm] (rx1) at (2.00, 5.42) {接收机};
+    \node[blk, minimum width=2.05cm] (sync) at (5.65, 5.42) {同步器};
+    \node[blk, minimum width=2.05cm] (tx1) at (9.15, 5.42) {发射机};
+
+    % 位置数据发射机 -> 同步器
+    \draw[wire] (pos1.east) -- (5.65, 6.63) -- (sync.north);
+    \draw[arr] (4.05, 6.63) -- (4.55, 6.63);
+
+    % 接收机 -> 同步器（视频信号）
+    \draw[wire] (rx1.east) -- (sync.west);
+    \draw[arr] (3.60, 5.42) -- (4.05, 5.42);
+    \node[lbl, anchor=south] at (3.85, 5.50) {视频信号};
+
+    % 触发脉冲 -> 同步器
+    \draw[wire] (1.60, 4.58) -- (5.65, 4.58) -- (sync.south);
+    \draw[arr] (3.40, 4.58) -- (3.85, 4.58);
+    \node[lbl, anchor=south] at (2.52, 4.65) {触发脉冲};
+
+    % 同步器 -> 发射机 -> 发射天线
+    \draw[wire] (sync.east) -- (tx1.west);
+    \draw[arr] (7.20, 5.42) -- (7.65, 5.42);
+
+    \draw[wire] (tx1.east) -- (11.65, 5.42);
+    \draw[arr] (10.75, 5.42) -- (11.20, 5.42);
+    \pic at (11.65, 5.42) {ant3};
+
+    \node[font=\footnotesize] at (6.05, 4.18) {雷达站};
+
+    % =========================================================
+    % 下部：显示站
+    % =========================================================
+    % 接收天线与显示站各功能框
+    \pic at (0.55, 2.52) {ant3};
+    \node[blk, minimum width=1.78cm] (rx2) at (2.10, 2.52) {接收机};
+    \node[blk, minimum width=1.78cm] (ana) at (4.60, 2.52) {分析器};
+    \node[blk, minimum width=1.82cm] (sc) at (7.12, 2.52) {扫描变换器};
+    \node[blk, minimum width=2.00cm, minimum height=0.82cm] (pos2) at (9.78, 2.52) {位置数据\\发送器};
+
+    % 天线 -> 接收机 -> 分析器 -> 扫描变换器 -> 位置数据发射机
+    \draw[wire] (0.55, 2.52) -- (rx2.west);
+    \draw[wire] (rx2.east) -- (ana.west);
+    \draw[arr] (3.18, 2.52) -- (3.55, 2.52);
+    \draw[wire] (ana.east) -- (sc.west);
+    \draw[arr] (5.68, 2.52) -- (6.05, 2.52);
+    \draw[wire] (sc.east) -- (pos2.west);
+    \draw[arr] (8.22, 2.52) -- (8.58, 2.52);
+
+    % 三路输出：扫描数据、视频信号、触发脉冲
+    \draw[arr] (pos2.east) -- (12.25, 2.52);
+    \node[lbl, anchor=south] at (11.48, 2.59) {扫描数据};
+
+    \draw[arr] (4.95, 2.14) -- (4.95, 1.54) -- (12.25, 1.54);
+    \node[lbl, anchor=south] at (11.20, 1.61) {视频信号};
+
+    \draw[arr] (4.25, 2.14) -- (4.25, 1.04) -- (12.25, 1.04);
+    \node[lbl, anchor=north] at (11.20, 0.97) {触发脉冲};
+
+    \node[font=\footnotesize] at (6.05, 0.56) {显示站};
+\end{tikzpicture}

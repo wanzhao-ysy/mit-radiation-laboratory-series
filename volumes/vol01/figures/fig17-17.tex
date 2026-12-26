@@ -1,0 +1,189 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\scriptsize,
+            inner sep=3pt
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        trident/.pic={
+            \draw[wire] (0, 0) -- (0, 0.34);
+            \draw[wire] (-0.23, 0.34) -- (-0.23, 0.02) -- (0.23, 0.02) -- (0.23, 0.34);
+        }
+    ]
+    % 原书 Fig. 17.17 —— 300 MHz 调幅中继设备框图（(a) 发射机，(b) 接收机）
+
+    % =========================================================
+    % (a) 发射机（3 列 × 4 行）
+    % =========================================================
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t11) at (3.65, 11.45) {三级视频\\[-1pt]放大器};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t12) at (3.65, 10.15) {带直流恢复器的\\[-1pt]阴极跟随器};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t13) at (3.65, 8.85) {脉冲变压器};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t14) at (3.65, 7.55) {四级视频\\[-1pt]放大器};
+
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t21) at (7.05, 11.45) {反射计};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t22) at (7.05, 10.15) {受调射频\\[-1pt]功率放大器};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t23) at (7.05, 8.85) {调制二极管};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t24) at (7.05, 7.55) {高压变压器};
+
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t31) at (10.45, 11.45) {带通滤波器};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t32) at (10.45, 10.15) {主振荡器};
+    \node[blk, minimum width=2.45cm, minimum height=0.82cm] (t33) at (10.45, 8.85) {监测二极管};
+
+    % 发射机左侧输入线及文字
+    \draw[wire] (0.15, 11.45) -- (t11.west);
+    \node[lbl, anchor=south] at (1.28, 11.49) {负极性视频};
+    \node[lbl, anchor=north] at (1.28, 11.41) {信号与脉冲};
+
+    \draw[wire] (0.15, 7.55) -- (t14.west);
+    \node[lbl, anchor=south] at (1.28, 7.60) {同步脉冲};
+
+    % 发射机块间连线与中点方向箭头
+    \draw[wire] (t11.south) -- (t12.north);
+    \draw[arr] (3.65, 10.92) -- (3.65, 10.68);
+
+    \draw[wire] (t14.north) -- (t13.south);
+    \draw[arr] (3.65, 8.08) -- (3.65, 8.32);
+
+    \draw[wire] (t12.east) -- (t22.west);
+    \draw[arr] (5.20, 10.15) -- (5.50, 10.15);
+
+    \draw[wire] (t13.east) -- (t23.west);
+    \draw[arr] (5.20, 8.85) -- (5.50, 8.85);
+
+    \draw[wire] (t24.north) -- (t23.south);
+    \draw[arr] (7.05, 8.08) -- (7.05, 8.32);
+
+    \draw[wire] (t23.north) -- (t22.south);
+    \draw[arr] (7.05, 9.38) -- (7.05, 9.62);
+
+    \draw[wire] (t32.west) -- (t22.east);
+    \draw[arr] (8.90, 10.15) -- (8.60, 10.15);
+
+    \draw[wire] (t22.north) -- (t21.south);
+    \draw[arr] (7.05, 10.68) -- (7.05, 10.92);
+
+    \draw[wire] (t21.east) -- (t31.west);
+    \draw[arr] (8.60, 11.45) -- (8.90, 11.45);
+
+    % 右上角同轴套筒偶极子天线
+    \draw[wire] (11.675, 11.51) -- (12.42, 11.51) -- (12.42, 11.66);
+    \draw[wire] (11.675, 11.39) -- (12.54, 11.39) -- (12.54, 11.66);
+    \draw[wire, fill=white] (12.34, 11.66) rectangle (12.62, 12.02);
+    \draw[wire, fill=white] (12.43, 12.02) rectangle (12.53, 12.22);
+    \node[lbl, anchor=north] at (12.42, 11.33) {天线};
+
+    % 右中监测二极管拾取天线及示波器输出
+    \draw[wire] (10.45, 9.26) -- (10.45, 9.48) -- (12.42, 9.48) -- (12.42, 9.80);
+    \pic at (12.42, 9.80) {trident};
+
+    \draw[arr] (t33.east) -- (13.00, 8.85);
+    \node[lbl, anchor=south] at (12.30, 8.91) {示波器};
+
+    % (a) 子标题
+    \node[font=\footnotesize] at (6.65, 6.72) {(a) 发射机};
+
+    % =========================================================
+    % (b) 接收机（4 列 × 4 行）
+    % =========================================================
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r11) at (1.65, 5.15) {调谐腔};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r12) at (1.65, 3.85) {射频放大器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r13) at (1.65, 2.55) {变频器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r14) at (1.65, 1.25) {射频振荡器};
+
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r21) at (4.65, 5.15) {检波器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r22) at (4.65, 3.85) {三级中频\\[-1pt]放大器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r23) at (4.65, 2.55) {三级中频\\[-1pt]放大器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r24) at (4.65, 1.25) {阴极跟随器};
+
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r31) at (7.65, 5.15) {视频放大器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r32) at (7.65, 3.85) {负反馈};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r34) at (7.65, 1.25) {充电二极管};
+
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r41) at (10.65, 5.15) {视频阴极\\[-1pt]跟随器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r42) at (10.65, 3.85) {放大器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r43) at (10.65, 2.55) {阴极跟随器};
+    \node[blk, minimum width=2.20cm, minimum height=0.82cm] (r44) at (10.65, 1.25) {解码器};
+
+    % 接收天线
+    \draw[wire] (r11.north) -- (1.65, 5.88);
+    \pic at (1.65, 5.88) {trident};
+
+    % 第 1 列纵连线
+    \draw[wire] (r11.south) -- (r12.north);
+    \draw[arr] (1.65, 4.62) -- (1.65, 4.38);
+
+    \draw[wire] (r12.south) -- (r13.north);
+    \draw[arr] (1.65, 3.32) -- (1.65, 3.08);
+
+    \draw[wire] (r14.north) -- (r13.south);
+    \draw[arr] (1.65, 1.78) -- (1.65, 2.02);
+
+    % 变频器至下级三级中频放大器（忠实按原图无箭头）
+    \draw[wire] (r13.east) -- (r23.west);
+
+    % 第 2 列纵连线（全部向上）
+    \draw[wire] (r24.north) -- (r23.south);
+    \draw[arr] (4.65, 1.78) -- (4.65, 2.02);
+
+    \draw[wire] (r23.north) -- (r22.south);
+    \draw[arr] (4.65, 3.08) -- (4.65, 3.32);
+
+    \draw[wire] (r22.north) -- (r21.south);
+    \draw[arr] (4.65, 4.38) -- (4.65, 4.62);
+
+    % 顶排视频输出主链
+    \draw[wire] (r21.east) -- (r31.west);
+    \draw[arr] (6.00, 5.15) -- (6.30, 5.15);
+
+    \draw[wire] (r31.east) -- (r41.west);
+    \draw[arr] (9.00, 5.15) -- (9.30, 5.15);
+
+    \draw[arr] (r41.east) -- (13.02, 5.15);
+    \node[lbl, anchor=south] at (12.36, 5.20) {视频信号};
+    \node[lbl, anchor=north] at (12.36, 5.10) {输出};
+
+    % 第 4 列下行链（视频阴极跟随器 -> 放大器 -> 阴极跟随器 -> 解码器）
+    \draw[wire] (r41.south) -- (r42.north);
+    \draw[arr] (10.65, 4.62) -- (10.65, 4.38);
+
+    \draw[wire] (r42.south) -- (r43.north);
+    \draw[arr] (10.65, 3.32) -- (10.65, 3.08);
+
+    \draw[wire] (r43.south) -- (r44.north);
+    \draw[arr] (10.65, 2.02) -- (10.65, 1.78);
+
+    % 负反馈支路（阴极跟随器左出 -> 向左 -> 向上入负反馈 -> 向右入放大器）
+    \draw[wire] (r43.west) -- (7.65, 2.55) -- (r32.south);
+    \draw[arr] (8.75, 2.55) -- (8.45, 2.55);
+    \draw[arr] (7.65, 2.86) -- (7.65, 3.14);
+
+    \draw[wire] (r32.east) -- (r42.west);
+    \draw[arr] (9.00, 3.85) -- (9.30, 3.85);
+
+    % 底排 AGC 环路（解码器 -> 充电二极管 -> 阴极跟随器）
+    \draw[wire] (r44.west) -- (r34.east);
+    \draw[arr] (9.30, 1.25) -- (9.00, 1.25);
+
+    \draw[wire] (r34.west) -- (r24.east);
+    \draw[arr] (6.30, 1.25) -- (6.00, 1.25);
+
+    \node[lbl] at (9.15, 0.56) {AGC 环路};
+
+    % 外部雷达干扰抑制引线
+    \draw[wire] (r24.south) -- (4.65, 0.36) -- (0.55, 0.36);
+    \node[lbl, anchor=south] at (2.05, 0.40) {外部雷达};
+    \node[lbl, anchor=north] at (2.05, 0.32) {干扰抑制};
+
+    % (b) 子标题
+    \node[font=\footnotesize] at (6.65, -0.30) {(b) 接收机};
+\end{tikzpicture}

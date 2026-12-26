@@ -1,0 +1,205 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.3pt, width=2.0pt]}, line width=0.64pt},
+        blk/.style={draw, line width=0.72pt, fill=white, align=center, font=\scriptsize, inner sep=2.5pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.16);
+            \draw[wire] (-0.19, -0.16) -- (0.19, -0.16);
+            \draw[wire] (-0.12, -0.24) -- (0.12, -0.24);
+            \draw[wire] (-0.06, -0.32) -- (0.06, -0.32);
+        }
+    ]
+    % =========================================================
+    % 1. 顶部：发射端（扫描器同步机、三绕组变压器与 3 MHz 副载波混频链）
+    % =========================================================
+    % 扫描器天线与虚线转轴
+    \draw[wire] (2.05, 13.72) .. controls (2.34, 13.30) and (2.34, 12.82) .. (2.05, 12.40);
+    \draw[wire] (2.00, 13.20) -- (2.00, 12.92);
+    \draw[wire] (2.00, 13.06) -- (3.30, 13.06) -- (3.30, 12.82);
+    \draw[wire, dash pattern=on 3.2pt off 2.2pt] (3.30, 12.82) -- (3.30, 11.45);
+    \draw[sarr] (3.16, 12.66) arc (125:-125:0.18 and 0.13);
+    \node[lbl, anchor=east] at (3.00, 12.52) {$\theta$};
+
+    % 同步机圆框
+    \draw[wire] (3.30, 11.35) circle (1.08);
+    \node[lbl, anchor=west] at (4.48, 10.72) {同步机};
+
+    % 左侧竖直定子绕组（由 f_2 激励）
+    \draw[wire] (0.58, 11.74) -- (2.60, 11.74) -- (2.60, 11.68);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (2.60, {11.68 - 0.145*\k}) arc (90:270:0.085 and 0.0725);
+    }
+    \draw[wire] (2.60, 11.10) -- (2.60, 11.04) -- (0.58, 11.04);
+    \draw[wire, fill=white] (0.52, 11.74) circle (0.065);
+    \draw[wire, fill=white] (0.52, 11.04) circle (0.065);
+    \node[lbl] at (0.68, 11.39) {$f_2$};
+
+    % 右下水平定子绕组（由 f_1 激励）
+    \draw[wire] (3.45, 11.00) -- (3.51, 11.00);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] ({3.51 + 0.145*\k}, 11.00) arc (180:360:0.0725 and 0.085);
+    }
+    \draw[wire] (4.09, 11.00) -- (4.15, 11.00) -- (4.15, 9.62);
+    \draw[wire] (3.45, 11.00) -- (3.45, 9.00);
+
+    % 斜置转子绕组（与变压器次级串联）
+    \begin{scope}[shift={(2.96, 10.94)}, rotate=45]
+        \draw[wire] (0, 0) -- (0.06, 0);
+        \foreach \k in {0, 1, 2, 3} {
+            \draw[wire] ({0.06 + 0.145*\k}, 0) arc (180:0:0.0725 and 0.085);
+        }
+        \draw[wire] (0.64, 0) -- (0.70, 0);
+    \end{scope}
+    \draw[wire] (3.455, 11.435) -- (6.55, 11.435);
+    \node[lbl, anchor=south] at (5.45, 11.50) {$f_1(A + B\sin\theta) +$};
+    \node[lbl, anchor=north] at (5.45, 11.36) {$f_2(A + B\cos\theta)$};
+
+    % 三绕组变压器（左初级 f_2、中次级接转子与地、右初级 f_1）
+    % 左初级
+    \node[dot] at (2.12, 11.74) {};
+    \draw[wire] (2.12, 11.74) -- (2.12, 9.60);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (2.12, {9.60 - 0.145*\k}) arc (90:270:0.085 and 0.0725);
+    }
+    \node[dot] at (1.36, 11.04) {};
+    \draw[wire] (2.12, 9.02) -- (2.12, 9.00) -- (1.36, 9.00) -- (1.36, 11.04);
+
+    % 双铁心线
+    \draw[wire] (2.30, 9.64) -- (2.30, 8.96);
+    \draw[wire] (2.37, 9.64) -- (2.37, 8.96);
+    \draw[wire] (2.73, 9.64) -- (2.73, 8.96);
+    \draw[wire] (2.80, 9.64) -- (2.80, 8.96);
+
+    % 中间次级绕组
+    \draw[wire] (2.96, 10.94) -- (2.55, 10.52) -- (2.55, 9.60);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (2.55, {9.60 - 0.145*\k}) arc (90:270:0.085 and 0.0725);
+    }
+    \draw[wire] (2.55, 9.02) -- (2.55, 8.88);
+    \pic at (2.55, 8.88) {gnd};
+    \node[lbl, anchor=north] at (2.55, 8.48) {变压器};
+
+    % 右初级绕组（f_1）
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] (2.98, {9.60 - 0.145*\k}) arc (90:-90:0.085 and 0.0725);
+    }
+    \draw[wire] (2.98, 9.60) -- (2.98, 9.62) -- (4.88, 9.62);
+    \draw[wire] (2.98, 9.02) -- (2.98, 9.00) -- (4.88, 9.00);
+    \node[dot] at (4.15, 9.62) {};
+    \node[dot] at (3.45, 9.00) {};
+    \draw[wire, fill=white] (4.94, 9.62) circle (0.065);
+    \draw[wire, fill=white] (4.94, 9.00) circle (0.065);
+    \node[lbl] at (4.68, 9.31) {$f_1$};
+
+    % 右侧发射机方框组
+    \node[blk, minimum width=2.05cm, minimum height=0.88cm] (mix1) at (7.575, 11.435) {混合器};
+    \node[blk, minimum width=2.05cm, minimum height=0.88cm] (osc) at (7.575, 9.95) {\qty{3}{MHz}\\振荡器};
+    \node[blk, minimum width=2.05cm, minimum height=0.88cm] (vf0) at (10.55, 11.435) {视频滤波器\\$0\text{--}\qty{2}{MHz}$};
+    \node[blk, minimum width=2.05cm, minimum height=0.88cm] (mix2) at (10.55, 9.95) {混合器};
+
+    \draw[arr] (7.575, 12.52) -- (mix1.north);
+    \node[lbl, anchor=east] at (7.45, 12.30) {$f_3$};
+    \draw[arr] (mix1.south) -- (osc.north);
+    \draw[arr] (osc.east) -- (mix2.west);
+
+    \node[lbl, anchor=south] at (10.55, 12.58) {雷达视频信号\\与触发脉冲};
+    \draw[arr] (10.55, 12.52) -- (vf0.north);
+    \draw[arr] (vf0.south) -- (mix2.north);
+    \draw[arr] (mix2.south) -- (10.55, 8.90);
+    \node[lbl, anchor=north] at (10.55, 8.82) {至发射机};
+
+    % =========================================================
+    % 2. 中部：接收端（视频滤波、音频分选与检波）
+    % =========================================================
+    \draw[wire] (0.50, 5.95) -- (2.15, 5.95);
+    \draw[arr] (0.85, 5.95) -- (1.92, 5.95);
+    \node[lbl, anchor=south] at (1.28, 6.04) {来自\\接收机};
+    \node[dot] at (1.38, 5.95) {};
+    \draw[arr] (1.38, 5.95) -- (1.38, 4.65) -- (2.15, 4.65);
+
+    \node[blk, minimum width=2.05cm, minimum height=0.88cm] (vf3) at (3.175, 5.95) {视频滤波器\\\qty{3}{MHz}};
+    \node[blk, minimum width=2.05cm, minimum height=0.88cm] (vf2) at (3.175, 4.65) {视频滤波器\\$0\text{--}\qty{2}{MHz}$};
+
+    % 3 MHz 分路至三路音频滤波器
+    \draw[wire] (vf3.east) -- (4.65, 5.95);
+    \node[dot] at (4.65, 5.95) {};
+    \draw[wire] (4.65, 5.95) -- (4.65, 7.25) -- (5.05, 7.25);
+    \draw[sarr] (4.65, 6.45) -- (4.65, 6.85);
+    \draw[arr] (4.65, 5.95) -- (5.05, 5.95);
+    \draw[wire] (4.65, 5.95) -- (4.65, 4.65) -- (5.05, 4.65);
+    \draw[sarr] (4.65, 5.45) -- (4.65, 5.05);
+
+    \node[blk, minimum width=2.00cm, minimum height=0.86cm] (af1) at (6.05, 7.25) {音频滤波器\\$f_1$};
+    \node[blk, minimum width=2.00cm, minimum height=0.86cm] (af2) at (6.05, 5.95) {音频滤波器\\$f_2$};
+    \node[blk, minimum width=2.00cm, minimum height=0.86cm] (af3) at (6.05, 4.65) {音频滤波器\\$f_3$};
+
+    \node[blk, minimum width=1.95cm, minimum height=0.86cm] (det1) at (8.80, 7.25) {检波器};
+    \node[blk, minimum width=1.95cm, minimum height=0.86cm] (det2) at (8.80, 5.95) {检波器};
+
+    \draw[arr] (af1.east) -- (det1.west);
+    \node[lbl, anchor=north] at (7.42, 7.16) {$a$};
+    \draw[arr] (af2.east) -- (det2.west);
+
+    % 检波后正余弦电压、AVC 与视频触发输出
+    \draw[arr] (det1.east) -- (11.70, 7.25);
+    \node[lbl, anchor=south] at (10.72, 7.32) {$C + D\sin\theta$};
+    \node[lbl, anchor=north] at (10.12, 7.16) {$b$};
+
+    \node[lbl] at (10.85, 6.62) {$C > D$};
+
+    \draw[arr] (det2.east) -- (11.70, 5.95);
+    \node[lbl, anchor=south] at (10.72, 6.02) {$C + D\cos\theta$};
+
+    \draw[wire] (af3.east) -- (11.70, 4.65);
+    \node[lbl, anchor=south] at (10.95, 4.72) {AVC};
+
+    \draw[arr] (vf2.south) -- (3.175, 3.85) -- (11.70, 3.85);
+    \node[lbl, anchor=south] at (10.45, 3.92) {视频与触发脉冲};
+
+    % =========================================================
+    % 3. 底部：a 处调幅信号与 b 处检波电位波形
+    % =========================================================
+    % 公共零轴
+    \draw[wire] (0.50, 1.65) -- (11.70, 1.65);
+    \node[lbl, anchor=south] at (0.74, 1.70) {$0$};
+
+    % a 处调制波：x ∈ [1.15, 5.75]，周期 L = 4.20 cm (θ = 0 在 x = 1.25，θ = 2π 在 x = 5.45)
+    % 上下包络与均值参考线 y = 1.65 + 0.62 = 2.27
+    \draw[wire] (0.58, 2.27) -- (5.92, 2.27);
+    \draw[sarr] (0.88, 2.27) -- (0.88, 2.75);
+    \node[lbl, anchor=east] at (0.82, 2.48) {$C$};
+    \node[lbl, anchor=south west] at (0.90, 2.28) {$D$};
+    % 忠实保留原书左下轴下方标号 B（详见勘误汇报）
+    \node[lbl] at (0.74, 1.12) {$B$};
+
+    \draw[line width=0.68pt, domain=1.18:5.691, samples=120]
+    plot (\x, {1.65 + 0.62 + 0.48*sin(deg(2*pi*(\x - 1.25)/4.20))});
+    \draw[line width=0.68pt, domain=1.18:5.691, samples=120]
+    plot (\x, {1.65 - (0.62 + 0.48*sin(deg(2*pi*(\x - 1.25)/4.20)))});
+    \draw[line width=0.68pt, domain=1.18:5.691, samples=320]
+    plot (\x, {1.65 + (0.62 + 0.48*sin(deg(2*pi*(\x - 1.25)/4.20)))*sin(deg(27*pi*(\x - 1.18)/4.20))});
+
+    \node[lbl] at (3.45, 0.25) {$a$ 处信号};
+
+    % b 处检波电位：θ = 0 在 x = 6.50，π 在 x = 8.60，2π 在 x = 10.70
+    \draw[line width=0.88pt, domain=6.50:11.05, samples=120]
+    plot (\x, {1.65 + 0.62 + 0.48*sin(deg(2*pi*(\x - 6.50)/4.20))});
+    \draw[wire, dash pattern=on 3pt off 2.2pt] (6.50, 1.65) -- (6.50, 2.27);
+    \draw[wire, dash pattern=on 3pt off 2.2pt] (8.60, 1.65) -- (8.60, 2.27);
+    \draw[wire, dash pattern=on 3pt off 2.2pt] (10.70, 1.65) -- (10.70, 2.27);
+
+    \node[lbl, anchor=north] at (6.50, 1.58) {$0$};
+    \node[lbl, anchor=north] at (8.60, 1.58) {$\muppi$};
+    \node[lbl, anchor=north] at (10.70, 1.58) {$2\muppi$};
+
+    \draw[sarr] (11.05, 1.80) -- (11.72, 1.80);
+    \node[lbl, anchor=south] at (11.35, 1.84) {$\theta$};
+
+    \node[lbl] at (8.80, 0.25) {$b$ 处电位};
+\end{tikzpicture}

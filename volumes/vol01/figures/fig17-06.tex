@@ -1,0 +1,155 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        mech/.style={line width=0.72pt, dash pattern=on 3.2pt off 2.2pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.0pt, width=1.9pt]}, line width=0.62pt},
+        blk/.style={
+            draw=black, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=2.5pt,
+            minimum width=1.95cm, minimum height=0.90cm
+        },
+        circ/.style={
+            draw=black, line width=0.72pt, fill=white, circle,
+            align=center, font=\scriptsize, inner sep=1pt,
+            minimum size=1.78cm
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        sublbl/.style={font=\footnotesize}
+    ]
+    % =========================================================
+    % (a) 发射站框图（y = 8.40 .. 14.40）
+    % =========================================================
+    % 扫描器抛物面天线与转角 theta 指示
+    \draw[line width=0.88pt] (1.60, 14.32) .. controls (1.88, 14.12) and (1.88, 13.72) .. (1.60, 13.52);
+    \draw[wire] (1.68, 14.00) -- (1.68, 13.84);
+    \draw[wire] (1.68, 13.92) -- (2.15, 13.92);
+    \draw[mech] (2.15, 13.92) -- (2.15, 12.89);
+    \draw[sarr] (2.06, 13.66) .. controls (2.40, 13.72) and (2.42, 13.42) .. (2.18, 13.42);
+    \node[lbl, anchor=west] at (2.38, 13.58) {$\theta$};
+
+    % 移相器与音频振荡器
+    \node[circ] (ps-tx) at (2.15, 12.00) {移相器};
+    \node[blk] (aosc) at (2.15, 9.75) {音频\\振荡器};
+
+    % 两台调制振荡器（忠实保留原书 1947 版 f1 为矩形、f2 为圆形及 f2 > f_r + 2 f_0）
+    \node[blk, minimum width=2.10cm] (mosc1) at (6.65, 12.00) {调制振荡器\\$f_1 > f_{\symup{r}} + f_0$};
+    \node[circ, minimum size=2.08cm] (mosc2) at (6.65, 9.75) {调制振荡器\\$f_2 > f_1 + 2f_0$};
+
+    % 混合器、滤波器与发射机
+    \node[blk] (mix) at (9.65, 12.00) {混合器};
+    \node[blk] (fltv) at (9.65, 9.75) {滤波器\\$0\text{--}f_{\symup{r}}$};
+    \node[blk] (tx) at (12.40, 12.00) {发射机};
+
+    % 发射天线（三齿叉形符号）
+    \draw[wire] (tx.north) -- (12.40, 13.75);
+    \draw[wire] (12.06, 13.40) -- (12.74, 13.40);
+    \draw[wire] (12.06, 13.40) -- (12.06, 13.75);
+    \draw[wire] (12.74, 13.40) -- (12.74, 13.75);
+
+    % (a) 内部信号连线
+    \draw[wire] (ps-tx.east) -- (mosc1.west);
+    \node[lbl, anchor=south] at (4.32, 12.08) {$A\sin(2\muppi f_0 t + \theta)$};
+
+    \draw[wire] (aosc.east) -- (mosc2.west);
+    \node[dot] at (4.35, 9.75) {};
+    \draw[wire] (4.35, 9.75) -- (4.35, 10.52) -- (2.15, 10.52) -- (ps-tx.south);
+    \node[lbl, anchor=south] at (3.25, 10.58) {$A\sin 2\muppi f_0 t$};
+
+    \draw[wire] ($(mosc1.east) + (0, 0.12)$) -- ($(mix.west) + (0, 0.12)$);
+    \draw[arr] ($(mosc1.east) + (0, 0.12)$) -- ($($(mosc1.east) + (0, 0.12)$)!0.60!($(mix.west) + (0, 0.12)$)$);
+
+    \draw[wire] (mosc2.east) -- (8.02, 9.75) -- (8.02, 11.82) -- ($(mix.west) + (0, -0.18)$);
+    \draw[arr] (8.02, 11.82) -- (8.44, 11.82);
+
+    \draw[wire] (fltv.north) -- (mix.south);
+    \draw[arr] (fltv.north) -- ($(fltv.north)!0.60!(mix.south)$);
+
+    \draw[wire] (11.45, 9.75) -- (fltv.east);
+    \draw[arr] (11.45, 9.75) -- (10.95, 9.75);
+    \node[lbl, anchor=west] at (11.55, 9.75) {视频信号};
+
+    \draw[wire] (mix.east) -- (tx.west);
+    \draw[arr] (mix.east) -- ($(mix.east)!0.60!(tx.west)$);
+
+    \node[sublbl] at (7.05, 8.48) {(a)};
+
+    % =========================================================
+    % (b) 接收站框图（y = 0.25 .. 7.80）
+    % =========================================================
+    % 接收机与接收天线
+    \node[blk] (rx) at (2.95, 6.75) {接收机};
+    \draw[wire] (rx.east) -- (4.50, 6.75) -- (4.50, 7.66);
+    \draw[wire] (4.16, 7.32) -- (4.84, 7.32);
+    \draw[wire] (4.16, 7.32) -- (4.16, 7.66);
+    \draw[wire] (4.84, 7.32) -- (4.84, 7.66);
+
+    % 左侧三路滤波器
+    \node[blk] (flt1) at (2.95, 4.88) {滤波器\\$f_1 \pm f_0$};
+    \node[blk] (flt2) at (2.95, 3.05) {滤波器\\$f_2 \pm f_0$};
+    \node[blk] (flt3) at (2.95, 1.25) {滤波器\\$0\text{--}f_{\symup{r}}$};
+
+    % 左侧竖直分配母线
+    \draw[wire] (rx.west) -- (1.18, 6.75) -- (1.18, 1.25) -- (flt3.west);
+    \draw[arr] (1.18, 6.75) -- (1.18, 5.75);
+    \draw[arr] (1.18, 1.25) -- (1.66, 1.25);
+
+    \node[dot] at (1.18, 4.88) {};
+    \draw[wire] (1.18, 4.88) -- (flt1.west);
+    \draw[arr] (1.18, 4.88) -- (1.66, 4.88);
+
+    \node[dot] at (1.18, 3.05) {};
+    \draw[wire] (1.18, 3.05) -- (flt2.west);
+    \draw[arr] (1.18, 3.05) -- (1.66, 3.05);
+
+    % 视频信号与触发脉冲输出
+    \draw[arr] (flt3.east) -- (4.78, 1.25);
+    \node[lbl, anchor=west] at (4.88, 1.25) {视频信号与触发脉冲};
+
+    % 解调器、移相器、相位比较器、扫描变换器与数据发送器
+    \node[blk] (dem1) at (7.45, 6.75) {解调器};
+    \node[circ] (ps-rx) at (7.45, 4.88) {移相器};
+    \node[blk] (dem2) at (7.45, 3.05) {解调器};
+
+    \node[blk] (pcomp) at (11.95, 6.75) {相位比较器};
+    \node[blk] (sconv) at (11.95, 4.88) {扫描变换器};
+    \node[circ] (dt-rx) at (11.95, 3.05) {数据发送器};
+
+    % (b) 内部信号连线
+    \draw[wire] (flt1.east) -- (6.12, 4.88) -- (6.12, 6.75) -- (dem1.west);
+    \draw[arr] (flt1.east) -- (5.12, 4.88);
+    \node[lbl, anchor=south] at (4.98, 4.96) {$f_1$（受 $f_0$ 调制）};
+
+    \draw[wire] (flt2.east) -- (dem2.west);
+    \draw[arr] (flt2.east) -- ($(flt2.east)!0.55!(dem2.west)$);
+    \node[lbl, anchor=south] at (5.16, 3.13) {$f_2$（受 $f_0$ 调制）};
+
+    \draw[wire] (dem2.north) -- (ps-rx.south);
+    \draw[arr] (dem2.north) -- ($(dem2.north)!0.65!(ps-rx.south)$);
+    \node[lbl, anchor=east] at (7.30, 3.74) {$B\sin 2\muppi f_0 t$};
+
+    \draw[arr] (dem1.east) -- (pcomp.west);
+    \node[lbl, anchor=south] at (9.70, 6.83) {$B\sin(2\muppi f_0 t + \theta)$};
+
+    \draw[arr] (ps-rx.north) -- (7.45, 5.96) -- (11.62, 5.96) -- (11.62, 6.30);
+    \draw[arr] (9.55, 5.96) -- (9.90, 5.96);
+    \node[lbl, anchor=south] at (9.68, 6.02) {$B\sin(2\muppi f_0 t + \theta)$};
+
+    \draw[wire] (12.22, 6.30) -- (12.22, 5.33);
+    \draw[arr] (12.22, 6.30) -- (12.22, 5.72);
+
+    % 机械传动虚线（扫描变换器 -> 移相器 & 数据发送器）
+    \draw[mech] (sconv.west) -- (ps-rx.east);
+    \draw[arr] (10.50, 4.88) -- (10.12, 4.88);
+    \draw[mech] (9.72, 4.88) -- (9.72, 3.05) -- (dt-rx.west);
+    \draw[arr] (9.72, 4.22) -- (9.72, 3.84);
+
+    % 数据发送器输出
+    \draw[arr] (dt-rx.south) -- (11.95, 1.48);
+    \node[lbl, anchor=north] at (11.95, 1.40) {至显示器};
+
+    \node[sublbl] at (7.05, 0.25) {(b)};
+\end{tikzpicture}

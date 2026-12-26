@@ -1,0 +1,356 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.3pt, width=2.0pt]}, line width=0.64pt},
+        blk/.style={draw, line width=0.72pt, fill=white, align=center, font=\scriptsize, inner sep=2.5pt},
+        dblk/.style={draw, line width=0.72pt, dash pattern=on 3.8pt off 2.4pt, fill=white, align=center, font=\scriptsize, inner sep=2.5pt},
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.16);
+            \draw[wire] (-0.19, -0.16) -- (0.19, -0.16);
+            \draw[wire] (-0.12, -0.24) -- (0.12, -0.24);
+            \draw[wire] (-0.06, -0.32) -- (0.06, -0.32);
+        },
+        gndS/.pic={
+            \draw[wire] (0, 0) -- (0, -0.12);
+            \draw[wire] (-0.14, -0.12) -- (0.14, -0.12);
+            \draw[wire] (-0.09, -0.18) -- (0.09, -0.18);
+            \draw[wire] (-0.04, -0.24) -- (0.04, -0.24);
+        },
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.05)
+            -- (0.095, -0.11) -- (-0.095, -0.21) -- (0.095, -0.31)
+            -- (-0.095, -0.41) -- (0.095, -0.51) -- (-0.095, -0.61)
+            -- (0, -0.66) -- (0, -0.72);
+        },
+        vCap/.pic={
+            \draw[line width=0.92pt] (-0.17, 0) -- (0.17, 0);
+            \draw[line width=0.92pt] (-0.17, -0.14) .. controls (-0.06, -0.09) and (0.06, -0.09) .. (0.17, -0.14);
+            \draw[wire] (0, -0.1025) -- (0, -0.14);
+        },
+        hCap/.pic={
+            \draw[line width=0.92pt] (0, -0.17) -- (0, 0.17);
+            \draw[line width=0.92pt] (0.14, -0.17) .. controls (0.09, -0.06) and (0.09, 0.06) .. (0.14, 0.17);
+            \draw[wire] (0.1025, 0) -- (0.14, 0);
+        },
+        % 五极管 V1, V2：p=(0,0.56), g3=(±0.30,0.16), g2=(±0.30,0), g1=(±0.30,-0.16), k=(-0.22,-0.32)
+        pentodeC/.pic={
+            \draw[wire] (0, 0) circle (0.56);
+            \draw[line width=1.05pt] (-0.22, 0.32) -- (0.22, 0.32);
+            \draw[wire] (0, 0.32) -- (0, 0.56);
+            \draw[wire, dash pattern=on 2.3pt off 1.6pt] (-0.30, 0.16) -- (0.30, 0.16);
+            \draw[wire, dash pattern=on 2.3pt off 1.6pt] (-0.30, 0.00) -- (0.30, 0.00);
+            \draw[wire, dash pattern=on 2.3pt off 1.6pt] (-0.30, -0.16) -- (0.30, -0.16);
+            \draw[wire] (-0.22, -0.40) -- (-0.22, -0.32) -- (0.22, -0.32) -- (0.22, -0.40);
+        },
+        % 输出三极管：p=(0,0.56), g=(-0.30,0), k=(-0.20,-0.30)
+        triodeC/.pic={
+            \draw[wire] (0, 0) circle (0.56);
+            \draw[line width=1.05pt] (-0.24, 0.28) -- (0.24, 0.28);
+            \draw[wire] (0, 0.28) -- (0, 0.56);
+            \draw[wire, dash pattern=on 2.5pt off 1.7pt] (-0.30, 0.00) -- (0.30, 0.00);
+            \draw[wire] (-0.20, -0.38) -- (-0.20, -0.28) -- (0.22, -0.28) -- (0.22, -0.38);
+        },
+        % 上半双二极管 V3a：上拱半圆，左阴极杯、右屏极平板
+        diodeTop/.pic={
+            \draw[wire] (0.46, 0) arc (0:180:0.46);
+            \draw[wire] (-0.26, 0.20) -- (-0.18, 0.20) -- (-0.18, -0.20) -- (-0.26, -0.20);
+            \draw[wire] (-0.46, 0) -- (-0.18, 0);
+            \draw[line width=1.05pt] (0.18, -0.20) -- (0.18, 0.20);
+            \draw[wire] (0.18, 0) -- (0.46, 0);
+        },
+        % 下半双二极管 V3b：下拱半圆，左屏极平板、右阴极杯
+        diodeBot/.pic={
+            \draw[wire] (-0.46, 0) arc (180:360:0.46);
+            \draw[line width=1.05pt] (-0.18, -0.20) -- (-0.18, 0.20);
+            \draw[wire] (-0.46, 0) -- (-0.18, 0);
+            \draw[wire] (0.26, 0.20) -- (0.18, 0.20) -- (0.18, -0.20) -- (0.26, -0.20);
+            \draw[wire] (0.18, 0) -- (0.46, 0);
+        }
+    ]
+    % =========================================================
+    % 1. 左上：(a) 简单追踪法
+    % =========================================================
+    \node[blk, minimum width=1.68cm, minimum height=0.82cm] (aFF) at (1.14, 16.24) {单稳态\\触发器};
+    \node[dblk, minimum width=1.56cm, minimum height=0.82cm] (aSw) at (3.80, 16.24) {开关};
+    \node[dblk, minimum width=1.62cm, minimum height=0.82cm] (aWp) at (6.42, 16.24) {宽脉冲\\发生器};
+    \node[dblk, minimum width=1.62cm, minimum height=0.82cm] (aVd) at (8.94, 16.24) {可变延迟\\电路};
+
+    \node[blk, minimum width=1.68cm, minimum height=0.82cm] (aSaw) at (1.14, 14.56) {锯齿波\\发生器};
+    \node[blk, minimum width=1.56cm, minimum height=0.82cm] (aDc) at (3.80, 14.56) {双向钳位器};
+
+    \draw[sarr] (1.14, 17.16) -- (aFF.north);
+    \node[lbl, anchor=west] at (1.24, 16.96) {基本脉冲};
+
+    \draw[sarr] (3.80, 17.16) -- (aSw.north);
+    \node[lbl, anchor=west] at (3.90, 16.96) {正弦脉冲};
+
+    \draw[sarr] (aWp.west) -- (aSw.east);
+    \node[lbl, anchor=south] at (5.10, 16.30) {$V$};
+    \draw[wire] (aVd.west) -- (aWp.east);
+    \node[lbl, anchor=south] at (7.68, 16.30) {$U$};
+
+    \draw[wire] (aFF.south) -- (aSaw.north);
+    \node[lbl, anchor=west] at (1.24, 15.40) {$R$};
+    \draw[sarr] (aSw.south) -- (aDc.north);
+
+    \draw[wire] (aSaw.east) -- (aDc.west);
+    \node[lbl, anchor=north] at (2.50, 14.48) {$S$};
+
+    % 双钳位器输出、储能电容与虚线保护开关反馈回路
+    \draw[wire] (aDc.east) -- (7.45, 14.56);
+    \draw[sarr] (6.95, 14.56) -- (7.45, 14.56);
+    \node[lbl, anchor=north] at (5.45, 14.48) {$T$};
+    \node[lbl, anchor=south] at (7.38, 14.64) {$A + B\sin\theta$};
+
+    \node[dot] at (6.42, 14.56) {};
+    \draw[wire] (6.42, 14.56) -- (6.42, 14.22);
+    \pic at (6.42, 14.22) {vCap};
+    \draw[wire] (6.42, 14.08) -- (6.42, 13.98);
+    \pic at (6.42, 13.98) {gndS};
+
+    \draw[wire] (6.42, 14.56) -- (6.42, 15.22) -- (8.94, 15.22);
+    \draw[sarr] (8.94, 15.22) -- (aVd.south);
+
+    \node[font=\footnotesize, anchor=west] at (0.28, 13.52) {(a)\ 简单跟踪法};
+
+    % =========================================================
+    % 2. 左中：(b) 再生追踪法
+    % =========================================================
+    \node[blk, minimum width=1.56cm, minimum height=0.80cm] (bSw) at (3.62, 11.72) {开关};
+    \node[blk, minimum width=1.56cm, minimum height=0.86cm] (bVd) at (1.08, 10.22) {可变延迟\\电路};
+    \node[blk, minimum width=1.56cm, minimum height=0.86cm] (bFl) at (3.62, 10.22) {翻转电路};
+    \node[blk, minimum width=1.48cm, minimum height=0.86cm] (bFF) at (6.40, 10.22) {单稳态\\触发器};
+    \node[blk, minimum width=1.38cm, minimum height=0.88cm] (bCmp) at (8.45, 10.22) {比较\\电路};
+
+    \draw[sarr] (3.62, 12.56) -- (bSw.north);
+    \node[lbl, anchor=west] at (3.72, 12.38) {正弦脉冲};
+
+    \draw[sarr] (1.08, 11.12) -- (bVd.north);
+    \node[lbl, anchor=south] at (1.08, 11.16) {基本脉冲};
+
+    \draw[sarr] (bVd.east) -- (bFl.west);
+    \node[lbl, anchor=south] at (2.35, 10.28) {$A$};
+
+    \draw[sarr] (bFl.north) -- (bSw.south);
+    \node[lbl, anchor=west] at (3.72, 11.00) {$B$};
+
+    % 忠实保留原书 1947 开关输出线上的标号 E（详见勘误汇报）
+    \draw[wire] (bSw.east) -- (8.45, 11.72) -- (bCmp.north);
+    \node[lbl, anchor=south] at (4.72, 11.78) {$E$};
+
+    % 失配延迟线与点 D
+    \draw[wire] (bFl.east) -- (4.58, 10.22);
+    \foreach \k in {0, 1, 2, 3} {
+        \draw[wire] ({4.58 + 0.13*\k}, 10.22) arc (180:0:0.065 and 0.08);
+    }
+    \draw[wire] (5.10, 10.22) -- (bFF.west);
+    \draw[wire] (4.56, 10.06) -- (5.12, 10.06);
+    \draw[wire] (4.84, 10.06) -- (4.84, 9.94);
+    \pic at (4.84, 9.94) {gndS};
+
+    % 失配折线标识
+    \draw[wire] (5.34, 10.22) -- (5.43, 10.52) -- (5.32, 10.52) -- (5.44, 10.86);
+    \node[lbl, anchor=south] at (5.44, 10.90) {失配};
+    \node[lbl, anchor=north] at (5.36, 10.12) {$D$};
+
+    % E 与 E' 两路互补方波送至比较电路
+    \draw[sarr] (7.14, 10.44) -- (7.76, 10.44);
+    \node[lbl, anchor=south] at (7.45, 10.50) {$E$};
+    \draw[sarr] (7.14, 10.00) -- (7.76, 10.00);
+    \node[lbl, anchor=north] at (7.45, 9.94) {$E'$};
+
+    % 比较电路输出、储能电容 C 与再生反馈
+    \draw[wire] (bCmp.east) -- (10.36, 10.22);
+    \draw[sarr] (9.95, 10.22) -- (10.36, 10.22);
+    \node[lbl, anchor=south] at (9.84, 10.28) {$A + B\sin\theta$};
+
+    \node[dot] at (9.62, 10.22) {};
+    \draw[wire] (9.62, 10.22) -- (9.62, 9.16);
+    \pic at (9.62, 9.16) {vCap};
+    \draw[wire] (9.62, 9.02) -- (9.62, 8.92);
+    \pic at (9.62, 8.92) {gndS};
+    \node[lbl, anchor=west] at (9.84, 9.12) {$C$};
+
+    \node[dot] at (9.62, 9.42) {};
+    \draw[wire] (9.62, 9.42) -- (1.08, 9.42);
+    \draw[sarr] (1.08, 9.42) -- (bVd.south);
+
+    \node[font=\footnotesize, anchor=west] at (0.28, 8.48) {(b)\ 再生跟踪法};
+
+    % =========================================================
+    % 3. 右侧：11 路严格时间对齐波形（基准脉冲至 E' 点）
+    %    关键时刻：t0=12.82, t1=13.38, t2=13.64, t3=13.90, t4b=14.32, t4=14.54
+    % =========================================================
+    \node[lbl, anchor=east] at (12.14, 16.92) {基本脉冲};
+    \draw[wire] (12.26, 16.86) -- (12.80, 16.86) -- (12.82, 17.16) -- (12.84, 16.86) -- (14.92, 16.86);
+
+    \node[lbl, anchor=east] at (12.14, 16.10) {正弦脉冲};
+    \draw[wire] (12.26, 16.04) -- (13.62, 16.04) -- (13.64, 16.34) -- (13.66, 16.04) -- (14.92, 16.04);
+
+    \node[lbl, anchor=east] at (12.14, 15.28) {$R$ 点};
+    \draw[wire] (12.26, 15.46) -- (12.82, 15.46) -- (12.82, 15.20) -- (14.54, 15.20) -- (14.54, 15.46) -- (14.92, 15.46);
+
+    \node[lbl, anchor=east] at (12.14, 14.46) {$S$ 点};
+    \draw[wire] (12.26, 14.36) -- (12.82, 14.36) -- (14.54, 14.66) -- (14.54, 14.36) -- (14.92, 14.36);
+
+    \node[lbl, anchor=east] at (12.14, 13.64) {$U$ 点};
+    \draw[wire] (12.26, 13.58) -- (13.36, 13.58) -- (13.38, 13.88) -- (13.40, 13.58) -- (14.92, 13.58);
+
+    \node[lbl, anchor=east] at (12.14, 12.82) {$V$ 点};
+    \draw[wire] (12.26, 12.74) -- (13.38, 12.74) -- (13.38, 13.00) -- (13.90, 13.00) -- (13.90, 12.74) -- (14.92, 12.74);
+
+    \node[lbl, anchor=east] at (12.14, 12.00) {$A$ 点};
+    \draw[wire] (12.26, 11.94) -- (13.36, 11.94) -- (13.38, 12.24) -- (13.40, 11.94) -- (14.92, 11.94);
+
+    \node[lbl, anchor=east] at (12.14, 11.18) {$B$ 点};
+    \draw[wire] (12.26, 11.10) -- (13.38, 11.10) -- (13.38, 11.36) -- (13.90, 11.36) -- (13.90, 11.10) -- (14.92, 11.10);
+
+    \node[lbl, anchor=east] at (12.14, 10.36) {$D$ 点};
+    \draw[wire] (12.26, 10.30) -- (13.62, 10.30) -- (13.64, 10.60) -- (13.66, 10.30) -- (14.92, 10.30);
+
+    % 忠实保留原书 1947 右侧波形 E 负向、E' 正向（详见勘误汇报）
+    \node[lbl, anchor=east] at (12.14, 9.54) {$E$ 点};
+    \draw[wire] (12.26, 9.72) -- (13.64, 9.72) -- (13.64, 9.46) -- (14.32, 9.46) -- (14.32, 9.72) -- (14.92, 9.72);
+
+    \node[lbl, anchor=east] at (12.14, 8.72) {$E'$ 点};
+    \draw[wire] (12.26, 8.64) -- (13.64, 8.64) -- (13.64, 8.90) -- (14.32, 8.90) -- (14.32, 8.64) -- (14.92, 8.64);
+
+    % =========================================================
+    % 4. 底部全宽：(c) 比较电路详情（V1、V2、V3a、V3b 与输出阴极跟随器）
+    % =========================================================
+    % 顶部正电源母线与底部公共接地母线
+    \draw[wire] (2.68, 7.00) -- (13.45, 7.00) -- (13.45, 5.21);
+    \draw[wire] (3.18, 1.60) -- (13.25, 1.60);
+    \node[dot] at (3.18, 1.60) {};
+    \pic at (3.18, 1.60) {gnd};
+
+    % 五极管 V1（中心 3.40, 3.65；阴极 x=3.18）
+    \pic at (3.40, 3.65) {pentodeC};
+    \node[lbl, anchor=south west] at (3.86, 4.02) {$V_1$};
+
+    % V1 屏极负载电阻及至 V3b 阴极的耦合电容支路
+    \draw[wire] (3.40, 4.21) -- (3.40, 5.88);
+    \pic at (3.40, 6.60) {vRes};
+    \draw[wire] (3.40, 6.60) -- (3.40, 7.00);
+    \node[dot] at (3.40, 7.00) {};
+
+    \node[dot] at (3.40, 5.26) {};
+    \draw[wire] (3.40, 5.26) -- (9.88, 5.26);
+    \pic at (9.88, 5.26) {hCap};
+    \draw[wire] (10.02, 5.26) -- (11.82, 5.26) -- (11.82, 2.75) -- (10.86, 2.75);
+
+    % V1 阴极接地与抑制栅极 (g3) 接阴极
+    \draw[wire] (3.18, 3.33) -- (3.18, 1.60);
+    \node[dot] at (3.18, 2.68) {};
+    \draw[wire] (3.70, 3.81) -- (4.22, 3.81) -- (4.22, 2.68) -- (3.18, 2.68);
+
+    % 正弦脉冲经耦合电容送至 V1 与 V2 的帘栅极 (g2)
+    \draw[wire] (0.48, 4.65) -- (1.38, 4.65);
+    \node[lbl, anchor=south] at (0.90, 4.72) {正弦\\脉冲};
+    \pic at (1.38, 4.65) {hCap};
+    \draw[wire] (1.52, 4.65) -- (2.52, 4.65) -- (2.52, 3.65) -- (3.10, 3.65);
+    \draw[wire] (3.70, 3.65) -- (5.90, 3.65);
+
+    % 公共帘栅极对地电阻
+    \node[dot] at (4.80, 3.65) {};
+    \draw[wire] (4.80, 3.65) -- (4.80, 3.04);
+    \pic at (4.80, 3.04) {vRes};
+    \draw[wire] (4.80, 2.32) -- (4.80, 1.60);
+    \node[dot] at (4.80, 1.60) {};
+
+    % E 经耦合电容送至 V1 控制栅极 (g1) 及栅漏负偏压支路
+    \draw[wire] (0.50, 3.38) -- (0.66, 3.38) -- (0.66, 3.70) -- (0.94, 3.70) -- (0.94, 3.38) -- (1.10, 3.38);
+    \draw[wire] (1.24, 3.49) -- (1.54, 3.49);
+    \node[lbl, anchor=south] at (1.36, 3.55) {$E$};
+    \pic at (1.54, 3.49) {hCap};
+    \draw[wire] (1.68, 3.49) -- (3.10, 3.49);
+    \node[dot] at (2.18, 3.49) {};
+    \draw[wire] (2.18, 3.49) -- (2.18, 3.04);
+    \pic at (2.18, 3.04) {vRes};
+    \draw[sarr] (2.18, 2.32) -- (2.18, 1.24);
+
+    % 五极管 V2（中心 6.20, 3.65；阴极 x=5.98）
+    \pic at (6.20, 3.65) {pentodeC};
+    \node[lbl, anchor=south west] at (6.66, 4.02) {$V_2$};
+
+    % V2 屏极负载电阻及经耦合电容送至 V3a 阴极
+    \draw[wire] (6.20, 4.21) -- (6.20, 5.88);
+    \pic at (6.20, 6.60) {vRes};
+    \draw[wire] (6.20, 6.60) -- (6.20, 7.00);
+    \node[dot] at (6.20, 7.00) {};
+
+    \node[dot] at (6.20, 4.65) {};
+    \draw[wire] (6.20, 4.65) -- (7.45, 4.65);
+    \pic at (7.45, 4.65) {hCap};
+    \draw[wire] (7.59, 4.65) -- (9.94, 4.65);
+
+    % V2 阴极接地与抑制栅极 (g3) 接阴极
+    \draw[wire] (5.98, 3.33) -- (5.98, 1.60);
+    \node[dot] at (5.98, 2.68) {};
+    \node[dot] at (5.98, 1.60) {};
+    \draw[wire] (6.50, 3.81) -- (7.02, 3.81) -- (7.02, 2.68) -- (5.98, 2.68);
+
+    % E' 经耦合电容送至 V2 控制栅极 (g1) 及栅漏负偏压支路
+    \draw[wire] (6.50, 3.49) -- (7.94, 3.49);
+    \pic at (7.94, 3.49) {hCap};
+    \draw[wire] (8.08, 3.49) -- (8.36, 3.49);
+    \node[lbl, anchor=north] at (8.36, 3.38) {$E'$};
+    \draw[wire] (7.96, 4.04) -- (8.12, 4.04) -- (8.12, 3.74) -- (8.40, 3.74) -- (8.40, 4.04) -- (8.56, 4.04);
+
+    \node[dot] at (7.50, 3.49) {};
+    \draw[wire] (7.50, 3.49) -- (7.50, 3.04);
+    \pic at (7.50, 3.04) {vRes};
+    \draw[sarr] (7.50, 2.32) -- (7.50, 1.24);
+
+    % 竖直偏置分压电阻链（x = 8.95）
+    \node[dot] at (8.95, 7.00) {};
+    \draw[wire] (8.95, 7.00) -- (8.95, 6.60);
+    \pic at (8.95, 6.60) {vRes};
+    \draw[wire] (8.95, 5.88) -- (8.95, 4.18);
+    \node[dot] at (8.95, 4.65) {};
+    \pic at (8.95, 4.18) {vRes};
+    \draw[wire] (8.95, 3.46) -- (8.95, 1.60);
+    \node[dot] at (8.95, 2.75) {};
+    \node[dot] at (8.95, 1.60) {};
+
+    % 双二极管 V3a（上）与 V3b（下）
+    \pic at (10.40, 4.65) {diodeTop};
+    \node[lbl, anchor=south west] at (10.88, 4.76) {$V_{3a}$};
+
+    \draw[wire] (8.95, 2.75) -- (9.94, 2.75);
+    \pic at (10.40, 2.75) {diodeBot};
+    \node[lbl, anchor=north west] at (10.88, 2.54) {$V_{3b}$};
+
+    % V3a 屏极至输出级栅极连线、平衡电阻与积分电容 C_1
+    \draw[wire] (10.86, 4.65) -- (13.15, 4.65);
+
+    \node[dot] at (11.42, 4.65) {};
+    \draw[wire] (11.42, 4.65) -- (11.42, 4.10);
+    \pic at (11.42, 4.10) {vRes};
+    \draw[wire] (11.42, 3.38) -- (11.42, 2.75);
+    \node[dot] at (11.42, 2.75) {};
+
+    \node[dot] at (12.32, 4.65) {};
+    \draw[wire] (12.32, 4.65) -- (12.32, 3.24);
+    \pic at (12.32, 3.24) {vCap};
+    \draw[wire] (12.32, 3.10) -- (12.32, 1.60);
+    \node[dot] at (12.32, 1.60) {};
+    \node[lbl, anchor=west] at (12.52, 3.14) {$C_1$};
+
+    % 右侧输出阴极跟随器三极管
+    \pic at (13.45, 4.65) {triodeC};
+    \draw[wire] (13.25, 4.37) -- (13.25, 3.22);
+    \pic at (13.25, 3.22) {vRes};
+    \draw[wire] (13.25, 2.50) -- (13.25, 1.60);
+
+    \node[dot] at (13.25, 3.74) {};
+    \draw[arr] (13.25, 3.74) -- (14.68, 3.74);
+    \node[lbl, anchor=north] at (14.18, 3.64) {$A + B\sin\theta$};
+
+    \node[font=\footnotesize, anchor=west] at (0.28, 0.56) {(c)\ 比较电路详情};
+\end{tikzpicture}

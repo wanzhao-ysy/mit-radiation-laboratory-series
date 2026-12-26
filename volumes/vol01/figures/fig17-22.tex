@@ -1,0 +1,225 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        blk/.style={
+            draw, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=2.5pt
+        },
+        circ/.style={
+            draw, circle, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=1pt,
+            minimum size=1.60cm
+        },
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=3.8pt, width=2.3pt]}, line width=0.72pt},
+        shaft/.style={line width=0.68pt, dash pattern=on 4.0pt off 2.6pt},
+        dashbox/.style={line width=0.68pt, dash pattern=on 5.0pt off 3.2pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        pdot/.style={fill=black, circle, inner sep=0.95pt},
+        lbl/.style={font=\scriptsize, align=center},
+        sec/.style={font=\scriptsize, fill=white, inner sep=2pt}
+    ]
+    % 原书 Fig. 17.22（p. 733）：空对地/海面雷达中继系统（上：机载发射端；下：地面/舰载接收端）
+
+    % =========================================================
+    % 1. 上半部：机载发射端（y = 8.95 .. 17.00）
+    % =========================================================
+
+    % 左侧扫描器反射面与机械连轴
+    \draw[line width=0.80pt] (0.58, 16.90) .. controls (0.88, 16.66) and (0.88, 16.34) .. (0.58, 16.10);
+    \draw[wire] (0.44, 16.50) -- (0.80, 16.50);
+    \draw[wire] (0.54, 16.39) -- (0.54, 16.61);
+    \draw[shaft] (0.80, 16.50) -- (1.20, 16.50) -- (1.20, 15.80);
+
+    % 两相同步机、两相差动同步机与罗盘
+    \node[circ] (syn1) at (1.20, 15.00) {两相\\[-1pt]同步机};
+    \node[circ] (syn2) at (1.20, 12.68) {两相差动\\[-1pt]同步机};
+    \node[circ] (comp) at (1.20, 10.22) {罗盘};
+
+    % 两相同步机 -> 两相差动同步机（双电连线）
+    \draw[wire] (0.94, 14.24) -- (0.94, 13.44);
+    \draw[arr] (0.94, 14.00) -- (0.94, 13.66);
+    \draw[wire] (1.46, 14.24) -- (1.46, 13.44);
+    \draw[arr] (1.46, 14.00) -- (1.46, 13.66);
+    % 两相差动同步机 -- 罗盘（虚线机械轴）
+    \draw[shaft] (syn2.south) -- (comp.north);
+
+    % 同步器阶梯形虚线外框
+    \draw[dashbox]
+    (2.50, 8.98) -- (2.50, 16.18) -- (10.68, 16.18) -- (10.68, 13.76)
+    -- (9.20, 13.76) -- (9.20, 11.46) -- (7.80, 11.46) -- (7.80, 8.98) -- cycle;
+    \node[sec] at (6.65, 8.98) {同步器};
+
+    % 同步器内部功能块
+    \node[blk, minimum width=1.88cm, minimum height=1.18cm] (osc400) at (3.98, 15.00) {\qty{400}{Hz}\\[-1pt]振荡器};
+    \node[blk, minimum width=1.88cm, minimum height=1.18cm] (psr1) at (3.98, 12.68) {相敏\\[-1pt]整流器};
+    \node[blk, minimum width=1.88cm, minimum height=1.18cm] (psr2) at (3.98, 10.22) {相敏\\[-1pt]整流器};
+    \node[blk, minimum width=1.88cm, minimum height=1.18cm] (mv2) at (6.65, 15.00) {二分频\\[-1pt]多谐振荡器};
+    \node[blk, minimum width=1.88cm, minimum height=1.18cm] (pf) at (9.42, 15.00) {脉冲\\[-1pt]形成器};
+    \node[blk, minimum width=1.82cm, minimum height=1.22cm] (swtx) at (8.00, 12.62) {开关};
+    \node[blk, minimum width=1.78cm, minimum height=1.88cm] (c14tx) at (6.65, 10.22) {};
+    \node[lbl] at (6.46, 10.02) {图 17.14\\[-1pt]电路};
+
+    % 图 17.14 电路内部端口点与字母标注（Y, X, Z, D, G, E）
+    \node[pdot] at (6.16, 11.00) {};
+    \node[lbl] at (6.16, 10.78) {$Y$};
+    \node[pdot] at (6.72, 11.00) {};
+    \node[lbl] at (6.72, 10.78) {$X$};
+    \node[pdot] at (7.40, 10.94) {};
+    \node[lbl, anchor=east] at (7.36, 10.94) {$Z$};
+    \node[pdot] at (7.40, 10.48) {};
+    \node[lbl, anchor=east] at (7.36, 10.48) {$D$};
+    \node[pdot] at (7.40, 10.02) {};
+    \node[lbl, anchor=east] at (7.36, 10.02) {$G$};
+    \node[pdot] at (7.40, 9.56) {};
+    \node[lbl, anchor=east] at (7.36, 9.56) {$E$};
+
+    % 400 Hz 振荡器 -> 两相同步机及两级相敏整流器参考支路
+    \draw[wire] (osc400.west) -- (syn1.east);
+    \node[dot] at (2.74, 15.00) {};
+    \draw[wire] (2.74, 15.00) -- (2.74, 10.02) -- (psr2.west |- 0, 10.02);
+    \node[dot] at (2.74, 12.44) {};
+    \draw[wire] (2.74, 12.44) -- (psr1.west |- 0, 12.44);
+
+    % 两相差动同步机 -> 两级相敏整流器（跨过 400 Hz 竖线无黑点）
+    \draw[wire] (syn2.east |- 0, 12.90) -- (psr1.west |- 0, 12.90);
+    \draw[wire] (syn2.east |- 0, 12.44) -- (2.26, 12.44) -- (2.26, 10.46) -- (psr2.west |- 0, 10.46);
+
+    % 两级相敏整流器输出：sin theta 与 cos theta
+    \draw[wire] (psr1.south) -- (3.98, 11.46) -- (5.38, 11.46) -- (5.38, 10.60) -- (c14tx.west |- 0, 10.60);
+    \draw[arr] (5.42, 10.60) -- (5.72, 10.60);
+    \node[lbl, anchor=south] at (4.76, 11.50) {$\sin\theta$};
+
+    \draw[wire] (psr2.east |- 0, 10.06) -- (c14tx.west |- 0, 10.06);
+    \draw[arr] (5.26, 10.06) -- (5.68, 10.06);
+    \node[lbl, anchor=south] at (5.34, 10.12) {$\cos\theta$};
+
+    % Y -> 二分频多谐振荡器；方波 -> 脉冲形成器与开关；脉冲形成器 -> X
+    \draw[wire] (6.16, 11.00) -- (6.16, 14.41);
+    \draw[arr] (6.16, 12.50) -- (6.16, 13.05);
+
+    \draw[wire] (mv2.east) -- (pf.west);
+    \draw[arr] (8.05, 15.00) -- (8.38, 15.00);
+    \node[dot] at (8.00, 15.00) {};
+    \draw[wire] (8.00, 15.00) -- (swtx.north);
+    \draw[arr] (8.00, 14.45) -- (8.00, 14.00);
+    % 方波图标
+    \draw[line width=0.58pt]
+    (7.64, 15.32) -- (7.64, 15.50) -- (7.80, 15.50) -- (7.80, 15.32)
+    -- (7.96, 15.32) -- (7.96, 15.50) -- (8.12, 15.50) -- (8.12, 15.32)
+    -- (8.28, 15.32) -- (8.28, 15.50);
+
+    \draw[wire] (pf.south) -- (9.42, 13.92) -- (6.72, 13.92) -- (6.72, 11.00);
+    \draw[arr] (6.72, 13.05) -- (6.72, 12.50);
+
+    % 开关输入（雷达视频、信标视频）与输出 -> Z
+    \draw[wire] (10.74, 12.92) -- (swtx.east |- 0, 12.92);
+    \draw[arr] (9.74, 12.92) -- (9.30, 12.92);
+    \node[lbl, anchor=south] at (10.10, 12.96) {雷达视频};
+
+    \draw[wire] (10.74, 12.32) -- (swtx.east |- 0, 12.32);
+    \draw[arr] (9.74, 12.32) -- (9.30, 12.32);
+    \node[lbl, anchor=south] at (10.10, 12.36) {信标视频};
+
+    \draw[wire] (swtx.south) -- (8.00, 10.94) -- (7.40, 10.94);
+    \draw[arr] (7.92, 10.94) -- (7.58, 10.94);
+
+    % 右侧滤波器、天线与图 17.17 发射机
+    \node[blk, minimum width=1.96cm, minimum height=1.22cm] (filt) at (12.46, 12.62) {滤波器};
+    \node[blk, minimum width=1.96cm, minimum height=1.60cm] (tx17) at (12.46, 10.08) {图 17.17\\[-1pt]发射机};
+
+    \draw[wire] (tx17.north) -- (filt.south);
+    \draw[arr] (12.46, 11.20) -- (12.46, 11.68);
+    % 发射天线（三叉）
+    \draw[wire] (filt.north) -- (12.46, 14.34);
+    \draw[wire] (12.14, 14.34) -- (12.14, 13.94) -- (12.78, 13.94) -- (12.78, 14.34);
+
+    % 端口 D, G, E -> 图 17.17 发射机（含调制器触发脉冲下分支）
+    \draw[wire] (7.40, 10.48) -- (tx17.west |- 0, 10.48);
+    \draw[arr] (9.30, 10.48) -- (9.80, 10.48);
+    \node[lbl, anchor=south] at (9.56, 10.56) {编码脉冲};
+
+    \draw[wire] (7.40, 10.02) -- (tx17.west |- 0, 10.02);
+    \draw[arr] (9.30, 10.02) -- (9.80, 10.02);
+    \node[lbl, anchor=south] at (9.56, 10.10) {视频与脉冲};
+
+    \draw[wire] (7.40, 9.56) -- (tx17.west |- 0, 9.56);
+    \draw[arr] (10.94, 9.56) -- (11.38, 9.56);
+    \node[lbl, anchor=south] at (9.42, 9.60) {调制器触发脉冲};
+
+    \node[dot] at (10.72, 9.56) {};
+    \draw[wire] (10.72, 9.56) -- (10.72, 8.98) -- (11.58, 8.98);
+    \draw[arr] (11.10, 8.98) -- (11.62, 8.98);
+
+    % =========================================================
+    % 2. 下半部：地面/舰载接收端（y = 0.25 .. 7.80）
+    % =========================================================
+    \draw[dashbox] (3.35, 0.35) rectangle (10.38, 7.72);
+    \node[sec] at (6.86, 0.35) {分析器与扫描变换器};
+
+    % 接收机与接收天线
+    \node[blk, minimum width=1.96cm, minimum height=1.06cm] (rx) at (1.62, 2.26) {接收机};
+    \draw[wire] (rx.north) -- (1.62, 4.18);
+    \draw[wire] (1.30, 4.18) -- (1.30, 3.78) -- (1.94, 3.78) -- (1.94, 4.18);
+
+    % 分析器与扫描变换器内部功能块
+    \node[blk, minimum width=1.94cm, minimum height=1.06cm] (d30rx) at (5.05, 5.52) {\qty{30}{\micro s}\\[-1pt]延迟};
+    \node[blk, minimum width=1.88cm, minimum height=1.06cm] (lorx) at (8.68, 5.52) {闭锁电路};
+    \node[blk, minimum width=1.94cm, minimum height=1.12cm] (c14rx) at (5.05, 2.26) {图 17.14\\[-1pt]电路};
+    \node[blk, minimum width=1.88cm, minimum height=1.12cm] (swrx) at (8.68, 2.26) {开关};
+
+    % 接收机 -> 图 17.14 电路
+    \draw[wire] (rx.east) -- (c14rx.west);
+    \draw[arr] (3.42, 2.26) -- (3.86, 2.26);
+
+    % 30 us 延迟顶部 -> 触发脉冲（每周期）
+    \draw[wire] (d30rx.north) -- (5.05, 7.02) -- (13.38, 7.02);
+    \draw[arr] (12.60, 7.02) -- (13.42, 7.02);
+    \node[lbl, anchor=south] at (11.88, 7.06) {触发脉冲};
+    \node[lbl, anchor=north] at (11.88, 6.98) {（每周期）};
+
+    % 图 17.14 电路 -> 余弦脉冲 -> 30 us 延迟 与 闭锁电路左端
+    \draw[wire] (4.76, 2.82) -- (4.76, 4.99);
+    \draw[arr] (4.76, 4.48) -- (4.76, 4.88);
+    \node[lbl, anchor=east] at (4.66, 3.56) {余弦\\[-1pt]脉冲};
+
+    \node[dot] at (4.76, 4.34) {};
+    \draw[wire] (4.76, 4.34) -- (6.72, 4.34) -- (6.72, 5.52) -- (lorx.west);
+    \draw[arr] (7.02, 5.52) -- (7.52, 5.52);
+
+    % 图 17.14 电路 -> 调制器脉冲 -> 闭锁电路下左 与 触发脉冲（雷达周期）
+    \draw[wire] (5.38, 2.82) -- (5.38, 3.62) -- (13.38, 3.62);
+    \draw[arr] (6.30, 3.62) -- (6.80, 3.62);
+    \node[lbl, anchor=south] at (6.60, 3.66) {调制器脉冲};
+    \draw[arr] (12.60, 3.62) -- (13.42, 3.62);
+    \node[lbl, anchor=south] at (11.88, 3.66) {触发脉冲};
+    \node[lbl, anchor=north] at (11.88, 3.58) {（雷达周期）};
+
+    \node[dot] at (8.34, 3.62) {};
+    \draw[wire] (8.34, 3.62) -- (8.34, 4.99);
+    \draw[arr] (8.34, 4.18) -- (8.34, 4.66);
+
+    % 闭锁电路下右 -> 开关（跨过调制器脉冲线无黑点）
+    \draw[wire] (9.02, 4.99) -- (9.02, 2.82);
+    \draw[arr] (9.02, 3.40) -- (9.02, 2.98);
+
+    % 图 17.14 电路 -> 视频 -> 开关
+    \draw[wire] (c14rx.east) -- (swrx.west);
+    \draw[arr] (6.66, 2.26) -- (7.22, 2.26);
+    \node[lbl, anchor=south] at (6.88, 2.32) {视频};
+
+    % 开关两路输出：雷达视频、信标视频
+    \draw[wire] (swrx.east |- 0, 2.48) -- (13.38, 2.48);
+    \draw[arr] (12.60, 2.48) -- (13.42, 2.48);
+    \node[lbl, anchor=south] at (11.88, 2.52) {雷达视频};
+
+    \draw[wire] (swrx.east |- 0, 2.00) -- (13.38, 2.00);
+    \draw[arr] (12.60, 2.00) -- (13.42, 2.00);
+    \node[lbl, anchor=north] at (11.88, 1.96) {信标视频};
+
+    % 图 17.14 电路底部 -> 角度数据
+    \draw[wire] (c14rx.south) -- (5.05, 0.94) -- (13.38, 0.94);
+    \draw[arr] (12.60, 0.94) -- (13.42, 0.94);
+    \node[lbl, anchor=south] at (11.88, 0.98) {角度数据};
+\end{tikzpicture}

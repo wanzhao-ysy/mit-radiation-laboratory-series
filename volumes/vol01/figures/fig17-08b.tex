@@ -1,0 +1,174 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        mech/.style={line width=0.72pt, dash pattern=on 3.2pt off 2.2pt},
+        wav/.style={line width=0.78pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        sarr/.style={-{Stealth[length=3.2pt, width=2.0pt]}, line width=0.62pt},
+        blk/.style={
+            draw=black, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=2.2pt,
+            minimum width=1.96cm, minimum height=0.90cm
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        wlbl/.style={font=\scriptsize, anchor=west}
+    ]
+    % =========================================================
+    % 1. 上部：接收站功能框图（y = 5.55 .. 14.65）
+    % =========================================================
+    % 第 1 行
+    \node[blk] (swdec) at (3.25, 12.75) {开关 $(b')$\\与解码器};
+    \node[blk] (swd) at (6.25, 12.75) {开关\\$(d)$};
+    \node[blk] (ffd) at (9.25, 12.75) {单稳态触发器\\$(d)$};
+
+    % 第 2 行
+    \node[blk] (ffa) at (3.25, 10.68) {单稳态触发器\\$(a)$};
+    \node[blk] (dly) at (6.25, 10.68) {延迟电路};
+    \node[blk] (ffb) at (9.25, 10.68) {单稳态触发器\\$(b')$};
+    \node[blk] (dt) at (12.25, 10.68) {数据\\发送器};
+
+    % 第 3 行
+    \node[blk] (swc) at (3.25, 8.60) {开关\\$(c)$};
+    \node[blk] (comp) at (6.25, 8.60) {比较电路};
+    \node[blk] (amp) at (9.25, 8.60) {放大器};
+    \node[blk] (mot) at (12.25, 8.60) {电动机};
+
+    % 第 4 行
+    \node[blk] (sosc) at (3.25, 6.52) {开关\\振荡器};
+    \node[blk] (swa) at (6.25, 6.52) {开关\\$(a')$};
+    \node[blk] (pf) at (9.25, 6.52) {脉冲\\形成器};
+    \node[blk] (ps) at (12.25, 6.52) {移相器};
+
+    % 来自接收机输入及顶部视频信号直通母线
+    \draw[wire] (0.55, 12.75) -- (swdec.west);
+    \draw[arr] (1.60, 12.75) -- (2.15, 12.75);
+    \node[lbl, anchor=south] at (1.06, 12.82) {来自};
+    \node[lbl, anchor=north] at (1.06, 12.68) {接收机};
+    \node[dot] at (1.60, 12.75) {};
+    \draw[wire] (1.60, 12.75) -- (1.60, 14.12) -- (13.85, 14.12);
+    \draw[arr] (13.00, 14.12) -- (13.85, 14.12);
+    \node[lbl, anchor=south] at (12.55, 14.18) {视频信号};
+
+    % 顶部触发脉冲输出母线与回馈至开关 (b') 与解码器
+    \draw[wire] (3.25, 13.20) -- (3.25, 13.68) -- (13.85, 13.68);
+    \draw[arr] (3.25, 13.68) -- (3.25, 13.34);
+    \draw[arr] (13.00, 13.68) -- (13.85, 13.68);
+    \node[lbl, anchor=south] at (12.55, 13.73) {触发脉冲};
+    \draw[wire] (swd.north) -- (6.25, 13.68);
+    \node[dot] at (6.25, 13.68) {};
+
+    % 单稳态触发器 (d) -> 开关 (d) (M')
+    \draw[wire] (ffd.west) -- (swd.east);
+    \draw[arr] (ffd.west) -- ($(ffd.west)!0.60!(swd.east)$);
+    \node[lbl, anchor=south] at (7.75, 12.82) {$M'$};
+
+    % 解码脉冲输出 I' 分馈至单稳态触发器 (a)、开关 (d)、延迟电路与开关 (c)
+    \draw[wire] (swdec.south) -- (ffa.north);
+    \draw[arr] (swdec.south) -- (3.25, 11.40);
+    \node[dot] at (3.25, 11.75) {};
+    \draw[wire] (3.25, 11.75) -- (6.25, 11.75) -- (swd.south);
+    \draw[arr] (6.25, 11.75) -- (6.25, 12.16);
+    \node[dot] at (4.65, 11.75) {};
+    \node[lbl, anchor=south west] at (4.68, 11.78) {$I'$};
+
+    \draw[wire] (4.65, 11.75) -- (4.65, 9.64) -- (3.25, 9.64) -- (swc.north);
+    \node[dot] at (4.65, 10.68) {};
+    \draw[wire] (4.65, 10.68) -- (dly.west);
+    \draw[arr] (4.65, 10.68) -- (5.12, 10.68);
+
+    % 延迟电路 -> 单稳态触发器 (b') (E') -> 单稳态触发器 (d)
+    \draw[wire] (dly.east) -- (ffb.west);
+    \draw[arr] (dly.east) -- ($(dly.east)!0.60!(ffb.west)$);
+    \node[lbl, anchor=south] at (7.75, 10.75) {$E'$};
+
+    \draw[wire] (ffb.north) -- (ffd.south);
+    \draw[arr] (ffb.north) -- ($(ffb.north)!0.60!(ffd.south)$);
+
+    % 左侧单稳态触发器 (a) -> 开关振荡器 (A')
+    \draw[wire] (ffa.west) -- (1.72, 10.68) -- (1.72, 6.52) -- (sosc.west);
+    \draw[arr] (1.72, 9.60) -- (1.72, 8.70);
+    \node[lbl, anchor=west] at (1.80, 9.82) {$A'$};
+
+    % 底部主回路 B', C', D', G'
+    \draw[wire] (sosc.south) -- (3.25, 5.62) -- (12.25, 5.62) -- (ps.south);
+    \draw[arr] (6.80, 5.62) -- (7.80, 5.62);
+    \node[lbl, anchor=west] at (3.34, 5.84) {$B'$};
+
+    \draw[wire] (ps.west) -- (pf.east);
+    \draw[arr] (ps.west) -- ($(ps.west)!0.60!(pf.east)$);
+    \node[lbl, anchor=south] at (10.75, 6.59) {$C'$};
+
+    \draw[wire] (pf.west) -- (swa.east);
+    \draw[arr] (pf.west) -- ($(pf.west)!0.60!(swa.east)$);
+    \node[lbl, anchor=south] at (7.75, 6.59) {$D'$};
+
+    \draw[wire] (swa.north) -- (comp.south);
+    \draw[arr] (swa.north) -- ($(swa.north)!0.60!(comp.south)$);
+    \node[lbl, anchor=west] at (6.36, 7.56) {$G'$};
+
+    % 单稳态触发器 (b') 输出 F' -> 开关 (c) 与开关 (a')，以及开关 (c) -> 比较电路
+    \draw[wire] (ffb.south) -- (9.25, 9.48) -- (4.86, 9.48) -- (4.86, 6.52) -- (swa.west);
+    \draw[arr] (4.86, 6.52) -- (5.16, 6.52);
+    \node[lbl, anchor=east] at (4.76, 9.42) {$F'$};
+    \node[dot] at (4.86, 8.78) {};
+    \draw[wire] (4.86, 8.78) -- ($(swc.east) + (0, 0.18)$);
+    \draw[arr] (4.86, 8.78) -- (4.38, 8.78);
+
+    \draw[wire] ($(swc.east) + (0, -0.18)$) -- ($(comp.west) + (0, -0.18)$);
+    \draw[arr] ($(swc.east) + (0, -0.18)$) -- (4.65, 8.42);
+
+    % 比较电路 -> 放大器 -> 电动机
+    \draw[wire] (comp.east) -- (amp.west);
+    \draw[arr] (comp.east) -- ($(comp.east)!0.60!(amp.west)$);
+
+    \draw[wire] (amp.east) -- (mot.west);
+    \draw[arr] (amp.east) -- ($(amp.east)!0.60!(mot.west)$);
+
+    % 电动机上下机械轴（虚线）-> 数据发送器 & 移相器
+    \draw[mech] (mot.north) -- (dt.south);
+    \draw[mech] (mot.south) -- (ps.north);
+
+    % 数据发送器角度数据输出
+    \draw[arr] (dt.east) -- (14.15, 10.68);
+    \node[lbl, anchor=south] at (13.62, 10.75) {角度};
+    \node[lbl, anchor=north] at (13.62, 10.61) {数据};
+
+    % =========================================================
+    % 2. 下部：接收站对齐波形图（y = 0.25 .. 4.55）
+    % =========================================================
+    \node[wlbl, font=\footnotesize] at (1.50, 4.10) {波形};
+    \node[wlbl] at (1.50, 2.75) {$A', B', C', D', E', G'$};
+    \node[wlbl] at (1.50, 1.85) {$F'$};
+    \node[wlbl] at (1.50, 1.15) {$M'$};
+    \node[wlbl] at (1.50, 0.45) {触发脉冲};
+
+    % 顶部脉冲序列波形（基本脉冲 + 6 脉冲串 + 调制器脉冲）
+    \draw[wav] (3.80, 4.02) -- (13.40, 4.02);
+    \draw[wav] (5.85, 4.02) -- (5.85, 4.38);
+    \node[lbl, anchor=north] at (5.85, 3.94) {基本脉冲};
+
+    \foreach \k in {0, 1, ..., 5} {
+        \draw[wav] ({7.65 + 0.68*\k}, 4.02) -- ({7.65 + 0.68*\k}, 4.38);
+    }
+    \node[lbl] at (9.35, 3.74) {脉冲串};
+    \draw[sarr] (8.72, 3.74) -- (7.52, 3.74);
+    \draw[sarr] (9.98, 3.74) -- (11.18, 3.74);
+
+    \draw[wav] (12.42, 4.02) -- (12.42, 4.38);
+    \node[lbl, anchor=north] at (12.42, 3.94) {调制器脉冲};
+
+    % A', B', C', D', E', G' 文字说明
+    \node[lbl, anchor=west, align=left] at (5.05, 2.75) {与 $A, B, C$ 等相同，仅在时间上\\滞后一个编码宽度};
+
+    % F'（始于脉冲串前 x = 7.35，止于脉冲串后 x = 11.78）
+    \draw[wav] (3.80, 1.80) -- (7.35, 1.80) -- (7.35, 2.16) -- (11.78, 2.16) -- (11.78, 1.80) -- (13.40, 1.80);
+
+    % M'（始于 F' 后沿 x = 11.78，止于调制器脉冲后 x = 12.92）
+    \draw[wav] (3.80, 1.10) -- (11.78, 1.10) -- (11.78, 1.44) -- (12.92, 1.44) -- (12.92, 1.10) -- (13.40, 1.10);
+
+    % 触发脉冲（严格对齐调制器脉冲 x = 12.42）
+    \draw[wav] (3.80, 0.40) -- (12.42, 0.40) -- (12.42, 0.76) -- (12.42, 0.40) -- (13.40, 0.40);
+\end{tikzpicture}

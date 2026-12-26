@@ -1,0 +1,380 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm, y=1cm,
+        line cap=round, line join=round,
+        wire/.style={line width=0.72pt},
+        mech/.style={line width=0.72pt, dash pattern=on 3.2pt off 2.2pt},
+        wav/.style={line width=0.80pt},
+        wavdash/.style={line width=0.72pt, dash pattern=on 2.6pt off 2.0pt},
+        dot/.style={fill=black, circle, inner sep=1.15pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        darr/.style={{Stealth[length=3.0pt, width=1.9pt]}-{Stealth[length=3.0pt, width=1.9pt]}, line width=0.58pt},
+        blk/.style={
+            draw=black, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=2.5pt,
+            minimum height=0.84cm
+        },
+        sblk/.style={
+            draw=black, line width=0.72pt, fill=white,
+            align=center, font=\scriptsize, inner sep=2.5pt,
+            minimum height=0.58cm
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        gnd/.pic={
+            \draw[wire] (0, 0) -- (0, -0.20);
+            \draw[wire] (-0.24, -0.20) -- (0.24, -0.20);
+            \draw[wire] (-0.15, -0.28) -- (0.15, -0.28);
+            \draw[wire] (-0.07, -0.36) -- (0.07, -0.36);
+        },
+        vRes/.pic={
+            \draw[wire] (0, 0) -- (0, -0.05)
+            -- (0.10, -0.11) -- (-0.10, -0.21) -- (0.10, -0.31)
+            -- (-0.10, -0.41) -- (0.10, -0.51) -- (-0.10, -0.61)
+            -- (0, -0.66) -- (0, -0.72);
+        },
+        hRes/.pic={
+            \draw[wire] (0, 0) -- (0.05, 0)
+            -- (0.11, 0.10) -- (0.21, -0.10) -- (0.31, 0.10)
+            -- (0.41, -0.10) -- (0.51, 0.10) -- (0.61, -0.10)
+            -- (0.66, 0) -- (0.72, 0);
+        },
+        vCap/.pic={
+            \draw[line width=0.90pt] (-0.18, 0) -- (0.18, 0);
+            \draw[line width=0.90pt] (-0.18, -0.14) .. controls (-0.06, -0.09) and (0.06, -0.09) .. (0.18, -0.14);
+        },
+        hCap/.pic={
+            \draw[line width=0.90pt] (0, -0.18) -- (0, 0.18);
+            \draw[line width=0.90pt] (0.14, -0.18) .. controls (0.09, -0.06) and (0.09, 0.06) .. (0.14, 0.18);
+        },
+        vCoilL/.pic={
+            \foreach \k in {0, 1, 2, 3} {
+                \draw[wire] (0, {-0.18*\k}) arc (90:270:0.10 and 0.09);
+            }
+        },
+        vCoilR/.pic={
+            \foreach \k in {0, 1, 2, 3} {
+                \draw[wire] (0, {-0.18*\k}) arc (90:-90:0.10 and 0.09);
+            }
+        },
+        % 左半圆三极管（右开口，阴极左出线）：p=(0,0.58), g=(-0.28..0.28,0), k=(-0.22,-0.58)
+        triodeL/.pic={
+            \draw[wire] (80:0.54) arc (80:280:0.54);
+            \draw[line width=1.02pt] (-0.22, 0.26) -- (0.22, 0.26);
+            \draw[wire] (0, 0.26) -- (0, 0.58);
+            \draw[wire, dash pattern=on 2.5pt off 1.7pt] (-0.28, 0) -- (0.28, 0);
+            \draw[wire] (-0.22, -0.58) -- (-0.22, -0.26) -- (0.22, -0.26) -- (0.22, -0.35);
+        },
+        % 左半圆三极管（右开口，阴极右出线，用于 V4a）
+        triodeLR/.pic={
+            \draw[wire] (80:0.54) arc (80:280:0.54);
+            \draw[line width=1.02pt] (-0.22, 0.26) -- (0.22, 0.26);
+            \draw[wire] (0, 0.26) -- (0, 0.58);
+            \draw[wire, dash pattern=on 2.5pt off 1.7pt] (-0.28, 0) -- (0.28, 0);
+            \draw[wire] (-0.22, -0.35) -- (-0.22, -0.26) -- (0.22, -0.26) -- (0.22, -0.58);
+        },
+        % 右半圆三极管（左开口，阴极右出线）：p=(0,0.58), g=(-0.28..0.28,0), k=(0.22,-0.58)
+        triodeR/.pic={
+            \draw[wire] (-100:0.54) arc (-100:100:0.54);
+            \draw[line width=1.02pt] (-0.22, 0.26) -- (0.22, 0.26);
+            \draw[wire] (0, 0.26) -- (0, 0.58);
+            \draw[wire, dash pattern=on 2.5pt off 1.7pt] (-0.28, 0) -- (0.28, 0);
+            \draw[wire] (-0.22, -0.35) -- (-0.22, -0.26) -- (0.22, -0.26) -- (0.22, -0.58);
+        },
+        % 右半圆三极管（左开口，阴极左出线，用于 V4b）
+        triodeRL/.pic={
+            \draw[wire] (-100:0.54) arc (-100:100:0.54);
+            \draw[line width=1.02pt] (-0.22, 0.26) -- (0.22, 0.26);
+            \draw[wire] (0, 0.26) -- (0, 0.58);
+            \draw[wire, dash pattern=on 2.5pt off 1.7pt] (-0.28, 0) -- (0.28, 0);
+            \draw[wire] (-0.22, -0.58) -- (-0.22, -0.26) -- (0.22, -0.26) -- (0.22, -0.35);
+        }
+    ]
+    % =========================================================
+    % 1. 上部：发射站功能框图（y = 14.35 .. 19.35）
+    % =========================================================
+    % 扫描器抛物面天线与角度标记发生单元
+    \draw[line width=0.88pt] (1.98, 19.22) .. controls (2.26, 19.04) and (2.26, 18.66) .. (1.98, 18.48);
+    \draw[wire] (2.06, 18.92) -- (2.06, 18.78);
+    \draw[wire] (2.06, 18.85) -- (2.68, 18.85);
+    \draw[mech] (2.68, 18.85) -- (2.68, 18.18);
+    \node[draw=black, line width=0.72pt, fill=white, minimum width=0.98cm, minimum height=0.40cm] (amk) at (2.68, 17.98) {};
+    \draw[arr] (amk.east) -- (12.90, 17.98);
+    \node[lbl, anchor=south] at (8.75, 18.06) {角度标记};
+    \node[lbl, anchor=south] at (12.05, 18.06) {至};
+    \node[lbl, anchor=north] at (12.05, 17.90) {混合器};
+
+    % 机械传动行：齿轮 -- 电动机 -- 发电机
+    \node[sblk, minimum width=1.60cm] (gears) at (2.68, 16.95) {齿轮};
+    \node[sblk, minimum width=1.60cm] (motor) at (5.38, 16.95) {电动机};
+    \node[sblk, minimum width=1.60cm] (gen) at (8.08, 16.95) {发电机};
+    \draw[wire] (amk.south) -- (gears.north);
+    \draw[mech] (gears.east) -- (motor.west);
+    \draw[mech] (motor.east) -- (gen.west);
+
+    % 电子电路行：编码器 -> 锯齿波发生器 -> 偏置二极管 -> 间歇振荡器
+    \node[blk, minimum width=1.82cm] (coder) at (2.68, 15.22) {编码器\\（\zcref{fig:triple-pulse-coder}）};
+    \node[blk, minimum width=1.72cm] (saw) at (5.38, 15.22) {锯齿波\\发生器};
+    \node[blk, minimum width=1.62cm] (bdiode) at (8.08, 15.22) {偏置\\二极管};
+    \node[blk, minimum width=1.72cm] (bosc) at (10.78, 15.22) {间歇\\振荡器};
+
+    % 触发脉冲输入与本地触发输出
+    \draw[wire] (0.55, 15.22) -- (coder.west);
+    \draw[arr] (0.55, 15.22) -- (1.42, 15.22);
+    \node[lbl, anchor=south] at (1.08, 15.30) {触发};
+    \node[lbl, anchor=north] at (1.08, 15.14) {脉冲};
+    \draw[wire] (coder.south) -- (2.68, 14.42) -- (3.85, 14.42);
+    \node[lbl, anchor=west] at (3.95, 14.42) {本地触发输出脉冲};
+
+    % 级间连线（原书 1947 版此处误印为 F，已按 Gate #1 订正为 E）
+    \draw[wire] (coder.east) -- (saw.west);
+    \draw[arr] (coder.east) -- ($(coder.east)!0.60!(saw.west)$);
+    \node[lbl, anchor=south] at ($(coder.east)!0.50!(saw.west) + (0, 0.06)$) {$A$};
+
+    \draw[wire] (saw.east) -- (bdiode.west);
+    \draw[arr] (saw.east) -- ($(saw.east)!0.60!(bdiode.west)$);
+    \node[lbl, anchor=south] at ($(saw.east)!0.50!(bdiode.west) + (0, 0.06)$) {$C$};
+
+    \draw[wire] (bdiode.east) -- (bosc.west);
+    \draw[arr] (bdiode.east) -- ($(bdiode.east)!0.60!(bosc.west)$);
+    \node[lbl, anchor=south] at ($(bdiode.east)!0.50!(bosc.west) + (0, 0.06)$) {$E$};
+
+    % 发电机至偏置二极管垂直连线 D，以及编码器顶部旁路至输出节点
+    \draw[wire] (gen.south) -- (bdiode.north);
+    \node[lbl, anchor=west] at (8.16, 16.34) {$D$};
+    \draw[wire] (coder.north) -- (2.68, 16.02) -- (12.15, 16.02) -- (12.15, 15.22);
+
+    % 输出端：至混合器 F
+    \draw[wire] (bosc.east) -- (12.15, 15.22);
+    \draw[arr] (bosc.east) -- (11.98, 15.22);
+    \node[dot] at (12.15, 15.22) {};
+    \draw[arr] (12.15, 15.22) -- (13.15, 15.22);
+    \node[lbl, anchor=south] at (12.75, 15.30) {至混合器};
+    \node[lbl, anchor=north] at (12.78, 15.14) {$F$};
+
+    % =========================================================
+    % 2. 中部：发射站真空管电路原理图（y = 5.85 .. 13.70）
+    % =========================================================
+    % 顶部 + 电源母线、中部接地母线与底部至混合器输出母线
+    \draw[wire] (1.60, 13.40) -- (13.35, 13.40);
+    \node[lbl, anchor=south] at (13.28, 13.46) {$+$};
+    \draw[wire] (1.85, 6.75) -- (11.02, 6.75);
+    \node[dot] at (1.85, 6.75) {};
+    \pic at (1.85, 6.75) {gnd};
+    \draw[arr] (1.38, 5.90) -- (13.45, 5.90);
+    \node[lbl, anchor=south] at (12.72, 5.98) {至混合器};
+    \node[lbl, anchor=north] at (13.32, 5.84) {$F$};
+
+    % --- V2a 及脉冲变压器 ---
+    \pic at (1.60, 10.25) {triodeL};
+    \node[lbl, anchor=east] at (1.30, 10.95) {$V_{2a}$};
+
+    % V2a 双绕组脉冲变压器
+    \draw[wire] (1.60, 10.83) -- (1.60, 11.48);
+    \pic at (1.60, 12.20) {vCoilL};
+    \draw[wire] (1.60, 12.20) -- (1.60, 13.40);
+    \draw[wire] (1.81, 12.24) -- (1.81, 11.44);
+    \draw[wire] (1.90, 12.24) -- (1.90, 11.44);
+    \pic at (2.10, 12.20) {vCoilR};
+    \draw[wire] (2.10, 11.48) -- (2.28, 11.48) -- (2.28, 10.25) -- (1.88, 10.25);
+
+    % V2a 阴极输入（来自图 17.2 中的 V1a）、电阻 R 与输出总线下拉
+    \draw[wire] (1.38, 9.67) -- (1.38, 5.90);
+    \node[dot] at (1.38, 9.15) {};
+    \draw[arr] (0.45, 9.15) -- (1.38, 9.15);
+    \node[lbl, anchor=south] at (0.82, 9.22) {来自};
+    \node[lbl, anchor=north] at (0.68, 9.05) {$V_{1a}$\\（\zcref{fig:triple-pulse-coder}）};
+    \draw[wire] (1.38, 9.15) -- (1.85, 9.15) -- (1.85, 8.75);
+    \pic at (1.85, 8.75) {vRes};
+    \node[lbl, anchor=west] at (1.98, 8.39) {$R$};
+    \draw[wire] (1.85, 8.03) -- (1.85, 6.75);
+
+    % 节点 A、负偏压电阻与耦合电容至节点 B
+    \draw[wire] (2.10, 12.20) -- (2.70, 12.20) -- (2.70, 8.75);
+    \node[lbl, anchor=west] at (2.76, 11.10) {$A$};
+    \node[dot] at (2.70, 10.25) {};
+    \pic at (2.70, 8.75) {vRes};
+    \draw[arr] (2.70, 8.03) -- (2.70, 7.20);
+    \draw[wire] (2.70, 10.25) -- (3.00, 10.25);
+    \pic at (3.00, 10.25) {hCap};
+    \draw[wire] (3.105, 10.25) -- (4.27, 10.25);
+
+    % --- 节点 B、C1 与 V2b ---
+    \node[dot] at (3.55, 10.25) {};
+    \node[lbl, anchor=south west] at (3.55, 10.26) {$B$};
+    \draw[wire] (3.55, 13.40) -- (3.55, 12.68);
+    \node[dot] at (3.55, 13.40) {};
+    \pic at (3.55, 12.68) {vRes};
+    \draw[wire] (3.55, 11.96) -- (3.55, 8.48);
+    \pic at (3.55, 8.48) {vCap};
+    \node[lbl, anchor=west] at (3.76, 8.40) {$C_1$};
+    \draw[wire] (3.55, 8.375) -- (3.55, 6.75);
+    \node[dot] at (3.55, 6.75) {};
+
+    \pic at (4.55, 10.25) {triodeR};
+    \node[lbl, anchor=east] at (4.30, 10.95) {$V_{2b}$};
+    \draw[wire] (4.77, 9.67) -- (4.77, 6.75);
+    \node[dot] at (4.77, 6.75) {};
+    \draw[wire] (4.55, 13.40) -- (4.55, 12.68);
+    \node[dot] at (4.55, 13.40) {};
+    \pic at (4.55, 12.68) {vRes};
+    \draw[wire] (4.55, 11.96) -- (4.55, 10.83);
+    \node[dot] at (4.55, 11.22) {};
+
+    % --- 节点 C 与二极管接法 V3a ---
+    \draw[wire] (4.55, 11.22) -- (6.65, 11.22) -- (6.65, 10.83);
+    \node[dot] at (5.50, 11.22) {};
+    \node[lbl, anchor=north west] at (5.52, 11.20) {$C$};
+    \draw[wire] (5.50, 11.22) -- (5.50, 8.48);
+    \node[dot] at (5.50, 10.25) {};
+    \draw[wire] (5.50, 10.25) -- (6.37, 10.25);
+    \pic at (5.50, 8.48) {vCap};
+    \draw[wire] (5.50, 8.375) -- (5.50, 6.75);
+    \node[dot] at (5.50, 6.75) {};
+
+    \pic at (6.65, 10.25) {triodeL};
+    \node[lbl, anchor=west] at (6.80, 10.95) {$V_{3a}$};
+
+    % --- 阴极跟随器 V3b 与交流信号输入 D ---
+    \pic at (8.35, 10.25) {triodeR};
+    \node[lbl, anchor=west] at (8.50, 10.95) {$V_{3b}$};
+    \draw[wire] (8.35, 10.83) -- (8.35, 13.40);
+    \node[dot] at (8.35, 13.40) {};
+
+    % D 线输入（来自扫描器上发电机的交流信号）
+    \draw[wire] (5.68, 12.25) -- (7.45, 12.25) -- (7.45, 10.25) -- (8.07, 10.25);
+    \draw[arr] (5.68, 12.25) -- (6.60, 12.25);
+    \node[lbl, anchor=south] at (6.52, 12.32) {来自扫描器上\\发电机的交流信号};
+    \node[lbl, anchor=west] at (7.52, 11.22) {$D$};
+
+    % V3a 与 V3b 阴极偏置电阻网络及节点 E 耦合路径
+    \draw[wire] (6.43, 9.67) -- (6.43, 7.45) -- (9.62, 7.45) -- (9.62, 8.375);
+    \node[dot] at (6.43, 9.20) {};
+    \node[lbl, anchor=north west] at (6.45, 9.18) {$E$};
+    \draw[wire] (6.43, 9.20) -- (7.14, 9.20);
+    \pic at (7.14, 9.20) {hRes};
+    \draw[wire] (7.86, 9.20) -- (8.57, 9.20);
+    \node[dot] at (8.57, 9.20) {};
+    \draw[wire] (8.57, 9.67) -- (8.57, 8.75);
+    \pic at (8.57, 8.75) {vRes};
+    \draw[wire] (8.57, 8.03) -- (8.57, 6.75);
+    \node[dot] at (8.57, 6.75) {};
+
+    % E 经耦合电容与栅漏电阻至 V4a 栅极
+    \pic at (9.62, 8.48) {vCap};
+    \draw[wire] (9.62, 8.48) -- (9.62, 10.25) -- (10.52, 10.25);
+    \node[lbl, anchor=south] at (9.86, 10.30) {$E$};
+    \node[dot] at (9.62, 9.20) {};
+    \draw[wire] (9.62, 9.20) -- (10.32, 9.20) -- (10.32, 8.75);
+    \pic at (10.32, 8.75) {vRes};
+    \draw[wire] (10.32, 8.03) -- (10.32, 6.75);
+    \node[dot] at (10.32, 6.75) {};
+
+    % --- 放大级 V4a 与间歇振荡器 V4b ---
+    \pic at (10.80, 10.25) {triodeLR};
+    \node[lbl, anchor=east] at (10.58, 10.95) {$V_{4a}$};
+    \draw[wire] (11.02, 9.67) -- (11.02, 6.75);
+
+    \pic at (12.25, 10.25) {triodeRL};
+    \node[lbl, anchor=west] at (12.40, 10.95) {$V_{4b}$};
+    \draw[wire] (12.03, 9.67) -- (12.03, 5.90);
+    \node[dot] at (12.03, 5.90) {};
+
+    % 三绕组间歇振荡器变压器
+    \draw[wire] (10.80, 10.83) -- (10.80, 11.48) -- (11.72, 11.48);
+    \pic at (11.72, 12.20) {vCoilL};
+    \draw[wire] (11.72, 12.20) -- (11.22, 12.20) -- (11.22, 13.40);
+    \node[dot] at (11.22, 13.40) {};
+    \draw[wire] (11.92, 12.24) -- (11.92, 11.44);
+    \draw[wire] (12.00, 12.24) -- (12.00, 11.44);
+
+    \pic at (12.25, 12.20) {vCoilL};
+    \draw[wire] (12.25, 12.20) -- (12.25, 13.40);
+    \node[dot] at (12.25, 13.40) {};
+    \draw[wire] (12.25, 11.48) -- (12.25, 10.83);
+    \draw[wire] (12.45, 12.24) -- (12.45, 11.44);
+    \draw[wire] (12.53, 12.24) -- (12.53, 11.44);
+
+    \pic at (12.75, 12.20) {vCoilR};
+    \draw[arr] (12.75, 12.20) -- (13.45, 12.20);
+    \node[lbl, anchor=south] at (13.34, 12.26) {$-$};
+    \draw[wire] (12.75, 11.48) -- (13.12, 11.48) -- (13.12, 10.25) -- (12.53, 10.25);
+
+    % =========================================================
+    % 3. 下部：7 路时间对齐波形图（y = 0.05 .. 5.40）
+    % =========================================================
+    \node[lbl, anchor=east] at (2.00, 4.92) {触发脉冲};
+    \node[lbl, anchor=east] at (2.00, 4.34) {编码脉冲};
+    \node[lbl, anchor=east] at (2.00, 3.76) {$A$};
+    \node[lbl, anchor=east] at (2.00, 3.16) {$B$};
+    \node[lbl, anchor=east] at (2.00, 2.22) {$C$};
+    \node[lbl, anchor=east] at (2.00, 1.32) {$E$};
+    \node[lbl, anchor=east] at (2.00, 0.44) {$F$};
+
+    % --- 触发脉冲（3 周期：x = 3.25, 7.15, 11.05） ---
+    \draw[wav] (2.20, 4.92) -- (3.25, 4.92) -- (3.25, 5.28) -- (3.25, 4.92) -- (4.70, 4.92);
+    \draw[wavdash] (4.75, 4.92) -- (5.85, 4.92);
+    \draw[wav] (5.90, 4.92) -- (7.15, 4.92) -- (7.15, 5.28) -- (7.15, 4.92) -- (8.60, 4.92);
+    \draw[wavdash] (8.65, 4.92) -- (9.75, 4.92);
+    \draw[wav] (9.80, 4.92) -- (11.05, 4.92) -- (11.05, 5.28) -- (11.05, 4.92) -- (13.45, 4.92);
+
+    % --- 编码脉冲（每周期三脉冲：xk, xk+0.16, xk+0.44） ---
+    \draw[wav] (2.20, 4.34) -- (4.70, 4.34);
+    \draw[wavdash] (4.75, 4.34) -- (5.85, 4.34);
+    \draw[wav] (5.90, 4.34) -- (8.60, 4.34);
+    \draw[wavdash] (8.65, 4.34) -- (9.75, 4.34);
+    \draw[wav] (9.80, 4.34) -- (13.45, 4.34);
+    \foreach \xk in {3.25, 7.15, 11.05} {
+        \draw[wav] (\xk, 4.34) -- (\xk, 4.70);
+        \draw[wav] ({\xk + 0.16}, 4.34) -- ({\xk + 0.16}, 4.70);
+        \draw[wav] ({\xk + 0.44}, 4.34) -- ({\xk + 0.44}, 4.70);
+    }
+
+    % --- 波形 A（对齐第 3 个编码脉冲 xk+0.44） ---
+    \draw[wav] (2.20, 3.76) -- (4.70, 3.76);
+    \draw[wavdash] (4.75, 3.76) -- (5.85, 3.76);
+    \draw[wav] (5.90, 3.76) -- (8.60, 3.76);
+    \draw[wavdash] (8.65, 3.76) -- (9.75, 3.76);
+    \draw[wav] (9.80, 3.76) -- (13.45, 3.76);
+    \foreach \xk in {3.25, 7.15, 11.05} {
+        \draw[wav] ({\xk + 0.44}, 3.76) -- ({\xk + 0.44}, 4.12);
+    }
+
+    % --- 波形 B（栅极负阶跃慢恢复波形） ---
+    \draw[wav] (2.20, 3.16) -- (3.65, 3.16) -- (3.69, 3.28) -- (3.72, 2.78) -- (4.75, 2.94);
+    \draw[wavdash] (4.80, 2.95) -- (5.82, 3.12);
+    \draw[wav] (5.88, 3.16) -- (7.55, 3.16) -- (7.59, 3.28) -- (7.62, 2.78) -- (8.65, 2.94);
+    \draw[wavdash] (8.70, 2.95) -- (9.72, 3.12);
+    \draw[wav] (9.78, 3.16) -- (11.45, 3.16) -- (11.49, 3.28) -- (11.52, 2.78) -- (12.55, 2.94) -- (13.45, 3.08);
+
+    % --- 波形 C（线性锯齿波，始于 xk+0.44，止于 xk+1.94） ---
+    \draw[wav] (2.20, 2.22) -- (3.69, 2.22) -- (5.19, 2.76) -- (5.19, 2.22) -- (5.55, 2.22);
+    \draw[wavdash] (5.62, 2.22) -- (6.35, 2.22);
+    \draw[wav] (6.42, 2.22) -- (7.59, 2.22) -- (9.09, 2.76) -- (9.09, 2.22) -- (9.45, 2.22);
+    \draw[wavdash] (9.52, 2.22) -- (10.25, 2.22);
+    \draw[wav] (10.32, 2.22) -- (11.49, 2.22) -- (12.99, 2.76) -- (12.99, 2.22) -- (13.45, 2.22);
+
+    % --- 波形 E（偏压电平按 60 Hz 缓慢上下漂移的锯齿波） ---
+    \draw[wav] (2.20, 1.32) -- (3.69, 1.32) -- (5.19, 1.72) -- (5.19, 1.32) -- (5.58, 1.32);
+    \draw[wavdash] (5.66, 1.34) -- (6.35, 1.39);
+    \draw[wav] (6.42, 1.42) -- (7.59, 1.42) -- (9.09, 1.82) -- (9.09, 1.42) -- (9.52, 1.42);
+    \draw[wavdash] (9.60, 1.41) -- (10.30, 1.36);
+    \draw[wav] (10.38, 1.34) -- (11.49, 1.34) -- (12.99, 1.74) -- (12.99, 1.34) -- (13.45, 1.34);
+    \draw[darr] (3.30, 1.08) -- (3.30, 1.56);
+    \draw[darr] (6.65, 1.18) -- (6.65, 1.66);
+    \draw[darr] (11.15, 1.10) -- (11.15, 1.58);
+    \node[lbl, anchor=south] at (10.12, 1.44) {偏压电平的};
+    \node[lbl, anchor=north] at (10.12, 1.24) {\qty{60}{Hz} 变化};
+
+    % --- 波形 F（三编码脉冲 + 位置按 60 Hz 抖动的方位脉冲） ---
+    \draw[wav] (2.20, 0.44) -- (13.45, 0.44);
+    \foreach \xk in {3.25, 7.15, 11.05} {
+        \draw[wav] (\xk, 0.44) -- (\xk, 0.80);
+        \draw[wav] ({\xk + 0.16}, 0.44) -- ({\xk + 0.16}, 0.80);
+        \draw[wav] ({\xk + 0.44}, 0.44) -- ({\xk + 0.44}, 0.80);
+        \foreach \dx in {1.16, 1.29, 1.42, 1.55, 1.68} {
+            \draw[wav, dash pattern=on 1.9pt off 1.4pt] ({\xk + \dx}, 0.44) -- ({\xk + \dx}, 0.80);
+        }
+    }
+    \draw[darr] (8.94, 0.66) -- (9.48, 0.66);
+    \node[lbl, anchor=north] at (9.21, 0.40) {脉冲位置的\\\qty{60}{Hz} 抖动};
+\end{tikzpicture}

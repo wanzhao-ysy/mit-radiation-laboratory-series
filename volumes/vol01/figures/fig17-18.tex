@@ -1,0 +1,134 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        wire/.style={line width=0.72pt},
+        arr/.style={-{Stealth[length=4.0pt, width=2.4pt]}, line width=0.72pt},
+        blk/.style={
+            draw,
+            line width=0.72pt,
+            fill=white,
+            align=center,
+            font=\scriptsize,
+            inner sep=3pt
+        },
+        lbl/.style={font=\scriptsize, align=center},
+        trident/.pic={
+            \draw[wire] (0, 0) -- (0, 0.34);
+            \draw[wire] (-0.23, 0.34) -- (-0.23, 0.02) -- (0.23, 0.02) -- (0.23, 0.34);
+        }
+    ]
+    % 原书 Fig. 17.18 —— 100 MHz 调频中继设备框图（上：发射机；下：接收机）
+
+    % =========================================================
+    % 上部：发射机（3 列 × 3 行）
+    % =========================================================
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t11) at (3.25, 9.05) {视频\\[-1pt]放大器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t12) at (6.95, 9.05) {分相器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t13) at (10.65, 9.05) {推挽\\[-1pt]频偏器};
+
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t21) at (3.25, 7.65) {二倍频器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t22) at (6.95, 7.65) {二倍频器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t23) at (10.65, 7.65) {推挽\\[-1pt]振荡器};
+
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t31) at (3.25, 6.10) {功率放大器\\[-1pt]与二倍频器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t32) at (6.95, 6.10) {检波器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (t33) at (10.65, 6.10) {鉴频器};
+
+    % 第 1 排连线（左 -> 右；分相器至推挽频偏器为双线推挽输出）
+    \draw[wire] (0.45, 9.05) -- (t11.west);
+    \draw[arr] (1.05, 9.05) -- (1.42, 9.05);
+    \node[lbl, anchor=south] at (1.22, 9.13) {信号};
+
+    \draw[wire] (t11.east) -- (t12.west);
+    \draw[arr] (4.92, 9.05) -- (5.28, 9.05);
+
+    \draw[wire] (8.175, 9.19) -- (9.425, 9.19);
+    \draw[arr] (8.62, 9.19) -- (8.98, 9.19);
+    \draw[wire] (8.175, 8.91) -- (9.425, 8.91);
+    \draw[arr] (8.62, 8.91) -- (8.98, 8.91);
+
+    % 推挽频偏器 -> 推挽振荡器（双线向下）
+    \draw[wire] (10.22, 8.63) -- (10.22, 8.07);
+    \draw[arr] (10.22, 8.48) -- (10.22, 8.22);
+    \draw[wire] (11.08, 8.63) -- (11.08, 8.07);
+    \draw[arr] (11.08, 8.48) -- (11.08, 8.22);
+
+    % 第 2 排连线（右 -> 左：12.5 MHz -> 25 MHz）
+    \draw[wire] (t23.west) -- (t22.east);
+    \draw[arr] (8.98, 7.65) -- (8.62, 7.65);
+    \node[lbl, anchor=south] at (8.80, 7.73) {\qty{12.5}{MHz}};
+
+    \draw[wire] (t22.west) -- (t21.east);
+    \draw[arr] (5.28, 7.65) -- (4.92, 7.65);
+    \node[lbl, anchor=south] at (5.10, 7.73) {\qty{25}{MHz}};
+
+    % 第 2 排左二倍频器 -> 第 3 排功率放大器与二倍频器（50 MHz 向下）
+    \draw[wire] (2.88, 7.23) -- (2.88, 6.52);
+    \draw[arr] (2.88, 7.02) -- (2.88, 6.74);
+    \node[lbl, anchor=east] at (2.76, 6.88) {\qty{50}{MHz}};
+
+    % 100 MHz 输出至发射天线
+    \draw[wire] (t31.west) -- (0.48, 6.10) -- (0.48, 6.50);
+    \draw[arr] (1.52, 6.10) -- (1.16, 6.10);
+    \node[lbl, anchor=south] at (1.38, 6.18) {\qty{100}{MHz}};
+    \pic at (0.48, 6.50) {trident};
+
+    % 功率放大器与二倍频器顶右端分接至检波器与鉴频器监测支路
+    \draw[wire] (3.62, 6.52) -- (3.62, 6.88) -- (10.65, 6.88) -- (t33.north);
+    \fill (6.95, 6.88) circle (1.15pt);
+    \draw[wire] (6.95, 6.88) -- (t32.north);
+    \draw[arr] (6.95, 6.84) -- (6.95, 6.60);
+    \draw[arr] (10.65, 6.84) -- (10.65, 6.60);
+
+    % 功率监测与信号监测输出
+    \draw[arr] (t32.south) -- (6.95, 5.06);
+    \node[lbl, anchor=east] at (6.83, 5.42) {功率};
+    \node[lbl, anchor=west] at (7.07, 5.42) {监测};
+
+    \draw[arr] (t33.south) -- (10.65, 5.06);
+    \node[lbl, anchor=east] at (10.53, 5.42) {信号};
+    \node[lbl, anchor=west] at (10.77, 5.42) {监测};
+
+    \node[font=\footnotesize] at (6.18, 4.72) {发射机};
+
+    % =========================================================
+    % 下部：接收机（3 列 × 2 行）
+    % =========================================================
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (r11) at (1.65, 3.15) {射频放大器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (r12) at (5.35, 3.15) {混频器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (r13) at (9.05, 3.15) {中频放大器};
+
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (r21) at (1.65, 1.25) {两级限幅器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (r22) at (5.35, 1.25) {鉴频器};
+    \node[blk, minimum width=2.45cm, minimum height=0.84cm] (r23) at (9.05, 1.25) {视频\\[-1pt]放大器};
+
+    % 接收天线
+    \draw[wire] (r11.north) -- (1.65, 3.92);
+    \pic at (1.65, 3.92) {trident};
+
+    % 上排连线
+    \draw[wire] (r11.east) -- (r12.west);
+    \draw[arr] (3.32, 3.15) -- (3.68, 3.15);
+
+    \draw[wire] (r12.east) -- (r13.west);
+    \draw[arr] (7.02, 3.15) -- (7.38, 3.15);
+
+    % 折返线（中频放大器底 -> 向左 -> 两级限幅器顶）
+    \draw[wire] (r13.south) -- (9.05, 2.20) -- (1.65, 2.20) -- (r21.north);
+    \draw[arr] (5.55, 2.20) -- (5.15, 2.20);
+
+    % 下排连线与视频信号输出
+    \draw[wire] (r21.east) -- (r22.west);
+    \draw[arr] (3.32, 1.25) -- (3.68, 1.25);
+
+    \draw[wire] (r22.east) -- (r23.west);
+    \draw[arr] (7.02, 1.25) -- (7.38, 1.25);
+
+    \draw[arr] (r23.east) -- (11.85, 1.25);
+    \node[lbl, anchor=south] at (11.05, 1.33) {信号};
+
+    \node[font=\footnotesize] at (6.18, 0.35) {接收机};
+\end{tikzpicture}

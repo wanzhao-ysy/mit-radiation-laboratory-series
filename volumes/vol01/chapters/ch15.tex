@@ -169,7 +169,7 @@
 \end{equation}
 \emph{平均}输出功率由 $P \tau \nu_{\symup{r}}$ 给出．
 
-对于高性能地面系统，理想的情况是在发射机能够安全承受的最高脉冲功率和最高平均功率下驱动发射机．于是，在保持平均功率和脉冲功率固定于各自最高安全值的前提下，便可以通过增大脉冲宽度并相应降低脉冲重复率来提高 $R_{\text{max}}$ 的数值．
+对于高性能地面系统，理想的情况是在发射机能够安全承受的最高脉冲功率和最高平均功率下驱动发射机．于是，在保持平均功率和脉冲功率固定于各自最高安全值的前提下，便可以通过增大脉冲宽度并相应降低脉冲重复频率来提高 $R_{\text{max}}$ 的数值．
 
 对脉冲宽度的限制来自以下几项考虑：
 \begin{enumerate}
@@ -498,7 +498,7 @@
     \label{fig:aps10-units}
 \end{figure}
 
-该雷达整机各部件的照片示于 \zcref{fig:aps10-units}．\origpage{617}\zcref{fig:aps10-block-diagram} 是各部件及其主要子组件的原理框图．整套雷达由五大主要部件构成：收发机、同步机、同步机电源、扫描器和显示器．另有两件小型部件，即\gls{trim-control}盒与增压泵．\origpage{618}各部件的质量、功耗和尺寸汇总于 \zcref{tab:aps10-units}．\zcref{tab:aps10-specs} 则给出了各部件设计的更多细节．
+该雷达整机各部件的照片示于 \zcref{fig:aps10-units}．\origpage{617}\zcref{fig:aps10-block-diagram} 是各部件及其主要子组件的原理框图．整套雷达由五大主要部件构成：收发机、\gls{synchronizer}、同步器电源、扫描器和显示器．另有两件小型部件，即\gls{trim-control}盒与增压泵．\origpage{618}各部件的质量、功耗和尺寸汇总于 \zcref{tab:aps10-units}．\zcref{tab:aps10-specs} 则给出了各部件设计的更多细节．
 
 \begin{figure}[htbp]
     \centering
@@ -532,8 +532,8 @@
         部件 & {质量 / \unit{kg}} & {\shortstack{安装架 \\ 质量 / \unit{kg}}} & {交流功耗 / \unit{W}} & {直流功耗 / \unit{W}} & {高} & {宽} & {深} & 加压 \\
         \midrule
         收发机 & 20.9 & 1.8 & 185 & 15--20 & 32.1 & 32.1 & 52.2 & 是 \\
-        同步机 & 5.93 & 0.37 & — & 3 & 24.4 & 16.8 & 36.5 & 否 \\
-        同步机电源 & 8.82 & 0.57 & 150 & — & 29.2 & 22.9 & 30.5 & 否 \\
+        同步器 & 5.93 & 0.37 & — & 3 & 24.4 & 16.8 & 36.5 & 否 \\
+        同步器电源 & 8.82 & 0.57 & 150 & — & 29.2 & 22.9 & 30.5 & 否 \\
         扫描器$^{*}$ & 9.1 & {—} & — & 20--30 & 71.1 & 45.7 & 45.7 & \begin{tabular}[t]{@{}l@{}}
             馈源与射频 \\
             传输线加压
@@ -541,7 +541,7 @@
         \addlinespace[2pt]
         显示器与观察罩 & 3.77 & 0.14 & \begin{tabular}[t]{@{}c@{}}
             计入  \\
-            同步机
+            同步器
         \end{tabular} & — & 17.1 & 20.3 & 34.3 & 否 \\
         \addlinespace[2pt]
         增压泵 & 2.7 & {—} & & & & & & \\
@@ -552,7 +552,7 @@
 
     \vspace{4pt}
     {\footnotesize
-        \begin{minipage}{12.8cm}
+        \begin{minipage}{14.0cm}
             \hangindent=0.8em\noindent$^{*}$ 这些数值适用于标准型 AN/APS-10 扫描器．另外还为 AN/APS-10 研制了一种适用于大多数应用的专用轻型（\qty{5.9}{kg}）扫描器（见 \zcref{sec:mechanical-scanner-examples} 与 \zcref{fig:aps10-scanner}）．
         \end{minipage}
     }
@@ -613,7 +613,7 @@
         \addlinespace[3pt]
         \textbf{电子管数量}                             &                                                             \\
         \quad 收发机                                  & \num{31} 只电子管和 \num{3} 只晶体                                  \\
-        \quad 同步机                                  & \num{25}                                                    \\
+        \quad 同步器                                  & \num{25}                                                    \\
         \quad 显示器                                  & \num{4}                                                     \\
         \quad 整流电源                                 & \num{6}                                                     \\
         \bottomrule
@@ -621,17 +621,17 @@
 
     \vspace{4pt}
     {\footnotesize
-        \begin{minipage}{10.5cm}
+        \begin{minipage}{11.3cm}
             \hangindent=0.8em\noindent$^{*}$ 配用标准扫描器时．改用轻型扫描器可将总质量减至 \qty{53.1}{kg}．
         \end{minipage}
     }
 \end{table}
 
-同步机部件包含主定时电路，以及扫描、距离标记和增辉电路．其前面板上设有系统的操作控制件．\origpage{621}该部件兼作电缆接线盒，这一用途使整部雷达得以设计为总共只需七根电缆．由于电路设计已考虑电缆电容与电压降，这些电缆中的任意一根长度都可达 \qty{7.6}{m}．\origpage{622}将同步机电源部件与同步机本身分离，使同步机得以做得足够小巧，便于用作主控制盒．视各次安装要求，其控制面板既可竖直安装，也可水平安装．
+同步器部件包含主定时电路，以及扫描、距离标记和增辉电路．其前面板上设有系统的操作控制件．\origpage{621}该部件兼作电缆接线盒，这一用途使整部雷达得以设计为总共只需七根电缆．由于电路设计已考虑电缆电容与电压降，这些电缆中的任意一根长度都可达 \qty{7.6}{m}．\origpage{622}将同步器电源部件与同步器本身分离，使同步器得以做得足够小巧，便于用作主控制盒．视各次安装要求，其控制面板既可竖直安装，也可水平安装．
 
 显示器部件除阴极射线管及其偏转轭和聚焦磁铁外，还装有一台\gls{video-amplifier}．
 
-同步机电源为显示器和同步机提供所需的各路电压．
+同步器电源为显示器和同步器提供所需的各路电压．
 
 \emph{AN/APS-10 的性能}——制成的雷达展现出了满足初始要求的性能．\zcref{fig:aps10-low-alt-ppi,fig:aps10-med-alt-ppi} 中的荧光屏与地图对比示出了该雷达在低空和中空的常规陆上工作性能．正横方向上的遮蔽扇区是由装载该雷达的 C-47 飞机发动机短舱投下的阴影造成的．\zcref{fig:aps10-med-alt-ppi} 是在使用一副水平口径为 \qty{76}{cm} 的专用试验天线时拍摄的，因此其方位分辨力与作用距离性能均优于采用标准 \qty{46}{cm} 天线时所能达到的水平．\transnote{原书 \zcref{fig:aps10-med-alt-ppi} 图题所注方位角（\qty{350}{\degree} 与 \qty{160}{\degree}）系以荧光屏照片顶边为基准起算，相对正北朝上的配对地图简图偏转了约 \num{60} 至 \qty{70}{\degree}；本版图题与配图均忠实保留原书原貌．}
 
@@ -658,7 +658,7 @@
     \centering
     \begin{subfigure}[b]{0.46\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/fig15-12a.png}
+        \resizebox{\linewidth}{!}{\input{figures/fig15-12a}}
         \caption{}
         \label{fig:aps10-med-alt-ppi-a}
     \end{subfigure}
@@ -689,7 +689,7 @@
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.56\textwidth]{figures/fig15-13.png}
+    \resizebox{0.56\textwidth}{!}{\input{figures/fig15-13}}
     \caption{AN/APS-10 荧光屏上的信标应答．距离标记间隔 \qty{37}{km}．}
     \label{fig:aps10-beacon-scope}
 \end{figure}
@@ -732,6 +732,6 @@ AN/APS-10 的操作如此简单，只需一小时的飞行体验就足以使领�
 
 为便于维护，整机所有部件均可独立更换，无需对单个部件另行调整．即便在整机的主要部件内部，各子组件也设计为故障时可直接替换．
 
-收发机和同步机电源上均设有外部测试点，以助于在发生故障时定位损坏的部件．收发机上的测试点包括来自调制器的测试触发信号、一路附加视频通道，以及一根来自\gls{directional-coupler}、便于射频检查的引线．同步机电源上设有插针式插孔，以便测量各路电源电压．收发机部件的许多子机箱上还装有其他测试点．这些外部测试点使得通过例行检查与预防性维护来及早发现潜在故障并确保最佳性能成为可能．
+收发机和同步器电源上均设有外部测试点，以助于在发生故障时定位损坏的部件．收发机上的测试点包括来自调制器的测试触发信号、一路附加视频通道，以及一根来自\gls{directional-coupler}、便于射频检查的引线．同步器电源上设有插针式插孔，以便测量各路电源电压．收发机部件的许多子机箱上还装有其他测试点．这些外部测试点使得通过例行检查与预防性维护来及早发现潜在故障并确保最佳性能成为可能．
 
 使用者的普遍共识是，AN/APS-10 很好地契合了其设计要求．随着技术的全面进步，尤其是对部件设计细节的深入打磨，雷达在轻量化、便利性和低功耗方面还将获得进一步提升．仅举一例，用超小型电子管替代较大的标准电子管，便能减小体积、质量和功耗．

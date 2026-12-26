@@ -1,0 +1,31 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        >=Stealth,
+        lbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.82,
+            text opacity=1,
+            inner sep=1.2pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1241 x 1216，已按局部网点底纹无损清洁左下 Radome 与旧箭头）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=8.3cm]{figures/fig09-39.png}%
+    };
+
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        \node[lbl] (rad) at (0.215, 0.240) {雷达罩};
+        \draw[line width=0.65pt, -{Stealth[length=4.0pt, width=2.4pt]}]
+        (rad.north east) -- (0.326, 0.312);
+    \end{scope}
+\end{tikzpicture}

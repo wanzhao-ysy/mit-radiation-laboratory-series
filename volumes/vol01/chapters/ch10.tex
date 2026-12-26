@@ -18,7 +18,7 @@
 
 \section{结构}\label{sec:magnetron-construction}
 
-微波磁控管——亦常称为空腔磁控管——本质上是一种自激振荡器，其作用是将直流输入功率转换为射频输出功率．\zcref{fig:cavity-magnetron,fig:magnetron-cutaway-photo} 示出了一种 \qty{10}{cm} 磁控管的典型设计，颇能代表这类发射管．在圆柱形阴极 $C$ 与阳极块 $A$ 之间是一个\gls{interaction-space} $I$，直流功率向射频功率的转换即在此处进行．在该互作用空间内维持着一个恒定且近乎均匀、方向平行于管轴的磁场．工作时，阴极保持负电位，而阳极块通常处于地电位．阳极块沿平行于管轴的方向开有若干\emph{\gls{side-cavity}} $R$，这些侧腔向互作用空间开口，使得阳极表面由交替排列的阳极段与缝隙构成．谐振腔的两端通向称为\emph{\gls{end-space}}的腔室，从一个谐振器延伸至下一个谐振器的磁通线即经由端腔穿过．在 \zcref{fig:cavity-magnetron,fig:magnetron-cutaway-photo} 所示的设计中，谐振器之间的耦合借助连接相间阳极段的导电条——称为\emph{\gls{strap}} $S$——加以增强．功率从一个谐振器中引出，其中一种方法是使用构成输出电路一部分的\emph{\gls{coupling-loop}} $L$．谐振腔、端腔、跨接环与输出电路的组合称为\emph{\gls{resonant-system}}．
+微波磁控管——亦常称为空腔磁控管——本质上是一种自激振荡器，其作用是将直流输入功率转换为射频输出功率．\zcref{fig:cavity-magnetron,fig:magnetron-cutaway-photo} 示出了一种 \qty{10}{cm} 磁控管的典型设计，颇能代表这类发射管．在圆柱形阴极 $C$ 与阳极块 $A$ 之间是一个\gls{interaction-space} $I$，直流功率向射频功率的转换即在此处进行．在该互作用空间内维持着一个恒定且近乎均匀、方向平行于管轴的磁场．工作时，阴极保持负电位，而阳极块通常处于地电位．阳极块沿平行于管轴的方向开有若干\emph{\gls{side-cavity}} $R$，这些侧腔向互作用空间开口，使得阳极表面由交替排列的阳极段与缝隙构成．\gls{resonant-cavity}的两端通向称为\emph{\gls{end-space}}的腔室，从一个谐振器延伸至下一个谐振器的磁通线即经由端腔穿过．在 \zcref{fig:cavity-magnetron,fig:magnetron-cutaway-photo} 所示的设计中，谐振器之间的耦合借助连接相间阳极段的导电条——称为\emph{\gls{strap}} $S$——加以增强．功率从一个谐振器中引出，其中一种方法是使用构成输出电路一部分的\emph{\gls{coupling-loop}} $L$．谐振腔、端腔、跨接环与输出电路的组合称为\emph{\gls{resonant-system}}．
 
 下面对磁控管的上述各部分作更详细的讨论．用于脉冲工作时，阴极 $C$ 通常涂敷氧化物，并由内部的钨丝或钼丝加热线圈间接加热．阴极结构机械固定在两根由玻璃支撑的阴极引出杆上，以提供阳极与阴极之间的绝缘．在阴极的每一端均设有一个\gls{end-shield}（或称帽盖）$H$，其作用是防止电子沿平行于磁控管轴线的方向逸出阴极结构．这些端屏蔽必须保持在足够低的温度下，以免发射电子．
 
@@ -87,7 +87,7 @@
     \label{fig:unfolded-magnetic-field}
 \end{figure}
 
-\zcref{fig:pi-mode-fields,fig:unfolded-magnetic-field} 展示的正是磁控管通常工作于其中的所谓“\gls{pi-mode}”（$\muppi$ 指相邻阳极段之间的相位差）．实际上，可能存在的振荡模式\origpage{327}\origpage{328}数目至少比振荡器数目少一．\zcref{fig:n2-mode-fields}\transnote{原书该图图题误印作“in the $\muppi/2$ anode”，实为“$\muppi/2$ mode”之误排，此处已订正．} 示出了振荡在 $\muppi/2$ 模的磁控管中的电荷与电场分布．将该电场与 \zcref{fig:pi-mode-fields}a、b、c 所示的 $\muppi$ 模电场相比可以看出，它呈现四重对称而非八重对称，且电场朝向阴极的衰减更为缓慢．经验表明，磁控管在除 $\muppi$ 模以外的任何模式下工作都是不能令人满意的．
+\zcref{fig:pi-mode-fields,fig:unfolded-magnetic-field} 展示的正是磁控管通常工作于其中的所谓“\gls{pi-mode}”（$\muppi$ 指相邻阳极段之间的相位差）．实际上，\origpage{327}可能存在的振荡模式数目至少比振荡器数目少一．\zcref{fig:n2-mode-fields}\transnote{原书该图图题误印作“in the $\muppi/2$ anode”，实为“$\muppi/2$ mode”之误排，此处已订正．} 示出了振荡在 $\muppi/2$ 模的磁控管中的电荷与电场分布．将该电场与 \zcref{fig:pi-mode-fields}a、b、c 所示的 $\muppi$ 模电场相比可以看出，它呈现四重对称而非八重对称，且电场朝向阴极的衰减更为缓慢．经验表明，\origpage{328}磁控管在除 $\muppi$ 模以外的任何模式下工作都是不能令人满意的．
 
 \begin{figure}[htbp]
     \centering
@@ -220,7 +220,7 @@
 
 对于磁控管-磁体一体化组合（\zcref{fig:magnet-construction}），磁场已由电子管制造厂固定，此时性能图便简化为一般性能图上的单条等磁场线．在这种情况下，只需确定工作电压或工作电流即可．
 
-\origpage{339}磁控管相对于其输出参数（即射频负载）的性能由里克图给出（\zcref{fig:rieke-diagram-4j31}\transnote{原书该图上半部自 \qty{0}{MHz} 顺时针向上的三条等频率虚线依次误标为 $+15$、$+10$ 与空白，违背单调性及下文频移算例，此处已依次订正为 $+5$、$+10$ 与 $+15$．}）．用输出耦合环处呈现给磁控管的电阻与电抗来表示射频负载似乎颇为有用；但由于这两个量难以通过实验测定，里克图便成了这些量与另外一些易于实验测得的量之间的折衷．在微波频段，通常通过观测负载所建立驻波的相位与幅值来确定负载常数，而里克图正是为直接利用这类实验数据而设计的．既然无法在磁控管的输出端直接测定射频负载，便在输出电路中选定一个任意参考点，将全部测量归算至该点．通过调节调谐器，直至滑动拾波探针指示出所需的驻波相位与幅值，即可获得所需范围的射频负载．\footnote{见本丛书第 11 卷《微波测量技术》（\textit{Technique of Microwave Measurements}）第 2.5 节；另见本卷 \fwdref{sec:11.1}{第 11.1 节}．}以自变量\gls{swvr}（VSWR）$\rho$ 与相位 $\phi$ 作为极坐标图的坐标．对图上各点分别测量输出功率与频率，并用所得数据绘制等频率轮廓线与等功率轮廓线．
+\origpage{339}磁控管相对于其输出参数（即射频负载）的性能由里克图给出（\zcref{fig:rieke-diagram-4j31}\transnote{原书该图上半部自 \qty{0}{MHz} 顺时针向上的三条等频率虚线依次误标为 $+15$、$+10$ 与空白，违背单调性及下文频移算例，此处已依次订正为 $+5$、$+10$ 与 $+15$．}）．用输出耦合环处呈现给磁控管的电阻与电抗来表示射频负载似乎颇为有用；但由于这两个量难以通过实验测定，里克图便成了这些量与另外一些易于实验测得的量之间的折衷．在微波频段，通常通过观测负载所建立\gls{standing-wave}的相位与幅值来确定负载常数，而里克图正是为直接利用这类实验数据而设计的．既然无法在磁控管的输出端直接测定射频负载，便在输出电路中选定一个任意参考点，将全部测量归算至该点．通过调节调谐器，直至滑动拾波探针指示出所需的驻波相位与幅值，即可获得所需范围的射频负载．\footnote{见本丛书第 11 卷《微波测量技术》（\textit{Technique of Microwave Measurements}）第 2.5 节；另见本卷 \fwdref{sec:11.1}{第 11.1 节}．}以自变量\gls{swvr}（VSWR）$\rho$ 与相位 $\phi$ 作为极坐标图的坐标．对图上各点分别测量输出功率与频率，并用所得数据绘制等频率轮廓线与等功率轮廓线．
 
 磁控管制造厂通常会为每一种型号的电子管提供这类图表，它们为系统设计人员提供了极为重要的信息．考虑给磁控管施加一个使电压驻波比等于 \num{2} 的失配负载，并进一步假定该失配的相位恰好使电压波节对应于点 $A$（\zcref{fig:rieke-diagram-4j31}）．由此在规定输入条件下得到的输出功率约为 \qty{650}{kW}．如果改变该驻波比的相位，例如通过增加磁控管与失配点之间的传输线长度直至到达点 $B$，输出功率便降至 \qty{425}{kW}．因此，磁控管在点 $A$ 处的效率高出 \qty{50}{\percent}，但出于另一原因，在该负载下工作却不能令人满意．作为一类常见负载不稳定的代表，考虑负载在 $A$ 点附近出现 \qty{\pm 7.5}{\degree} 的相角变化（点状箭头所示），这可能由不够完善的\gls{rotary-joint}转动所引起．此时输出功率基本保持不变，但频率的最大变化可达 \qty{12}{MHz}．如果采用对应于点 $A$ 的重负载，这一量级乃至更大的频移屡见不鲜，并可能严重影响系统工作．然而，在对应于轻负载的点 $B$ 处，\qty{\pm 7.5}{\degree} 的相移仅产生 \qty{3}{MHz} 的频移．这说明必须在效率与频率稳定度之间作出折衷．磁控管在设计输出耦合时，通常使里克图\origpage{340}的中心——即对应于匹配负载的位置——代表效率与频率稳定度之间的合理折衷．
 
@@ -584,25 +584,25 @@
             @{}
         }
         \toprule
-        特性      & 硬管脉冲发生器                                                                                                                                                         & 线型脉冲发生器                                                                                                 \\
+        特性      & 硬管脉冲发生器                                                                                                                                                                  & 线型脉冲发生器                                                                                                          \\
         \midrule
-        效率      & 较低；驱动器、阴极加热以及开关管耗散均需更多额外功率                                                                                                                                      & 高，尤其是当脉冲功率输出较大时                                                                                         \\
+        效率      & 较低；驱动器、阴极加热以及开关管耗散均需更多额外功率                                                                                                                                               & 高，尤其是当脉冲功率输出较大时                                                                                                  \\
         \addlinespace[4pt]
-        脉冲波形    & 矩形脉冲质量更好                                                                                                                                                        & 矩形脉冲质量较差，尤其在经由脉冲变压器输出时                                                                                  \\
+        脉冲波形    & 矩形脉冲质量更好                                                                                                                                                                 & 矩形脉冲质量较差，\newline 尤其在经由脉冲变压器输出时                                                                                  \\
         \addlinespace[4pt]
-        阻抗匹配    & 允许的失配范围宽                                                                                                                                                        & 允许的失配范围较窄（\qty{\pm 20}{\percent} 至 \qty{30}{\percent}）．脉冲变压器可匹配任意负载，但输入至非线性负载的功率无法在宽范围内调节               \\
+        阻抗匹配    & 允许的失配范围宽                                                                                                                                                                 & 允许的失配范围较窄（\qty{\pm 20}{\percent} 至 \qty{30}{\percent}）．\newline 脉冲变压器可匹配任意负载，但输入至非线性负载的功率无法在宽范围内调节               \\
         \addlinespace[4pt]
-        脉冲间隔    & 可以极短，例如用于编码信标\newline（即 $< \qty{1}{\micro s}$）                                                                                                                  & 必须为放电管\gls{deionization-time}的数倍\newline（即 $> \qty{100}{\micro s}$）                                     \\
+        脉冲间隔    & 可以极短，例如用于编码信标\newline（即 $< \qty{1}{\micro s}$）                                                                                                                           & 必须为放电管\gls{deionization-time}的数倍\newline（即 $> \qty{100}{\micro s}$）                                              \\
         \addlinespace[4pt]
-        供电电压    & 通常需要高压电源                                                                                                                                                        & 低压电源，采用电感充电时尤为如此                                                                                        \\
+        供电电压    & 通常需要高压电源                                                                                                                                                                 & 低压电源，采用电感充电时尤为如此                                                                                                 \\
         \addlinespace[4pt]
-        脉冲宽度变换  & 容易；在低压电路中切换                                                                                                                                                     & 需要对网络进行高压切换                                                                                             \\
+        脉冲宽度变换  & 容易；在低压电路中切换                                                                                                                                                              & 需要对网络进行高压切换                                                                                                      \\
         \addlinespace[4pt]
-        时间抖动    & 较线型脉冲发生器略易获得可忽略的时间抖动，即 $< \qty{0.02}{\micro s}$                                                                                                                 & 采用旋转火花隙开关的大功率线型脉冲发生器固有较大的时间抖动．精心设计并采用氢闸流管或汞海绵封闭火花隙，可获得 \qty{0.02}{\micro s} 或更小的时间抖动                    \\
+        时间抖动    & 较线型脉冲发生器略易获得可忽略的时间抖动，即 $< \qty{0.02}{\micro s}$                                                                                                                          & 采用旋转火花隙开关的大功率线型脉冲发生器固有较大的时间抖动．\newline 精心设计并采用氢闸流管或汞海绵封闭火花隙，可获得 \qty{0.02}{\micro s} 或更小的时间抖动                    \\
         \addlinespace[4pt]
-        电路复杂度   & 较高，导致维护更为困难                                                                                                                                                     & 较低，可实现更小的尺寸与重量                                                                                          \\
+        电路复杂度   & 较高，导致维护更为困难                                                                                                                                                              & 较低，可实现更小的尺寸与重量                                                                                                   \\
         \addlinespace[4pt]
-        电压变化的影响 & 按最高效率设计时，$(\mupDelta P/P)_{\text{输出}} \approx 6(\mupDelta V/V)_{\text{输入}}$．通过在设计中牺牲效率，可获得 $(\mupDelta P/P)_{\text{输出}} \approx 0.5(\mupDelta V/V)_{\text{输入}}$ & 优于按最高效率设计的硬管脉冲发生器，因为无论如何设计，线型脉冲发生器均有 $(\mupDelta P/P)_{\text{输出}} \approx 2(\mupDelta V/V)_{\text{输入}}$ \\
+        电压变化的影响 & 按最高效率设计时，$(\mupDelta P/P)_{\text{输出}} \approx 6(\mupDelta V/V)_{\text{输入}}$．\newline 通过在设计中牺牲效率，可获得 $(\mupDelta P/P)_{\text{输出}} \approx 0.5(\mupDelta V/V)_{\text{输入}}$ & 优于按最高效率设计的硬管脉冲发生器，\newline 因为无论如何设计，线型脉冲发生器均有 $(\mupDelta P/P)_{\text{输出}} \approx 2(\mupDelta V/V)_{\text{输入}}$ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -712,11 +712,11 @@
     }
 \end{table}
 
-优良的输出脉冲管必须具备陡峭的栅极截止特性．为了高效工作，当栅极偏置在某一合理数值时，屏极电流必须不超过 \qty{1}{mA}．由于阳极在脉冲间隔期间处于极高电压下，任何“漏电流”都会向阳极输送过量功率．举个例子，考虑一只正常情况下在 $\tfrac{1}{1000}$ \gls{duty-ratio}下输出 \qty{20}{A} 脉冲、阳极压降为 \qty{3}{kV} 的脉冲管．这种电子管的阳极峰值功率损耗为 \qty{60}{kW}，但平均功率损耗仅为 \qty{60}{W}．如果在“截止”状态下的漏电流哪怕只达到\origpage{370}\origpage{371}峰值电流的 $1/10\,000$，即 \qty{2}{mA}，在 \qty{35}{kV} 阳极电压下的功率损耗便高达 \qty{70}{W}．为了减小漏电流，开关管的栅极结构必须完全包围阴极的发射区域，并在整个阴极表面产生均匀的电场．\zcref{fig:switch-tubes-photo} 示出了一组高真空开关管；\zcref{tab:switch-tubes} 给出一组典型工作特性．
+优良的输出脉冲管必须具备陡峭的栅极截止特性．为了高效工作，当栅极偏置在某一合理数值时，屏极电流必须不超过 \qty{1}{mA}．由于阳极在脉冲间隔期间处于极高电压下，任何“漏电流”都会向阳极输送过量功率．举个例子，\origpage{370}考虑一只正常情况下在 $\tfrac{1}{1000}$ \gls{duty-ratio}下输出 \qty{20}{A} 脉冲、阳极压降为 \qty{3}{kV} 的脉冲管．这种电子管的阳极峰值功率损耗为 \qty{60}{kW}，但平均功率损耗仅为 \qty{60}{W}．如果在“截止”状态下的漏电流哪怕只达到\origpage{371}峰值电流的 $1/10\,000$，即 \qty{2}{mA}，在 \qty{35}{kV} 阳极电压下的功率损耗便高达 \qty{70}{W}．为了减小漏电流，开关管的栅极结构必须完全包围阴极的发射区域，并在整个阴极表面产生均匀的电场．\zcref{fig:switch-tubes-photo} 示出了一组高真空开关管；\zcref{tab:switch-tubes} 给出一组典型工作特性．
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/fig10-32.png}
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig10-32}}
     \caption{一组典型的高真空\glstext{switch-tube}．}
     \label{fig:switch-tubes-photo}
 \end{figure}
@@ -734,9 +734,9 @@
 
 \emph{驱动电路}——在硬管脉冲发生器的栅极驱动电路中，必须满足对脉冲波形、脉冲间隔精度以及脉冲重复频率灵活性的全部要求．\zcref{fig:regenerative-driver} 所示再生脉冲发生器电路的关键部分，是左侧的脉冲形成网络以及提供必要屏-栅反馈以使电路实现自激驱动的三绕组脉冲变压器．
 
-通常情况下，所有电子管均偏置至截止；因此，当向“触发输入”端（\zcref{fig:regenerative-driver}）施加一个 \qty{100}{V} 的正脉冲时，$T_2$ 中开始有屏极电流流动，并在 $T_2$ 栅极上感应出进一步的正向电压．再生过程一旦启动，输入触发便不再起作用；屏极电流迅速增大，直至受到 $T_2$ 的 $e_p\text{-}i_p$ 特性限制．随着 $i_p$ 增大，$e_p$ 下降直至接近帘栅电位；此后 $i_p$ 仅缓慢增长，从而产生相对平顶的波形．
+通常情况下，所有电子管均偏置至截止；因此，当向“触发输入”端（\zcref{fig:regenerative-driver}）施加一个 \qty{100}{V} 的正脉冲时，$T_2$ 中开始有屏极电流流动，并在 $T_2$ 栅极上感应出进一步的正向电压．再生过程一旦启动，\origpage{372}输入触发便不再起作用；屏极电流迅速增大，直至受到 $T_2$ 的 $e_p\text{-}i_p$ 特性限制．随着 $i_p$ 增大，$e_p$ 下降直至接近帘栅电位；此后 $i_p$ 仅缓慢增长，从而产生相对平顶的波形．
 
-\origpage{372}\origpage{373}在屏极电流曲线的上升段期间，脉冲变压器在\gls{delay-line}上感应出一个与栅极上所感应正电压等值的\emph{负}电压波．脉冲宽度便由此负电压波沿线传播至末端再反射回栅极所需的时间确定．该负电压波一抵达栅极，便驱使电子管趋向截止，这一过程同样得到脉冲变压器再生作用的助推．
+\origpage{373}在屏极电流曲线的上升段期间，脉冲变压器在\gls{delay-line}上感应出一个与栅极上所感应正电压等值的\emph{负}电压波．脉冲宽度便由此负电压波沿线传播至末端再反射回栅极所需的时间确定．该负电压波一抵达栅极，便驱使电子管趋向截止，这一过程同样得到脉冲变压器再生作用的助推．
 
 \begin{figure}[htbp]
     \centering
@@ -804,14 +804,14 @@
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.47\textwidth}
+    \begin{subfigure}[b]{0.40\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/fig10-38a.png}
+        \resizebox{\textwidth}{!}{\input{figures/fig10-38a}}
         \caption{}
         \label{fig:pfn-photos-a}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.47\textwidth}
+    \hspace{0.06\textwidth}
+    \begin{subfigure}[b]{0.40\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/fig10-38b.png}
         \caption{}
@@ -893,12 +893,12 @@
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/fig10-42.png}
+    \resizebox{0.92\textwidth}{!}{\input{figures/fig10-42}}
     \caption{量产型号的\glstext{hydrogen-thyratron}．}
     \label{fig:hydrogen-thyratrons-photo}
 \end{figure}
 
-\origpage{380}\origpage{381}由于轻气体充气固有高离子迁移率，充氢闸流管（\zcref{fig:hydrogen-thyratron}）能够以远高于汞或其他重气体充气管所能达到的频率令人满意地工作．当然，提高脉冲重复频率时不得超过电子管的平均功率额定值．在转向高脉冲重复频率时，脉冲宽度的减小速率必须快于 $1/f$，因为持续时间为十分之几微秒时的平均阳极压降高于长脉冲期间的阳极压降．放电中的氢气似乎需要约 \qty{1e-7}{s} 才能完全电离，因而需要较高的管压降来提供必要的初始电流．因此，若要在提高重复频率的同时保持电子管寿命，宜在减小脉冲宽度的同时降低脉冲功率输出．在降低功率输出的条件下，已获得高达 \qty{40000}{Hz} 的脉冲重复频率．
+\origpage{380}由于轻气体充气固有高离子迁移率，充氢闸流管（\zcref{fig:hydrogen-thyratron}）能够以远高于汞或其他重气体充气管所能达到的频率令人满意地工作．当然，提高脉冲重复频率时不得超过电子管的平均功率额定值．在转向高脉冲重复频率时，\origpage{381}脉冲宽度的减小速率必须快于 $1/f$，因为持续时间为十分之几微秒时的平均阳极压降高于长脉冲期间的阳极压降．放电中的氢气似乎需要约 \qty{1e-7}{s} 才能完全电离，因而需要较高的管压降来提供必要的初始电流．因此，若要在提高重复频率的同时保持电子管寿命，宜在减小脉冲宽度的同时降低脉冲功率输出．在降低功率输出的条件下，已获得高达 \qty{40000}{Hz} 的脉冲重复频率．
 
 投入批量生产的氢闸流管有 3C45、4C35 与 5C22，额定功率分别为 \num{25}、\num{250} 与 \qty{1000}{kW}；它们示于 \zcref{fig:hydrogen-thyratrons-photo}．面向更高功率电平的此类电子管目前正在研制之中．
 

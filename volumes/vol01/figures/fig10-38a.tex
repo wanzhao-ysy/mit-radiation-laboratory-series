@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        ticklbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.78,
+            text opacity=1,
+            inner sep=0.6pt,
+            text=black
+        }
+    ]
+    % 单通道灰度历史照片底图（613 x 370，已按原网点相位无损抹净斜置英制标尺）
+    % 等比例 cm 坐标系（1 px = 6.2 / 613 = 0.01011419 cm），避免斜置标尺旋转时发生纵横比剪切
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=6.2cm]{figures/fig10-38a.png}%
+    };
+
+    % 原图 0-12 in 斜置标尺实测端点：(9.5, 138.5) -> (271.5, 104.5)，倾角 +7.394 deg
+    % L_12in = sqrt(262^2 + 34^2) = 264.197 px -> L_30cm = 260.036 px = 2.63005 cm
+    % 1 cm 步距 = 0.087668 cm；0 cm 起点 = (9.5 * s, (370 - 138.5) * s) = (0.0961, 2.3414) cm
+    \begin{scope}[shift={(0.0961, 2.3414)}, rotate=7.394]
+        \draw[line width=0.62pt] (0, 0) -- (2.6301, 0);
+        \foreach \k in {0,2,...,30} {
+            \draw[line width=0.36pt] ({\k * 0.087668}, 0) -- ({\k * 0.087668}, 0.065);
+        }
+        \foreach \k in {5,15,25} {
+            \draw[line width=0.48pt] ({\k * 0.087668}, 0) -- ({\k * 0.087668}, 0.095);
+        }
+        \foreach \k in {0,10,20,30} {
+            \draw[line width=0.62pt] ({\k * 0.087668}, 0) -- ({\k * 0.087668}, 0.130);
+        }
+        \node[ticklbl, anchor=south west, rotate=7.394] at (-0.04, 0.145) {0};
+        \node[ticklbl, anchor=south, rotate=7.394] at (0.44, 0.145) {\unit{cm}};
+        \node[ticklbl, anchor=south, rotate=7.394] at ({10 * 0.087668}, 0.145) {10};
+        \node[ticklbl, anchor=south, rotate=7.394] at ({20 * 0.087668}, 0.145) {20};
+        \node[ticklbl, anchor=south east, rotate=7.394] at (2.67, 0.145) {30};
+    \end{scope}
+\end{tikzpicture}

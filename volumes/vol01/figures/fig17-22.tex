@@ -59,7 +59,7 @@
     \node[blk, minimum width=1.88cm, minimum height=1.18cm] (pf) at (9.42, 15.00) {脉冲\\[-1pt]形成器};
     \node[blk, minimum width=1.82cm, minimum height=1.22cm] (swtx) at (8.00, 12.62) {开关};
     \node[blk, minimum width=1.78cm, minimum height=1.88cm] (c14tx) at (6.65, 10.22) {};
-    \node[lbl] at (6.46, 10.02) {图 17.14\\[-1pt]电路};
+    \node[lbl] at (6.46, 10.02) {\zcref{fig:pulse-timing-synchronizer}\\[-1pt]电路};
 
     % 图 17.14 电路内部端口点与字母标注（Y, X, Z, D, G, E）
     \node[pdot] at (6.16, 11.00) {};
@@ -127,7 +127,7 @@
 
     % 右侧滤波器、天线与图 17.17 发射机
     \node[blk, minimum width=1.96cm, minimum height=1.22cm] (filt) at (12.46, 12.62) {滤波器};
-    \node[blk, minimum width=1.96cm, minimum height=1.60cm] (tx17) at (12.46, 10.08) {图 17.17\\[-1pt]发射机};
+    \node[blk, minimum width=1.96cm, minimum height=1.60cm] (tx17) at (12.46, 10.08) {\zcref{fig:300mhz-am-equipment}\\[-1pt]发射机};
 
     \draw[wire] (tx17.north) -- (filt.south);
     \draw[arr] (12.46, 11.20) -- (12.46, 11.68);
@@ -166,7 +166,7 @@
     % 分析器与扫描变换器内部功能块
     \node[blk, minimum width=1.94cm, minimum height=1.06cm] (d30rx) at (5.05, 5.52) {\qty{30}{\micro s}\\[-1pt]延迟};
     \node[blk, minimum width=1.88cm, minimum height=1.06cm] (lorx) at (8.68, 5.52) {闭锁电路};
-    \node[blk, minimum width=1.94cm, minimum height=1.12cm] (c14rx) at (5.05, 2.26) {图 17.14\\[-1pt]电路};
+    \node[blk, minimum width=1.94cm, minimum height=1.12cm] (c14rx) at (5.05, 2.26) {\zcref{fig:pulse-timing-synchronizer}\\[-1pt]电路};
     \node[blk, minimum width=1.88cm, minimum height=1.12cm] (swrx) at (8.68, 2.26) {开关};
 
     % 接收机 -> 图 17.14 电路

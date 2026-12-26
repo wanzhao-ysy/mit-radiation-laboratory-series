@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        ticklbl/.style={
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.74,
+            text opacity=1,
+            inner sep=0.8pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1943 x 1075，已无损抹净顶部英制标尺，完整保留全部管型编号与管脚）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=14.2cm]{figures/fig10-42.png}%
+    };
+
+    % 归一化 [0,1]x[0,1] 坐标系：精确像素定标水平 SI 厘米标尺（0 至 15 cm）
+    % 原图 0-6 in 全部 7 条刻度线性回归：95.7420 px/in -> 37.6937 px/cm
+    % 归一化 1 cm 步距 du_1cm = 37.6937 / 1943 = 0.0193997，0 cm 起点 u_0 = 0.366536，15 cm 终点 u_15 = 0.657532
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        \draw[line width=0.68pt] (0.366536, 0.901860) -- (0.657532, 0.901860);
+        \foreach \k in {0,...,15} {
+            \draw[line width=0.42pt]
+            ({0.366536 + \k * 0.0193997}, 0.901860)
+            -- ({0.366536 + \k * 0.0193997}, 0.914);
+        }
+        \foreach \k in {0,5,10,15} {
+            \draw[line width=0.68pt]
+            ({0.366536 + \k * 0.0193997}, 0.901860)
+            -- ({0.366536 + \k * 0.0193997}, 0.924);
+            \node[ticklbl, anchor=south]
+            at ({0.366536 + \k * 0.0193997}, 0.928) {\k};
+        }
+        \node[ticklbl, anchor=south west] at (0.672, 0.928) {\unit{cm}};
+    \end{scope}
+\end{tikzpicture}

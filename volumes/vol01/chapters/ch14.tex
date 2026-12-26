@@ -15,12 +15,12 @@
     \small
     \begin{tabular}{@{} l p{5.6cm} p{5.4cm} @{}}
         \toprule
-        雷达负载 / \unit{W}       & 推荐雷达电源                             & 备选方案                                              \\
+        雷达负载 / \unit{W}       & 推荐雷达电源                             & 备选方案                                                       \\
         \midrule
-        小于 \num{150}          & 振子电源                               & 电动直流变流机                                           \\
-        \numrange{150}{250}   & \qty{400}{Hz} 单相电动交流发电机组           & 电动直流变流机                                           \\
-        \numrange{250}{750}   & 发动机直接驱动 \qty{400}{Hz} 或更高频率单相交流发电机 & \qty{400}{Hz} 单相电动交流发电机组                          \\
-        \numrange{750}{10000} & 发动机直接驱动 \qty{400}{Hz} 或更高频率三相交流发电机 & 功率不超过 \qty{2300}{W} 时，选用 \qty{400}{Hz} 单相电动交流发电机组 \\
+        小于 \num{150}          & 振子电源                               & 电动直流变流机                                                    \\
+        \numrange{150}{250}   & \qty{400}{Hz} 单相电动交流发电机组           & 电动直流变流机                                                    \\
+        \numrange{250}{750}   & 发动机直接驱动 \qty{400}{Hz} 或更高频率单相交流发电机 & \qty{400}{Hz} 单相电动交流发电机组                                   \\
+        \numrange{750}{10000} & 发动机直接驱动 \qty{400}{Hz} 或更高频率三相交流发电机 & 功率不超过 \qty{2300}{W} 时，\newline 选用 \qty{400}{Hz} 单相电动交流发电机组 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -158,9 +158,9 @@ M.~M.~Hubbard, ``Investigation of 3-phase 208/120-volt 400-cycle Aircraft Altern
 
     \vspace{4pt}
     {\footnotesize
-        \begin{minipage}{9.0cm}
+        \begin{minipage}{8.85cm}
             \hangindent=0.8em\noindent$^{*}$ \num{840} 为铭牌额定值．在海拔低于 \qty{3050}{m} 且采用鼓风冷却工作时，可得 \qty{1000}{VA}．\par
-            \hangindent=0.8em\noindent$^{\dagger}$ 包含外部射频滤波器与 \qty{12}{\micro F} 串联电容器的重量．若干常用 \qty{400}{Hz} 电动交流发电机组的照片见 \zcref{fig:ge-pe218d-inverter,fig:leland-motor-alternator,fig:ge-motor-alternator,fig:wincharger-hc-governor-photo}．
+            \hangindent=0.8em\noindent$^{\dagger}$ 包含外部射频滤波器与 \qty{12}{\micro F} 串联电容器的重量．\newline 若干常用 \qty{400}{Hz} 电动交流发电机组的照片见 \zcref{fig:ge-pe218d-inverter,fig:leland-motor-alternator,fig:ge-motor-alternator,fig:wincharger-hc-governor-photo}．
         \end{minipage}
     }
 \end{table}
@@ -215,7 +215,7 @@ Howard M.~Elsey, ``Treatment of High-altitude Brushes,'' \textit{Transactions AI
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.68\textwidth]{figures/fig14-07.png}
+    \resizebox{0.68\textwidth}{!}{\input{figures/fig14-07}}
     \caption{贝尔电话实验室设计的 KS-15055 型\glstext{electronic-voltage-regulator}．}
     \label{fig:ks15055-electronic-regulator}
 \end{figure}

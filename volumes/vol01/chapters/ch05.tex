@@ -201,7 +201,7 @@
 
 \begin{figure}[htbp]
     \centering
-    \resizebox{0.92\textwidth}{!}{\input{figures/fig05-07}}
+    \resizebox{0.80\textwidth}{!}{\input{figures/fig05-07}}
     \caption{\qty{10}{cm} 多普勒系统收发机机箱．（斯佩里陀螺仪公司提供）}
     \label{fig:doppler-chassis}
 \end{figure}
@@ -307,7 +307,7 @@
 
 \emph{设备方面的考虑}——主要参数确定之后，便可着手进行详细设计．除了必须采取若干措施来抑制接收机中可能限制作用距离的各种寄生信号外，其余设计均直截了当．
 
-这些寄生信号主要源于发射机的振幅调制，而这种振幅调制则来自微音效应以及发射机振幅随频率的微小变化．\origpage{146}由后者引起的调制位于调制频率及其低次谐波处．借助两项措施，可以大幅削弱这些寄生信号．第一，将 \zcref{fig:fm-range-block} 中的混频器改为\gls{balanced-mixer}（见第 24 卷）\transnote{本丛书第 24 卷为《阈值信号》，关于平衡混频器的专节论述实际见于第 16 卷《微波混频器》．}，这样只要平衡良好，来自发射机的振幅调制便会在检波器输出端相互抵消．第二，使位于\gls{limiter}之前的放大器具有随频率上升的响应特性．由于寄生信号的频率大都\origpage{147}低于所需信号的频率，因而会受到抑制．粗略而言，该响应应当随频率线性上升，因为按电压计，输入信号大致按这一速率随距离衰减，从而也就按同样速率随等效频率衰减．这种频率畸变还起到第二重作用：它使输出信号对高度的依赖程度大为减弱，从而限幅器不必在过大的振幅范围内工作．整套成品设备如 \zcref{fig:an-apn-1} 所示．
+这些寄生信号主要源于发射机的振幅调制，而这种振幅调制则来自微音效应以及发射机振幅随频率的微小变化．\origpage{146}由后者引起的调制位于调制频率及其低次谐波处．借助两项措施，可以大幅削弱这些寄生信号．第一，将 \zcref{fig:fm-range-block} 中的混频器改为\gls{balanced-mixer}（见第 24 卷）\transnote{本丛书第 24 卷为《阈信号》，关于平衡混频器的专节论述实际见于第 16 卷《微波混频器》．}，这样只要平衡良好，来自发射机的振幅调制便会在检波器输出端相互抵消．第二，使位于\gls{limiter}之前的放大器具有随频率上升的响应特性．由于寄生信号的频率大都\origpage{147}低于所需信号的频率，因而会受到抑制．粗略而言，该响应应当随频率线性上升，因为按电压计，输入信号大致按这一速率随距离衰减，从而也就按同样速率随等效频率衰减．这种频率畸变还起到第二重作用：它使输出信号对高度的依赖程度大为减弱，从而限幅器不必在过大的振幅范围内工作．整套成品设备如 \zcref{fig:an-apn-1} 所示．
 
 \begin{figure}[htbp]
     \centering
@@ -365,7 +365,7 @@
 
 最后要介绍的系统能够在最严重的地杂波背景下工作，而且原则上适用于多个目标，对多普勒频率与重复频率的相对大小也没有限制．在实际中，后两个因素仍存在限度，这些限度由设备复杂性决定．
 
-该系统的框图示于 \zcref{fig:pulse-mod-doppler-block}，其工作原理说明如下．如果像我们为便于说明而假定的那样，只观测单个目标，则借助调制器、方波发生器以及 TR 管与 ATR 管\glsidx{tr-switch}\glsidx{atr-switch}，使发射机在键控周期的一半时间内开启，而在另一半时间内关闭．若需处理多个目标，则相应缩短发射脉冲的宽度．此时，发射功率遵循 \zcref{fig:pulse-doppler-power}a 的曲线，而接收机输入则遵循曲线 (b)，其时间延迟取决于距离，且由于接收机关闭，接收信号的虚线部分被抑制掉\footnote{实际上，接收机选通门在发射机关断后延迟数微秒才开启．这样便消除了由近处物体引起的地杂波．}．这一接收信号由一部常规超外差接收机放大，该接收机唯一的特殊之处，在于本机振荡器频率是由发射机频率加上 \qty{30}{MHz} 导出的．随后在第二检波器中再减去这 \qty{30}{MHz}，从而将接收信号下变频至零频．
+该系统的框图示于 \zcref{fig:pulse-mod-doppler-block}，\origpage{151}其工作原理说明如下．如果像我们为便于说明而假定的那样，只观测单个目标，则借助调制器、方波发生器以及 TR 管与 ATR 管\glsidx{tr-switch}\glsidx{atr-switch}，使发射机在键控周期的一半时间内开启，而在另一半时间内关闭．若需处理多个目标，则相应缩短发射脉冲的宽度．此时，发射功率遵循 \zcref{fig:pulse-doppler-power}a 的曲线，而接收机输入则遵循曲线 (b)，其时间延迟取决于距离，且由于接收机关闭，接收信号的虚线部分被抑制掉\footnote{实际上，接收机选通门在发射机关断后延迟数微秒才开启．这样便消除了由近处物体引起的地杂波．}．这一接收信号由一部常规超外差接收机放大，该接收机唯一的特殊之处，在于本机振荡器频率是由发射机频率加上 \qty{30}{MHz} 导出的．随后在第二检波器中再减去这 \qty{30}{MHz}，从而将接收信号下变频至零频．
 
 考察 \zcref{fig:pulse-mod-doppler-block} 中紧接第二检波器之后的 1 点处的电压．如果回波来自静止目标，则电压具有 \zcref{fig:pulse-doppler-voltages}a 所示的波形．该电压是周期性的，其幅度取决于目标散射截面以及返回信号的精确相位——距离改变 $\lambda/4$ 便会导致符号反转．如果目标运动，距离的变化会引起振幅的周期性振荡，所得信号如 \zcref{fig:pulse-doppler-voltages}b 所示，具有一条按多普勒频率变化的正弦包络．
 
@@ -396,7 +396,7 @@
     \label{fig:pulse-doppler-voltages}
 \end{figure}
 
-此时，波形 (d) 的后沿相对于调制脉冲的时间延迟便是目标距离的量度．将该电压微分并用所得结果对电子束进行辉度调制，即可在 PPI 显像管的线性径向扫描上显示出这一时间（即距离）．
+此时，波形 (d) 的后沿相对于调制脉冲的时间延迟便是目标距离的量度．将该电压微分并用所得结果对电子束进行亮度调制，即可在 PPI 阴极射线管的线性径向扫描上显示出这一时间（即距离）．
 
 还有几个次要问题需要考虑．第一，上述说明假定了带宽大到足以无失真地通过方波；实际上，即使只通过 $f_{\symup{r}}$ 的少数几次谐波，系统工作情况也基本相同．第二，在 1 点之后引入经衰减的方波电压，其作用在于抵消接收机噪声直流分量经选通调制后所产生的方波电压．最后应当指出，末级滤波器可以具有相当窄的通带，从而大幅降低噪声．
 
@@ -448,11 +448,11 @@
 
 \section{小结}\label{sec:cw-summary}
 
-为了帮助希望对比本章所述各类系统的读者，特编制了 \zcref{tab:cw-summary}，以表格形式汇总了较为重要系统的定性与定量特性．这张表值得细加研读，但必须牢记两项局限．第一，表中给出的边带数目、噪声带宽等量仅在定性意义上正确；若要给出真正精确的定义，则需附加如此繁多的限定条件，以致这些量反倒变得毫无用处或令人困惑．第二，无论该表还是本章，都无意涵盖\emph{所有}连续波系统；已知的至少还有十余种，而且无疑还能发明出更多种．不过，我们认为所有重要类型的代表均已收入其中．
+为了帮助希望对比本章所述各类系统的读者，特编制了 \zcref{tab:cw-summary}，\origpage{158}以表格形式汇总了较为重要系统的定性与定量特性．这张表值得细加研读，但必须牢记两项局限．第一，表中给出的边带数目、噪声带宽等量仅在定性意义上正确；若要给出真正精确的定义，则需附加如此繁多的限定条件，以致这些量反倒变得毫无用处或令人困惑．第二，无论该表还是本章，都无意涵盖\emph{所有}连续波系统；已知的至少还有十余种，而且无疑还能发明出更多种．不过，我们认为所有重要类型的代表均已收入其中．
 
 从这张表以及前文内容中，读者将会察觉到，本章汇集了一些颇为五花八门的系统．也许更贴切（尽管更冗长）的章名应当是“非脉冲型系统”．
 
-若试图加以分类，最好的两个出发点似乎是这样两个问题——它是否利用多普勒频移，以及它是否利用调频信号的时延解调来测定距离？进一步的问题则是——它能否处理多个目标，以及能否一直工作到零距离？
+\origpage{159}若试图加以分类，最好的两个出发点似乎是这样两个问题——它是否利用多普勒频移，以及它是否利用调频信号的时延解调来测定距离？进一步的问题则是——它能否处理多个目标，以及能否一直工作到零距离？
 
 希望本章后半部分已经回答了章首提出的问题，即本文所述各类系统究竟有无实用价值．自然，对于何时宜采用连续波系统无法给出笼统的答案——我们只能建议仔细研究需求，并比较各类系统的潜力．也许唯一有益的一般性论断就是这条显而易见的原则：连续波系统最适用于脉冲系统力所不及的问题！例如，如果要测量 \qty{3}{m} 的距离，几乎不会有人建议采用脉冲系统，而 \zcref{sec:fm-range} 所述的系统却能游刃有余；并且这种连续波系统在如此短距离上的测距精度也远高于脉冲系统．又如，若想测定弹丸的速度，\zcref{sec:simple-doppler} 所述的系统便能轻而易举地直接测出．再如，有时人们追求结构简单——这类系统便能提供简洁性，而将其推向极致，便成为近炸引信．
 
@@ -650,23 +650,23 @@
     \renewcommand{\arraystretch}{1.42}
     \begin{tabular}{@{}m{3.85cm}ccccccm{3.85cm}@{}}
         \toprule
-        系统类型                                                                                  &               \shortstack{响应\\时间}                &            \shortstack{信息\\速率}             &     \shortstack{可处理\\目标数}      & \shortstack{抑制\\地杂波？} & \shortstack{零距离\\可用？} &                         频率限制                          & 备注                                                               \\
+        系统类型                                                                                  &               \shortstack{响应\\时间}                &            \shortstack{信息\\速率}             &     \shortstack{可处理\\目标数}      & \shortstack{抑制\\地杂波？} & \shortstack{零距离\\可用？} &                         频率限制                          & 备注                                                                        \\
         \midrule
-        脉冲系统                                                                                  &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           否           &           否           &                                                       &                                                                  \\
+        脉冲系统                                                                                  &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           否           &           否           &                                                       &                                                                           \\
         \midrule[0.25pt]
-        MTI 系统                                                                                &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 1946 年最大杂波抑制比约为 \qty{30}{dB}．        \\
+        MTI 系统                                                                                &            $\dfrac{1}{f_{\symup{r}}}$            &             $\dfrac{1}{\tau}$              & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 1946 年最大杂波抑制比约为 \qty{30}{dB}．                 \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 音频分为 $n$ 个频带的\newline 简单多普勒系统（\zcref{sec:simple-doppler}） &            $\dfrac{n}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $n$               &           是           &           是           &                                                       & \raggedright\arraybackslash 若不分带，则 $n = 1$．地杂波滤波器十分简单．           \\
+        \raggedright\arraybackslash 音频分为 $n$ 个频带的\newline 简单多普勒系统（\zcref{sec:simple-doppler}） &            $\dfrac{n}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $n$               &           是           &           是           &                                                       & \raggedright\arraybackslash 若不分带，则 $n = 1$．\newline 地杂波滤波器十分简单．           \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 双发射频率测距多普勒系统\newline（\zcref{sec:range-measuring-doppler}） &            $\dfrac{1}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $1$               &           是           &           是           &                                                       &                                                                  \\
+        \raggedright\arraybackslash 双发射频率测距多普勒系统\newline（\zcref{sec:range-measuring-doppler}） &            $\dfrac{1}{f_{\symup{D}}}$            &              $f_{\symup{D}}$               &              $1$               &           是           &           是           &                                                       &                                                                           \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 调频测距系统（\zcref{sec:fm-range}）                              &            $\dfrac{1}{f_{\symup{r}}}$            &              $f_{\symup{r}}$               &              $1$               &           否           &           是           &  $f_{\symup{D}} < \dfrac{r}{\delta r} f_{\symup{r}}$  & \raggedright\arraybackslash 实际上，噪声极限通常由噪声带宽以外的其他因素决定．            \\
+        \raggedright\arraybackslash 调频测距系统（\zcref{sec:fm-range}）                              &            $\dfrac{1}{f_{\symup{r}}}$            &              $f_{\symup{r}}$               &              $1$               &           否           &           是           &  $f_{\symup{D}} < \dfrac{r}{\delta r} f_{\symup{r}}$  & \raggedright\arraybackslash 实际上，噪声极限通常\newline 由噪声带宽以外的其他因素决定．            \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 多目标调频系统（\zcref{sec:multi-target-fm}）                      &            $\dfrac{1}{f_{\symup{r}}}$            &    $\dfrac{r}{\delta r} f_{\symup{r}}$     &     $\dfrac{r}{\delta r}$      &           是           &           是           & $f_{\symup{D}} \ll \dfrac{r}{\delta r} f_{\symup{r}}$ & \raggedright\arraybackslash 杂波抑制比尚不明确，可能不是极高．                    \\
+        \raggedright\arraybackslash 多目标调频系统（\zcref{sec:multi-target-fm}）                      &            $\dfrac{1}{f_{\symup{r}}}$            &    $\dfrac{r}{\delta r} f_{\symup{r}}$     &     $\dfrac{r}{\delta r}$      &           是           &           是           & $f_{\symup{D}} \ll \dfrac{r}{\delta r} f_{\symup{r}}$ & \raggedright\arraybackslash 杂波抑制比尚不明确，可能不是极高．                             \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 将多普勒频带分为 $n$ 段的\newline 调频系统（\zcref{sec:alt-fm-ranging}）  & $> \dfrac{r}{\delta r} \dfrac{n}{f_{\symup{D}}}$ &         $\dfrac{f_{\symup{D}}}{n}$         &     $\dfrac{r}{\delta r}$      &           是           &           否           &            $f_{\symup{D}} < f_{\symup{r}}$            & \raggedright\arraybackslash 杂波抑制比尚不明确，但可能不是极高．                   \\
+        \raggedright\arraybackslash 将多普勒频带分为 $n$ 段的\newline 调频系统（\zcref{sec:alt-fm-ranging}）  & $> \dfrac{r}{\delta r} \dfrac{n}{f_{\symup{D}}}$ &         $\dfrac{f_{\symup{D}}}{n}$         &     $\dfrac{r}{\delta r}$      &           是           &           否           &            $f_{\symup{D}} < f_{\symup{r}}$            & \raggedright\arraybackslash 杂波抑制比尚不明确，但可能不是极高．                            \\
         \midrule[0.25pt]
-        \raggedright\arraybackslash 调幅多普勒系统（\zcref{sec:pulse-mod-doppler}）                    &            $\dfrac{1}{f_{\symup{n}}}$            & $\dfrac{f_{\symup{n}}}{f_{\symup{r}}\tau}$ & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 可抑制极强杂波；$f_{\symup{n}}$ 为噪声抑制滤波器的带宽． \\
+        \raggedright\arraybackslash 调幅多普勒系统（\zcref{sec:pulse-mod-doppler}）                    &            $\dfrac{1}{f_{\symup{n}}}$            & $\dfrac{f_{\symup{n}}}{f_{\symup{r}}\tau}$ & $\dfrac{1}{f_{\symup{r}}\tau}$ &           是           &           否           &                                                       & \raggedright\arraybackslash 可抑制极强杂波；\newline $f_{\symup{n}}$ 为噪声抑制滤波器的带宽． \\
         \bottomrule
     \end{tabular}
 \end{table}

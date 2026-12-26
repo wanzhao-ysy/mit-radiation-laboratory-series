@@ -34,20 +34,20 @@
             x={($(img.south east) - (img.south west)$)},
             y={($(img.north west) - (img.south west)$)}
         ]
-        % 顶部浅灰带 4 处黑色标注
-        \node[lbl] (rf) at (0.135, 0.968) {射频组件};
+        % 顶部浅灰带 4 处黑色标注（淡白衬底保证反差清晰）
+        \node[hlbl] (rf) at (0.135, 0.968) {射频组件};
         \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
         (0.182, 0.964) -- (0.208, 0.920);
 
-        \node[lbl] (rg) at (0.365, 0.968) {齿圈};
+        \node[hlbl] (rg) at (0.365, 0.968) {齿圈};
         \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
         (0.396, 0.964) -- (0.435, 0.920);
 
-        \node[lbl] (ws) at (0.590, 0.968) {机翼大梁支座};
+        \node[hlbl] (ws) at (0.590, 0.968) {机翼大梁支座};
         \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
         (0.656, 0.954) -- (0.664, 0.922);
 
-        \node[lbl] (em) at (0.868, 0.968) {俯仰电动机};
+        \node[hlbl] (em) at (0.868, 0.968) {俯仰电动机};
         \draw[line width=0.6pt, -{Stealth[length=3.6pt, width=2.2pt]}]
         (0.832, 0.950) -- (0.818, 0.918);
 

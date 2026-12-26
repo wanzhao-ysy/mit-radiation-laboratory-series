@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        ticklbl/.style={
+            font=\scriptsize,
+            inner sep=0.8pt,
+            text=black
+        }
+    ]
+    % 300 DPI 单通道灰度历史照片底图（1625 x 1368，已洁净抹去左侧垂直英制标尺）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=10.5cm]{figures/fig14-07.png}%
+    };
+
+    % 归一化 [0,1]x[0,1] 坐标系：精确像素定标垂直 SI 厘米标尺（0 至 30 cm）
+    % 原图 0-12 in 实测像素跨距 L_12in = 722.49 px (y = 931.00 -> 208.51)
+    % 换算 1 cm = 722.49 / 30.48 = 23.7037 px -> dy_1cm = 23.7037 / 1368 = 0.0173273
+    % 0 cm 基准 ty_0 = 1 - 931.00 / 1368 = 0.319444，30 cm 顶端 ty_30 = 0.839263
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        \draw[line width=0.68pt] (0.058, 0.319444) -- (0.058, 0.839263);
+        \foreach \k in {0,...,30} {
+            \draw[line width=0.42pt]
+            (0.058, {0.319444 + \k * 0.0173273})
+            -- (0.050, {0.319444 + \k * 0.0173273});
+        }
+        \foreach \k in {0,5,...,30} {
+            \draw[line width=0.68pt]
+            (0.058, {0.319444 + \k * 0.0173273})
+            -- (0.044, {0.319444 + \k * 0.0173273});
+            \node[ticklbl, anchor=east]
+            at (0.040, {0.319444 + \k * 0.0173273}) {\k};
+        }
+        \node[ticklbl, anchor=south] at (0.044, 0.854) {\unit{cm}};
+    \end{scope}
+\end{tikzpicture}

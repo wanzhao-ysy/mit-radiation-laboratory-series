@@ -1,0 +1,43 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round,
+        beacon/.style={
+            font=\scriptsize,
+            text=white,
+            align=left,
+            anchor=west,
+            inner sep=0.8pt
+        }
+    ]
+    % 单通道灰度荧光屏实拍底图（1829 x 1871，已洁净抹去顶部残缺 N 及 4 处残缺英文信标站标注）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=8.9cm]{figures/fig15-13.png}%
+    };
+
+    % 归一化 [0,1]x[0,1] 坐标系：精确复原顶部“北”及 4 处信标应答编码与站名中文标注
+    % 站名与编码经 400 DPI 原书扫描页及本丛书第 3 卷 Fig. 1.13 双重核实，地名译法与 fig15-12b.tex 一致
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部正北标注（位于原有竖直白色箭头尖端正上方）
+        \node[font=\footnotesize, text=white, anchor=south, inner sep=1pt]
+        at (0.451, 0.966) {北};
+
+        % 1. 2-2-2 / Boston (Deer Island), Mass.
+        \node[beacon] at (0.500, 0.748) {2-2-2\\[-1pt]波士顿（迪尔岛），马萨诸塞州};
+
+        % 2. 2-1-1 / South Weymouth, Mass.
+        \node[beacon] at (0.640, 0.478) {2-1-1\\[-1pt]南韦茅斯，马萨诸塞州};
+
+        % 3. 2-1-0 / Quonset Pt., R.I.
+        \node[beacon] at (0.542, 0.294) {2-1-0\\[-1pt]昆塞特角，罗得岛州};
+
+        % 4. 1-2-3 / Fishers Island, N.Y.
+        \node[beacon] at (0.386, 0.187) {1-2-3\\[-1pt]菲舍尔斯岛，纽约州};
+    \end{scope}
+\end{tikzpicture}

@@ -129,7 +129,11 @@ def check_tex_file(
     check_bare_refs: bool = False,
 ) -> list[str]:
     errors: list[str] = []
-    rel = tex_path.relative_to(ROOT)
+    resolved = tex_path.resolve()
+    try:
+        rel = resolved.relative_to(ROOT)
+    except ValueError:
+        rel = resolved
     text = tex_path.read_text(encoding="utf-8")
     in_float = False
 
@@ -267,6 +271,15 @@ def check_volume(vol_dir: Path, *, strict: bool = False) -> tuple[list[str], lis
             errors.append(
                 f"{name}: {len(overfull)} Overfull box(es) in main.log (first: {overfull[0]})"
             )
+        marginpar_moved = re.findall(
+            r"LaTeX Warning: Marginpar .* moved\.",
+            log_text,
+        )
+        if marginpar_moved:
+            errors.append(
+                f"{name}: {len(marginpar_moved)} Marginpar moved warning(s) in main.log "
+                f"(first: {marginpar_moved[0]})"
+            )
 
         pending_fwdrefs = sorted(set(PENDING_FWDREF_LOG_RE.findall(log_text)))
         future_pending: list[str] = []
@@ -291,16 +304,18 @@ def check_volume(vol_dir: Path, *, strict: bool = False) -> tuple[list[str], lis
     ilg_path = aux_dir / "main.ilg"
     idx_path = aux_dir / "main.idx"
     ind_path = aux_dir / "main.ind"
+    idx_count = 0
+    if idx_path.exists():
+        idx_count = sum(
+            1
+            for line in idx_path.read_text(encoding="utf-8").splitlines()
+            if line.startswith(r"\indexentry")
+        )
     if ilg_path.exists():
         ilg_text = ilg_path.read_text(encoding="utf-8", errors="replace")
         if "0 rejected" not in ilg_text or "0 warnings" not in ilg_text:
             errors.append(f"{name}: index warnings or rejections in main.ilg")
         if idx_path.exists():
-            idx_count = sum(
-                1
-                for line in idx_path.read_text(encoding="utf-8").splitlines()
-                if line.startswith(r"\indexentry")
-            )
             m = re.search(r"\((\d+) entries accepted", ilg_text)
             if m and int(m.group(1)) != idx_count:
                 errors.append(
@@ -308,8 +323,15 @@ def check_volume(vol_dir: Path, *, strict: bool = False) -> tuple[list[str], lis
                 )
     if ind_path.exists():
         groups = re.findall(
-            r"\\lettergroup\{([^}]+)\}", ind_path.read_text(encoding="utf-8")
+            r"^\\item\\textbf\{([^}]+)\}",
+            ind_path.read_text(encoding="utf-8"),
+            flags=re.MULTILINE,
         )
+        if idx_count > 0 and not groups:
+            errors.append(
+                f"{name}: no index letter groups matched in main.ind "
+                r"(expected \item\textbf{A-Z}; check radlab.ist format)"
+            )
         seen: set[str] = set()
         for g in groups:
             if not re.fullmatch(r"[A-Z]", g):
@@ -320,7 +342,10 @@ def check_volume(vol_dir: Path, *, strict: bool = False) -> tuple[list[str], lis
 
     for tex_path in sorted(vol_dir.rglob("*.tex")):
         rel_parts = tex_path.relative_to(vol_dir).parts
-        check_bare = name != "vol00" and rel_parts[0] in {"chapters", "frontmatter"}
+        check_bare = name != "vol00" and (
+            rel_parts[0] in {"chapters", "frontmatter"}
+            or (rel_parts[0] == "figures" and tex_path.name.startswith("fig"))
+        )
         errors.extend(
             check_tex_file(
                 tex_path,

@@ -90,7 +90,7 @@ description: >-
   - 已译出的章节、公式、图表统一用语义标签加 `\zcref{...}`（正文引子图写 `\zcref{fig:xx}a`，`subcaption` 图注内用 `(\subref{...})`；连续区间写 `\zcref{sec:a} 至 \zcref{sec:b}`）．
   - `radlab.sty` 会自动为每个编号章、节、小节、图、表与公式注册确定性结构锚点（`ch:N`、`app:A`、`sec:N.M`、`subsec:N.M.K`、`fig:N.M`、`tab:N.M`、`eq:N.M`；手写 `\label{...}` 保持语义英文名以防冲突）．**指向本卷尚未译出章节/节/图/表/公式时，首次编写即须使用 `\fwdref{<结构锚点>}{<占位文本>}` 预埋**（章用汉字如 `\fwdref{ch:12}{第十二章}`，节/图/表/公式用阿拉伯数字如 `\fwdref{sec:6.9}{第 6.9 节}`、`图 12.3`、`表 6.2`、`公式 (12.5)`）：目标章尚未编译时静默降级输出占位文本，目标章编入后下一次编译自动升级为可点击的 `\zcref` 超链接，**无需回头手工改前序章源码**．
   - 跨卷引用（如 `第 12 卷第 5 章`、`第 24 卷第 8.2 节`）在单卷独立 PDF 中保持纯文本；`just check` 自动拦截一切正文裸写的卷内编号、拦截指向已建成章节却未解析的 `\fwdref`（抓出拼写错误），整卷封板时运行 `just check <vol> --strict` 强制要求待解析 `\fwdref` 严格清零．
-  - **超链接视觉风格（`hidelinks`）**：`radlab.sty` 中 `hyperref` 统一启用 `hidelinks = true`（无下划线、无方框、不染色），保持纯黑白学术纸书版面洁净，彻底避免上标脚注等处出现 PDF 注解下划线基线错位及跨阅读器边框渲染差异，同时完整保留所有正文引用、脚注、目录、索引与总集书签的可点击跳转功能．
+  - **超链接视觉风格（`hidelinks`）**：`radlab.sty` 中 `hyperref` 统一启用裸选项 `hidelinks`（无下划线、无方框、不染色，避免 `hidelinks = true` 触发宏包警告），保持纯黑白学术纸书版面洁净，彻底避免上标脚注等处出现 PDF 注解下划线基线错位及跨阅读器边框渲染差异，同时完整保留所有正文引用、脚注、目录、索引与总集书签的可点击跳转功能．
 - **表格排版样板**：
   - 统一使用 `booktabs` 三线表（`\toprule`、`\midrule`、`\bottomrule`，无竖线，首尾列加 `@{}`）；纯数值对齐列优先采用 `siunitx` 的 `S[table-format=...]` 列型（非数值表头须加 `{...}` 保护）；跨页超宽多列汇总表优先仿原书逻辑拆分为两张正向竖版表（第二张使用 `\ContinuedFloat\caption{...（续）}` 且不加 `\label`，并重复首列名称），确保全套 PDF 保持统一竖向 A4 尺寸、双页对开齐平且屏幕阅读无需歪头．
   - **表格列对齐、断行与表宽细则**：文字说明类首列（stub column）与备注列正文一律**左对齐**（禁止对长短悬殊的多行文字使用居中对齐），且**文字列表头必须与正文同向左对齐**（杜绝“表头居中、表身左对齐”的视觉脱节）；数值、公式与简短定性标签列（如“是/否”）居中或按小数点对齐；`m{...}`/`p{...}` 列内需手工断行时，在语义边界或括号节号前使用 `\newline`（勿用 `\\`，以免截断整行）以杜绝拆词孤字；表格总宽应完整包裹上方符号说明行（避免说明行左右超出 `\toprule`）．
@@ -110,6 +110,7 @@ description: >-
 - **历史光栅照片裁切规范**（经用户确认保留原图后）：
   - 一律调用 `page.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY, clip=...)` 输出**单通道灰度** `volumes/volXX/figures/figYY-ZZ.png`（多子图命名 `figYY-ZZa.png` 配 `subcaption`），完整裁净原版英文图号、图题与页眉页脚；**严禁调用 `doc.extract_image(xref)`**（部分扫描页带负向垂直缩放矩阵，裸提图像流会导致上下颠倒）．原书小开本中旋转 90° 排印的宽幅历史照片（如 `Fig. 6.28`、`Fig. 6.34`）在 A4 竖页中直接正向横排（`0.92\textwidth`–`0.95\textwidth`），严禁旋转页面，保持全套 PDF 统一竖版 `/Rotate = 0`．
   - **密集方图/竖图宽度与章末防孤图页约定**：`radlab.sty` 已将浮动阈值设为 `\topfraction=0.85`、`\floatpagefraction=0.75`；连续出现的方形或偏高雷达荧光屏实拍图统一采用 `width=0.56\textwidth`–`0.58\textwidth`（单图加图注占版芯 `~44%–48%`），既与 1947 原书实印尺寸相当，又能保证图文轻松混排、积压时自动双图拼满一页，彻底避免半空白孤页．同时每章排完须核查章末页，严禁出现“正文已结束、尾页仅悬空一幅孤图（并连带挤出偶数空白页）”的情形：可将插图归位至首次引述段末，并对前序因 `[p]` 队列提前成页而闲置文本空间的浮动体改用 `[htb]`，使章末图自然嵌入末节正文图文收尾．
+  - **小图防过度放大、灰调网点中文化与硬件标尺 SI 覆层**：① 1999 CD-ROM 扫描底本系小开本原生 300 DPI，对原图宽仅约 600 px 左右的紧凑小照片严禁在 A4 版芯上过度拉宽（宜控在 `width <= 0.40–0.44\textwidth`），以防网点失焦发糊；② 在杂色灰调网点照片背景上中文化标注时，须先在裁切 PNG 上对原英文区域做局部网点纹理修补（inpainting），再叠加洁净中文标签/圆角胶囊，禁用生硬纯白 `\fill[white]` 矩形挖块；③ 硬件实物照片中随拍的英制英寸标尺须改为像素标定后的 SI `cm` 矢量覆层，同时保留装备机壳上原有的真实型号喷涂铭文．
 
 ## 5. 自动门禁（`just check`）与单次完工核查清单
 
@@ -118,9 +119,9 @@ description: >-
 1. **自动门禁（由 `just check` 强制校验）**：
    - `badness`、`ruff`、`just --fmt` 格式零差异；
    - `common/` 与 `volumes/` 零残留中间文件或越位 `.pdf`；
-   - `main.log` 零 `LaTeX Error`、零未定义/重复引用、零 `Overfull \hbox` / `Overfull \vbox`（注：`main.log` 末尾 `Package imakeidx Warning: Remember to run lualatex again` 为 `[noautomatic]` 配合 `latexmk` 外部调用 `upmendex` 的已知良性提示，无需理会）；
-   - `main.ilg` 索引 `0 rejected, 0 warnings` 且条目数与 `main.idx` 完全一致，`main.ind` 仅含单一不重复 `A–Z` 拼音字母组；
-   - 全仓 `.tex`/`.sty`（用 `(?<!\\)%` 剥离注释后）零空心句号 `。`、零传统 `\math**`、零手写裸 `\index{`、浮动体内零 `\origpage{`、`\caption` 内零 `\gls{`/`\footnote`/`\transnote`、`terms.tex` 排序键零拉丁字母、正文零裸写卷内编号、零指向已建成章节的未解析 `\fwdref`（整卷完结时执行 `just check <vol> --strict` 强制待解析 `\fwdref` 归零）．
+   - `main.log` 零 `LaTeX Error`、零未定义/重复引用、零 `Overfull \hbox` / `Overfull \vbox`、零 `Marginpar moved` 警告（注：`main.log` 末尾 `Package imakeidx Warning: Remember to run lualatex again` 为 `[noautomatic]` 配合 `latexmk` 外部调用 `upmendex` 的已知良性提示，无需理会）；
+   - `main.ilg` 索引 `0 rejected, 0 warnings` 且条目数与 `main.idx` 完全一致，`main.ind` 真实匹配 `\item\textbf{A–Z}` 字母组（非空防静默失效且仅含单一不重复 `A–Z` 拼音字母组）；
+   - 全仓 `.tex`/`.sty`（用 `(?<!\\)%` 剥离注释后）零空心句号 `。`、零传统 `\math**`、零手写裸 `\index{`、浮动体内零 `\origpage{`、`\caption` 内零 `\gls{`/`\footnote`/`\transnote`、`terms.tex` 排序键零拉丁字母、正文与 `figures/fig*.tex` 零裸写卷内编号、零指向已建成章节的未解析 `\fwdref`（整卷完结时执行 `just check <vol> --strict` 强制待解析 `\fwdref` 归零）．
 2. **人工与双盲审核必查项**：
    - 原书扫描页段落、公式编号、数表、图题、作者 `\footnote` 数量 1:1 对齐；
    - 审读 `build/tmp/volXX/main.ind` 确认新增汉字词条无多音字错位；

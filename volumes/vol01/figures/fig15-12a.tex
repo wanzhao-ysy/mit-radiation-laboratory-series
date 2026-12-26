@@ -1,0 +1,29 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[
+        x=1cm,
+        y=1cm,
+        line cap=round,
+        line join=round
+    ]
+    % 单通道灰度荧光屏实拍底图（1413 x 1413，已洁净抹去原白色 N 箭头与右侧残缺英文标注）
+    \node[anchor=south west, inner sep=0pt] (img) at (0, 0) {%
+        \includegraphics[width=7.0cm]{figures/fig15-12a.png}%
+    };
+
+    % 归一化 [0,1]x[0,1] 坐标系：叠加清晰白色正北箭头与“北”、右侧飞行方向中文标注
+    \begin{scope}[
+            shift={(img.south west)},
+            x={($(img.south east) - (img.south west)$)},
+            y={($(img.north west) - (img.south west)$)}
+        ]
+        % 顶部正北方向箭头及“北”（与配图 fig15-12b.tex 风格一致）
+        \draw[white, line width=0.68pt, -{Stealth[length=4.2pt, width=2.5pt]}]
+        (0.460, 0.798) -- (0.460, 0.862);
+        \node[font=\footnotesize, text=white, anchor=east, inner sep=1.5pt]
+        at (0.450, 0.842) {北};
+
+        % 右侧白色航向箭头（箭头尖端位于 (0.8365, 0.4253)）对应的中文标注
+        \node[font=\scriptsize, text=white, align=center, anchor=west, inner sep=1pt]
+        at (0.855, 0.425) {飞行\\[-1pt]方向};
+    \end{scope}
+\end{tikzpicture}

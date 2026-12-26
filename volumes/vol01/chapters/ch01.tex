@@ -14,14 +14,14 @@
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.40\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/fig01-01a.png}
         \caption{}
         \label{fig:cape-cod-a}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
+    \end{subfigure}%
+    \hspace{0.02\textwidth}%
+    \begin{subfigure}[b]{0.40\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/fig01-01b.png}
         \caption{}
@@ -30,7 +30,7 @@
 
     \vspace{0.8em}
 
-    \begin{subfigure}[b]{\textwidth}
+    \begin{subfigure}[b]{0.82\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/fig01-01c.png}
         \caption{}
@@ -64,7 +64,7 @@
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.84\textwidth]{figures/fig01-03.png}
+    \includegraphics[width=0.70\textwidth]{figures/fig01-03.png}
     \caption{最简单的雷达显示器——\glstext{a-scope}．右侧的回波来自月球．}
     \label{fig:a-scope}
 \end{figure}
@@ -122,7 +122,7 @@
     \label{fig:magnetron-history}
 \end{figure}
 
-尽管这一要求看似十分严苛，但战时雷达发展岁月中最引人瞩目的事实之一，正是在\gls{microwave}频段（约 \qty{1000}{MHz} 及以上）内，实用脉冲功率在相当短的时间里增长了\emph{数百倍}．这一惊人进步源于\gls{multicavity-magnetron}的发明与迅速改良（详见 \fwdref{ch:10}{第十章}）．\zcref{fig:magnetron-history} 展示了战争期间所开发的三个最重要微波波段上，磁控管在脉冲功率与效率两方面的发展历程\transnote{原书图 1.5 左图对数纵轴底端刻度误印为 $0$，此处已订正为 $1$；另据下文对“图 1.5a”的引用补标了子图号 (a)、(b)．}．图中曲线的绘制带有相当程度的示意性，只有其总体趋势具有实际意义．并非每一次输出功率的跃升\origpage{10}都归功于磁控管本身的改进；例如 1941 年初在 \qty{10}{cm} 波长上的功率提升，便是由更高功率调制器的研制成功所带来的．
+尽管这一要求看似十分严苛，但战时雷达发展岁月中最引人瞩目的事实之一，正是在\gls{microwave}频段（约 \qty{1000}{MHz} 及以上）内，实用脉冲功率在相当短的时间里增长了\emph{数百倍}．这一惊人进步源于\gls{multicavity-magnetron}的发明与迅速改良（详见 \fwdref{ch:10}{第十章}）．\zcref{fig:magnetron-history} 展示了战争期间所开发的三个最重要微波波段上，磁控管在脉冲功率与效率两方面的发展历程\transnote{原书 \zcref{fig:magnetron-history} 左图对数纵轴底端刻度误印为 $0$，此处已订正为 $1$；另据下文对“图 1.5a”的引用补标了子图号 (a)、(b)．}．图中曲线的绘制带有相当程度的示意性，只有其总体趋势具有实际意义．并非每一次输出功率的跃升\origpage{10}都归功于磁控管本身的改进；例如 1941 年初在 \qty{10}{cm} 波长上的功率提升，便是由更高功率调制器的研制成功所带来的．
 
 有一点必须认识到：\zcref{fig:magnetron-history} 中的各条曲线之所以按波长递增的顺序依次居于上方，并非因为 \qty{10}{cm} 的研制起步早于 \qty{3}{cm}、而 \qty{3}{cm} 又早于 \qty{1}{cm}，而是因为雷达所用类型的磁控管受制于最大功率的固有物理极限——波长越短，这一限制就越严苛．微波频率下所使用的射频传输线也有同样的规律．\zcref{fig:magnetron-history}a 中所示的三条水平虚线，标出了上述三个波段用于射频传输的标准尺寸“\gls{waveguide}”所能承受的最大功率．
 

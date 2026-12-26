@@ -14,6 +14,7 @@ COMMENT_RE = re.compile(r"(?<!\\)%.*")
 LEGACY_MATH_RE = re.compile(r"\\math(rm|it|bf|sf|tt|bb|cal|scr|frak)\b")
 FLOAT_BEGIN_RE = re.compile(r"\\begin\{(figure|table)\*?\}")
 FLOAT_END_RE = re.compile(r"\\end\{(figure|table)\*?\}")
+ORIGPAGE_CALL_RE = re.compile(r"\\origpage(?:\[[^\]]*\])?\{")
 TERM_SORTKEY_RE = re.compile(
     r"\\newrad(?:term|base)(?:\[[^\]]*\])?\{[^}]+\}\{[^}]+\}\{[^}]+\}\[([^\]]+)\]"
 )
@@ -159,9 +160,9 @@ def check_tex_file(
 
         if FLOAT_BEGIN_RE.search(line):
             in_float = True
-        if in_float and r"\origpage{" in line:
+        if in_float and ORIGPAGE_CALL_RE.search(line):
             errors.append(
-                f"{rel}:{lineno}: \\origpage{{...}} inside float (must be in outer par mode)"
+                f"{rel}:{lineno}: \\origpage inside float (must be in outer par mode)"
             )
         if r"\caption" in line:
             if r"\gls{" in line:

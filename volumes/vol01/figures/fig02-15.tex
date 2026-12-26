@@ -8,8 +8,9 @@
     \node[font=\footnotesize, anchor=east] at (-0.08, 0.0) {$A$};
     \node[font=\footnotesize, anchor=west] at (10.08, 0.0) {$B$};
 
-    % 波导上界 CD（左侧实线至首个反射点附近，右侧长虚线）
-    \draw[line width=0.65pt, dash pattern=on 6pt off 3.5pt] (0.0, 1.90) -- (10.0, 1.90);
+    % 波导上界 CD（左半段实线至约中点处，右半段长虚线，与原书一致）
+    \draw[line width=0.72pt] (0.0, 1.90) -- (4.95, 1.90);
+    \draw[line width=0.72pt, dash pattern=on 16pt off 8pt] (5.22, 1.90) -- (10.0, 1.90);
     \node[font=\footnotesize, anchor=east] at (-0.08, 1.90) {$C$};
     \node[font=\footnotesize, anchor=west] at (10.08, 1.90) {$D$};
 

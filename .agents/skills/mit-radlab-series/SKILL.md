@@ -68,7 +68,7 @@ description: >-
   - 正文使用中文全角标点（弯引号 `“”`、破折号 `——`），**句号统一使用全角实心点 `．`（`U+FF0E`）**，严禁使用空心句号 `。`；数学公式内部末尾标点用半角 `,` / `.`．
 - **章内结构宏与文献排印体例**：
   - **章署名与作者脚注**：`\chapterauthor{作者中文名（英文名）}`；若原书在章或分部作者名上挂有执笔分工脚注，因内部居中环境限制，须写 `\chapterauthor{...作者名\footnotemark}` 并在紧接下一行写 `\footnotetext{...}`．
-  - **章内无编号分部标题与分部作者**：统一使用 `radlab.sty` 提供的 `\chapterpart{分部标题}`（如 `\chapterpart{简单目标}`），分部下若带独立作者行则紧跟 `\partauthor{...}`，禁止手写零散 `\addvspace`．
+  - **章内无编号分部标题与分部作者**：统一使用 `radlab.sty` 提供的 `\chapterpart{分部标题}`（如 `\chapterpart{简单目标}`），该宏自动将加粗无编号分部条目写入印刷目录（对齐节级缩进与点线页码）及 1 级 PDF 书签，1:1 还原 1947 原书目录层次；分部下若带独立作者行则紧跟 `\partauthor{...}`，禁止手写零散 `\addvspace`．
   - **人名、缩写与引文格式**：人名首次出现写 `中文译名（英文原名）`；西文缩写句点后用 `.\ ` 防句末宽间距（如 `\textit{Phys.\ Rev.}\ \textbf{32}, 110 (1928)`、`RL Report No.\ 787`）；正文语义强调用 `\emph{...}`（楷体），外文词与书刊/舰船名用 `\textit{...}`，英文论文篇名用 `` ``...'' ``；开关铭文等拉丁小型大写字母改用 `{\small OFF-ON}` 而禁用 `\textsc{...}`，以免中文字体族缺少 `sc` 字形触发字体回退警告．
 - **数学排印细则**：
   - **禁用全部传统 `\math**` 指令**（`\mathrm`, `\mathbf`, `\mathit`, `\mathbb`, `\mathcal` 等），全用 `unicode-math` 原生 `\sym**` 与 `\mup**`（向量/矢量场与零向量用粗斜体 `\symbfit{...}`；单字符正体数学下标用 `\symup{...}`，多字母缩写或中文描述下标用 `\text{...}`）．
@@ -79,13 +79,13 @@ description: >-
   1. **CGS / 高斯电磁方程 → 有理化 SI**：麦克斯韦方程组、极化率与电磁散射公式统一改写为有理化 SI，引入真空介电常数 $\varepsilon_0$、真空磁导率 $\mu_0$，无量纲相对介电常数与相对磁导率明确记作 $\varepsilon_{\symup{r}}$、$\mu_{\symup{r}}$（例如高斯制球体电极化率 $a^3 \frac{\varepsilon - 1}{\varepsilon + 2}$ 改写为 $4\muppi\varepsilon_0 a^3 \frac{\varepsilon_{\symup{r}} - 1}{\varepsilon_{\symup{r}} + 2}$），同时**保留原书时间谐波相因子的正负号约定**（$\symup{e}^{\pm\symup{i}\omega t}$）．仅当方程代数结构因高斯制转 SI 出现 $4\muppi\varepsilon_0$ 等额外系数时附一句简明 `\transnote` 交代；单纯物理量数值换算不加注记．
   2. **1940s 常见工程单位映射**：`Mc/sec, kc/sec` → `\unit{MHz}`, `\unit{kHz}`；脉冲重复频率 `pps` → `\unit{Hz}`；转速 `rpm` → `\unit{r/min}`；`°K` → `\unit{K}`；`°F` → `\unit{\degreeCelsius}`；`cm/mm Hg` → `\unit{kPa}`；严格区分陆里 `statute mile`（$\qty{1.609344}{km}$）与海里 `nautical mile`（$\qty{1.852}{km}$）；对数相对量 `dB` 及历史装备固有波段/型号名（如 `\qty{10}{cm}` / `\qty{3}{cm}` 波段、`SCR-268`、`AN/CPS-1`、`P7` 荧光屏）直接保留．普通算例直接给出干净 SI 值，**不附加 `（原书取 6 ft）` 等冗余括注**；仅在数值代表特定真实装备固有英制工程标称规格时保留简短说明．
   3. **有效数字四原则**：① 物理常数定义类理想算例取整洁等价 SI 值（如时延测距算例直接取 `\qty{150}{m}` 与 `\qty{5}{m}` 对应 $\tfrac{1}{30}\,\unit{\micro s}$）；② 含单位经验公式按物理关系精确重算系数并保留同阶有效数字（如 $R_{\symup{h}}\,(\unit{km}) = 4.12\sqrt{h\,(\unit{m})}$）；③ 实验测量值与数表按原有效数字换算（如 `120 ft` → `\qty{36.6}{m}`，`10 ft^2` → `\qty{0.93}{m^2}`）；④ 粗略数量级估值取自然整值（如“约 2000 ft”译为“约 `\qty{600}{m}`”）．
-  4. **`siunitx` 排印写法**：复合单位**统一采用字面斜杠写法**（如 `\qty{150}{m/s}`、`\qty{1.38e-23}{J/K}`、`\unit{dB/km}`、`\unit{g/m^3}`、`\unit{r/min}`，特殊符号用 `\micro`、`\degree`、`\degreeCelsius`、`\percent`、`\ohm`），禁止混用 `\meter\per\second` 以免渲染为负指数造成全书单位风格分裂；符号或分数后接单位用窄空 `\,`（如 `$\symcal{B}\,\unit{Hz}$`）；显式正号（`\qty{+10}{dB}`）由 `retain-explicit-plus` 自动保留；带标称值与容差的 `A ± B` 数值须局部加 `[uncertainty-mode=separate]`（如 `\qty[uncertainty-mode=separate]{27.5 \pm 2.0}{V}`），以免 `siunitx` v3 默认渲染为紧凑括号式 `27.5(20)`；中文正文内数值范围写 `至`（如 `\num{12} 至 \num{400}`）．
+  4. **`siunitx` 排印写法**：复合单位**统一采用字面斜杠写法**（如 `\qty{150}{m/s}`、`\qty{1.38e-23}{J/K}`、`\unit{dB/km}`、`\unit{g/m^3}`、`\unit{r/min}`，特殊符号用 `\micro`、`\degree`、`\degreeCelsius`、`\percent`、`\ohm`），禁止混用 `\meter\per\second` 以免渲染为负指数造成全书单位风格分裂；符号或分数后接单位用窄空 `\,`（如 `$\symcal{B}\,\unit{Hz}$`）；显式正号（`\qty{+10}{dB}`）由 `retain-explicit-plus` 自动保留；带标称值与容差的 `A ± B` 数值须局部加 `[uncertainty-mode=separate]`（如 `\qty[uncertainty-mode=separate]{27.5 \pm 2.0}{V}`），以免 `siunitx` v3 默认渲染为紧凑括号式 `27.5(20)`；中文正文内数值范围写 `至`（如 `\num{12} 至 \num{400}`）；经纬度角分（及角秒）须保留两位前导零（如 `\ang[parse-numbers=false]{71;05;}`，以免 `siunitx` v3 默认解析数值时吞掉前导零，输出 `$71^\circ 05'$`）．
 
 ## 4. 页码、引用、表格、术语索引与插图视觉规范
 
-- **原书页码 `\origpage{<页码>}` 与脚注分流**：
-  - `\origpage{...}` 底层为 `\marginpar`，**严禁置于 `figure`/`table` 浮动体、`\footnote`/`\transnote`、`tabular`、`minipage` 及任何数学环境内部**；段落中途翻页紧贴汉字或标点无缝嵌入（如 `大雾天气，\origpage{3}雷达图像`），前后不加空格；列表项内紧放在 `\item ` 之后；跨越无正文的全页插图页时，相邻两个 `\origpage` 须错开不同分句/行（间隔至少 2 行，勿紧贴同一行，并避免切开复合专有名词），以免触发 `Marginpar moved` 警告．
-  - `\footnote{...}` **严格 1:1 对应原书作者脚注**（整条完整译出，不删句、不夹带译注、不无中生有）；`\transnote{...}` 仅用于经确认的原书勘误或必须说明的单位制/历史约定．
+- **原书页码 `\origpage` 与脚注分流**：
+  - `\origpage{N}` / `\origpage[M]{N}` 底层为 `\marginpar`，**严禁置于 `figure`/`table` 浮动体、`\footnote`/`\transnote`、`tabular`、`minipage` 及任何数学环境内部**；段落中途翻页紧贴汉字或标点无缝嵌入（如 `大雾天气，\origpage{3}雷达图像`），前后不加空格；列表项内紧放在 `\item ` 之后．跨越无正文的全页插图/数表页时，使用 `\origpage[M]{N}` 将跳过页码合并为单个 `[pp.\,M--N]` 边注，并**精确置于紧随其后的真实正文翻页点**，同时自动为 `M..N` 逐页注册 `\zlabel{orig:p...}`（兼顾 100% 正文翻页精度、零 `Marginpar moved` 警告与完整锚点连续性）．
+  - `\footnote{...}` **严格 1:1 对应原书作者脚注**（整条完整译出，不删句、**严禁在作者 `\footnote` 内夹带 `——译者注`**、不无中生有）；`\transnote{...}` 仅用于经确认的原书勘误或必须说明的单位制/历史约定；当 `\footnote{...}` 与 `\transnote{...}`（或两个脚注）紧邻出现时，**必须以 `\textsuperscript{,}` 分隔**（如 `\footnote{...}\textsuperscript{,}\transnote{...}`），防止连续上标数字粘连为 `910` / `45`．
 - **交叉引用与前向动态预埋（`\fwdref`）**：
   - 已译出的章节、公式、图表统一用语义标签加 `\zcref{...}`（正文引子图写 `\zcref{fig:xx}a`，`subcaption` 图注内用 `(\subref{...})`；连续区间写 `\zcref{sec:a} 至 \zcref{sec:b}`）．
   - `radlab.sty` 会自动为每个编号章、节、小节、图、表与公式注册确定性结构锚点（`ch:N`、`app:A`、`sec:N.M`、`subsec:N.M.K`、`fig:N.M`、`tab:N.M`、`eq:N.M`；手写 `\label{...}` 保持语义英文名以防冲突）．**指向本卷尚未译出章节/节/图/表/公式时，首次编写即须使用 `\fwdref{<结构锚点>}{<占位文本>}` 预埋**（章用汉字如 `\fwdref{ch:12}{第十二章}`，节/图/表/公式用阿拉伯数字如 `\fwdref{sec:6.9}{第 6.9 节}`、`图 12.3`、`表 6.2`、`公式 (12.5)`）：目标章尚未编译时静默降级输出占位文本，目标章编入后下一次编译自动升级为可点击的 `\zcref` 超链接，**无需回头手工改前序章源码**．
@@ -121,7 +121,7 @@ description: >-
    - `common/` 与 `volumes/` 零残留中间文件或越位 `.pdf`；
    - `main.log` 零 `LaTeX Error`、零未定义/重复引用、零 `Overfull \hbox` / `Overfull \vbox`、零 `Marginpar moved` 警告（注：`main.log` 末尾 `Package imakeidx Warning: Remember to run lualatex again` 为 `[noautomatic]` 配合 `latexmk` 外部调用 `upmendex` 的已知良性提示，无需理会）；
    - `main.ilg` 索引 `0 rejected, 0 warnings` 且条目数与 `main.idx` 完全一致，`main.ind` 真实匹配 `\item\textbf{A–Z}` 字母组（非空防静默失效且仅含单一不重复 `A–Z` 拼音字母组）；
-   - 全仓 `.tex`/`.sty`（用 `(?<!\\)%` 剥离注释后）零空心句号 `。`、零传统 `\math**`、零手写裸 `\index{`、浮动体内零 `\origpage{`、`\caption` 内零 `\gls{`/`\footnote`/`\transnote`、`terms.tex` 排序键零拉丁字母、正文与 `figures/fig*.tex` 零裸写卷内编号、零指向已建成章节的未解析 `\fwdref`（整卷完结时执行 `just check <vol> --strict` 强制待解析 `\fwdref` 归零）．
+   - 全仓 `.tex`/`.sty`（用 `(?<!\\)%` 剥离注释后）零空心句号 `。`、零传统 `\math**`、零手写裸 `\index{`、浮动体内零 `\origpage`、`\caption` 内零 `\gls{`/`\footnote`/`\transnote`、`terms.tex` 排序键零拉丁字母、正文与 `figures/fig*.tex` 零裸写卷内编号、零指向已建成章节的未解析 `\fwdref`（整卷完结时执行 `just check <vol> --strict` 强制待解析 `\fwdref` 归零）．
 2. **人工与双盲审核必查项**：
    - 原书扫描页段落、公式编号、数表、图题、作者 `\footnote` 数量 1:1 对齐；
    - 审读 `build/tmp/volXX/main.ind` 确认新增汉字词条无多音字错位；

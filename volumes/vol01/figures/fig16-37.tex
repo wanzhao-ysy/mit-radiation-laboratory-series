@@ -36,7 +36,7 @@
     \node[blk, minimum width=1.85cm, minimum height=0.98cm] (ps90) at (7.10, 2.75) {\qty{90}{\degree}\\[-1pt]移相器};
 
     \node[blk, minimum width=1.90cm, minimum height=1.00cm] (dly) at (10.60, 3.81) {\qty{50}{\micro s}\\[-1pt]延迟线};
-    \node[blk, minimum width=1.90cm, minimum height=1.00cm] (vtvm) at (10.60, 1.65) {真空管\\[-1pt]电压表};
+    \node[blk, minimum width=1.90cm, minimum height=1.00cm] (vtvm) at (10.60, 1.65) {电子管\\[-1pt]电压表};
 
     \node[blk, minimum width=1.75cm, minimum height=1.00cm] (att2) at (13.25, 3.81) {衰减器};
     \node[blk, minimum width=1.75cm, minimum height=1.00cm] (match) at (13.25, 1.65) {匹配网络};
@@ -89,7 +89,7 @@
     \draw[wire] (jSplit) -- (5.60, 2.75) -- (ps90.west);
     \midarr{(5.60, 3.44)}{(5.60, 3.10)}
 
-    % 汇合后送入延迟线与真空管电压表
+    % 汇合后送入延迟线与电子管电压表
     \draw[wire] (mod.east) -- (8.60, 4.72) -- (jSum);
     \midarr{(8.60, 4.44)}{(8.60, 4.10)}
 

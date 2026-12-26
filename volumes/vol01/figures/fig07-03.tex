@@ -20,29 +20,29 @@
         arr/.style={-{Stealth[length=4pt, width=2.4pt]}, line width=0.65pt}
     ]
     % ====== 左侧：真空速、复示罗盘与地面位置积分器 ======
-    \node[box, minimum width=1.40cm, minimum height=1.05cm] (tas) at (0.68, 5.75) {真空速};
-    \node[box, minimum width=1.35cm, minimum height=1.05cm] (comp) at (2.28, 5.75) {复示\\罗盘};
+    \node[box, minimum width=1.40cm, minimum height=1.05cm] (tas) at (0.68, 5.95) {真空速};
+    \node[box, minimum width=1.35cm, minimum height=1.05cm] (comp) at (2.28, 5.95) {复示\\罗盘};
     \node[box, minimum width=2.95cm, minimum height=1.75cm] (integ) at (1.475, 3.25) {南北与东西分量\\地面位置积分器};
 
     % 真空速与复示罗盘向下进入积分器
     \draw[line width=0.65pt] (tas.south) -- (0.68, 4.125);
-    \draw[arr] (0.68, 4.95) -- (0.68, 4.55);
+    \draw[arr] (0.68, 5.05) -- (0.68, 4.65);
     \draw[line width=0.65pt] (comp.south) -- (2.28, 4.125);
-    \draw[arr] (2.28, 4.95) -- (2.28, 4.55);
+    \draw[arr] (2.28, 5.05) -- (2.28, 4.65);
 
     % ====== 上、下可调恒速机构 ======
     \node[box, minimum width=2.25cm, minimum height=1.15cm] (csmN) at (4.55, 5.30) {可调恒速\\机构};
     \node[box, minimum width=2.25cm, minimum height=1.15cm] (csmE) at (4.55, 1.20) {可调恒速\\机构};
 
-    % 南北风输入（上方可调恒速机构 -> 积分器顶部）
-    \draw[line width=0.65pt] (csmN.west) -| (2.62, 4.125);
-    \draw[arr] (2.62, 4.78) -- (2.62, 4.42);
-    \node[font=\scriptsize, anchor=west] at (2.68, 4.60) {南北风};
+    % 南北风输入（上方可调恒速机构下侧引出 -> 积分器顶部，彻底避让复示罗盘）
+    \draw[line width=0.65pt] (3.425, 4.98) -| (2.72, 4.125);
+    \draw[arr] (2.72, 4.78) -- (2.72, 4.40);
+    \node[font=\scriptsize, anchor=west] at (2.78, 4.56) {南北风};
 
-    % 东西风输入（下方可调恒速机构 -> 积分器底部）
-    \draw[line width=0.65pt] (csmE.west) -| (2.62, 2.375);
-    \draw[arr] (2.62, 1.72) -- (2.62, 2.08);
-    \node[font=\scriptsize, anchor=west] at (2.68, 1.90) {东西风};
+    % 东西风输入（下方可调恒速机构上侧引出 -> 积分器底部，与南北风对称）
+    \draw[line width=0.65pt] (3.425, 1.52) -| (2.72, 2.375);
+    \draw[arr] (2.72, 1.72) -- (2.72, 2.10);
+    \node[font=\scriptsize, anchor=west] at (2.78, 1.94) {东西风};
 
     % ====== 中部机械差动器（方框内绘交叉对角线） ======
     \coordinate (diffNc) at (7.35, 3.85);

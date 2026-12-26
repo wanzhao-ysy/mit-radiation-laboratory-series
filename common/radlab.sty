@@ -22,7 +22,7 @@
     outer          = 3.0cm,
     top            = 2.6cm,
     bottom         = 2.6cm,
-    marginparwidth = 1.8cm,
+    marginparwidth = 2.15cm,
     marginparsep   = 0.35cm,
     headheight     = 15pt,
     heightrounded
@@ -107,8 +107,19 @@
     \@afterindentfalse\@afterheading
 }
 
+\newcommand*{\toclevel@chapterpart}{1}
+\newcommand*{\l@chapterpart}[2]{%
+    \ifnum 1>\c@tocdepth \else
+    \vskip 4pt \@plus 1pt
+    \@dottedtocline{1}{1.5em}{0pt}{{\small\bfseries #1}}{#2}%
+    \penalty\@highpenalty
+    \fi
+}
+
 \NewDocumentCommand{\chapterpart}{m}{%
     \par\addvspace{18pt}%
+    \phantomsection
+    \addcontentsline{toc}{chapterpart}{#1}%
     {\centering\large\bfseries #1\par}%
     \nopagebreak\addvspace{6pt}%
     \@afterindentfalse\@afterheading
@@ -225,14 +236,77 @@
 \zref@newprop{origpage}{}
 \zref@addprop{main}{origpage}
 
-\NewDocumentCommand{\origpage}{m}{%
-    \zref@setcurrent{origpage}{#1}%
-    \zlabel{orig:p#1}%
-    \marginpar{%
-        \footnotesize\sffamily\color{black!45}%
-        \mbox{[p.\,#1]}%
-    }%
-}
+\ExplSyntaxOn
+\cs_new_protected:Npn \__radlab_origpage_label:n #1
+    {
+        \zref@setcurrent {origpage} {#1}
+        \zlabel {orig:p#1}
+    }
+\cs_generate_variant:Nn \__radlab_origpage_label:n { e }
+
+\cs_new_protected:Npn \__radlab_origpage_range:nn #1 #2
+    {
+        \regex_match:nnTF { \A [0-9]+ , [0-9]+ \Z } { #1 , #2 }
+            {
+                \int_compare:nTF { #1 <= #2 }
+                    { \int_step_inline:nnn {#1} {#2} { \__radlab_origpage_label:n {##1} } }
+                    {
+                        \__radlab_origpage_label:n {#1}
+                        \__radlab_origpage_label:n {#2}
+                    }
+            }
+            {
+                \regex_match:nnTF { \A [ivxlcdm]+ , [ivxlcdm]+ \Z } { #1 , #2 }
+                    {
+                        \bool_if:nTF
+                            {
+                                \int_compare_p:nNn { \int_from_roman:n {#1} } > { 0 }
+                                && \int_compare_p:n
+                                    {
+                                        \int_from_roman:n {#1} <=
+                                        \int_from_roman:n {#2}
+                                    }
+                            }
+                            { \int_step_inline:nnn { \int_from_roman:n {#1} } { \int_from_roman:n {#2} } { \__radlab_origpage_label:e { \int_to_roman:n {##1} } } }
+                            {
+                                \__radlab_origpage_label:n {#1}
+                                \str_if_eq:nnF {#1} {#2}
+                                    { \__radlab_origpage_label:n {#2} }
+                            }
+                    }
+                    {
+                        \__radlab_origpage_label:n {#1}
+                        \str_if_eq:nnF {#1} {#2}
+                            { \__radlab_origpage_label:n {#2} }
+                    }
+            }
+    }
+
+\NewDocumentCommand {\origpage} {o m}
+    {
+        \bool_if:nTF
+            {
+                \tl_if_novalue_p:n {#1} ||
+                \tl_if_blank_p:n {#1}
+            }
+            {
+                \__radlab_origpage_label:n {#2}
+                \marginpar
+                    {
+                        \footnotesize\sffamily\color{black!45}
+                        \mbox {[p.\,#2]}
+                    }
+            }
+            {
+                \__radlab_origpage_range:nn {#1} {#2}
+                \marginpar
+                    {
+                        \footnotesize\sffamily\color{black!45}
+                        \mbox {[pp.\,#1--#2]}
+                    }
+            }
+    }
+\ExplSyntaxOff
 
 \interfootnotelinepenalty=10000
 \NewDocumentCommand{\transnote}{m}{%

@@ -43,15 +43,15 @@
 
 解决 MTI 问题涉及两个基本构想：其一，是一种对固定目标和运动目标作出不同响应的接收方法；其二，是一种利用这一差异、仅选出运动目标的装置．
 
-这种接收方法总是以某种形式利用\gls{doppler-effect}．最简单的装置如 \zcref{fig:doppler-cw-system} 所示．来自\gls{transmitter}的功率与来自目标的\gls{cw}\gls{echo}相混频．经检波后，两个频率 $f$ 与 $f'$ 之间的拍频便可在耳机中听到．\origpage{627}回波频率由熟知的多普勒公式给出：
+这种接收方法总是以某种形式利用\gls{doppler-effect}．最简单的装置如 \zcref{fig:doppler-cw-system} 所示．来自\gls{transmitter}的功率与来自目标的\gls{cw}\gls{echo}相混频．经检波后，两个频率 $f$ 与 $f'$ 之间的拍频便可在耳机中听到．\origpage[627]{629}回波频率由熟知的多普勒公式给出：
 \[
     f' = \frac{c + v}{c - v} f.
 \]
-\origpage{628}于是\gls{beat-frequency}为
+于是\gls{beat-frequency}为
 \[
     f_{\symup{d}} = f' - f = \frac{2v}{c - v} f.
 \]
-\origpage{629}由于目标速度 $v$ 与光速 $c$ 相比非常小，该式可以写成
+由于目标速度 $v$ 与光速 $c$ 相比非常小，该式可以写成
 \[
     f_{\symup{d}} = \frac{2v}{c} f = \frac{2v}{\lambda}.
 \]
@@ -172,7 +172,7 @@
 \begin{enumerate}
     \item 是由发射机锁定振荡器，还是反过来由振荡器锁定发射机；
     \item 锁相是在射频进行还是在中频进行；
-    \item \origpage{636}信号是在射频相加还是在中频相加．
+    \item 信号是在射频相加还是在中频相加．
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -189,7 +189,7 @@
     \label{fig:rf-locking-if-addition}
 \end{figure}
 
-\origpage{637}取遍所有可能的组合，我们得到 $2^3$ 种不同类型的电路，分别示于 \zcref{fig:if-locking-if-addition} 至 \zcref{fig:if-locking-rf-addition}．
+\origpage[636]{637}取遍所有可能的组合，我们得到 $2^3$ 种不同类型的电路，分别示于 \zcref{fig:if-locking-if-addition} 至 \zcref{fig:if-locking-rf-addition}．
 
 \zcref{fig:if-locking-if-addition}a 所示的电路较其他方案具有优势．首先，信号在中频相加，这使得信号在相加之前便能得到放大．其次，中频锁相优于射频锁相．对于发射机而言，射频锁相难以实现，因为所需的功率很大；\origpage{638}如果要对稳定射频振荡器进行锁相，也同样困难，因为要使该振荡器保持稳定就需要很高的 $Q$ 值．对相干中频振荡器进行锁相则很容易，因为在相同的允许频率变化率下，其 $Q$ 值可以降至百分之一．\zcref{fig:if-locking-if-addition}b 所示采用中频锁相与中频相加的方案不够方便，因为它需要一台功率放大器．
 

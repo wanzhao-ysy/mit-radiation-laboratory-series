@@ -90,9 +90,9 @@
     \draw[dim] (-4.42, \fl) -- (-4.42, -\fl);
     \node[lbl, fill=white, inner sep=1.5pt, rotate=90] at (-4.42, 0.00) {\qty{63.5}{mm}};
 
-    % 下方波导内宽 12.70 mm (0.500")
-    \draw[dim] (-\hw, -1.92) -- (\hw, -1.92);
-    \node[lbl, fill=white, inner sep=1pt] at (0.00, -1.92) {\qty{12.70}{mm}};
+    % 下方波导内宽 12.70 mm (0.500")（完整显露双向箭头，数值置于箭头下方避免遮挡）
+    \draw[dim] (-\hw, -1.86) -- (\hw, -1.86);
+    \node[lbl, anchor=north, inner sep=0.4pt] at (0.00, -1.94) {\qty{12.70}{mm}};
 
     % 四个端口名称
     \node[lbl, align=center] at (0.00, 3.25) {天线\\（右端）};

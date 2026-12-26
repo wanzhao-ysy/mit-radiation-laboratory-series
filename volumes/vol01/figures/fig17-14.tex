@@ -87,6 +87,7 @@
     \node[lbl, anchor=south] at (15.10, 18.98) {触发脉冲};
 
     \draw[wire] (ff4.north) -- (13.94, 19.28) -- (2.30, 19.28);
+    \draw[sarr] (ff4.north) -- (13.94, 18.96);
     \draw[sarr] (2.30, 19.28) -- (msw.north);
     \node[lbl, anchor=east] at (2.22, 18.66) {2};
     \node[lbl, anchor=west] at (14.04, 18.70) {$N$};
@@ -230,7 +231,7 @@
         }
         \draw[wire] (0.88, 0) -- (1.14, 0);
     \end{scope}
-    \draw[wire] (3.114, 12.466) -- (2.50, 13.08) -- (scAmp.east);
+    \draw[sarr] (3.114, 12.466) -- (2.50, 13.08) -- (scAmp.east);
     \draw[wire, dash pattern=on 3.0pt off 2.0pt] (scMot.east) -- (3.32, 12.26);
 
     % 角度数据输出线
@@ -319,7 +320,7 @@
     \draw[arr] (8.74, 7.12) -- (8.74, 6.44) -- (13.85, 6.44);
     \node[lbl, anchor=south] at (12.60, 6.50) {至调制器};
 
-    \draw[wire] (ff6.north) -- (sw.south);
+    \draw[sarr] (ff6.north) -- (sw.south);
 
     \node[lbl] at (5.35, 6.32) {同步器};
 

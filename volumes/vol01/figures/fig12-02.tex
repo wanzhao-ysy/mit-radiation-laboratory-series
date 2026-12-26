@@ -75,8 +75,8 @@
     \draw[line width=0.55pt] (8.36, 2.84) -- (8.36, 2.98);
     \draw[wire, dash pattern=on 4pt off 2.5pt] (8.30, 1.12) -- (8.30, 2.84);
     \node[lbl, anchor=west] at (8.46, 2.66) {齿轮};
-    \draw[sarr] (8.05, 3.68) arc (145:-35:0.20 and 0.12);
-    \node[lbl, anchor=west] at (8.38, 3.58) {旋转偏转\\线圈};
+    \draw[sarr] (8.34, 3.54) arc (-35:145:0.20 and 0.12);
+    \node[lbl, anchor=west] at (8.44, 3.58) {旋转偏转\\线圈};
 
     % =========================================================
     % 4. 右侧 PPI 荧光屏示意圆
@@ -89,7 +89,7 @@
         \draw[line width=0.52pt] (0.44, 0) arc (0:34:0.44);
         \node[font=\scriptsize] at (16:0.64) {$\theta$};
         \node[lbl, anchor=east] at (-0.06, 0.36) {距离\\扫描};
-        % 顺时针旋转方向弧箭头
-        \draw[sarr] (72:1.06) arc (72:36:1.06);
+        % 逆时针旋转方向弧箭头
+        \draw[sarr] (36:1.06) arc (36:72:1.06);
     \end{scope}
 \end{tikzpicture}

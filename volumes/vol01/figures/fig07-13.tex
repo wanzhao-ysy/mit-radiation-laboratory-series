@@ -1,8 +1,8 @@
 % !TeX root = ../main.tex
 \begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
-    % ====== 0. 地面基准淡影线 ======
-    \draw[fill=black!3, draw=none] (-12.086, -8.526) -- (11.884, -4.149) -- (6.468, -2.366) -- (-10.665, -4.360) -- cycle;
-    \draw[line width=0.32pt, black!25] (-11.738, -8.337) -- (11.511, -4.140);
+    % ====== 0. 地面基准淡影线（紧凑裁切外缘留白，提升整体与标签可读字号） ======
+    \draw[fill=black!3, draw=none] (-11.35, -8.05) -- (9.25, -4.35) -- (6.47, -2.37) -- (-10.67, -4.36) -- cycle;
+    \draw[line width=0.32pt, black!25] (-11.20, -7.92) -- (9.05, -4.30);
     % ====== 1. 右侧辅助信息板与长凳 ======
     \draw[line width=0.66pt] (4.239, -3.194) -- (4.876, -3.483) -- (4.294, -1.186);
     \draw[line width=0.66pt] (5.846, -2.573) -- (6.482, -2.801) -- (5.913, -0.778);
@@ -14,8 +14,8 @@
     \draw[line width=0.32pt, black!45] (4.533, 2.188) -- (5.907, 2.218);
     \draw[line width=0.32pt, black!45] (4.554, 2.930) -- (5.932, 2.889);
     \draw[line width=0.32pt, black!45] (5.115, -2.052) -- (5.278, 2.909);
-    \node[font=\scriptsize, text=black!82, transform shape, cm={-0.9987, 0.0514, 0.0282, 0.9996, (0, 0)}] at (5.26, 3.21) {高度};
-    \node[font=\scriptsize, text=black!82, transform shape, cm={-0.9907, -0.1363, 0.0282, 0.9996, (0, 0)}] at (5.19, 0.59) {气象};
+    \node[font=\footnotesize, text=black!82, transform shape, cm={-0.9987, 0.0514, 0.0282, 0.9996, (0, 0)}] at (5.26, 3.21) {高度};
+    \node[font=\footnotesize, text=black!82, fill=black!3, inner sep=1pt, transform shape, cm={-0.9907, -0.1363, 0.0282, 0.9996, (0, 0)}] at (5.19, 0.59) {气象};
     \draw[fill=black!8, draw=black, line width=0.60pt] (6.916, -2.202) -- (8.933, -1.973) -- (7.706, -1.655) -- (5.781, -1.852) -- cycle;
     \draw[fill=black!16, draw=black, line width=0.60pt] (6.905, -2.437) -- (8.920, -2.197) -- (8.933, -1.973) -- (6.916, -2.202) -- cycle;
     \draw[fill=black!22, draw=black, line width=0.60pt] (5.773, -2.070) -- (6.905, -2.437) -- (6.916, -2.202) -- (5.781, -1.852) -- cycle;
@@ -87,9 +87,9 @@
     \draw[line width=0.34pt, black!45] (-5.616, 2.751) -- (-9.824, 2.794);
     \draw[line width=0.32pt, black!45] (-6.609, -3.871) -- (-6.893, 2.764);
     \draw[line width=0.32pt, black!45] (-8.081, -4.247) -- (-8.449, 2.780);
-    \node[font=\scriptsize, text=black!82, transform shape, cm={-0.9997, 0.0237, -0.0609, 0.9981, (0, 0)}] at (-7.72, 3.12) {测向频率};
-    \node[font=\scriptsize, text=black!82, transform shape, cm={-0.9987, -0.0512, -0.0609, 0.9981, (0, 0)}] at (-7.72, 1.16) {甚高频};
-    \node[font=\scriptsize, text=black!82, transform shape, cm={-0.9865, -0.1640, -0.0609, 0.9981, (0, 0)}] at (-7.65, -1.84) {机场状态};
+    \node[font=\footnotesize, text=black!82, transform shape, cm={-0.9997, 0.0237, -0.0609, 0.9981, (0, 0)}] at (-7.72, 3.12) {测向频率};
+    \node[font=\footnotesize, text=black!82, transform shape, cm={-0.9987, -0.0512, -0.0609, 0.9981, (0, 0)}] at (-7.72, 1.46) {甚高频};
+    \node[font=\footnotesize, text=black!82, transform shape, cm={-0.9865, -0.1640, -0.0609, 0.9981, (0, 0)}] at (-7.65, -1.84) {机场状态};
     % ====== 4. 中央双层标绘踏台与斜撑支架 ======
     \draw[fill=black!8, draw=black, line width=0.62pt] (-3.113, -4.841) -- (5.634, -3.591) -- (4.774, -3.216) -- (-3.496, -4.302) -- cycle;
     \draw[fill=black!14, draw=black, line width=0.62pt] (-3.108, -5.116) -- (5.626, -3.822) -- (5.634, -3.591) -- (-3.113, -4.841) -- cycle;

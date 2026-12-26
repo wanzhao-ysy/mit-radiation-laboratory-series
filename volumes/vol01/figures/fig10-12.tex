@@ -11,6 +11,13 @@
     \draw[arr] (0, 0) -- (0, -1.75);
     \node[right, inner sep=3pt, font=\footnotesize] at (0.05, -1.58) {$-eE$};
 
+    % 右上方正交电场、速度与磁场方向标架（SI 制用 B 替代原书 H）
+    \begin{scope}[shift={(1.65, 1.56)}]
+        \draw[arr] (0, 0) -- (0, 0.72) node[right, inner sep=2pt, font=\footnotesize] {$\symbfit{E}$};
+        \draw[arr] (0, 0) -- (0.72, 0) node[right, inner sep=2pt, font=\footnotesize] {$\symbfit{v}$};
+        \draw[arr] (0, 0) -- (-0.54, -0.38) node[left, inner sep=2pt, font=\footnotesize] {$\symbfit{B}$};
+    \end{scope}
+
     % 三条电子运动轨迹（对应 v > E/B, v = E/B, v < E/B）
     % v > E/B：向上弯曲（偏向磁场力方向）
     \draw[arr] (0, 0) .. controls (1.15, 0.12) and (2.05, 0.52) .. (2.90, 1.12);

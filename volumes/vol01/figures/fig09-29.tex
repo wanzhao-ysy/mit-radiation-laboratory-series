@@ -64,9 +64,9 @@
         (1.40, 0.00) -- (3.85, 0.00);
     \end{scope}
 
-    % 波束扫描弧度双箭头（10.5° 扫描）
+    % 波束扫描弧度双箭头（10.5° 扫描，圆心精确取两波束轴交点 (1.1876, 2.66)，上端准确触及仰角波束轴线）
     \draw[line width=0.6pt, {Stealth[length=4pt, width=2.2pt]}-{Stealth[length=4pt, width=2.2pt]}]
-    (8.56, 2.66) arc[start angle=0, end angle=10.5, radius=5.40];
+    (8.56, 2.66) arc[start angle=0, end angle=10.5, radius=7.3724];
     % 波束瓣间短垂直上下扫描箭头
     \draw[line width=0.58pt, {Stealth[length=3.8pt, width=2.1pt]}-{Stealth[length=3.8pt, width=2.1pt]}]
     (7.32, 3.36) -- (7.36, 2.95);
@@ -83,7 +83,7 @@
     \draw[arr] (horn.west) -- (4.54, 4.08) -- (4.94, 3.28);
 
     % 10.5° 扫描
-    \node[lbl, anchor=west] at (8.68, 3.44) {\qty{10.5}{\degree} 扫描};
+    \node[lbl, anchor=west] at (8.68, 3.38) {\qty{10.5}{\degree} 扫描};
 
     % 水平方向
     \node[lbl, anchor=south] at (9.48, 2.70) {水平方向};

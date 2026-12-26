@@ -52,11 +52,16 @@
 
     % (a) 内部信号连线
     \draw[wire] (ps-tx.east) -- (mosc1.west);
+    \draw[arr] (ps-tx.east) -- ($(ps-tx.east)!0.55!(mosc1.west)$);
     \node[lbl, anchor=south] at (4.32, 12.08) {$A\sin(2\muppi f_0 t + \theta)$};
 
     \draw[wire] (aosc.east) -- (mosc2.west);
+    \draw[arr] (aosc.east) -- (3.85, 9.75);
+    \draw[arr] (4.35, 9.75) -- (5.10, 9.75);
     \node[dot] at (4.35, 9.75) {};
     \draw[wire] (4.35, 9.75) -- (4.35, 10.52) -- (2.15, 10.52) -- (ps-tx.south);
+    \draw[arr] (4.35, 10.52) -- (3.15, 10.52);
+    \draw[arr] (2.15, 10.52) -- (ps-tx.south);
     \node[lbl, anchor=south] at (3.25, 10.58) {$A\sin 2\muppi f_0 t$};
 
     \draw[wire] ($(mosc1.east) + (0, 0.12)$) -- ($(mix.west) + (0, 0.12)$);

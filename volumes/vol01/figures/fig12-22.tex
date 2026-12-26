@@ -485,9 +485,9 @@
     \pic at (18.95, 9.75) {vCap};
     \draw[wire] (18.95, 9.63) -- (18.95, 8.40);
     \node[dot] at (18.95, 8.40) {};
-    \node[lbl, align=center] at (18.54, 10.22) {470\\[-2pt]\unit{pF}};
-    \draw[sarr] (18.68, 10.36) -- (18.86, 10.92);
-    \draw[sarr] (18.66, 9.94) -- (18.85, 9.78);
+    \node[lbl, align=center, inner sep=1pt] at (18.48, 9.96) {470\\[-2pt]\unit{pF}};
+    \draw[sarr] (18.66, 10.22) -- (18.88, 10.90);
+    \draw[sarr] (18.68, 9.82) -- (18.86, 9.72);
 
     % V104 屏极接 T105 初级
     \draw[wire] (18.25, 11.95) -- (18.25, 12.40) -- (20.25, 12.40) -- (20.25, 12.18);
@@ -605,7 +605,7 @@
     \draw[wire] (2.60, 3.55) -- (3.62, 3.55) -- (3.62, 3.16) -- (3.55, 3.16);
     \draw[line width=1.05pt] (3.98, 3.14) -- (3.98, 3.56);
     \draw[wire] (3.98, 3.35) -- (4.85, 3.35);
-    \node[lbl, anchor=south west] at (4.15, 3.56) {$V_{113a}$\\$\tfrac{1}{2}$ 6AL5};
+    \node[lbl, anchor=south west] at (4.20, 3.58) {$V_{113a}$\\$\tfrac{1}{2}$ 6AL5};
 
     % 10 pF 中频旁路电容
     \draw[wire] (2.60, 2.75) -- (3.78, 2.75);
@@ -616,7 +616,7 @@
 
     % 8 uH 串联峰化线圈、33k 测试点、820 + (2.3 uH || 3 pF) 及 0.01 / 0.47M
     \pic at (4.85, 3.35) {hCoil};
-    \node[lbl, anchor=south] at (5.15, 3.48) {\qty{8}{\micro H}};
+    \node[lbl, anchor=north] at (5.15, 3.24) {\qty{8}{\micro H}};
     \draw[wire] (5.45, 3.35) -- (6.16, 3.35);
     \node[dot] at (5.75, 3.35) {};
 

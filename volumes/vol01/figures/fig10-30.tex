@@ -38,18 +38,18 @@
     % 关键时间界限虚线与标注
     % 1. 电压上升时间 tau_r：x=1.05 至 x=1.90
     \draw[line width=0.52pt] (1.05, 3.20) -- (1.05, 3.82);
-    \draw[line width=0.52pt] (1.90, 0.36) -- (1.90, 3.82);
+    \draw[line width=0.52pt] (1.90, 3.20) -- (1.90, 3.82);
+    \draw[line width=0.52pt, dash pattern=on 3pt off 2pt] (1.90, 0.36) -- (1.90, 3.20);
     \draw[darr] (1.05, 3.55) -- (1.90, 3.55);
     \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (1.47, 3.55) {$\tau_r$};
 
-    % 2. 起振延迟时间 tau_s：x=1.05 至 x=2.18（置于电流纹波上方清爽区）
-    \draw[line width=0.52pt, dash pattern=on 3pt off 2pt] (1.05, 3.20) -- (1.05, 2.55);
-    \draw[arr] (0.68, 2.74) -- (1.05, 2.74);
-    \draw[arr] (2.56, 2.74) -- (2.18, 2.74);
-    \node[right=1.5pt, font=\scriptsize, fill=white, inner sep=1pt] at (2.56, 2.74) {$\tau_s$};
+    % 2. 起振延迟时间 tau_s：x=1.90（电压上升沿终点）至 x=2.22（电流起振沿起点）
+    \draw[arr] (1.38, 2.74) -- (1.90, 2.74);
+    \draw[arr] (2.60, 2.74) -- (2.22, 2.74);
+    \node[right=1.5pt, font=\scriptsize, fill=white, inner sep=1pt] at (2.60, 2.74) {$\tau_s$};
 
     % 3. 电流与射频脉冲宽度 tau_0：x=2.22 至 x=3.95
-    \draw[line width=0.52pt, dash pattern=on 3pt off 2pt] (2.22, 1.95) -- (2.22, 4.02);
+    \draw[line width=0.52pt, dash pattern=on 3pt off 2pt] (2.22, 0.68) -- (2.22, 4.02);
     \draw[line width=0.52pt, dash pattern=on 3pt off 2pt] (3.95, 2.25) -- (3.95, 4.02);
     \draw[darr] (2.22, 3.92) -- (3.95, 3.92);
     \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (3.08, 3.92) {$\tau_0$};
